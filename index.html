@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11131b">
+<meta name="description" content="Marvel Italia Fans: Archivio TVA, ultime notizie Marvel, trailer, quiz e community.">
+<link rel="canonical" href="https://placidochatgpt-svg.github.io/">
+<title>Marvel Italia Fans · Home</title>
+<style>
+:root{color-scheme:dark;--bg:#11131b;--panel:#1b1d27;--line:#ffffff22;--muted:#b8bac5;--red:#f04d61;--pink:#ff929e;--gold:#e5a04d;--violet:#a78af6;--green:#54c9a1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 12% 18%,#40202b55,transparent 36%),radial-gradient(ellipse at 88% 40%,#1d315155,transparent 38%),var(--bg);color:#f5f4f7;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit}
+.site-header{max-width:1280px;margin:0 auto;padding:24px 36px 18px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.07em;font-size:14px}
+.brand-mark{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#fa5368,#7e1e35);box-shadow:0 7px 25px #e83f5a33;font-size:16px;letter-spacing:-.08em}
+.brand small{display:block;color:#aeb0bc;font-size:9px;letter-spacing:.16em;margin-top:3px}
+.header-note{font-size:10px;font-weight:800;letter-spacing:.16em;color:#aeb0bc}
+#site-nav{position:sticky;top:0;z-index:1000;max-width:1280px;margin:0 auto;padding:0 36px}
+.nav-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;border:1px solid #ffffff20;border-bottom-color:#ffffff30;border-radius:0 0 13px 13px;background:#151720ed;backdrop-filter:blur(16px);box-shadow:0 10px 28px #0005;overflow:hidden}
+.nav-item{position:relative;display:flex;min-width:0;min-height:58px;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:10px 8px;text-align:center;text-decoration:none;color:#eeeaf1;font-size:11px;line-height:1.2;font-weight:850;letter-spacing:.055em;border-bottom:2px solid transparent}
+.nav-item+.nav-item:before{content:"";position:absolute;left:0;top:22%;height:56%;width:1px;background:#ffffff15}
+.nav-item[aria-current=page]{background:linear-gradient(0deg,#f04d6126,transparent);border-bottom-color:var(--red);color:white}
+.nav-item:hover{background:#ffffff0b;color:var(--pink)}
+.nav-item small{font-size:9px;letter-spacing:0;color:#a7a9b5;font-weight:600}
+.nav-item.pending{color:#a7a9b5}
+main{max-width:1280px;margin:0 auto;padding:34px 36px 56px}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,58px);border:1px solid #ffffff28;border-radius:22px;background:radial-gradient(ellipse at 87% 14%,#713248bb,transparent 48%),radial-gradient(ellipse at 72% 100%,#263d6aaa,transparent 57%),linear-gradient(135deg,#1d1b25,#151720 70%);margin-bottom:22px;isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(130deg,transparent 0 72px,#ffffff08 73px 74px,transparent 75px 146px);mask-image:linear-gradient(90deg,transparent,#000 65%)}
+.overline{font-size:10px;font-weight:900;letter-spacing:.2em;color:var(--pink)}
+.hero h1{font-size:clamp(48px,9vw,108px);line-height:.91;letter-spacing:-.075em;margin:22px 0 18px}
+.hero h1 span{color:#f3eef3}
+.hero h1 b{color:var(--red)}
+.hero p{max-width:600px;color:#d4d1dc;line-height:1.65;font-size:clamp(14px,1.6vw,17px);margin:0 0 24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 17px;border-radius:8px;background:#b92740;border:1px solid #f36b7c;color:white;text-decoration:none;font-size:13px;font-weight:850}
+.cta.secondary{background:#ffffff0b;border-color:#ffffff38}
+.cta:hover{filter:brightness(1.13)}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 15px}
+.section-heading h2{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.035em}
+.section-heading p{margin:0;color:var(--muted);font-size:12px}
+.portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.portal-card{display:flex;flex-direction:column;min-width:0;min-height:210px;padding:20px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;background:linear-gradient(145deg,#22232d,#171820);text-decoration:none;transition:transform .18s,border-color .18s}
+.portal-card[href]:hover{transform:translateY(-3px);border-color:#ffffff55}
+.portal-card .number{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--accent)}
+.portal-card h3{font-size:21px;margin:20px 0 8px;letter-spacing:-.035em}
+.portal-card p{color:#c0c2cc;font-size:13px;line-height:1.55;margin:0 0 17px}
+.portal-card .card-link{margin-top:auto;color:var(--pink);font-size:12px;font-weight:850}
+.portal-card.pending .card-link{color:#a7a9b5}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.news-card{display:flex;flex-direction:column;gap:11px;min-width:0;padding:19px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#20212b,#171820);text-decoration:none;transition:transform .18s,border-color .18s}
+.news-card:hover{transform:translateY(-2px);border-color:#ffffff50}
+.news-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#aeb0bc;font-size:10px}
+.news-kind{padding:4px 7px;border-radius:4px;background:#383943;color:#fff;font-size:9px;font-weight:900;text-transform:uppercase}
+.news-kind[data-kind="Rumor"],.news-kind[data-kind="Leak"],.news-kind[data-kind="Indiscrezione"]{background:#5b411a;color:#ffdd85}
+.news-kind[data-kind="Ufficiale"]{background:#163b2b;color:#b1ebc9}
+.news-card h3{font-size:17px;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.news-card .project{font-size:11px;color:var(--pink);font-weight:750;margin-top:auto}
+.news-status{color:var(--muted);font-size:13px;line-height:1.5;padding:20px;border:1px dashed #ffffff25;border-radius:10px}
+.community{margin-top:34px;padding:25px;border:1px solid #ffffff20;border-radius:14px;background:radial-gradient(ellipse at 95% 0%,#3b2539,transparent 50%),#191b24}
+.community h2{font-size:24px;margin:0 0 9px}
+.community p{color:#c0c2cc;max-width:680px;line-height:1.65;font-size:13px;margin:0 0 14px}
+.inline-link{color:var(--pink);font-weight:850;font-size:13px;text-decoration:none}
+footer{max-width:1280px;margin:0 auto;padding:20px 36px 34px;border-top:1px solid #ffffff20;color:#aeb0bc;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer strong{color:#f4f2f6}
+@media(max-width:900px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.site-header{padding:17px 16px 13px}.header-note{display:none}#site-nav{padding:0 10px}.nav-inner{display:flex;overflow-x:auto;scrollbar-width:thin}.nav-item{flex:1 0 92px;min-height:52px;padding:9px 10px;font-size:10px}.nav-item:nth-child(3){flex-basis:70px}main{padding:20px 15px 40px}.hero{padding:27px 22px;border-radius:15px}.hero h1{font-size:clamp(47px,13vw,74px)}.portal-grid{gap:10px}.portal-card{min-height:185px;padding:15px}.portal-card h3{font-size:18px;margin-top:17px}.portal-card p{font-size:12px}.news-grid{grid-template-columns:1fr}.section-heading{margin-top:27px}.community{padding:20px}footer{padding:18px 16px 28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/" aria-label="Marvel Italia Fans, Home">
+<span class="brand-mark">MIF</span>
+<span>MARVEL ITALIA FANS<small>HUB INDIPENDENTE</small></span>
+</a>
+<span class="header-note">EDIZIONE ITALIANA · COMMUNITY</span>
+</header>
+<nav id="site-nav" aria-label="Sezioni Marvel Italia Fans">
+<div class="nav-inner">
+<a class="nav-item" href="/archivio-tva/">ARCHIVIO TVA</a>
+<a class="nav-item" href="/marvel-news/">NEWS &amp; UPDATE</a>
+<a class="nav-item" href="/" aria-current="page">⌂<span>HOME</span></a>
+<span class="nav-item pending">GIOCA<small>In arrivo</small></span>
+<span class="nav-item pending">SHOP<small>In arrivo</small></span>
+<a class="nav-item" href="#chi-siamo">CHI SIAMO?</a>
+</div>
+</nav>
+<main>
+<section class="hero" aria-labelledby="home-title">
+<span class="overline">UN SOLO PORTALE · INFINITI UNIVERSI</span>
+<h1 id="home-title">MARVEL<br><span>ITALIA FANS</span><b>.</b></h1>
+<p>Esplora il mondo Marvel, segui le ultime notizie, ripercorri produzioni e personaggi e condividi la tua passione.</p>
+<div class="hero-actions">
+<a class="cta" href="/marvel-news/">Scopri le ultime notizie →</a>
+<a class="cta secondary" href="/archivio-tva/">Esplora l'Archivio TVA →</a>
+</div>
+</section>
+<section aria-labelledby="portal-title">
+<div class="section-heading"><h2 id="portal-title">Esplora il portale</h2><p>Tutte le sezioni, un solo punto di accesso.</p></div>
+<div class="portal-grid">
+<a class="portal-card" href="/archivio-tva/" style="--accent:#e5a04d"><span class="number">01 / ESPLORA</span><h3>Archivio TVA</h3><p>Timeline, produzioni, personaggi, squadre e multiverso.</p><span class="card-link">Apri l'archivio →</span></a>
+<a class="portal-card" href="/marvel-news/" style="--accent:#f04d61"><span class="number">02 / INFORMATI</span><h3>News &amp; Update</h3><p>Ultime notizie, rumor, trailer e aggiornamenti Marvel.</p><span class="card-link">Leggi le notizie →</span></a>
+<div class="portal-card pending" style="--accent:#a78af6"><span class="number">03 / SFIDATI</span><h3>Gioca</h3><p>Quiz e sfide per mettere alla prova la tua conoscenza Marvel.</p><span class="card-link">In arrivo</span></div>
+<div class="portal-card pending" style="--accent:#54c9a1"><span class="number">04 / COLLEZIONA</span><h3>Shop</h3><p>Merchandising, fumetti e collezionabili.</p><span class="card-link">In arrivo</span></div>
+</div>
+</section>
+<section aria-labelledby="latest-title">
+<div class="section-heading"><h2 id="latest-title">Ultime notizie</h2><a class="inline-link" href="/marvel-news/">Tutte le notizie →</a></div>
+<div id="latest-news" class="news-grid"><p class="news-status">Caricamento delle ultime notizie…</p></div>
+</section>
+<section class="community" id="chi-siamo" aria-labelledby="about-title">
+<h2 id="about-title">Una community, una passione.</h2>
+<p>Marvel Italia Fans è un hub indipendente dedicato a chi ama l'universo Marvel: un archivio per esplorare storie e personaggi, un notiziario per seguire gli aggiornamenti e nuove esperienze in arrivo.</p>
+<a class="inline-link" href="/marvel-news/">Entra nella community attraverso le News &amp; Update →</a>
+</section>
+</main>
+<footer><span><strong>MARVEL ITALIA FANS</strong> · Hub indipendente, non affiliato a Marvel o Disney.</span><a class="inline-link" href="/marvel-news/">News &amp; Update</a></footer>
+<script>
+(function(){
+  const target=document.getElementById('latest-news');
+  const endpoint='/marvel-news/feed.json';
+  function makeCard(item){
+    const link=document.createElement('a');link.className='news-card';link.href='/marvel-news/#notizia/'+encodeURIComponent(item.id);
+    const meta=document.createElement('div');meta.className='news-meta';
+    const kind=document.createElement('span');kind.className='news-kind';kind.dataset.kind=item.kind||'';kind.textContent=item.kind||'Notizia';meta.append(kind);
+    const date=document.createElement('time');const d=new Date(item.date);date.textContent=Number.isNaN(d.getTime())?'':d.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'});meta.append(date);
+    const title=document.createElement('h3');title.textContent=item.title||'Notizia Marvel';
+    const project=document.createElement('span');project.className='project';project.textContent=item.project||item.category||'Marvel';
+    link.append(meta,title,project);return link;
+  }
+  async function loadLatest(){
+    try{
+      const response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw new Error('feed');
+      const data=await response.json();const items=Array.isArray(data.items)?data.items.filter(x=>x&&x.id&&x.title&&!x.spoiler).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3):[];
+      target.replaceChildren();
+      if(!items.length){const p=document.createElement('p');p.className='news-status';p.textContent='Le ultime notizie saranno mostrate qui.';target.append(p);return}
+      items.forEach(item=>target.append(makeCard(item)));
+    }catch{
+      target.replaceChildren();const p=document.createElement('p');p.className='news-status';p.textContent='Le notizie non sono momentaneamente disponibili.';target.append(p);
+    }
+  }
+  loadLatest();window.setInterval(loadLatest,60000);
+})();
+</script>
+</body>
+</html>
