@@ -24,7 +24,7 @@ const ellipse=(rx,ry,a,c,w=1,o=1)=>'<ellipse cx="80" cy="80" rx="'+rx+'" ry="'+r
 const arc=(a,b,r,c,w=1)=>{const [x,y]=p(a,r),[u,v]=p(b,r);return '<path d="M'+n(x)+' '+n(y)+' A'+r+' '+r+' 0 '+(b-a>180?1:0)+' 1 '+n(u)+' '+n(v)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'};
 const g=(name,body)=>'<g class="mif-vfx-'+name+'">'+body+'</g>';
 const strokePath=(d,c,w=1)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
-export function effectMarkup(level,card=false){
+export function effectMarkup(level,card=false,desktop=false){
  const e=effects[level];if(!e)return '';const id='mif-fx-mask-'+(++serial);let back='',motion='';
  switch(e.kind){
  case 'spark':
@@ -63,8 +63,28 @@ export function effectMarkup(level,card=false){
  }
  // A mask protects even transparent avatar images and is applied after animation.
  // IDs are unique across all previews, including the collection and profile.
+ if(desktop){
+  // Native SVG motion with explicit user-space pivot; no CSS transforms or animated masks.
+  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rotate=(dur,reverse=false)=>'<animateTransform attributeName="transform" type="rotate" from="'+(reverse?'360':'0')+' 80 80" to="'+(reverse?'0':'360')+' 80 80" dur="'+dur+'s" repeatCount="indefinite"/>';
+  const pulse=(dur,values='0.65;1;0.65')=>'<animate attributeName="opacity" values="'+values+'" dur="'+dur+'s" repeatCount="indefinite"/>';
+  const translate=(dur,values)=>'<animateTransform attributeName="transform" type="translate" values="'+values+'" dur="'+dur+'s" repeatCount="indefinite"/>';
+  const wiggle=(dur)=>'<animateTransform attributeName="transform" type="rotate" values="-3 80 80;3 80 80;-3 80 80" dur="'+dur+'s" repeatCount="indefinite"/>';
+  const anim={twinkle:pulse(4), 'spark-drift':rotate(22), lightning:pulse(2.8,'0.72;1;0.72')+wiggle(2.8),'electric-drift':rotate(9), 'gamma-wave':pulse(3.8,'1;0.45;1'),'gamma-motes':rotate(17),runes:rotate(28),embers:pulse(4.5),galaxy:rotate(19),'dust-twinkle':pulse(4),'glitch-bars':translate(4,'0 0;2 0;-2 0;0 0'),'glitch-blocks':translate(5,'0 -1;0 2;0 -1'),debris:wiggle(6),collision:rotate(11,true),'clock-dial':rotate(42),'time-orbit':rotate(19,true),'infinity-orbs':rotate(16),'infinity-sparks':pulse(3)};
+  if(!reduced)motion=motion.replace(/<g class="mif-vfx-([a-z-]+)">/g,(tag,k)=>tag+(anim[k]||''));
+  const shape='M-12 -12H172V172H-12Z M139 80 A59 59 0 1 0 21 80 A59 59 0 1 0 139 80Z';
+  return '<svg class="mif-fx-svg mif-fx-desktop" viewBox="-12 -12 184 184" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="'+id+'" clipPathUnits="userSpaceOnUse"><path d="'+shape+'" clip-rule="evenodd" fill-rule="evenodd"/></clipPath></defs><g clip-path="url(#'+id+')">'+back+motion+'</g></svg>';
+ }
  const core=card?'<circle cx="80" cy="80" r="52" fill="#162031" stroke="#8290a4" stroke-width="1.5"/><circle cx="80" cy="66" r="14" fill="#8290a4"/><path d="M52 105q1-23 28-23t28 23Z" fill="#8290a4"/>':'';
  return '<svg class="mif-fx-svg mif-vfx-'+e.kind+'" viewBox="-12 -12 184 184" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-12" y="-12" width="184" height="184"><rect x="-12" y="-12" width="184" height="184" fill="white"/><circle cx="80" cy="80" r="55" fill="black"/></mask></defs><g mask="url(#'+id+')">'+back+motion+'</g>'+core+'</svg>';
+}
+function refreshDesktopEffects(){
+ if(typeof matchMedia!=='function')return;
+ const active=matchMedia('(min-width: 701px)').matches;
+ document.querySelectorAll('[data-pass-effect] .mif-effect-desktop-layer').forEach(el=>{const level=Number(el.closest('[data-pass-effect]').getAttribute('data-pass-effect'));el.innerHTML=active?effectMarkup(level,false,true):'';});
+}
+if(typeof window!=='undefined'&&typeof matchMedia==='function'){
+ for(const query of ['(min-width: 701px)','(prefers-reduced-motion: reduce)']){const media=matchMedia(query);if(media.addEventListener)media.addEventListener('change',refreshDesktopEffects);else if(media.addListener)media.addListener(refreshDesktopEffects);}
 }
 export function paintProfileEffect(face,reward){
  if(!face)return;const current=face.querySelector('.mif-effect-layer');
@@ -73,4 +93,6 @@ export function paintProfileEffect(face,reward){
  if(!reward||!effects[reward.level])return;
  face.setAttribute('data-pass-effect',String(reward.level));face.style.setProperty('--pass-effect',effects[reward.level].color);
  const layer=document.createElement('span');layer.className='mif-effect-layer';layer.setAttribute('aria-hidden','true');layer.innerHTML=effectMarkup(reward.level);face.append(layer);
+ const desktop=document.createElement('span');desktop.className='mif-effect-desktop-layer';desktop.setAttribute('aria-hidden','true');layer.append(desktop);
+ if(typeof matchMedia==='function'&&matchMedia('(min-width: 701px)').matches)desktop.innerHTML=effectMarkup(reward.level,false,true);
 }
