@@ -51,12 +51,3 @@ body.mif-unified-portal>header, #mif-global-tva .mif-global-top {display:none!im
 
 :is(#site-nav,#mif-navigation,#mif-global-tva,#mif-article-nav).mif-unified-nav .mif-unified-menu a.mif-unified-home:is([aria-current="page"],:hover,:active,:focus-visible){color:#fff!important;border-bottom-color:#fff!important;background:linear-gradient(0deg,#ffffff33,transparent)!important;text-shadow:none!important}
 :is(#site-nav,#mif-navigation,#mif-global-tva,#mif-article-nav).mif-unified-nav .mif-unified-menu a.mif-unified-home svg{stroke:currentColor!important}
-
-/* R55: full-bleed portal navigation */
-:is(#site-nav,#mif-navigation,#mif-global-tva,#mif-article-nav).mif-unified-nav {
- width:100%; max-width:none; margin:0; padding:0; border-radius:0;
- background:#171820; box-shadow:0 4px 12px #0004;
-}
-:is(#site-nav,#mif-navigation,#mif-global-tva,#mif-article-nav).mif-unified-nav .mif-unified-menu {
- width:100%; max-width:none; margin:0; border-radius:0; background:#171820;
-}
