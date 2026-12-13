@@ -1,5 +1,5 @@
 import {effectMarkup,effectDescription,paintProfileEffect} from './pass-effects.js?v=5';
-import {insigniaArt,illustratedIconLevels,atlasIconLevels} from './pass-insignia.js?v=3';
+import {insigniaArt,illustratedIconLevels,atlasIconLevels} from './pass-insignia.js?v=4';
 import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity,OBJECTIVE_MEDALS,claimExtraRewards} from './site-progression.js?v=7';
 import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=4';
@@ -231,7 +231,6 @@ function rewardArt(r){
  const id='passg'+(++passArtSerial),art=document.createElement('span');art.className='pass-art';art.setAttribute('aria-hidden','true');
  const color=r.type==='game'?'#9caec2':r.color;
  art.style.setProperty('--reward-color',color);
- if(r.extra){const medal=document.createElement('span');medal.className='objective-medal-art';medal.textContent=r.mark;art.classList.add('objective-medal-preview');art.append(medal);return art;}
  if(backgroundImage(r)){const img=document.createElement('img');img.src=backgroundImage(r);img.alt='';img.width=552;img.height=308;img.decoding='async';img.loading='lazy';art.classList.add('pass-background-art');img.addEventListener('error',()=>{art.classList.remove('pass-background-art');art.innerHTML='<svg viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'G"><stop stop-color="#f8fafc"/><stop offset=".5" stop-color="'+color+'"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>'+shapes.background.replaceAll('#G','#'+id+'G')+'</svg>';},{once:true});art.append(img);return art;}
  if(r.type==='effect'){const fx=effectMarkup(r.level,true);if(fx){art.classList.add('pass-effect-art');art.innerHTML=fx;return art;}}
  if(r.type==='icon'&&illustratedIconLevels.has(r.level)){const img=document.createElement('img');img.src='/account/insignia/icon-'+r.level+'.webp?v=1';img.alt='';img.width=192;img.height=192;img.decoding='async';art.classList.add('pass-insignia-art','pass-icon-art');img.addEventListener('error',()=>{art.innerHTML=insigniaArt(r,id);},{once:true});art.append(img);return art;}
