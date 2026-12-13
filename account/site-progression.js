@@ -64,7 +64,9 @@ export function startSiteActivity(client,user){
 }
 export async function readSiteXP(client,id){
  const day=romeDay(),count=(table,column,today=false)=>{let q=client.from(table).select(column,{count:'exact',head:true}).eq('user_id',id);return today?q.eq('activity_day',day):q};
- const results=await Promise.all([count('mif_site_xp_activity','area'),count('mif_site_xp_sessions','claim_no'),count('mif_site_xp_activity','area',true),count('mif_site_xp_sessions','claim_no',true)]);
+ const [results,access]=await Promise.all([Promise.all([count('mif_site_xp_activity','area'),count('mif_site_xp_sessions','claim_no'),count('mif_site_xp_activity','area',true),count('mif_site_xp_sessions','claim_no',true)]),client.from('mif_pass_admin_access').select('user_id').eq('user_id',id).maybeSingle()]);
  if(results.some(r=>r.error||!Number.isInteger(r.count)))throw Error('XP non disponibili');
- return {...passState(results[0].count+results[1].count),today:(results[2].count+results[3].count)*XP_PER_CREDIT};
+ const earned=results[0].count+results[1].count,admin=!access.error&&access.data?.user_id===id;
+ const state=passState(admin?Math.max(earned,Math.ceil(THRESHOLDS[MAX_LEVEL-1]/XP_PER_CREDIT)):earned);
+ return {...state,xp:earned*XP_PER_CREDIT,admin,today:(results[2].count+results[3].count)*XP_PER_CREDIT};
 }

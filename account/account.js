@@ -1,4 +1,4 @@
-import {CHAPTERS,REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=3';
+import {CHAPTERS,REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=4';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=1';
 import {verificationMessage} from './verification-message.js?v=1';
 import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSync,downloadSyncRecovery,clearSyncRecovery} from './progress-sync.js?v=1';
@@ -217,7 +217,7 @@ $('pass-prev').onclick=()=>{if(passChapter>0){passChapter--;renderPassChapter()}
 $('pass-next').onclick=()=>{if(passChapter<CHAPTERS.length-1){passChapter++;renderPassChapter()}};
 function renderSitePass(state){
  passStateView=state;
- $('personal-rank').textContent=state.title;$('personal-level').textContent='LV '+state.level+' / 100';$('personal-xp-progress').max=state.required;$('personal-xp-progress').value=state.progress;$('personal-xp-text').textContent=state.xp+' XP totali · '+(state.complete?'Percorso completato':state.progress+'/'+state.required+' XP al prossimo livello');
+ $('personal-rank').textContent=state.title;$('personal-level').textContent='LV '+state.level+' / 100';$('personal-xp-progress').max=state.required;$('personal-xp-progress').value=state.progress;$('personal-xp-text').textContent=state.admin?'Accesso amministratore · Tutti i livelli disponibili · '+state.xp+' XP effettivi':state.xp+' XP totali · '+(state.complete?'Percorso completato':state.progress+'/'+state.required+' XP al prossimo livello');
  $('pass-today').textContent=state.today+' / '+DAILY_XP_CAP+' XP di partecipazione oggi';
  const avatar=$('avatar-initial');avatar.toggleAttribute('data-pass-custom-frame',!!state.frame);if(state.frame)avatar.style.setProperty('--pass-frame',state.frame.color);else avatar.style.removeProperty('--pass-frame');if(state.effect)avatar.style.setProperty('--pass-effect',state.effect.color);else avatar.style.removeProperty('--pass-effect');
  const panel=$('hero-pass');if(state.background)panel.style.setProperty('--pass-background',state.background.color+'16');else panel.style.removeProperty('--pass-background');
