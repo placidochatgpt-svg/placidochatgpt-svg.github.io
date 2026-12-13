@@ -1,0 +1,41 @@
+/* One stable square coordinate system across profile, preview and reward art. */
+#avatar-initial[data-pass-effect]{position:relative;overflow:visible;isolation:isolate;box-shadow:none}
+#avatar-initial[data-pass-effect][data-pass-custom-frame]{box-shadow:0 0 8px var(--pass-frame)}
+#avatar-initial[data-pass-effect] #avatar-image{position:relative;z-index:1;grid-area:1/1;min-width:0;min-height:0;border-radius:50%;object-fit:contain}
+#profile-cosmetic-head:has(#avatar-initial[data-pass-effect]){padding:30px;gap:31px;min-width:0}
+.mif-effect-layer{position:absolute;inset:auto;top:50%;left:50%;width:166%;height:166%;transform:translate(-50%,-50%);display:block;pointer-events:none;z-index:0;line-height:0;overflow:hidden}
+.mif-effect-layer .mif-fx-svg{display:block;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;filter:drop-shadow(0 0 1px var(--pass-effect));}
+.mif-effect-layer svg g[class^="mif-vfx-"]{transform-box:view-box;transform-origin:50% 50%}
+.pass-effect-art:before{display:none}
+.pass-effect-art svg{display:block;width:100%;height:100%;max-height:none;overflow:hidden;filter:drop-shadow(0 0 2px var(--reward-color))}
+.pass-demo-effect{gap:15px;padding:12px 14px;min-width:0;flex-wrap:wrap;max-width:100%}
+.mif-effect-demo-face{display:block;position:relative;width:48px;height:48px;flex:none;isolation:isolate;margin:3px 4px;}
+.pass-demo-effect .mif-effect-demo-face img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;box-shadow:none;border-radius:50%}
+#pass-preview .pass-effect-description{font-size:11px;color:#b9c9dd;margin-top:8px;overflow-wrap:anywhere}
+.mif-effect-layer .mif-vfx-twinkle,.mif-effect-layer .mif-vfx-dust-twinkle{animation:mif-fx-twinkle 4s ease-in-out infinite}
+.mif-effect-layer .mif-vfx-spark-drift{animation:mif-fx-spin 22s linear infinite}
+.mif-effect-layer .mif-vfx-lightning{animation:mif-fx-electric 2.8s ease-in-out infinite}
+.mif-effect-layer .mif-vfx-electric-drift{animation:mif-fx-spin 9s linear infinite}
+.mif-effect-layer .mif-vfx-gamma-wave{animation:mif-fx-wave 3.8s ease-in-out infinite}
+.mif-effect-layer .mif-vfx-gamma-motes{animation:mif-fx-spin 17s linear infinite}
+.mif-effect-layer .mif-vfx-runes{animation:mif-fx-spin 28s linear infinite}
+.mif-effect-layer .mif-vfx-embers{animation:mif-fx-wave 4.5s ease-in-out infinite}
+.mif-effect-layer .mif-vfx-galaxy{animation:mif-fx-spin 19s linear infinite}
+.mif-effect-layer .mif-vfx-glitch-bars{animation:mif-fx-glitch 4s ease-in-out infinite}
+.mif-effect-layer .mif-vfx-glitch-blocks{animation:mif-fx-shimmer 5s ease-in-out infinite}
+.mif-effect-layer .mif-vfx-debris{animation:mif-fx-debris 6s ease-in-out infinite}
+.mif-effect-layer .mif-vfx-collision{animation:mif-fx-spin 11s linear infinite reverse}
+.mif-effect-layer .mif-vfx-clock-dial{animation:mif-fx-spin 42s linear infinite}
+.mif-effect-layer .mif-vfx-time-orbit{animation:mif-fx-spin 19s linear infinite reverse}
+.mif-effect-layer .mif-vfx-infinity-orbs{animation:mif-fx-spin 16s linear infinite}
+.mif-effect-layer .mif-vfx-infinity-sparks{animation:mif-fx-twinkle 3s ease-in-out infinite}
+@keyframes mif-fx-spin{to{transform:rotate(360deg)}}
+@keyframes mif-fx-twinkle{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes mif-fx-electric{0%,100%{opacity:.72;transform:rotate(-2deg)}50%{opacity:1;transform:rotate(2deg)}}
+@keyframes mif-fx-wave{0%,100%{opacity:.9;transform:scale(.97)}50%{opacity:.5;transform:scale(1.035)}}
+@keyframes mif-fx-glitch{0%,100%{transform:translateX(0);opacity:.85}33%{transform:translateX(2px);opacity:.7}66%{transform:translateX(-2px);opacity:1}}
+@keyframes mif-fx-shimmer{0%,100%{opacity:.6;transform:translateY(-1px)}50%{opacity:1;transform:translateY(2px)}}
+@keyframes mif-fx-debris{0%,100%{transform:rotate(-3deg) scale(.99)}50%{transform:rotate(3deg) scale(1.025)}}
+@media(max-width:480px){#profile-cosmetic-head:has(#avatar-initial[data-pass-effect]){padding:25px;gap:26px}.pass-demo-effect{padding:9px 10px;gap:10px}.mif-effect-demo-face{width:40px;height:40px}}
+@media(max-width:360px){#profile-cosmetic-head:has(#avatar-initial[data-pass-effect]){padding:21px;gap:22px}#avatar-initial[data-pass-effect]{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){.mif-effect-layer svg g[class^="mif-vfx-"]{animation:none!important}}

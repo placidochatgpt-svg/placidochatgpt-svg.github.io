@@ -1,4 +1,4 @@
-import {effectMarkup,effectDescription,paintProfileEffect} from './pass-effects.js?v=2';
+import {effectMarkup,effectDescription,paintProfileEffect} from './pass-effects.js?v=3';
 import {insigniaArt,illustratedIconLevels,atlasIconLevels} from './pass-insignia.js?v=3';
 import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=6';
 import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
