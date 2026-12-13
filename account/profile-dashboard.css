@@ -321,3 +321,39 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 #backup-panel.profile-section[hidden]{display:none!important}
 #backup-panel>summary{font-size:13px;padding:11px}
 #backup-panel>.profile-section-body{padding:10px}
+
+/* Wardrobe — cohesive color system, coordinated with Community Pass. */
+#profile-editor{--wardrobe-accent:#70c9ff;border-color:color-mix(in srgb,var(--wardrobe-accent) 45%,transparent);transition:border-color .2s}
+#profile-editor[data-wardrobe-active="title"]{--wardrobe-accent:#ffd36b}
+#profile-editor[data-wardrobe-active="frame"]{--wardrobe-accent:#bca0ff}
+#profile-editor[data-wardrobe-active="background"]{--wardrobe-accent:#62e6dc}
+#profile-editor[data-wardrobe-active="effect"]{--wardrobe-accent:#ffad72}
+#profile-editor[data-wardrobe-active="icon"]{--wardrobe-accent:#79dd9d}
+#profile-editor[data-wardrobe-active="medal"]{--wardrobe-accent:#ef9caa}
+#profile-editor>summary{color:#f3f5f9}
+#profile-editor .wardrobe-summary-label{display:flex;align-items:center;gap:10px;min-width:0}
+#profile-editor .wardrobe-summary-label>svg,#profile-editor>summary:after{color:var(--wardrobe-accent);flex:none}
+#profile-editor>.wardrobe-body{padding:18px;min-width:0;gap:14px;background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--wardrobe-accent) 12%,transparent),transparent 54%),#111620}
+#profile-editor .wardrobe-group{padding:0 0 14px;border:0;border-bottom:1px solid color-mix(in srgb,var(--wardrobe-accent) 24%,transparent);border-radius:0;background:transparent}
+#profile-editor .wardrobe-panel{padding:0;border-bottom:0}
+#profile-editor .wardrobe-group h3{color:var(--wardrobe-accent)}
+#profile-editor #pass-equipped .wardrobe-category{--category-color:#70c9ff;background:radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--category-color) 13%,transparent),transparent 80%),#171f2d;border:1px solid color-mix(in srgb,var(--category-color) 31%,#1b2432);transition:border-color .18s,background .18s,box-shadow .18s}
+#profile-editor #pass-equipped .wardrobe-category[data-wardrobe-category="title"]{--category-color:#ffd36b}
+#profile-editor #pass-equipped .wardrobe-category[data-wardrobe-category="frame"]{--category-color:#bca0ff}
+#profile-editor #pass-equipped .wardrobe-category[data-wardrobe-category="background"]{--category-color:#62e6dc}
+#profile-editor #pass-equipped .wardrobe-category[data-wardrobe-category="effect"]{--category-color:#ffad72}
+#profile-editor #pass-equipped .wardrobe-category[data-wardrobe-category="icon"]{--category-color:#79dd9d}
+#profile-editor #pass-equipped .wardrobe-category[data-wardrobe-category="medal"]{--category-color:#ef9caa}
+#profile-editor #pass-equipped .wardrobe-category.is-selected{border-color:var(--category-color);background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--category-color) 24%,transparent),transparent 85%),#1b2432;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--category-color) 30%,transparent),0 0 12px color-mix(in srgb,var(--category-color) 12%,transparent)}
+#profile-editor #pass-equipped .wardrobe-category:hover{border-color:var(--category-color)}
+#profile-editor #pass-equipped .wardrobe-category>small:first-child{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--category-color);line-height:1.2}
+.wardrobe-category-symbol{display:inline-grid;place-items:center;flex:none;width:15px;height:15px;color:var(--category-color)}
+.wardrobe-category-symbol svg{width:100%;height:100%;display:block}
+#profile-editor .wardrobe-empty-mark{border-color:color-mix(in srgb,var(--category-color) 32%,transparent);background:color-mix(in srgb,var(--category-color) 6%,transparent)}
+#profile-editor .wardrobe-empty-mark .wardrobe-category-symbol{width:29px;height:29px;opacity:.82}
+#profile-editor .wardrobe-category:focus-visible{outline-color:var(--category-color)}
+#profile-editor #pass-unlocked-count{color:var(--wardrobe-accent)}
+#profile-editor .wardrobe-reward:not(.is-locked):not(.is-equipped){border-color:color-mix(in srgb,var(--reward-color) 45%,#202634)}
+#profile-editor .wardrobe-reward.is-locked{background:#10141c;border-color:#ffffff19}
+@media(max-width:560px){#profile-editor>.wardrobe-body{padding:11px;gap:12px}#profile-editor .wardrobe-group{padding-bottom:11px}#profile-editor .wardrobe-panel{padding-bottom:0}#profile-editor #pass-equipped .wardrobe-category>small:first-child{font-size:11px;gap:4px}.wardrobe-category-symbol{width:13px;height:13px}}
+@media(prefers-reduced-motion:reduce){#profile-editor,#profile-editor #pass-equipped .wardrobe-category{transition:none}}

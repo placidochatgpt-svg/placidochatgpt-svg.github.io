@@ -273,6 +273,8 @@ function applyCosmetics(){
  renderWardrobe();
 }
 const wardrobeLabels={avatar:'Avatar',title:'Titoli',frame:'Cornici',background:'Sfondi',effect:'Effetti',icon:'Icone',medal:'Medaglie e obiettivi'};
+const wardrobeSymbols={"avatar":"<circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 21v-2a7 7 0 0 1 14 0v2\"/>","title":"<path d=\"M4 5h16M12 5v14M8 19h8M4 5v4m16-4v4\"/>","frame":"<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/>","background":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"1.5\"/><path d=\"m3 17 6-6 4 4 3-3 5 5\"/>","effect":"<path d=\"m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5zM19 3v4m-2-2h4\"/>","icon":"<path d=\"m12 3 8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z\"/><path d=\"m12 8 1.4 2.6 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z\"/>","medal":"<circle cx=\"12\" cy=\"15\" r=\"6\"/><path d=\"m7 10-3-7h5l3 5 3-5h5l-3 7\"/><path d=\"m12 12 1 2 2 .3-1.5 1.5.4 2.2-1.9-1-1.9 1 .4-2.2L9 14.3l2-.3z\"/>"};
+function wardrobeSymbol(slot){const node=document.createElement('span');node.className='wardrobe-category-symbol';node.setAttribute('aria-hidden','true');node.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(wardrobeSymbols[slot]||'')+'</svg>';return node;}
 function wardrobeRewards(slot){return [...COSMETIC_REWARDS,...OBJECTIVE_MEDALS].filter(r=>r.type===slot).sort((a,b)=>a.level-b.level);}
 function wardrobeUnlocked(r){return !!passStateView&&r.available&&(r.extra?passStateView.extraRewardIds?.includes(r.level)===true:r.level<=passStateView.level);}
 function selectWardrobeCategory(slot){
@@ -280,15 +282,16 @@ function selectWardrobeCategory(slot){
  wardrobeCategory=slot;renderWardrobe();
 }
 function renderWardrobe(){
+ $('profile-editor').dataset.wardrobeActive=wardrobeCategory;
  const container=$('pass-equipped');container.replaceChildren();
  for(const slot of Object.keys(wardrobeLabels)){
   const r=equippedReward(slot),item=document.createElement('button'),label=document.createElement('small'),name=document.createElement('strong');
   item.type='button';item.className='pass-slot wardrobe-category'+(wardrobeCategory===slot?' is-selected':'');item.dataset.wardrobeCategory=slot;
   item.setAttribute('aria-pressed',String(wardrobeCategory===slot));item.setAttribute('aria-controls',slot==='avatar'?'wardrobe-avatar-panel':'wardrobe-cosmetic-panel');
-  label.textContent=wardrobeLabels[slot];item.append(label);
+  label.textContent=wardrobeLabels[slot];label.prepend(wardrobeSymbol(slot));item.append(label);
   if(slot==='avatar'&&!r){const img=document.createElement('img');img.className='wardrobe-current-avatar';img.src=avatarPath(confirmedBase);img.width=64;img.height=64;img.alt='';item.append(img);name.textContent=avatarThemes[confirmedBase]?.label||'TVA';}
   else if(r){item.style.setProperty('--reward-color',r.color);if(r.type==='title'){name.classList.add('pass-title-text');}else item.append(rewardArt(r));name.textContent=r.name;}
-  else{const placeholder=document.createElement('span');placeholder.className='wardrobe-empty-mark';placeholder.textContent=slot==='medal'?'☆':'+';placeholder.setAttribute('aria-hidden','true');item.append(placeholder);name.textContent=slot==='medal'?'La tua collezione':'Predefinito';}
+  else{const placeholder=document.createElement('span');placeholder.className='wardrobe-empty-mark';placeholder.append(wardrobeSymbol(slot));placeholder.setAttribute('aria-hidden','true');item.append(placeholder);name.textContent=slot==='medal'?'La tua collezione':'Predefinito';}
   item.append(name);const count=document.createElement('small');count.className='wardrobe-category-count';
   if(slot==='avatar')count.textContent=$('avatar-basic-count').textContent;
   else if(slot==='medal')count.textContent=medalCollectionCount();
