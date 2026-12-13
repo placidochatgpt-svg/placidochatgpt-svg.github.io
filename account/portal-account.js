@@ -3,6 +3,7 @@ const origin='https://marvelitaliafans.it';
 const themes=new Set(['tva','arc','web','cosmic','gamma','mystic']);
 let client=null,config=null,epoch=0;
 function render(user=null,profile=null,verified=false){
+ window.MIFProgress?.checkScope();
  const url=config?.enabled?'/account/':'/account/?test=1';
  for(const entry of entries){
   entry.href=url;

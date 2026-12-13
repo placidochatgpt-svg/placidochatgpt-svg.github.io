@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="it">
-<head>
+<head><script src="/account/progress-scope.js?v=1"></script><script>window.MIFProgress.watch();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11131b">
@@ -325,10 +325,10 @@ main{padding-top:26px}
  const last=history.slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0]?.id;
  return {route:mode==='main'?'Trama principale':mode==='war'?'Verso Doomsday e Secret Wars':mode==='custom'&&custom?'Maratona personale':'Completa',done,total:ids.length,percent:ids.length?Math.round(done/ids.length*100):0,next,nextTitle:next?lookup.get(next)+(nextEp!==undefined?' · Ep. '+nextEp:''):'Percorso completato',lastTitle:last?lookup.get(last):null};
 }
- const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+ const read=k=>{try{return JSON.parse(localStorage.getItem(window.MIFProgress.key(k)))}catch{return null}};
  const $=id=>document.getElementById(id);
  function refresh(){
-  let mode='all';try{mode=localStorage.getItem('marvel-atlas-watch-route-v1')||'all'}catch{}
+  let mode='all';try{mode=localStorage.getItem(window.MIFProgress.key('marvel-atlas-watch-route-v1'))||'all'}catch{}
   const d=deriveTVA(meta,read('marvel-italia-fans-visti-v1'),read('marvel-italia-fans-episodes-v1'),read('marvel-atlas-personal-v1'),mode);
   $('home-tva-route').textContent='Percorso · '+d.route;$('home-tva-percent').textContent=d.percent+'%';$('home-tva-bar').max=d.total||1;$('home-tva-bar').value=d.done;$('home-tva-count').textContent=d.done+' / '+d.total+' progetti completati';$('home-tva-next').textContent=d.nextTitle;$('home-tva-last').textContent=d.lastTitle||(d.done?'Nessun completamento recente registrato':'Nessun progetto completato');
   const a=$('home-tva-resume');a.href='/archivio-tva/#'+(d.next?'title-'+encodeURIComponent(d.next):'timeline-start');a.firstChild.textContent=d.next?(d.done?'Riprendi il percorso ':'Inizia il percorso '):'Esplora la timeline ';
@@ -336,6 +336,6 @@ main{padding-top:26px}
  refresh();window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();
 </script>
-<script type="module" src="/account/portal-account.js?v=4"></script>
+<script type="module" src="/account/portal-account.js?v=5"></script>
 </body>
 </html>
