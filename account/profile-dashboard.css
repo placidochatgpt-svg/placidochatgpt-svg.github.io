@@ -141,3 +141,36 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 .pass-collection-title{justify-content:center;min-height:92px}
 .pass-collection-title>.pass-title-text{font-size:16px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:5px 2px;color:var(--reward-color)}
 @media(max-width:560px){.pass-card-title .pass-card-pick>.pass-title-text{font-size:17px;min-height:76px}.pass-preview.pass-preview-title{padding:14px;min-height:115px}.pass-preview-title .pass-title-text{font-size:24px}.pass-collection-title>.pass-title-text{font-size:15px}}
+
+/* Chapter edge navigation and the five-reward level 100 bundle. */
+#pass-grid{--pass-track-card-width:minmax(150px,calc((100% - 24px)/4));--pass-edge-width:44px;--pass-final-card-width:minmax(230px,calc((100% - 16px)/3))}
+#pass-prev:disabled,#pass-next:disabled{visibility:hidden}
+.pass-chapter-edge{align-self:stretch;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid #ffffff25;border-radius:10px;background:#111720;color:var(--chapter-color,#e5b86b);padding:4px 2px;scroll-snap-align:start}
+.pass-chapter-edge:hover{background:#283141;border-color:currentColor}
+.pass-chapter-edge:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.pass-edge-arrow{font-size:38px;line-height:1;font-weight:650}
+.pass-chapter-edge small{font-size:9px;color:#c5cfdd}
+.pass-card-final{border-color:#ffd36b88;background:radial-gradient(ellipse at 50% 30%,#b58a342b,transparent 75%),#172032}
+.pass-card-final .pass-card-pick{padding:10px 8px;gap:5px}
+.pass-card-final .pass-final-card-heading{font-size:13px;color:#ffe0a0;min-height:0}
+.pass-final-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
+.pass-final-tile{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px;border:1px solid #ffd36b38;border-radius:8px;background:#0d1421b3}
+.pass-final-title{grid-column:1/-1}
+.pass-final-category{font-size:10px;color:#bdc9dc;line-height:1.2}
+.pass-final-name{font-size:12px;line-height:1.2;overflow-wrap:anywhere;font-weight:750;color:#ffe0a0}
+.pass-final-title .pass-final-name{font-size:19px;color:#ffd36b}
+.pass-final-tile>.pass-art{width:64px;height:64px;max-width:100%;margin:0 auto}
+.pass-final-tile>.pass-background-art{width:88px;height:auto;aspect-ratio:16/9}
+.pass-final-tile .pass-equip-button{font-size:11px;padding:7px;min-height:30px;margin-top:auto}
+.pass-final-tiles.is-compact{gap:4px}
+.is-compact .pass-final-tile{padding:4px 2px;gap:2px}
+.is-compact .pass-final-category{font-size:9px}
+.is-compact .pass-final-name{font-size:10px}
+.is-compact .pass-final-title .pass-final-name{font-size:15px}
+.pass-card-final .pass-final-tile>.pass-art{width:38px;height:38px;margin:0 auto}
+.pass-card-final .pass-final-tile>.pass-background-art{width:60px;height:auto;aspect-ratio:16/9}
+.pass-preview.pass-preview-final{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;padding:16px}
+.pass-preview-final .pass-final-heading{color:#ffd36b;font-size:clamp(20px,4vw,30px);margin:0}
+.pass-preview-final .pass-final-future{color:#aab8ca;font-size:11px}
+@media(min-width:701px){.pass-preview-final .pass-final-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){#pass-grid{--pass-track-card-width:minmax(128px,calc((100% - 8px)/2));--pass-edge-width:38px;--pass-final-card-width:minmax(212px,75%)}.pass-chapter-edge small{font-size:8px}.pass-preview.pass-preview-final{padding:10px}}
