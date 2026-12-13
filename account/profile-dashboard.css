@@ -143,7 +143,7 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 @media(max-width:560px){.pass-card-title .pass-card-pick>.pass-title-text{font-size:17px;min-height:76px}.pass-preview.pass-preview-title{padding:14px;min-height:115px}.pass-preview-title .pass-title-text{font-size:24px}.pass-collection-title>.pass-title-text{font-size:15px}}
 
 /* Chapter edge navigation and the five-reward level 100 bundle. */
-#pass-grid{--pass-track-card-width:minmax(150px,calc((100% - 24px)/4));--pass-edge-width:44px;--pass-final-card-width:minmax(230px,calc((100% - 16px)/3))}
+#pass-grid{--pass-track-card-width:minmax(150px,calc((100% - 24px)/4));--pass-edge-width:44px}
 #pass-prev:disabled,#pass-next:disabled{visibility:hidden}
 .pass-chapter-edge{align-self:stretch;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid #ffffff25;border-radius:10px;background:#111720;color:var(--chapter-color,#e5b86b);padding:4px 2px;scroll-snap-align:start}
 .pass-chapter-edge:hover{background:#283141;border-color:currentColor}
@@ -151,8 +151,6 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 .pass-edge-arrow{font-size:38px;line-height:1;font-weight:650}
 .pass-chapter-edge small{font-size:9px;color:#c5cfdd}
 .pass-card-final{border-color:#ffd36b88;background:radial-gradient(ellipse at 50% 30%,#b58a342b,transparent 75%),#172032}
-.pass-card-final .pass-card-pick{padding:10px 8px;gap:5px}
-.pass-card-final .pass-final-card-heading{font-size:13px;color:#ffe0a0;min-height:0}
 .pass-final-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
 .pass-final-tile{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px;border:1px solid #ffd36b38;border-radius:8px;background:#0d1421b3}
 .pass-final-title{grid-column:1/-1}
@@ -173,4 +171,7 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 .pass-preview-final .pass-final-heading{color:#ffd36b;font-size:clamp(20px,4vw,30px);margin:0}
 .pass-preview-final .pass-final-future{color:#aab8ca;font-size:11px}
 @media(min-width:701px){.pass-preview-final .pass-final-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:560px){#pass-grid{--pass-track-card-width:minmax(128px,calc((100% - 8px)/2));--pass-edge-width:38px;--pass-final-card-width:minmax(212px,75%)}.pass-chapter-edge small{font-size:8px}.pass-preview.pass-preview-final{padding:10px}}
+@media(max-width:560px){#pass-grid{--pass-track-card-width:minmax(128px,calc((100% - 8px)/2));--pass-edge-width:38px}.pass-chapter-edge small{font-size:8px}.pass-preview.pass-preview-final{padding:10px}}
+
+/* Level 100 has the exact same track dimensions as ordinary rewards. */
+.pass-card-final .pass-final-more{position:absolute;right:-3px;bottom:0;z-index:2;display:grid;place-items:center;min-width:28px;height:24px;padding:0 6px;border:1px solid #ffe2a0;border-radius:7px;background:#302512;color:#ffe0a0;font-size:12px;font-weight:900;line-height:1;box-shadow:0 2px 6px #0008;pointer-events:none}
