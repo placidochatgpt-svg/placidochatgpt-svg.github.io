@@ -1,4 +1,4 @@
-import {CHAPTERS,THRESHOLDS,readSiteXP} from './site-progression.js?v=2';
+import {CHAPTERS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=3';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=1';
 import {verificationMessage} from './verification-message.js?v=1';
 import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSync,downloadSyncRecovery,clearSyncRecovery} from './progress-sync.js?v=1';
@@ -54,10 +54,10 @@ let profileEpoch=0,backupEnabled=false,backupBusy=false;
 const validName=s=>typeof s==='string'&&/^[A-Za-z0-9_]{3,24}$/.test(s);
 function profileStatus(s){$('profile-message').textContent=s}
 function backupStatus(s){$('backup-message').textContent=s}
-function hideAccountData(){resetSitePass();resetUnlockNotice();tiktokBusy=false;resetNameEditor();stopProgressSync();resetSyncUI();$('cloud-state').textContent='Controllo copia online…';profileEpoch++;profileReady=false;baseTheme='tva';tiktokState(null);$('tiktok-reward-panel').hidden=true;$('tiktok-locked-choice').setAttribute('aria-expanded','false');$('tiktok-handle').value='';$('tiktok-message').textContent='';$('profile-editor').hidden=true;$('profile-editor').open=false;$('backup-panel').open=false;$('profile-name').value='';setTheme('tva');$('avatar-picker').disabled=true;profileDisplay('');$('verified-status').textContent=session?.user?.email_confirmed_at?'✓ Email verificata':'';$('profile-save').disabled=true;profileStatus('');$('backup-panel').hidden=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;backupStatus('')}
+function hideAccountData(){stopSiteActivity();resetSitePass();resetUnlockNotice();tiktokBusy=false;resetNameEditor();stopProgressSync();resetSyncUI();$('cloud-state').textContent='Controllo copia online…';profileEpoch++;profileReady=false;baseTheme='tva';tiktokState(null);$('tiktok-reward-panel').hidden=true;$('tiktok-locked-choice').setAttribute('aria-expanded','false');$('tiktok-handle').value='';$('tiktok-message').textContent='';$('profile-editor').hidden=true;$('profile-editor').open=false;$('backup-panel').open=false;$('profile-name').value='';setTheme('tva');$('avatar-picker').disabled=true;profileDisplay('');$('verified-status').textContent=session?.user?.email_confirmed_at?'✓ Email verificata':'';$('profile-save').disabled=true;profileStatus('');$('backup-panel').hidden=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;backupStatus('')}
 async function loadAccountData(id,epoch){try{
  const {data:auth,error:authError}=await client.auth.getUser();if(authError||auth?.user?.id!==id||epoch!==profileEpoch||userId()!==id)return;
- startProgressSync(client,auth.user);
+ startProgressSync(client,auth.user);startSiteActivity(client,auth.user);
  let {data,error}=await client.from('mif_profiles').select('username,avatar_theme,username_change_history').eq('user_id',id).maybeSingle();
  if(!data&&!error&&epoch===profileEpoch&&userId()===id&&validName(auth.user.user_metadata?.username)){
   const initial=await client.from('mif_profiles').insert({user_id:id,username:auth.user.user_metadata.username,avatar_theme:'tva'}).select('username,avatar_theme,username_change_history').single();
@@ -187,7 +187,7 @@ $('pass-next').onclick=()=>{if(passChapter<CHAPTERS.length-1){passChapter++;rend
 function renderSitePass(state){
  passStateView=state;
  $('personal-rank').textContent=state.title;$('personal-level').textContent='LV '+state.level+' / 100';$('personal-xp-progress').max=state.required;$('personal-xp-progress').value=state.progress;$('personal-xp-text').textContent=state.xp+' XP totali · '+(state.complete?'Percorso completato':state.progress+'/'+state.required+' XP al prossimo livello');
- $('pass-today').textContent=state.today+' / 30 XP di partecipazione oggi';
+ $('pass-today').textContent=state.today+' / '+DAILY_XP_CAP+' XP di partecipazione oggi';
  const avatar=$('avatar-initial');avatar.toggleAttribute('data-pass-custom-frame',!!state.frame);if(state.frame)avatar.style.setProperty('--pass-frame',state.frame.color);else avatar.style.removeProperty('--pass-frame');if(state.effect)avatar.style.setProperty('--pass-effect',state.effect.color);else avatar.style.removeProperty('--pass-effect');
  const panel=$('hero-pass');if(state.background)panel.style.setProperty('--pass-background',state.background.color+'16');else panel.style.removeProperty('--pass-background');
  const collection=$('pass-collection');collection.replaceChildren();
@@ -224,6 +224,6 @@ async function backupAction(download){if(!backupEnabled||backupBusy||!userId())r
  }catch{if(epoch===profileEpoch)backupStatus('Operazione non riuscita. Nessuna spunta locale è stata modificata. Verifica che ci siano progressi e riprova.')}finally{backupBusy=false;if(epoch===profileEpoch&&id===userId()){$('backup-save').disabled=false;$('backup-download').disabled=false;$('backup-merge').disabled=false}}}
 $('backup-save').onclick=()=>backupAction(false);$('backup-download').onclick=()=>backupAction(true);$('backup-merge').onclick=()=>backupAction('merge');
 
-window.addEventListener('pageshow',()=>{if(userId()){refreshLocalStats();void refreshSitePass()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&userId()){refreshLocalStats();void refreshSitePass()}});
+window.addEventListener('mif-xp-earned',()=>{void refreshSitePass()});window.addEventListener('pageshow',()=>{if(userId()){refreshLocalStats();void refreshSitePass()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&userId()){refreshLocalStats();void refreshSitePass()}});
 if(location.origin===officialOrigin){const id=browserUserId();if(id&&!recoveryLink)paintNav(document.querySelector('[data-account-entry]'),true,readAvatar(id));}
 init();
