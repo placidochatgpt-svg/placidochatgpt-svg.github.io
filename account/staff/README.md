@@ -1,0 +1,4 @@
+# Verifiche community — accesso staff
+URL: https://marvelitaliafans.it/account/staff/
+Accesso con account esistente, email confermata e appartenenza a public.mif_verification_staff. La tabella è inizialmente vuota. Nessuna credenziale di servizio nel browser. Il gestore abilita esplicitamente gli account autorizzati dopo aver verificato l'identità. RLS impedisce l'auto-nomina e la decisione sulla propria richiesta. Le colonne username e codice non sono modificabili dallo staff tramite API. 
+Il controllo è manuale: verifica il follow e il messaggio con il codice univoco. Nessuna estrazione automatizzata da TikTok. Un assistente può ricordare le richieste da controllare e supportare l'operatore con le evidenze autorizzate; non deve approvare senza verifica. Non archiviare elenchi di follower. Il pannello permette approvazione, rifiuto e revoca; lo storico visualizza lo stato attuale e la data dell'ultima decisione, non un audit immutabile.
