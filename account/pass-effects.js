@@ -80,11 +80,10 @@ export function effectMarkup(level,card=false,desktop=false){
 }
 function refreshDesktopEffects(){
  if(typeof matchMedia!=='function')return;
- const active=matchMedia('(min-width: 701px)').matches;
- document.querySelectorAll('[data-pass-effect] .mif-effect-desktop-layer').forEach(el=>{const level=Number(el.closest('[data-pass-effect]').getAttribute('data-pass-effect'));el.innerHTML=active?effectMarkup(level,false,true):'';});
+ document.querySelectorAll('[data-pass-effect] .mif-effect-desktop-layer').forEach(el=>{const level=Number(el.closest('[data-pass-effect]').getAttribute('data-pass-effect'));el.innerHTML=effectMarkup(level,false,true);});
 }
 if(typeof window!=='undefined'&&typeof matchMedia==='function'){
- for(const query of ['(min-width: 701px)','(prefers-reduced-motion: reduce)']){const media=matchMedia(query);if(media.addEventListener)media.addEventListener('change',refreshDesktopEffects);else if(media.addListener)media.addListener(refreshDesktopEffects);}
+ for(const query of ['(prefers-reduced-motion: reduce)']){const media=matchMedia(query);if(media.addEventListener)media.addEventListener('change',refreshDesktopEffects);else if(media.addListener)media.addListener(refreshDesktopEffects);}
 }
 export function paintProfileEffect(face,reward){
  if(!face)return;const current=face.querySelector('.mif-effect-layer');
@@ -94,5 +93,5 @@ export function paintProfileEffect(face,reward){
  face.setAttribute('data-pass-effect',String(reward.level));face.style.setProperty('--pass-effect',effects[reward.level].color);
  const layer=document.createElement('span');layer.className='mif-effect-layer';layer.setAttribute('aria-hidden','true');layer.innerHTML=effectMarkup(reward.level);face.append(layer);
  const desktop=document.createElement('span');desktop.className='mif-effect-desktop-layer';desktop.setAttribute('aria-hidden','true');layer.append(desktop);
- if(typeof matchMedia==='function'&&matchMedia('(min-width: 701px)').matches)desktop.innerHTML=effectMarkup(reward.level,false,true);
+ desktop.innerHTML=effectMarkup(reward.level,false,true);
 }

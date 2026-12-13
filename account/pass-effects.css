@@ -57,3 +57,22 @@
  .pass-effect-art{aspect-ratio:1;min-width:0;min-height:0;overflow:hidden}
  .pass-effect-art svg{max-width:100%;max-height:100%;object-fit:contain;filter:none}
 }
+
+/* Mobile only: same explicit SVG pivot as desktop; square avatar and symmetric inset. */
+@media(max-width:700.98px){
+ #avatar-initial[data-pass-effect]{--mobile-avatar-size:88px;width:var(--mobile-avatar-size);height:var(--mobile-avatar-size);min-width:var(--mobile-avatar-size);min-height:var(--mobile-avatar-size);flex:0 0 var(--mobile-avatar-size);display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;isolation:isolate}
+ #avatar-initial[data-pass-effect] #avatar-image{display:block;width:100%;height:100%;max-width:100%;max-height:100%;grid-area:1/1;object-fit:contain;object-position:center;z-index:2}
+ #avatar-initial[data-pass-effect] #avatar-image[hidden]{display:none!important}
+ .mif-effect-layer{width:158%;height:158%;top:50%;left:50%;transform:translate(-50%,-50%);overflow:visible;z-index:0}
+ .mif-effect-layer>svg{display:none!important;animation:none!important}
+ .mif-effect-layer>svg g{animation:none!important}
+ .mif-effect-desktop-layer{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+ .mif-effect-desktop-layer .mif-fx-svg{display:block;width:100%;height:100%;filter:none!important;overflow:hidden;animation:none!important}
+ .mif-effect-desktop-layer svg g{animation:none!important;transform-origin:0px 0px!important;transform-box:view-box!important}
+ .mif-effect-demo-face{aspect-ratio:1;flex-shrink:0}
+ .pass-demo-effect .mif-effect-demo-face img{display:block;object-position:center}
+ .pass-effect-art{aspect-ratio:1;min-width:0;min-height:0;overflow:hidden}
+ .pass-effect-art svg{max-width:100%;max-height:100%;object-fit:contain}
+}
+@media(max-width:480px){#avatar-initial[data-pass-effect]{--mobile-avatar-size:72px}}
+@media(max-width:360px){#avatar-initial[data-pass-effect]{--mobile-avatar-size:60px}}
