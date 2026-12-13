@@ -70,3 +70,12 @@ main:has(#signed-view:not([hidden])){max-width:790px}.profile-eyebrow{font-size:
 #profile-cosmetic-head .profile-heading .equipped-title[hidden]{display:none}
 #profile-cosmetic-head .name-pencil{width:28px;height:28px;flex:none}
 @media(max-width:480px){#profile-cosmetic-head{gap:10px}#profile-cosmetic-head .profile-name-row{gap:4px}#profile-cosmetic-head .profile-name-row h1{font-size:21px}#profile-cosmetic-head .equipped-emblem,#profile-cosmetic-head .equipped-emblem .pass-art{width:24px;height:24px}#profile-cosmetic-head .name-pencil{width:26px;height:26px}#profile-cosmetic-head .profile-heading .equipped-title{font-size:13px;margin:4px 0 6px}}
+
+/* Compact prestige insignia: recognizable at profile size, rich at collection size. */
+.pass-insignia-art:before{inset:23%;opacity:.16;filter:blur(8px)}
+.pass-insignia-art svg{display:block;width:100%;height:100%;max-height:none;filter:drop-shadow(0 2px 3px #0009)}
+#profile-cosmetic-head .equipped-emblems{gap:4px}
+#profile-cosmetic-head .equipped-emblem,#profile-cosmetic-head .equipped-emblem .pass-art{width:34px;height:34px}
+#profile-cosmetic-head .equipped-emblem .pass-insignia-art:before{display:none}
+#profile-cosmetic-head .equipped-emblem .pass-insignia{filter:drop-shadow(0 1px 2px #000a)}
+@media(max-width:480px){#profile-cosmetic-head .equipped-emblem,#profile-cosmetic-head .equipped-emblem .pass-art{width:27px;height:27px}}

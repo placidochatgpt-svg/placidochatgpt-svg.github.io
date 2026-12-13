@@ -1,3 +1,4 @@
+import {insigniaArt} from './pass-insignia.js?v=1';
 import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=6';
 import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=4';
@@ -178,6 +179,7 @@ function rewardArt(r){
  const id='passg'+(++passArtSerial),art=document.createElement('span');art.className='pass-art';art.setAttribute('aria-hidden','true');
  const color=r.type==='game'?'#9caec2':r.color;
  art.style.setProperty('--reward-color',color);
+ if(r.type==='icon'||r.type==='medal'){const insignia=insigniaArt(r,id);if(insignia){art.innerHTML=insignia;art.classList.add('pass-insignia-art');return art;}}
  if(r.type==='avatar'){const img=document.createElement('img');img.src='/account/avatars/pass-'+r.level+'.webp?v=2';img.alt='';img.width=120;img.height=120;art.append(img);return art;}
  art.innerHTML='<svg viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fafc"/><stop offset=".35" stop-color="'+color+'"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>'+shapes[r.type].replaceAll('#G','#'+id)+'</svg>';
  return art;
