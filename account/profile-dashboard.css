@@ -41,3 +41,18 @@ main:has(#signed-view:not([hidden])){max-width:790px}.profile-eyebrow{font-size:
 @media(max-width:480px){.pass-equipped{grid-template-columns:repeat(2,minmax(0,1fr))}#profile-cosmetic-head{padding:10px}.equipped-title{font-size:12px}}
 
 .pass-avatar-tile{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:145px;margin:0;padding:9px 5px;border:1px solid color-mix(in srgb,var(--reward-color) 45%,transparent);border-radius:11px;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--reward-color) 18%,transparent),transparent 72%),#131a26;color:#e8edf8;cursor:pointer;text-align:center}.pass-avatar-tile img{width:min(88px,100%);height:auto;aspect-ratio:1}.pass-avatar-tile strong{font-size:11px;line-height:1.3}.pass-avatar-tile small{color:var(--reward-color);font-size:10px}.pass-avatar-tile.pass-avatar-active{border-color:var(--reward-color);box-shadow:inset 0 0 0 1px var(--reward-color)}.pass-avatar-tile.pass-avatar-locked{opacity:.6;cursor:not-allowed}.pass-avatar-tile:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* One collection, identical card dimensions and an explicit locked state. */
+#avatar-picker .avatar-grid>.avatar-locked,#avatar-picker .tiktok-choice-wrap:has(#tiktok-locked-choice:not([hidden])){order:10}
+#avatar-picker .avatar-collection-pass{width:100%;margin:0;min-width:0;min-height:145px;height:100%;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 5px;text-align:center;overflow-wrap:anywhere;border-radius:10px}
+#avatar-picker .avatar-collection-pass img{width:min(100%,88px);height:auto;aspect-ratio:1;object-fit:contain}
+#avatar-picker .avatar-collection-pass strong{font-size:11px;line-height:1.3}
+#avatar-picker .avatar-collection-pass small{font-size:10px;line-height:1.3;color:#b8bbc4}
+#avatar-picker .avatar-available{background:#151720;color:#ddd;border:1px solid #ffffff24;cursor:pointer}
+#avatar-picker .avatar-available:hover,#avatar-picker .avatar-equipped{border-color:var(--avatar-color);background:#ffffff0b}
+#avatar-picker .avatar-equipped{box-shadow:0 0 0 1px var(--avatar-color)}
+#avatar-picker .avatar-equipped small{color:var(--avatar-color)}
+#avatar-picker .has-pass-avatar .avatar-choice input:checked+span{border-color:#ffffff24;background:#151720;box-shadow:none}
+#avatar-picker .avatar-collection-pass.avatar-locked img{filter:saturate(.5) brightness(.75);opacity:.65}
+#avatar-picker .avatar-collection-pass.avatar-locked{cursor:default}
+@media(max-width:480px){#avatar-picker .avatar-collection-pass{min-height:136px}#avatar-picker .avatar-collection-pass img{width:min(100%,72px)}}
