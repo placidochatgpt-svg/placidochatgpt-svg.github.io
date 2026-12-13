@@ -11,7 +11,7 @@ function render(user=null,profile=null,verified=false){
   const label=entry.querySelector('[data-account-label]'),beta=entry.querySelector('[data-account-beta]'),img=entry.querySelector('img'),svg=entry.querySelector('.mif-account-icon svg');
   if(label)label.textContent=user?'Il mio profilo':'Accedi / Registrati';
   if(beta)beta.hidden=config?.enabled===true;
-  if(img){const theme=verified===true&&user?.user_metadata?.mif_tiktok_avatar_active_v1===true?'tiktok':themes.has(profile?.avatar_theme)?profile.avatar_theme:'tva';img.hidden=!user;if(user)img.src='/account/avatars/'+(theme==='tiktok'?'tiktok-community.svg':theme+'.webp');}
+  if(img){const theme=verified===true&&user?.user_metadata?.mif_tiktok_avatar_active_v1===true?'tiktok':themes.has(profile?.avatar_theme)?profile.avatar_theme:'tva';img.hidden=!user;if(user)img.src='/account/avatars/'+(theme==='tiktok'?'tiktok-community.webp':theme+'.webp');}
   if(svg)svg.toggleAttribute('hidden',!!user&&!!img);
   entry.setAttribute('aria-label',user?'Apri il tuo profilo':'Accedi o registrati');
  }
