@@ -56,3 +56,17 @@ main:has(#signed-view:not([hidden])){max-width:790px}.profile-eyebrow{font-size:
 #avatar-picker .avatar-collection-pass.avatar-locked img{filter:saturate(.5) brightness(.75);opacity:.65}
 #avatar-picker .avatar-collection-pass.avatar-locked{cursor:default}
 @media(max-width:480px){#avatar-picker .avatar-collection-pass{min-height:136px}#avatar-picker .avatar-collection-pass img{width:min(100%,72px)}}
+
+/* Profile identity: equipped insignia beside username, title directly underneath. */
+#profile-cosmetic-head .profile-heading{flex:1;min-width:0}
+#profile-cosmetic-head .profile-name-row{gap:7px;align-items:center;justify-content:flex-start;row-gap:4px}
+#profile-cosmetic-head .profile-name-row h1{flex:0 1 auto;max-width:100%;line-height:1.2}
+#profile-cosmetic-head .equipped-emblems{display:inline-flex;align-items:center;flex:0 0 auto;flex-wrap:nowrap;gap:3px;margin:0}
+#profile-cosmetic-head .equipped-emblems:empty{display:none}
+#profile-cosmetic-head .equipped-emblem{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;background:transparent;border-radius:50%;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--emblem-color,#e5b86b) 35%,transparent))}
+#profile-cosmetic-head .equipped-emblem .pass-art{width:30px;height:30px}
+#profile-cosmetic-head .equipped-emblem .pass-art:before{filter:blur(5px)}
+#profile-cosmetic-head .profile-heading .equipped-title{display:block;color:var(--title-color,#e5b86b);font-size:15px;font-weight:800;line-height:1.35;letter-spacing:.015em;margin:4px 0 7px;overflow-wrap:anywhere;text-shadow:0 0 10px color-mix(in srgb,var(--title-color,#e5b86b) 40%,transparent)}
+#profile-cosmetic-head .profile-heading .equipped-title[hidden]{display:none}
+#profile-cosmetic-head .name-pencil{width:28px;height:28px;flex:none}
+@media(max-width:480px){#profile-cosmetic-head{gap:10px}#profile-cosmetic-head .profile-name-row{gap:4px}#profile-cosmetic-head .profile-name-row h1{font-size:21px}#profile-cosmetic-head .equipped-emblem,#profile-cosmetic-head .equipped-emblem .pass-art{width:24px;height:24px}#profile-cosmetic-head .name-pencil{width:26px;height:26px}#profile-cosmetic-head .profile-heading .equipped-title{font-size:13px;margin:4px 0 6px}}
