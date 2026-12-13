@@ -201,7 +201,7 @@ let passRequest=0,passStateView=null,passChapter=null,equipped={},cosmeticBusy=f
 const rewardNames={title:'Titolo',frame:'Cornice',background:'Sfondo profilo',effect:'Effetto profilo',icon:'Icona',medal:'Medaglia',avatar:'Avatar esclusivo',game:''};
 const rewardMarks={title:'✦',frame:'◉',background:'▧',effect:'✧',icon:'◆',medal:'✪',avatar:'♙'};
 function resetSitePass(){
- passRequest++;passStateView=null;passChapter=null;equipped={};cosmeticBusy=false;confirmedBase='tva';$('pass-equipped').replaceChildren();$('pass-avatar-grid').querySelectorAll('[data-pass-avatar]').forEach(n=>n.remove());$('pass-avatar-grid').classList.remove('has-pass-avatar');$('avatar-cosmetic-status').textContent='';$('equipped-title').textContent='';$('equipped-title').hidden=true;paintProfileEffect($('avatar-initial'),null);$('equipped-emblems').replaceChildren();$('cosmetic-status').textContent='';$('profile-cosmetic-head').style.removeProperty('--equipped-bg');
+ passRequest++;passStateView=null;passChapter=null;equipped={};cosmeticBusy=false;confirmedBase='tva';$('pass-equipped').replaceChildren();$('pass-avatar-grid').querySelectorAll('[data-pass-avatar]').forEach(n=>n.remove());$('pass-avatar-grid').classList.remove('has-pass-avatar');$('avatar-cosmetic-status').textContent='';$('equipped-title').textContent='';$('equipped-title').hidden=true;paintProfileEffect($('avatar-initial'),null);$('equipped-emblems').replaceChildren();$('cosmetic-status').textContent='';paintProfileBackground($('profile-cosmetic-head'),null);
  $('personal-rank').textContent='—';$('personal-level').textContent='—';$('personal-xp-progress').value=0;$('personal-xp-text').textContent='Caricamento esperienza…';$('pass-today').textContent='';$('pass-grid').replaceChildren();$('pass-chapters').replaceChildren();$('pass-chapter-title').textContent='';$('pass-collection').replaceChildren();$('pass-preview').replaceChildren();$('pass-unlocked-count').textContent='—';$('pass-chapter-progress').textContent='—';
  const avatar=$('avatar-initial');avatar.removeAttribute('data-pass-tier');avatar.removeAttribute('data-pass-custom-frame');avatar.style.removeProperty('--pass-frame');avatar.style.removeProperty('--pass-effect');$('hero-pass').style.removeProperty('--pass-background');
 }
@@ -220,10 +220,18 @@ const shapes={
  avatar:'<circle cx="60" cy="59" r="45" fill="#151d2b" stroke="url(#G)" stroke-width="4"/><path d="M35 90 38 76 47 69 44 59 44 40 60 28 76 40 76 59 73 69 82 76 85 90Z" fill="url(#G)" stroke="#fff" stroke-opacity=".45"/><path d="m47 47 13 5 13-5-4 12h-18Z" fill="#171c26"/><path d="M60 74 65 82 60 90 55 82Z" fill="#fff"/><path d="M20 59h9M91 59h9" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>',
  game:'<path d="M39 37h42c10 0 15 9 20 24 6 18-3 27-16 17L72 66H48L35 78c-13 10-22 1-16-17 5-15 10-24 20-24Z" fill="url(#G)" stroke="#d7e2ee" stroke-width="2"/><path d="M37 47v18M28 56h18" stroke="#101827" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="51" r="4" fill="#101827"/><circle cx="91" cy="62" r="4" fill="#101827"/>'
 };
+const profileBackgroundLevels=new Set([8,28,35,45,65,75,85,95,100]);
+function backgroundImage(r){return r&&r.type==='background'&&profileBackgroundLevels.has(r.level)?'/account/backgrounds/background-'+r.level+'.webp?v=1':null;}
+function paintProfileBackground(node,r){
+ const url=backgroundImage(r);
+ if(url){node.setAttribute('data-pass-background',String(r.level));node.style.setProperty('--profile-background-image','url("'+url+'")');node.style.setProperty('--equipped-bg',r.color);}
+ else{node.removeAttribute('data-pass-background');node.style.removeProperty('--profile-background-image');node.style.removeProperty('--equipped-bg');}
+}
 function rewardArt(r){
  const id='passg'+(++passArtSerial),art=document.createElement('span');art.className='pass-art';art.setAttribute('aria-hidden','true');
  const color=r.type==='game'?'#9caec2':r.color;
  art.style.setProperty('--reward-color',color);
+ if(backgroundImage(r)){const img=document.createElement('img');img.src=backgroundImage(r);img.alt='';img.width=552;img.height=308;img.decoding='async';img.loading='lazy';art.classList.add('pass-background-art');img.addEventListener('error',()=>{art.classList.remove('pass-background-art');art.innerHTML='<svg viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'G"><stop stop-color="#f8fafc"/><stop offset=".5" stop-color="'+color+'"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>'+shapes.background.replaceAll('#G','#'+id+'G')+'</svg>';},{once:true});art.append(img);return art;}
  if(r.type==='effect'){const fx=effectMarkup(r.level,true);if(fx){art.classList.add('pass-effect-art');art.innerHTML=fx;return art;}}
  if(r.type==='icon'&&illustratedIconLevels.has(r.level)){const img=document.createElement('img');img.src='/account/insignia/icon-'+r.level+'.webp?v=1';img.alt='';img.width=192;img.height=192;img.decoding='async';art.classList.add('pass-insignia-art','pass-icon-art');img.addEventListener('error',()=>{art.innerHTML=insigniaArt(r,id);},{once:true});art.append(img);return art;}
  if(r.type==='icon'&&atlasIconLevels.has(r.level)){const n=atlasIconLevels.get(r.level);art.classList.add('pass-insignia-art','pass-icon-art');art.innerHTML=insigniaArt(r,id);loadIconAtlas().then(ok=>{if(!ok)return;const glyph=document.createElement('span');glyph.className='pass-icon-sprite';glyph.style.backgroundPosition=((n%4)*100/3)+'% '+(Math.floor(n/4)*20)+'%';art.replaceChildren(glyph);});return art;}
@@ -255,7 +263,7 @@ function applyCosmetics(){
  const title=equippedReward('title'),frame=equippedReward('frame'),bg=equippedReward('background'),effect=equippedReward('effect'),avatar=equippedReward('avatar'),medal=equippedReward('medal'),icon=equippedReward('icon');
  const head=$('profile-cosmetic-head'),face=$('avatar-initial'),label=$('equipped-title');
  label.textContent=title?.name||'';label.style.setProperty('--title-color',title?.color||'#e5b86b');label.hidden=!title;
- if(bg)head.style.setProperty('--equipped-bg',bg.color);else head.style.removeProperty('--equipped-bg');
+ paintProfileBackground(head,bg);
  face.toggleAttribute('data-pass-custom-frame',!!frame);paintProfileEffect(face,effect);
  if(frame)face.style.setProperty('--pass-frame',frame.color);else face.style.removeProperty('--pass-frame');
 
@@ -274,6 +282,7 @@ function previewReward(r){
  if(!r||!passStateView)return;
  const box=$('pass-preview'),available=r.available&&r.level<=passStateView.level;
  box.style.setProperty('--preview-color',r.color);box.replaceChildren();
+ box.classList.toggle('pass-preview-has-background',!!backgroundImage(r));
  const art=rewardArt(r),body=document.createElement('div'),kicker=document.createElement('small'),name=document.createElement('strong'),info=document.createElement('p');
  kicker.className='pass-preview-kicker';kicker.textContent='LIVELLO '+r.level+(r.type==='game'?'':' · '+rewardNames[r.type].toUpperCase());name.textContent=r.name;
  if(r.type==='game')info.textContent='In arrivo';
@@ -284,7 +293,9 @@ function previewReward(r){
  if(r.type==='frame'||r.type==='effect'||r.type==='background'){
   const demo=document.createElement('div');demo.className='pass-demo pass-demo-'+r.type;demo.style.setProperty('--preview-color',r.color);const img=document.createElement('img');img.src=$('avatar-image').getAttribute('src')||'/account/avatars/tva.webp';img.alt='Esempio medaglione';img.width=48;img.height=48;
   if(r.type==='effect'){const face=document.createElement('span');face.className='mif-effect-demo-face';face.append(img);paintProfileEffect(face,r);demo.append(face);}else demo.append(img);
-  const label=document.createElement('span');label.textContent='Anteprima profilo';demo.append(label);body.append(demo);if(r.type==='effect'){const description=document.createElement('p');description.className='pass-effect-description';description.textContent=effectDescription(r.level);body.append(description);}
+  const label=document.createElement('span');label.textContent='Anteprima profilo';demo.append(label);
+  if(r.type==='background'){paintProfileBackground(demo,r);const sample=document.createElement('small');sample.textContent=$('profile-display').textContent||'Il tuo profilo';label.prepend(sample);}
+  body.append(demo);if(r.type==='effect'){const description=document.createElement('p');description.className='pass-effect-description';description.textContent=effectDescription(r.level);body.append(description);}
  }
  if(available){const action=document.createElement('button');action.type='button';action.className='pass-equip-button';action.textContent=equipped[r.type]===r.level?'Rimuovi':'Equipaggia';action.onclick=()=>equipCosmetic(r,equipped[r.type]===r.level);body.append(action);}if(r.type==='title')name.style.color=r.color;box.append(art,body);
 }
