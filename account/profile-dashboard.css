@@ -192,3 +192,38 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 .wardrobe-group .milestone-list{margin-bottom:0}
 #pass-preview{scroll-margin-top:82px}
 @media(max-width:560px){#hero-pass>summary,#profile-editor>summary{font-size:16px}#profile-editor>.wardrobe-body{padding:9px;gap:10px}.wardrobe-group{padding:10px}.wardrobe-group h3{font-size:15px}#hero-pass .rank-panel{margin-bottom:12px}#pass-preview{scroll-margin-top:68px}}
+
+/* Interactive wardrobe: categories and a single visible inventory. */
+#profile-editor .wardrobe-panel[hidden]{display:none!important}
+#pass-equipped{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#pass-equipped .wardrobe-category{cursor:pointer;min-height:132px;width:100%;margin:0;padding:9px 5px;color:#e8effa;position:relative;font:inherit;gap:6px;border-color:#ffffff20}
+#pass-equipped .wardrobe-category:hover{background:#202a3a}
+#pass-equipped .wardrobe-category.is-selected{border-color:#e5b86b;box-shadow:inset 0 0 0 1px #e5b86b55;background:#28251f}
+.wardrobe-category:focus-visible,.wardrobe-equip:focus-visible{outline:2px solid #e5b86b;outline-offset:2px}
+#pass-equipped .wardrobe-category>small:first-child{font-size:12px;color:#ead5b2;font-weight:800}
+#pass-equipped .wardrobe-category>strong{font-size:12px;line-height:1.2;overflow-wrap:anywhere;min-width:0}
+#pass-equipped .wardrobe-category .pass-title-text{font-size:16px;flex:1;display:grid;place-items:center}
+.wardrobe-current-avatar{width:54px;height:54px;object-fit:contain}
+.wardrobe-empty-mark{width:48px;height:48px;display:grid;place-items:center;border:1px dashed #ffffff30;border-radius:10px;font-size:26px;color:#aab8ca}
+#pass-equipped .wardrobe-category-count{font-size:10px;color:#a9b5c5;margin-top:auto}
+.wardrobe-status{min-height:1em;margin:8px 0 0}
+.wardrobe-status:empty{display:none}
+#wardrobe-cosmetic-panel .pass-collection{max-height:none;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}
+.wardrobe-reward{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;gap:6px;padding:12px 7px;border:1px solid color-mix(in srgb,var(--reward-color) 45%,#202634);border-radius:10px;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--reward-color) 12%,transparent),transparent 80%),#151c28}
+.wardrobe-reward.is-equipped{border-color:#8ae5b3;box-shadow:inset 0 0 0 1px #8ae5b340}
+.wardrobe-reward.is-locked{background:#10141c;border-color:#ffffff19}
+.wardrobe-reward-art{width:100%;height:88px;display:grid;place-items:center;min-width:0;overflow:hidden}
+.wardrobe-reward-art .pass-art{width:78px;height:78px}
+.wardrobe-reward-art .pass-background-art{width:100%;max-width:145px;height:auto;aspect-ratio:16/9}
+.wardrobe-reward-art .pass-title-text{font-size:clamp(16px,2.4vw,23px)}
+.wardrobe-reward.is-locked .wardrobe-reward-art{filter:grayscale(.8) brightness(.42);opacity:.72}
+.wardrobe-reward.is-locked>strong{color:#8e98a8}
+.wardrobe-lock{position:absolute;top:7px;right:7px;z-index:2;font-size:14px;padding:3px 5px;border-radius:6px;background:#090e17df}
+.wardrobe-reward>strong{font-size:13px;overflow-wrap:anywhere}
+.wardrobe-requirement{font-size:11px;line-height:1.35;color:#aebdd0;overflow-wrap:anywhere;margin-top:auto}
+.wardrobe-reward.is-equipped .wardrobe-requirement{color:#8ae5b3;font-weight:800}
+.wardrobe-reward .wardrobe-equip{font-size:12px;min-height:34px;margin:2px 0 0;padding:6px}
+#wardrobe-avatar-panel .avatar-locked img{filter:grayscale(.75) brightness(.42);opacity:.72}
+#wardrobe-avatar-panel .avatar-locked .avatar-lock{z-index:2}
+#wardrobe-milestones-panel .milestone:not(.unlocked)>span:last-child strong{opacity:.55}
+@media(max-width:560px){#pass-equipped{grid-template-columns:repeat(2,minmax(0,1fr))}#pass-equipped .wardrobe-category{min-height:116px}#wardrobe-cosmetic-panel .pass-collection{grid-template-columns:repeat(2,minmax(0,1fr))}.wardrobe-reward-art{height:74px}.wardrobe-reward-art .pass-art{width:66px;height:66px}.wardrobe-reward-art .pass-background-art{width:100%;height:auto}.wardrobe-reward{padding:10px 5px}.wardrobe-requirement{font-size:10px}}
