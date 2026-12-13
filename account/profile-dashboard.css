@@ -240,3 +240,78 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 @media(max-width:560px){#wardrobe-cosmetic-panel .wardrobe-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .objective-medal-preview .objective-medal-art{width:85%;height:85%;font-size:clamp(14px,3vw,26px)}#profile-cosmetic-head .objective-medal-preview .objective-medal-art{font-size:15px;border-width:2px}.wardrobe-reward.is-locked .objective-medal-art{opacity:.8}
+
+/* Unified Community Pass — one chapter-tinted interface, no nested XP card. */
+#hero-pass{--chapter-color:#a7adb7}
+#hero-pass>summary{color:#f3f5f9}
+#hero-pass .pass-summary-label{display:flex;align-items:center;gap:10px;min-width:0}
+#hero-pass .pass-summary-label>svg{color:var(--chapter-color);flex:none}
+#hero-pass>summary:after{color:var(--chapter-color)}
+#hero-pass>.pass-unified-body{padding:18px;min-width:0;background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--chapter-color) 12%,transparent),transparent 52%),#111620}
+#hero-pass .rank-panel{margin:0;padding:0 0 18px;border:0;border-bottom:1px solid color-mix(in srgb,var(--chapter-color) 28%,transparent);border-radius:0;background:transparent;box-shadow:none}
+#hero-pass .rank-top{display:flex;justify-content:flex-start;align-items:center;gap:16px}
+#hero-pass .pass-level-medallion{width:88px;height:88px;flex:0 0 88px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;border-radius:50%;border:2px solid var(--chapter-color);background:radial-gradient(circle,color-mix(in srgb,var(--chapter-color) 16%,#202939),#181f2c);box-shadow:0 0 18px color-mix(in srgb,var(--chapter-color) 14%,transparent)}
+#hero-pass .pass-level-medallion small{font-size:9px;line-height:1.2;color:#b9c5d6;letter-spacing:.1em;font-weight:700}
+#hero-pass .pass-level-medallion .pass-level-max{font-size:10px;letter-spacing:0}
+#hero-pass .rank-panel #personal-level{font-size:32px;font-weight:900;color:var(--chapter-color);line-height:1;letter-spacing:-.03em;white-space:nowrap;background:none;border:0;padding:0}
+#hero-pass .pass-rank-progress{flex:1;min-width:0}
+#hero-pass #personal-rank{font-size:clamp(17px,3vw,23px);line-height:1.25;color:#f1f5fb;font-weight:850;margin:0 0 10px;overflow-wrap:anywhere}
+#hero-pass .pass-xp-label{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#b8c5d5}
+#hero-pass #pass-xp-fraction{font-size:12px;line-height:1.4;font-weight:800;color:var(--chapter-color);white-space:nowrap}
+#hero-pass #personal-xp-progress{height:9px;margin:7px 0;accent-color:var(--chapter-color);background:#ffffff14}
+#hero-pass #personal-xp-progress::-webkit-progress-value{background:var(--chapter-color);border-radius:8px}
+#hero-pass #personal-xp-progress::-moz-progress-bar{background:var(--chapter-color);border-radius:8px}
+#hero-pass #personal-xp-text{margin:4px 0 0;font-size:11px;line-height:1.4}
+.pass-xp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.pass-xp-stats>div{min-width:0;padding:11px 5px;text-align:center;border-radius:9px;background:#ffffff06;border:1px solid #ffffff0f}
+.pass-xp-stats strong{display:block;color:var(--chapter-color);font-size:clamp(15px,3vw,20px);line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pass-xp-stats small{display:block;margin-top:4px;font-size:11px;color:#adbacb}
+.pass-unified-chapters{margin:16px 0 14px;min-width:0}
+#hero-pass .pass-chapter-controls{margin:0;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px}
+#hero-pass .pass-chapter-controls button{width:40px;min-height:40px;padding:0;line-height:1;border:1px solid #ffffff26;color:var(--chapter-color);background:#ffffff06;font-size:28px}
+#hero-pass .pass-chapter-controls button:hover{border-color:var(--chapter-color);background:#ffffff10}
+#hero-pass .pass-chapter-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;margin:0;min-width:0}
+#hero-pass .pass-chapter-head h3{margin:2px 0;font-size:clamp(18px,3vw,23px);line-height:1.2;overflow-wrap:anywhere}
+#hero-pass #pass-chapter-range{font-size:12px;font-weight:500;color:#b9c6d6}
+#hero-pass #pass-chapter-progress{font-size:10px;font-weight:600;color:#9daec2}
+.pass-chapter-dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:11px 0 3px}
+#hero-pass .pass-chapter-dot{display:block;width:100%;height:28px;min-height:28px;padding:0;margin:0;position:relative;background:transparent;border:0;border-radius:5px;cursor:pointer}
+.pass-chapter-dot:before{content:'';position:absolute;left:0;right:0;top:11px;height:6px;border-radius:5px;background:#ffffff15}
+.pass-chapter-dot.is-reached:before{background:color-mix(in srgb,var(--dot-color) 38%,#202736)}
+.pass-chapter-dot.is-complete:before{background:color-mix(in srgb,var(--dot-color) 65%,#202736)}
+.pass-chapter-dot[aria-pressed=true]:before{background:var(--dot-color);box-shadow:0 0 8px color-mix(in srgb,var(--dot-color) 50%,transparent)}
+.pass-chapter-dot:focus-visible{outline:2px solid var(--dot-color);outline-offset:1px}
+.pass-chapter-select-wrap{display:flex;justify-content:center}
+#hero-pass #pass-chapters{width:auto;max-width:100%;min-width:0;font:inherit;font-size:11px;color:#b8c5d5;background:#171e2a;border:1px solid #ffffff18;border-radius:7px;padding:5px 8px}
+.pass-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#hero-pass .pass-preview{border-color:color-mix(in srgb,var(--chapter-color) 48%,transparent);background:radial-gradient(ellipse at 12% 50%,color-mix(in srgb,var(--preview-color,var(--chapter-color)) 12%,transparent),transparent 68%),#1b2432}
+#hero-pass .pass-preview.pass-preview-has-background{background:radial-gradient(ellipse at 12% 50%,color-mix(in srgb,var(--preview-color,var(--chapter-color)) 12%,transparent),transparent 68%),#1b2432}
+#hero-pass .pass-track-hint{color:#a7b5c8;text-align:center;margin-top:12px}
+#hero-pass .pass-grid{margin:7px 0 2px;scrollbar-color:color-mix(in srgb,var(--chapter-color) 65%,#303644) #171a22}
+#hero-pass .pass-grid:focus-visible{outline-color:var(--chapter-color)}
+#hero-pass .pass-card:not(.pass-earned):not(.pass-future) .pass-art{filter:grayscale(.45) brightness(.66)}
+#hero-pass .pass-card:not(.pass-earned):not(.pass-future) .pass-title-text{opacity:.55}
+#hero-pass .pass-card.pass-current{border-color:var(--reward-color);box-shadow:0 0 10px color-mix(in srgb,var(--reward-color) 25%,transparent)}
+#hero-pass .pass-guide{border-top:1px solid #ffffff16;margin-top:12px;padding-top:8px}
+#hero-pass .pass-guide>summary{padding:6px 0;border:0;font-size:11px;font-weight:700;color:#b6c3d5}
+#hero-pass .pass-guide>summary:after{font-size:14px;color:var(--chapter-color)}
+#hero-pass .pass-guide p{font-size:11px;margin:5px 0}
+@media(max-width:560px){
+ #hero-pass>.pass-unified-body{padding:11px}
+ #hero-pass .rank-top{gap:10px}
+ #hero-pass .pass-level-medallion{width:68px;height:68px;flex-basis:68px}
+ #hero-pass .rank-panel #personal-level{font-size:26px}
+ #hero-pass .pass-level-medallion small{font-size:8px}
+ #hero-pass #personal-rank{font-size:16px;margin-bottom:6px}
+ #hero-pass .pass-xp-label,#hero-pass #pass-xp-fraction{font-size:10px}
+ #hero-pass .pass-xp-label{gap:3px}
+ #hero-pass #personal-xp-text{font-size:10px}
+ .pass-xp-stats{gap:5px;margin-top:12px}
+ .pass-xp-stats>div{padding:9px 3px}
+ .pass-xp-stats small{font-size:10px}
+ #hero-pass .rank-panel{padding-bottom:13px}
+ #hero-pass .pass-chapter-controls{grid-template-columns:36px minmax(0,1fr) 36px;gap:6px}
+ #hero-pass .pass-chapter-controls button{width:36px}
+ .pass-chapter-dots{gap:3px}
+ .pass-unified-chapters{margin:12px 0}
+}

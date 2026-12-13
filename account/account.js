@@ -202,7 +202,7 @@ const rewardNames={title:'Titolo',frame:'Cornice',background:'Sfondo profilo',ef
 const rewardMarks={title:'✦',frame:'◉',background:'▧',effect:'✧',icon:'◆',medal:'✪',avatar:'♙'};
 function resetSitePass(){
  passRequest++;passStateView=null;passChapter=null;wardrobeCategory='avatar';equipped={};cosmeticBusy=false;confirmedBase='tva';$('pass-equipped').replaceChildren();$('pass-avatar-grid').querySelectorAll('[data-pass-avatar]').forEach(n=>n.remove());$('pass-avatar-grid').classList.remove('has-pass-avatar');$('avatar-cosmetic-status').textContent='';$('equipped-title').textContent='';$('equipped-title').hidden=true;paintProfileEffect($('avatar-initial'),null);$('equipped-emblems').replaceChildren();$('cosmetic-status').textContent='';paintProfileBackground($('profile-cosmetic-head'),null);
- $('personal-rank').textContent='—';$('personal-level').textContent='—';$('personal-xp-progress').value=0;$('personal-xp-text').textContent='Caricamento esperienza…';$('pass-today').textContent='';$('pass-grid').replaceChildren();$('pass-chapters').replaceChildren();$('pass-chapter-title').textContent='';$('pass-collection').replaceChildren();$('pass-preview').replaceChildren();$('pass-unlocked-count').textContent='—';$('pass-chapter-progress').textContent='—';
+ $('personal-rank').textContent='—';$('personal-level').textContent='—';$('personal-xp-progress').value=0;$('personal-xp-text').textContent='Caricamento esperienza…';$('pass-today').textContent='—';$('pass-total-xp').textContent='—';$('pass-bonus-xp').textContent='—';$('pass-level-range').textContent='Caricamento…';$('pass-xp-fraction').textContent='—';$('pass-chapter-number').textContent='CAPITOLO —';$('pass-chapter-range').textContent='';$('pass-chapter-dots').replaceChildren();$('hero-pass').style.removeProperty('--chapter-color');$('pass-grid').replaceChildren();$('pass-chapters').replaceChildren();$('pass-chapter-title').textContent='';$('pass-collection').replaceChildren();$('pass-preview').replaceChildren();$('pass-unlocked-count').textContent='—';$('pass-chapter-progress').textContent='—';
  const avatar=$('avatar-initial');avatar.removeAttribute('data-pass-tier');avatar.removeAttribute('data-pass-custom-frame');avatar.style.removeProperty('--pass-frame');avatar.style.removeProperty('--pass-effect');$('hero-pass').style.removeProperty('--pass-background');
 }
 // Inline vector UI previews, not final assets for unreleased avatar rewards.
@@ -386,10 +386,18 @@ function chapterEdge(index,direction){
  button.onclick=()=>{passChapter=target.index;renderPassChapter(direction<0?target.rewards.at(-1).level:target.rewards[0].level,true);};
  return button;
 }
+function renderChapterDots(selected,level){
+ const dots=$('pass-chapter-dots');
+ if(!dots.children.length){for(const ch of CHAPTERS){const b=document.createElement('button');b.type='button';b.className='pass-chapter-dot';b.dataset.chapter=String(ch.index);b.style.setProperty('--dot-color',ch.color);b.title=ch.name+' · Livelli '+(ch.index*10+1)+'–'+(ch.index*10+10);b.setAttribute('aria-label',b.title);b.onclick=()=>{passChapter=ch.index;renderPassChapter()};dots.append(b);}}
+ for(const b of dots.children){const i=Number(b.dataset.chapter);b.setAttribute('aria-pressed',String(i===selected));b.classList.toggle('is-reached',level>=i*10+1);b.classList.toggle('is-complete',level>=i*10+10);}
+}
 function renderPassChapter(preferredLevel=null,focusSelected=false){
  if(!passStateView)return;
  const state=passStateView,chapter=CHAPTERS[passChapter??state.chapter],grid=$('pass-grid');
- $('pass-chapter-title').textContent=chapter.name+' · Livelli '+(chapter.index*10+1)+'–'+(chapter.index*10+10);
+ $('pass-chapter-title').textContent=chapter.name;
+ $('pass-chapter-number').textContent='CAPITOLO '+(chapter.index+1)+' DI '+CHAPTERS.length;
+ $('pass-chapter-range').textContent='Livelli '+(chapter.index*10+1)+'–'+(chapter.index*10+10);
+ renderChapterDots(chapter.index,state.level);
  $('pass-chapter-title').style.color=chapter.color;$('hero-pass').style.setProperty('--chapter-color',chapter.color);$('pass-chapter-progress').textContent=chapter.rewards.filter(r=>r.level<=state.level).length+' / 10 livelli raggiunti';
  $('pass-chapters').value=String(chapter.index);$('pass-prev').disabled=chapter.index===0;$('pass-next').disabled=chapter.index===CHAPTERS.length-1;
  grid.replaceChildren();
@@ -412,13 +420,22 @@ $('pass-chapters').onchange=()=>{passChapter=Number($('pass-chapters').value);re
 $('pass-prev').onclick=()=>{if(passChapter>0){passChapter--;renderPassChapter()}};
 $('pass-next').onclick=()=>{if(passChapter<CHAPTERS.length-1){passChapter++;renderPassChapter()}};
 function renderSitePass(state){
+ const previous=passStateView,selected=Number($('pass-grid').querySelector('.pass-card-pick[aria-pressed="true"]')?.dataset.level),scroll=$('pass-grid').scrollLeft;
  passStateView=state;
- $('personal-rank').textContent=state.title;$('personal-level').textContent='LV '+state.level+' / 100';$('personal-xp-progress').max=state.required;$('personal-xp-progress').value=state.progress;$('personal-xp-text').textContent=state.admin?'Accesso amministratore · Tutti i livelli disponibili · '+state.xp+' XP effettivi':state.xp+' XP totali · '+(state.complete?'Percorso completato':state.progress+'/'+state.required+' XP al prossimo livello');
- $('pass-today').textContent=state.today+' / '+DAILY_XP_CAP+' XP di partecipazione oggi · '+(state.bonusXP||0)+' XP bonus totali';
+ $('personal-rank').textContent=state.title;
+ $('personal-level').textContent=String(state.level).padStart(2,'0');
+ $('personal-level').setAttribute('aria-label','Livello '+state.level+' su 100');
+ $('personal-xp-progress').max=state.required;$('personal-xp-progress').value=state.progress;
+ $('pass-level-range').textContent=state.complete?'Livello massimo raggiunto':'Livello '+state.level+' → '+(state.level+1);
+ $('pass-xp-fraction').textContent=state.complete?'100%':state.progress.toLocaleString('it-IT')+' / '+state.required.toLocaleString('it-IT')+' XP';
+ $('personal-xp-text').textContent=state.admin?'Accesso amministratore · Tutti i livelli disponibili':state.complete?'Percorso completato':Math.max(0,state.required-state.progress).toLocaleString('it-IT')+' XP al prossimo livello';
+ $('pass-total-xp').textContent=state.xp.toLocaleString('it-IT');
+ $('pass-today').textContent=state.today+' / '+DAILY_XP_CAP;
+ $('pass-bonus-xp').textContent=(state.bonusXP||0).toLocaleString('it-IT');
  applyCosmetics();
 
  if(!$('pass-chapters').options.length){for(const ch of CHAPTERS){const option=document.createElement('option');option.value=String(ch.index);option.textContent=(ch.index*10+1)+'–'+(ch.index*10+10)+' · '+ch.name;$('pass-chapters').append(option)}}
- if(passChapter===null)passChapter=state.chapter;renderPassChapter();
+ if(passChapter===null)passChapter=state.chapter;const preserve=previous&&Number.isInteger(selected)&&selected>=passChapter*10+1&&selected<=passChapter*10+10;renderPassChapter(preserve?selected:null);if(preserve)$('pass-grid').scrollLeft=scroll;
 }
 async function refreshSitePass(){const id=userId(),epoch=profileEpoch,request=++passRequest;if(!id||!profileReady)return;try{if(cosmeticBusy)return;try{await claimExtraRewards(client,id)}catch{}if(epoch!==profileEpoch||id!==userId()||request!==passRequest)return;const [state,choices]=await Promise.all([readSiteXP(client,id),readEquipped(client,id)]);if(request===passRequest&&epoch===profileEpoch&&id===userId()){equipped=choices;renderSitePass(state);}}catch{if(request===passRequest&&epoch===profileEpoch&&id===userId())$('personal-xp-text').textContent='Esperienza non disponibile. Riprova aggiornando il profilo.';}}
 
