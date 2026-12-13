@@ -47,7 +47,9 @@ export function insigniaArt(r,id){
  const c=accents[r.level]&&!medal?accents[r.level]:r.color;
  const light='#fff4dc',dark='#10182a';
  const body=motif.replaceAll(' F',' fill="url(#'+id+'g)" stroke="#'+''+'fff" stroke-opacity=".65" stroke-width="1" stroke-linejoin="round"').replaceAll(' D',' fill="'+dark+'"').replaceAll(' H',' fill="'+light+'"').replaceAll(' S',' fill="none" stroke="'+light+'" stroke-opacity=".86" stroke-width="2" stroke-linejoin="round"').replaceAll('#L',c).replaceAll('#D',dark);
- const rim=medal?'<path d="M15 4h14l8 17-10 7Z" fill="#435b82"/><path d="M35 4h14L37 28l-10-7Z" fill="'+c+'"/><circle cx="32" cy="41" r="21" fill="url(#'+id+'g)" stroke="#fff1d2" stroke-width="1.5"/><circle cx="32" cy="41" r="17" fill="#151d2b" stroke="'+c+'" stroke-width="1.3"/>':'<path d="M32 2 53 10 62 32 53 54 32 62 11 54 2 32 11 10Z" fill="#0b101b" stroke="'+c+'" stroke-opacity=".65" stroke-width="1.2"/>';
+ const rim=medal?'<path d="M15 4h14l8 17-10 7Z" fill="#435b82"/><path d="M35 4h14L37 28l-10-7Z" fill="'+c+'"/><circle cx="32" cy="41" r="21" fill="url(#'+id+'g)" stroke="#fff1d2" stroke-width="1.5"/><circle cx="32" cy="41" r="17" fill="#151d2b" stroke="'+c+'" stroke-width="1.3"/>':'';
  return '<svg class="pass-insignia" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".34" stop-color="'+c+'"/><stop offset=".7" stop-color="'+c+'"/><stop offset="1" stop-color="#34445b"/></linearGradient></defs>'+rim+(medal?body:'<g transform="translate(5 5) scale(.84375)">'+body+'</g>')+'</svg>';
 }
 export const insigniaLevels={icon:Object.keys(motifs).map(Number),medal:Object.keys(medals).map(Number)};
+
+export const illustratedIconLevels=new Set([6,13,14,29,56,84,93,94]);
