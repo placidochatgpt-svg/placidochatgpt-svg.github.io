@@ -42,6 +42,7 @@ async function todayCredits(client,id,day){
 }
 async function tick(){
  const c=active;if(!c||!current(c))return;
+ if(!document.hidden&&Date.now()-(c.extraCheck||0)>=30000)void checkExtras(c);
  newDay(c);const now=Date.now(),elapsed=Math.min(5,Math.max(0,(now-c.lastTick)/1000));c.lastTick=now;
  if(c.done||c.busy||now<c.retry||document.hidden||!document.hasFocus()||!c.lastInput||now-c.lastInput>45000)return;
  c.seconds=Math.min(ACTIVE_SECONDS,c.seconds+elapsed);persist(c);
@@ -58,17 +59,34 @@ async function tick(){
   else c.retry=Date.now()+(error.code==='23505'?15000:60000);
  }catch{if(current(c))c.retry=Date.now()+60000;}finally{c.busy=false;}
 }
+async function checkExtras(c){if(!current(c)||c.extraBusy)return;c.extraBusy=true;c.extraCheck=Date.now();try{const xp=await claimExtraRewards(c.client,c.id);if(current(c)&&xp>0)window.dispatchEvent(new CustomEvent('mif-xp-earned',{detail:{bonusXP:xp}}));}catch{}finally{c.extraBusy=false;}}
+window.addEventListener('mif-progress-local-changed',()=>{if(active)void checkExtras(active);});
 export function stopSiteActivity(){if(active)persist(active);active=null;if(timer!==null)clearInterval(timer);timer=null;}
 export function startSiteActivity(client,user){
  if(location.origin!=='https://marvelitaliafans.it'||!eligiblePage(location.pathname)||!user?.email_confirmed_at||browserUserId()!==user.id){stopSiteActivity();return}
  if(active?.id===user.id&&active.client===client)return;
- stopSiteActivity();active={client,id:user.id,busy:false};restore(active);timer=setInterval(tick,5000);
+ stopSiteActivity();active={client,id:user.id,busy:false};restore(active);void checkExtras(active);timer=setInterval(tick,5000);
+}
+// Special rewards are credited by the database, never by client XP arithmetic.
+export const OBJECTIVE_MEDALS=[
+ ['Primo viaggio','Completa 1 progetto',20,'#d5a467','✦'],
+ ['Esploratore','Completa 10 progetti',50,'#86bddd','✧'],
+ ['Agente TVA','Completa 25 progetti',100,'#e4ba74','⌛'],
+ ['Custode del Multiverso','Completa 50 progetti',150,'#b4a1f3','◇'],
+ ['Maratoneta','Completa 25 episodi',50,'#6fc6c3','▶'],
+ ['Maestro delle serie','Completa 100 episodi',150,'#ffd36b','★']
+].map(([name,requirement,bonusXP,color,mark],i)=>({name,requirement,bonusXP,color,mark,level:101+i,type:'medal',available:true,extra:true}));
+export async function claimExtraRewards(client,id){
+ if(!id||browserUserId()!==id)return 0;
+ const read=base=>{try{const key=window.MIFProgress?.key(base,id);if(!key)return 0;const list=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(list))return 0;return Math.min(10000,new Set(list.filter(v=>typeof v==='string'&&v.length>0&&v.length<=300)).size);}catch{return 0;}};
+ const {data,error}=await client.rpc('mif_claim_extra_rewards',{projects:read('marvel-italia-fans-visti-v1'),episodes:read('marvel-italia-fans-episodes-v1')});
+ if(error)throw error;return Number(data)||0;
 }
 export async function readSiteXP(client,id){
  const day=romeDay(),count=(table,column,today=false)=>{let q=client.from(table).select(column,{count:'exact',head:true}).eq('user_id',id);return today?q.eq('activity_day',day):q};
- const [results,access]=await Promise.all([Promise.all([count('mif_site_xp_activity','area'),count('mif_site_xp_sessions','claim_no'),count('mif_site_xp_activity','area',true),count('mif_site_xp_sessions','claim_no',true)]),client.from('mif_pass_admin_access').select('user_id').eq('user_id',id).maybeSingle()]);
+ const [results,access,extras]=await Promise.all([Promise.all([count('mif_site_xp_activity','area'),count('mif_site_xp_sessions','claim_no'),count('mif_site_xp_activity','area',true),count('mif_site_xp_sessions','claim_no',true)]),client.from('mif_pass_admin_access').select('user_id').eq('user_id',id).maybeSingle(),client.from('mif_extra_rewards').select('reward_id,xp').eq('user_id',id)]);
  if(results.some(r=>r.error||!Number.isInteger(r.count)))throw Error('XP non disponibili');
- const earned=results[0].count+results[1].count,admin=!access.error&&access.data?.user_id===id;
+ if(extras.error||!Array.isArray(extras.data))throw Error('Bonus XP non disponibili');const bonusXP=extras.data.reduce((sum,r)=>sum+Number(r.xp||0),0);const earned=results[0].count+results[1].count+bonusXP/XP_PER_CREDIT,admin=!access.error&&access.data?.user_id===id;
  const state=passState(admin?Math.max(earned,Math.ceil(THRESHOLDS[MAX_LEVEL-1]/XP_PER_CREDIT)):earned);
- return {...state,xp:earned*XP_PER_CREDIT,admin,today:(results[2].count+results[3].count)*XP_PER_CREDIT};
+ return {...state,xp:earned*XP_PER_CREDIT,bonusXP,extraRewardIds:extras.data.map(r=>Number(r.reward_id)),admin,today:(results[2].count+results[3].count)*XP_PER_CREDIT};
 }
