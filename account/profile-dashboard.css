@@ -129,3 +129,15 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
  .pass-preview-has-background>.pass-background-art{max-height:165px;aspect-ratio:16/9}
 }
 @media(max-width:360px){.pass-demo-background[data-pass-background]{padding:9px;gap:8px}.pass-demo-background[data-pass-background] img{width:36px;height:36px}}
+
+/* Title rewards are typography, not badges or illustrations. */
+.pass-title-text{color:var(--reward-color,#e5b86b);font-weight:850;line-height:1.16;letter-spacing:-.025em;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-shadow:0 1px 5px #0008;max-width:100%;min-width:0}
+.pass-card-title .pass-card-pick{justify-content:flex-start}
+.pass-card-title .pass-card-pick>.pass-title-text{display:flex;align-items:center;justify-content:center;flex:1 1 auto;width:100%;min-height:88px;margin:6px 0;padding:4px 2px;font-size:clamp(17px,2vw,21px);line-height:1.15;color:var(--reward-color)}
+.pass-card-title .pass-status{margin-top:5px}
+.pass-preview.pass-preview-title{grid-template-columns:minmax(0,1fr);padding:20px;min-height:145px}
+.pass-preview-title .pass-title-text{font-size:clamp(23px,4vw,36px);color:var(--reward-color);margin:10px 0;line-height:1.15}
+.pass-slot-title .pass-title-text{font-size:15px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;color:var(--reward-color);padding:3px}
+.pass-collection-title{justify-content:center;min-height:92px}
+.pass-collection-title>.pass-title-text{font-size:16px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:5px 2px;color:var(--reward-color)}
+@media(max-width:560px){.pass-card-title .pass-card-pick>.pass-title-text{font-size:17px;min-height:76px}.pass-preview.pass-preview-title{padding:14px;min-height:115px}.pass-preview-title .pass-title-text{font-size:24px}.pass-collection-title>.pass-title-text{font-size:15px}}

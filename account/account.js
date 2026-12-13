@@ -211,7 +211,6 @@ const iconAtlasUrl='/account/insignia/icons-atlas.webp?v=1';
 let iconAtlasReady;
 function loadIconAtlas(){if(!iconAtlasReady)iconAtlasReady=new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=iconAtlasUrl;});return iconAtlasReady;}
 const shapes={
- title:'<path d="M37 18H83L94 31V69L60 90 26 69V31Z" fill="url(#G)" stroke="#fff" stroke-opacity=".5"/><path d="M60 28 69 44 87 48 73 60 76 78 60 69 44 78 47 60 33 48 51 44Z" fill="#fff5c9" stroke="#fff" stroke-width="1"/><path d="M18 88H102L93 99H27Z" fill="url(#G)"/>',
  frame:'<circle cx="60" cy="58" r="44" fill="#111827" stroke="url(#G)" stroke-width="7"/><circle cx="60" cy="58" r="35" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="3 5"/><path d="M60 27 68 45 87 52 68 60 60 82 52 60 33 52 52 45Z" fill="url(#G)" opacity=".8"/><path d="M49 10 60 4 71 10 60 19Z M49 106 60 97 71 106 60 112Z" fill="#fff5ce"/>',
  background:'<rect x="12" y="23" width="96" height="72" rx="9" fill="#101825" stroke="url(#G)" stroke-width="2"/><path d="M15 88 42 46 61 74 79 37 105 85V91H15Z" fill="url(#G)" opacity=".8"/><circle cx="83" cy="38" r="10" fill="#fff" opacity=".8"/><path d="M15 34h90M15 44h90" stroke="#fff" opacity=".12"/><path d="M22 84h76" stroke="#fff" opacity=".5"/>',
  effect:'<circle cx="60" cy="57" r="37" fill="none" stroke="url(#G)" stroke-width="3" stroke-dasharray="36 9 5 10"/><circle cx="60" cy="57" r="24" fill="url(#G)" opacity=".25"/><path d="M60 19 68 46 94 57 68 66 60 95 52 66 26 57 52 46Z" fill="url(#G)" stroke="#fff" stroke-opacity=".6"/><path d="M25 14v20m-10-10h20M94 82v20m-10-10h20" stroke="#fff" stroke-width="2"/>',
@@ -228,6 +227,7 @@ function paintProfileBackground(node,r){
  else{node.removeAttribute('data-pass-background');node.style.removeProperty('--profile-background-image');node.style.removeProperty('--equipped-bg');}
 }
 function rewardArt(r){
+ if(r.type==='title'){const label=document.createElement('strong');label.className='pass-title-text';label.style.setProperty('--reward-color',r.color);label.textContent=r.name;return label;}
  const id='passg'+(++passArtSerial),art=document.createElement('span');art.className='pass-art';art.setAttribute('aria-hidden','true');
  const color=r.type==='game'?'#9caec2':r.color;
  art.style.setProperty('--reward-color',color);
@@ -269,7 +269,7 @@ function applyCosmetics(){
 
  const emblems=$('equipped-emblems');emblems.replaceChildren();for(const r of [icon,medal].filter(Boolean)){const badge=document.createElement('span');badge.className='equipped-emblem';badge.title=r.name;badge.setAttribute('role','img');badge.setAttribute('aria-label',r.name);badge.style.setProperty('--emblem-color',r.color);badge.append(rewardArt(r));emblems.append(badge);}
  confirmAvatar(confirmedBase);renderPassAvatars();
- const container=$('pass-equipped');container.replaceChildren();for(const slot of ['avatar','title','frame','background','effect','icon','medal']){const r=equippedReward(slot),item=document.createElement('div'),label=document.createElement('small'),name=document.createElement('strong');item.className='pass-slot';label.textContent=rewardNames[slot];name.textContent=r?.name||'Predefinito';item.append(label);if(r)item.append(rewardArt(r));item.append(name);if(r){const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Rimuovi';remove.disabled=cosmeticBusy;remove.onclick=()=>equipCosmetic(r,true);item.append(remove)}container.append(item);}
+ const container=$('pass-equipped');container.replaceChildren();for(const slot of ['avatar','title','frame','background','effect','icon','medal']){const r=equippedReward(slot),item=document.createElement('div'),label=document.createElement('small'),name=document.createElement('strong');item.className='pass-slot';label.textContent=rewardNames[slot];name.textContent=r?.name||'Predefinito';item.append(label);if(r&&r.type!=='title')item.append(rewardArt(r));if(r?.type==='title'){item.classList.add('pass-slot-title');item.style.setProperty('--reward-color',r.color);name.classList.add('pass-title-text');}item.append(name);if(r){const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Rimuovi';remove.disabled=cosmeticBusy;remove.onclick=()=>equipCosmetic(r,true);item.append(remove)}container.append(item);}
 }
 async function equipCosmetic(r,remove=false){
  const id=userId(),epoch=profileEpoch;if(!id||!profileReady||!passStateView||cosmeticBusy||avatarBusy||nameBusy||!r.available||r.level>passStateView.level)return;
@@ -283,7 +283,8 @@ function previewReward(r){
  const box=$('pass-preview'),available=r.available&&r.level<=passStateView.level;
  box.style.setProperty('--preview-color',r.color);box.replaceChildren();
  box.classList.toggle('pass-preview-has-background',!!backgroundImage(r));
- const art=rewardArt(r),body=document.createElement('div'),kicker=document.createElement('small'),name=document.createElement('strong'),info=document.createElement('p');
+ box.classList.toggle('pass-preview-title',r.type==='title');
+ const art=r.type==='title'?null:rewardArt(r),body=document.createElement('div'),kicker=document.createElement('small'),name=document.createElement('strong'),info=document.createElement('p');
  kicker.className='pass-preview-kicker';kicker.textContent='LIVELLO '+r.level+(r.type==='game'?'':' · '+rewardNames[r.type].toUpperCase());name.textContent=r.name;
  if(r.type==='game')info.textContent='In arrivo';
  else if(!r.available)info.textContent='Concept illustrativo · ricompensa in preparazione.';
@@ -297,7 +298,7 @@ function previewReward(r){
   if(r.type==='background'){paintProfileBackground(demo,r);const sample=document.createElement('small');sample.textContent=$('profile-display').textContent||'Il tuo profilo';label.prepend(sample);}
   body.append(demo);if(r.type==='effect'){const description=document.createElement('p');description.className='pass-effect-description';description.textContent=effectDescription(r.level);body.append(description);}
  }
- if(available){const action=document.createElement('button');action.type='button';action.className='pass-equip-button';action.textContent=equipped[r.type]===r.level?'Rimuovi':'Equipaggia';action.onclick=()=>equipCosmetic(r,equipped[r.type]===r.level);body.append(action);}if(r.type==='title')name.style.color=r.color;box.append(art,body);
+ if(available){const action=document.createElement('button');action.type='button';action.className='pass-equip-button';action.textContent=equipped[r.type]===r.level?'Rimuovi':'Equipaggia';action.onclick=()=>equipCosmetic(r,equipped[r.type]===r.level);body.append(action);}if(r.type==='title'){name.classList.add('pass-title-text');name.style.setProperty('--reward-color',r.color);}if(art)box.append(art);box.append(body);
 }
 function renderPassChapter(){
  if(!passStateView)return;
@@ -311,7 +312,7 @@ function renderPassChapter(){
   const head=document.createElement('span');head.className='pass-level';head.textContent='LV '+String(r.level).padStart(2,'0');const flag=document.createElement('span');flag.className='pass-card-flag';flag.textContent=open?'✓':r.type==='game'?'':'🔒';const title=document.createElement('strong');title.textContent=r.name;
   const extra=document.createElement('small');extra.textContent=rewardNames[r.type];const status=document.createElement('small');status.className='pass-status';
   status.textContent=r.type==='game'?'':!r.available?(reached?'Premio in preparazione':'In preparazione · '+THRESHOLDS[r.level-1]+' XP'):open?(r.level===state.level?'Livello attuale':'Sbloccato'):THRESHOLDS[r.level-1]+' XP';
-  const pick=document.createElement('button');pick.type='button';pick.className='pass-card-pick';pick.setAttribute('aria-label','Anteprima livello '+r.level+': '+r.name);pick.append(head,flag,rewardArt(r),title);if(extra.textContent)pick.append(extra);if(status.textContent)pick.append(status);pick.onclick=()=>{previewReward(r);grid.querySelectorAll('.pass-card-pick').forEach(b=>b.setAttribute('aria-pressed',String(b===pick)));};pick.setAttribute('aria-pressed','false');card.append(pick);grid.append(card);
+  const pick=document.createElement('button');pick.type='button';pick.className='pass-card-pick';pick.setAttribute('aria-label','Anteprima livello '+r.level+': '+r.name);pick.append(head,flag);if(r.type==='title'){card.classList.add('pass-card-title');title.classList.add('pass-title-text');pick.append(title);}else pick.append(rewardArt(r),title);if(extra.textContent)pick.append(extra);if(status.textContent)pick.append(status);pick.onclick=()=>{previewReward(r);grid.querySelectorAll('.pass-card-pick').forEach(b=>b.setAttribute('aria-pressed',String(b===pick)));};pick.setAttribute('aria-pressed','false');card.append(pick);grid.append(card);
  }
  grid.scrollLeft=0;const selected=chapter.rewards.find(r=>r.level===state.level)||chapter.rewards[0];previewReward(selected);grid.children[selected.level-chapter.index*10-1]?.querySelector('button')?.setAttribute('aria-pressed','true');
 }
@@ -325,7 +326,7 @@ function renderSitePass(state){
  applyCosmetics();
  const collection=$('pass-collection');collection.replaceChildren();
  const obtained=COSMETIC_REWARDS.filter(r=>r.level<=state.level);$('pass-unlocked-count').textContent=obtained.length+' ricompense ottenute';
- for(const r of obtained.slice().reverse()){const item=document.createElement('button');item.type='button';item.className='pass-collection-item';item.style.setProperty('--reward-color',r.color);const label=document.createElement('span');label.textContent=r.name;const meta=document.createElement('small');meta.textContent=rewardNames[r.type]+' · LV '+r.level;item.append(rewardArt(r),label,meta);item.onclick=()=>{passChapter=Math.floor((r.level-1)/10);renderPassChapter();previewReward(r);const picks=$('pass-grid').querySelectorAll('.pass-card-pick');picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(r.level-1)%10)));$('pass-preview').scrollIntoView({block:'nearest',behavior:'instant'});};collection.append(item);}
+ for(const r of obtained.slice().reverse()){const item=document.createElement('button');item.type='button';item.className='pass-collection-item';item.style.setProperty('--reward-color',r.color);const label=document.createElement('span');label.textContent=r.name;const meta=document.createElement('small');meta.textContent=rewardNames[r.type]+' · LV '+r.level;if(r.type==='title'){item.classList.add('pass-collection-title');label.classList.add('pass-title-text');item.append(label,meta);}else item.append(rewardArt(r),label,meta);item.onclick=()=>{passChapter=Math.floor((r.level-1)/10);renderPassChapter();previewReward(r);const picks=$('pass-grid').querySelectorAll('.pass-card-pick');picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(r.level-1)%10)));$('pass-preview').scrollIntoView({block:'nearest',behavior:'instant'});};collection.append(item);}
  if(!$('pass-chapters').options.length){for(const ch of CHAPTERS){const option=document.createElement('option');option.value=String(ch.index);option.textContent=(ch.index*10+1)+'–'+(ch.index*10+10)+' · '+ch.name;$('pass-chapters').append(option)}}
  if(passChapter===null)passChapter=state.chapter;renderPassChapter();
 }
