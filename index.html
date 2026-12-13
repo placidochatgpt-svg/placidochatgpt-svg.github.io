@@ -333,9 +333,9 @@ main{padding-top:26px}
   $('home-tva-route').textContent='Percorso · '+d.route;$('home-tva-percent').textContent=d.percent+'%';$('home-tva-bar').max=d.total||1;$('home-tva-bar').value=d.done;$('home-tva-count').textContent=d.done+' / '+d.total+' progetti completati';$('home-tva-next').textContent=d.nextTitle;$('home-tva-last').textContent=d.lastTitle||(d.done?'Nessun completamento recente registrato':'Nessun progetto completato');
   const a=$('home-tva-resume');a.href='/archivio-tva/#'+(d.next?'title-'+encodeURIComponent(d.next):'timeline-start');a.firstChild.textContent=d.next?(d.done?'Riprendi il percorso ':'Inizia il percorso '):'Esplora la timeline ';
  }
- refresh();window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ refresh();window.addEventListener('mif-progress-changed',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();
 </script>
-<script type="module" src="/account/portal-account.js?v=5"></script>
+<script type="module" src="/account/portal-account.js?v=6"></script>
 </body>
 </html>
