@@ -20,7 +20,7 @@ function tiktokState(request){tiktokRequest=request||null;tiktokClaimed=request?
 $('tiktok-locked-choice').onclick=()=>{const p=$('tiktok-reward-panel'),open=p.hidden;p.hidden=!open;$('tiktok-locked-choice').setAttribute('aria-expanded',String(open));if(open)p.scrollIntoView({block:'nearest',behavior:'smooth'});};
 async function readTikTok(id){const {data,error}=await client.from('mif_tiktok_verifications').select('status,tiktok_username,verification_code').eq('user_id',id).maybeSingle();if(error)throw error;return data;}
 $('tiktok-claim').onclick=async()=>{if(!userId()||!profileReady||tiktokBusy||tiktokRequest)return;const id=userId(),epoch=profileEpoch,handle=$('tiktok-handle').value.trim().replace(/^@/,'').toLowerCase();if(!/^[a-z0-9._]{2,24}$/.test(handle)){$('tiktok-message').textContent='Inserisci un nome utente TikTok valido.';return;}tiktokBusy=true;tiktokState(null);try{const {error}=await client.from('mif_tiktok_verifications').insert({tiktok_username:handle});if(error&&error.code!=='23505')throw error;const request=await readTikTok(id);if(epoch!==profileEpoch||id!==userId())return;if(!request)throw Error('Request missing');tiktokState(request);$('tiktok-message').textContent='Richiesta salvata. Segui le istruzioni per la verifica.';}catch{if(epoch===profileEpoch)$('tiktok-message').textContent='Richiesta non riuscita. Riprova.';}finally{tiktokBusy=false;if(epoch===profileEpoch)tiktokState(tiktokRequest)}};
-$('tiktok-refresh').onclick=async()=>{if(!userId()||tiktokBusy)return;const id=userId(),epoch=profileEpoch;tiktokBusy=true;tiktokState(tiktokRequest);try{const request=await readTikTok(id);if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);$('tiktok-message').textContent=request?.status==='approved'?'Avatar sbloccato dallo staff.':request?.status==='rejected'?'Richiesta non approvata.':'Verifica ancora in attesa.';}catch{if(epoch===profileEpoch)$('tiktok-message').textContent='Stato non disponibile. Riprova.';}finally{tiktokBusy=false;if(epoch===profileEpoch)tiktokState(tiktokRequest)}};
+$('tiktok-refresh').onclick=async()=>{if(!userId()||tiktokBusy)return;const id=userId(),epoch=profileEpoch;tiktokBusy=true;tiktokState(tiktokRequest);try{const request=await readTikTok(id);if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);$('tiktok-message').textContent=request?.status==='approved'?'Avatar sbloccato dallo staff.':request?.status==='rejected'?'Richiesta non approvata.':'Verifica ancora in attesa.';void checkUnlockNotices();}catch{if(epoch===profileEpoch)$('tiktok-message').textContent='Stato non disponibile. Riprova.';}finally{tiktokBusy=false;if(epoch===profileEpoch)tiktokState(tiktokRequest)}};
 function selectedTheme(){return document.querySelector('input[name="avatar-theme"]:checked')?.value||'tva'}
 function setTheme(theme){const key=Object.hasOwn(avatarThemes,theme)&&(theme!=='tiktok'||tiktokClaimed)?theme:'tva';document.querySelectorAll('input[name="avatar-theme"]').forEach(r=>r.checked=r.value===key);return key}
 function profileDisplay(name,theme=selectedTheme()){const safe=validName(name)?name:'Il tuo profilo',style=avatarThemes[Object.hasOwn(avatarThemes,theme)?theme:'tva'];$('profile-display').textContent=safe;$('avatar-image').src=avatarPath(Object.hasOwn(avatarThemes,theme)?theme:'tva');$('avatar-initial').style.setProperty('--avatar-color',style.color);if(userId()&&validName(name))renderAccountNav(true,theme)}
@@ -49,7 +49,7 @@ let profileEpoch=0,backupEnabled=false,backupBusy=false;
 const validName=s=>typeof s==='string'&&/^[A-Za-z0-9_]{3,24}$/.test(s);
 function profileStatus(s){$('profile-message').textContent=s}
 function backupStatus(s){$('backup-message').textContent=s}
-function hideAccountData(){resetNameEditor();stopProgressSync();resetSyncUI();$('cloud-state').textContent='Controllo copia online…';profileEpoch++;profileReady=false;baseTheme='tva';tiktokState(null);$('tiktok-reward-panel').hidden=true;$('tiktok-locked-choice').setAttribute('aria-expanded','false');$('tiktok-handle').value='';$('tiktok-message').textContent='';$('profile-editor').hidden=true;$('profile-editor').open=false;$('backup-panel').open=false;$('profile-name').value='';setTheme('tva');$('avatar-picker').disabled=true;profileDisplay('');$('verified-status').textContent=session?.user?.email_confirmed_at?'✓ Email verificata':'';$('profile-save').disabled=true;profileStatus('');$('backup-panel').hidden=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;backupStatus('')}
+function hideAccountData(){resetUnlockNotice();tiktokBusy=false;resetNameEditor();stopProgressSync();resetSyncUI();$('cloud-state').textContent='Controllo copia online…';profileEpoch++;profileReady=false;baseTheme='tva';tiktokState(null);$('tiktok-reward-panel').hidden=true;$('tiktok-locked-choice').setAttribute('aria-expanded','false');$('tiktok-handle').value='';$('tiktok-message').textContent='';$('profile-editor').hidden=true;$('profile-editor').open=false;$('backup-panel').open=false;$('profile-name').value='';setTheme('tva');$('avatar-picker').disabled=true;profileDisplay('');$('verified-status').textContent=session?.user?.email_confirmed_at?'✓ Email verificata':'';$('profile-save').disabled=true;profileStatus('');$('backup-panel').hidden=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;backupStatus('')}
 async function loadAccountData(id,epoch){try{
  const {data:auth,error:authError}=await client.auth.getUser();if(authError||auth?.user?.id!==id||epoch!==profileEpoch||userId()!==id)return;
  startProgressSync(client,auth.user);
@@ -63,7 +63,7 @@ async function loadAccountData(id,epoch){try{
  }
  if(epoch!==profileEpoch||userId()!==id)return;
  if(error){profileStatus('Profilo non disponibile. Riprova dopo aver aggiornato la pagina.');return}
- savedName=data?.username||'';profileExists=!!data;nameHistory=data?.username_change_history??[];$('profile-name').value=savedName;profileReady=true;refreshNameEditor();baseTheme=Object.hasOwn(avatarThemes,data?.avatar_theme)&&data.avatar_theme!=='tiktok'?data.avatar_theme:'tva';let request=null;try{request=await readTikTok(id)}catch{$('tiktok-message').textContent='Verifica TikTok momentaneamente non disponibile.';}if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);const theme=tiktokClaimed&&auth.user.user_metadata?.[tiktokActiveKey]===true?'tiktok':baseTheme;setTheme(theme);profileDisplay(savedName,theme);$('avatar-picker').disabled=false;$('profile-save').disabled=false;
+ savedName=data?.username||'';profileExists=!!data;nameHistory=data?.username_change_history??[];$('profile-name').value=savedName;profileReady=true;refreshNameEditor();baseTheme=Object.hasOwn(avatarThemes,data?.avatar_theme)&&data.avatar_theme!=='tiktok'?data.avatar_theme:'tva';let request=null;try{request=await readTikTok(id)}catch{$('tiktok-message').textContent='Verifica TikTok momentaneamente non disponibile.';}if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);const theme=tiktokClaimed&&auth.user.user_metadata?.[tiktokActiveKey]===true?'tiktok':baseTheme;setTheme(theme);profileDisplay(savedName,theme);$('avatar-picker').disabled=false;$('profile-save').disabled=false;void checkUnlockNotices();
  if(backupEnabled){$('backup-panel').hidden=false;refreshLocalStats();$('backup-save').disabled=backupBusy;$('backup-download').disabled=backupBusy;$('backup-merge').disabled=backupBusy;await refreshCloudStatus(id,epoch);}
  }catch{if(epoch===profileEpoch)profileStatus('Impossibile caricare il profilo.')}
 }
@@ -88,7 +88,66 @@ $('save-name').onclick=async()=>{const id=userId(),epoch=profileEpoch,name=$('pr
  if(error){if(error.message?.includes('MIF_USERNAME_COOLDOWN')){await latestName(id,epoch);if(epoch!==profileEpoch||id!==userId())return;$('name-status').textContent='Limite di modifica raggiunto.';}else if(error.code==='23505'){$('name-status').textContent='Nome già utilizzato o profilo appena aggiornato. Riprova.';await latestName(id,epoch);}else{$('name-status').textContent='Modifica non riuscita. Riprova.';}return;}
  savedName=data.username;nameHistory=data.username_change_history;profileExists=true;profileDisplay(savedName);closeNameEditor();$('name-status').textContent='Nome salvato. '+remainingNameChanges()+'/5 modifiche disponibili.'+(remainingNameChanges()===0?' Prossima modifica dal '+nextNameText()+'.':'');
  }catch{if(epoch===profileEpoch)$('name-status').textContent='Modifica non riuscita. Riprova.';}finally{if(epoch===profileEpoch&&id===userId()){nameBusy=false;refreshNameEditor();$('profile-save').disabled=false;}}};
-$('profile-save').onclick=async()=>{const id=userId(),epoch=profileEpoch,theme=selectedTheme();if(!id||!profileReady||nameBusy||avatarBusy||tiktokBusy||(theme==='tiktok'&&!tiktokClaimed))return;if(!profileExists&&!validName(savedName)){profileStatus('Imposta prima il nome con la matitina.');return;}avatarBusy=true;refreshNameEditor();$('profile-save').disabled=true;try{const avatar=theme==='tiktok'?baseTheme:theme;const query=profileExists?client.from('mif_profiles').update({avatar_theme:avatar,updated_at:new Date().toISOString()}).eq('user_id',id):client.from('mif_profiles').insert({user_id:id,username:savedName,avatar_theme:avatar});const {data,error}=await query.select('username,username_change_history').single();if(epoch!==profileEpoch||id!==userId())return;if(error){profileStatus(error.code==='23505'?'Nome già utilizzato: scegli un altro nome.':'Salvataggio non riuscito.');return;}profileExists=true;savedName=data.username;nameHistory=data.username_change_history;if(theme!=='tiktok')baseTheme=theme;const {error:metadataError}=await client.auth.updateUser({data:{[tiktokActiveKey]:theme==='tiktok'}});if(epoch!==profileEpoch||id!==userId())return;if(metadataError){profileStatus('Avatar salvato parzialmente. Riprova.');return;}profileDisplay(savedName,theme);profileStatus('Avatar salvato.');}catch{if(epoch===profileEpoch)profileStatus('Salvataggio non riuscito.');}finally{if(epoch===profileEpoch&&id===userId()){avatarBusy=false;refreshNameEditor();$('profile-save').disabled=false;}}};
+$('profile-save').onclick=async()=>{const id=userId(),epoch=profileEpoch,theme=selectedTheme();if(!id||!profileReady||nameBusy||avatarBusy||tiktokBusy||(theme==='tiktok'&&!tiktokClaimed))return;if(!profileExists&&!validName(savedName)){profileStatus('Imposta prima il nome con la matitina.');return;}avatarBusy=true;refreshNameEditor();$('profile-save').disabled=true;try{const avatar=theme==='tiktok'?baseTheme:theme;const query=profileExists?client.from('mif_profiles').update({avatar_theme:avatar,updated_at:new Date().toISOString()}).eq('user_id',id):client.from('mif_profiles').insert({user_id:id,username:savedName,avatar_theme:avatar});const {data,error}=await query.select('username,username_change_history').single();if(epoch!==profileEpoch||id!==userId())return;if(error){profileStatus(error.code==='23505'?'Nome già utilizzato: scegli un altro nome.':'Salvataggio non riuscito.');return;}profileExists=true;savedName=data.username;nameHistory=data.username_change_history;if(theme!=='tiktok')baseTheme=theme;const {error:metadataError}=await client.auth.updateUser({data:{[tiktokActiveKey]:theme==='tiktok'}});if(epoch!==profileEpoch||id!==userId())return;if(metadataError){profileStatus('Avatar salvato parzialmente. Riprova.');return;}profileDisplay(savedName,theme);profileStatus('Avatar salvato.');return true;}catch{if(epoch===profileEpoch)profileStatus('Salvataggio non riuscito.');}finally{if(epoch===profileEpoch&&id===userId()){avatarBusy=false;refreshNameEditor();$('profile-save').disabled=false;}}};
+// Notification acknowledgement is not an entitlement; approved rewards are checked separately.
+const unlockRewards={tiktok:{title:'Ambasciatore TikTok',description:'La verifica del tuo follow è stata approvata. Il medaglione della community è ora nella tua collezione.',color:'#54f3ed'}};
+let unlockSeen=new Set(),unlockChecking=false,unlockCurrent=null,unlockEquipping=false,unlockGeneration=0;
+const unlockDialog=$('avatar-unlock-dialog');
+function resetUnlockNotice(){
+ unlockGeneration++;unlockSeen=new Set();unlockChecking=false;unlockCurrent=null;unlockEquipping=false;
+ if(unlockDialog.open)unlockDialog.close();
+ $('avatar-unlock-status').textContent='';$('avatar-unlock-equip').disabled=false;$('avatar-unlock-later').disabled=false;$('avatar-unlock-close').disabled=false;
+}
+function rewardEligible(key){return key==='tiktok'&&tiktokClaimed&&profileReady;}
+function dismissUnlockNotice(){if(unlockEquipping)return;if(unlockDialog.open)unlockDialog.close();unlockCurrent=null;}
+function renderUnlockNotice(key,id){
+ const reward=unlockRewards[key];if(!reward||!rewardEligible(key)||id!==userId()||unlockDialog.open)return false;
+ unlockCurrent={key,id,generation:unlockGeneration};unlockDialog.style.setProperty('--unlock-color',reward.color);
+ $('avatar-unlock-image').src=avatarPath(key);$('avatar-unlock-name').textContent=reward.title;$('avatar-unlock-desc').textContent=reward.description;
+ $('avatar-unlock-status').textContent='';$('avatar-unlock-equip').disabled=false;$('avatar-unlock-later').disabled=false;$('avatar-unlock-close').disabled=false;
+ unlockDialog.showModal();return true;
+}
+async function checkUnlockNotices(){
+ const id=userId(),epoch=profileEpoch,generation=unlockGeneration;if(!id||!profileReady||!profileExists||document.hidden||recovering||unlockChecking||unlockDialog.open||nameBusy||avatarBusy||typeof unlockDialog.showModal!=='function')return;
+ const key=Object.keys(unlockRewards).find(k=>rewardEligible(k)&&!unlockSeen.has(k));if(!key)return;
+ unlockChecking=true;
+ try{
+  const {error}=await client.from('mif_avatar_unlock_notices').insert({user_id:id,avatar_key:key});
+  if(epoch!==profileEpoch||id!==userId()||generation!==unlockGeneration)return;
+  if(error){if(error.code==='23505')unlockSeen.add(key);return;}
+  unlockSeen.add(key);renderUnlockNotice(key,id);
+ }catch{}finally{if(generation===unlockGeneration)unlockChecking=false;}
+}
+$('avatar-unlock-later').onclick=dismissUnlockNotice;$('avatar-unlock-close').onclick=dismissUnlockNotice;
+unlockDialog.addEventListener('cancel',e=>{e.preventDefault();dismissUnlockNotice();});
+$('avatar-unlock-equip').onclick=async()=>{
+ const current=unlockCurrent;if(!current||current.id!==userId()||current.generation!==unlockGeneration||!rewardEligible(current.key)||unlockEquipping)return;
+ unlockEquipping=true;$('avatar-unlock-equip').disabled=true;$('avatar-unlock-later').disabled=true;$('avatar-unlock-close').disabled=true;$('avatar-unlock-status').textContent='Equipaggiamento in corso…';
+ const previous=selectedTheme();
+ try{
+  const verification=await readTikTok(current.id);
+  if(current.generation!==unlockGeneration||current.id!==userId())return;
+  tiktokState(verification);
+  if(!rewardEligible(current.key)){$('avatar-unlock-status').textContent='Questo avatar non è più disponibile.';return;}
+  setTheme(current.key);
+  const ok=await $('profile-save').onclick();
+  if(current.generation!==unlockGeneration||current.id!==userId())return;
+  if(ok===true){unlockEquipping=false;dismissUnlockNotice();return;}
+  setTheme(previous);profileDisplay(savedName,selectedTheme());$('avatar-unlock-status').textContent='Salvataggio non riuscito. Riprova o seleziona l’avatar nella collezione.';
+ }catch{if(current.generation===unlockGeneration&&current.id===userId()){$('avatar-unlock-status').textContent='Impossibile verificare lo sblocco. Riprova.';}}
+ finally{if(current.generation===unlockGeneration){unlockEquipping=false;$('avatar-unlock-equip').disabled=false;$('avatar-unlock-later').disabled=false;$('avatar-unlock-close').disabled=false;}}
+};
+async function refreshAvatarUnlocks(){
+ const id=userId(),epoch=profileEpoch;if(!id||!profileReady||recovering||document.hidden||tiktokBusy||nameBusy||avatarBusy||unlockEquipping)return;
+ tiktokBusy=true;
+ try{const request=await readTikTok(id);if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);}
+ catch{}finally{if(epoch===profileEpoch&&id===userId()){tiktokBusy=false;tiktokState(tiktokRequest);void checkUnlockNotices();}}
+}
+window.addEventListener('pageshow',refreshAvatarUnlocks);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshAvatarUnlocks()});
+window.addEventListener('focus',refreshAvatarUnlocks);
+setInterval(refreshAvatarUnlocks,30000);
+
 function resetSyncUI(){$('sync-state').textContent='Controllo sincronizzazione…';for(const id of ['sync-enable','sync-disable','sync-local','sync-online','sync-recovery','sync-clear'])$(id).hidden=true;}
 window.addEventListener('mif-sync-state',e=>{const d=e.detail;if(!d||d.uid!==userId())return;$('sync-state').textContent=d.message;$('sync-enable').hidden=d.status!=='off';$('sync-disable').hidden=d.enabled!==true||d.status==='checking';$('sync-local').hidden=$('sync-online').hidden=d.status!=='conflict';$('sync-recovery').hidden=$('sync-clear').hidden=!d.recovery;});
 $('sync-enable').onclick=()=>{if(confirm('Attivare la sincronizzazione automatica dei progressi di questo account su Supabase? Potrai disattivarla in qualsiasi momento.'))progressSyncAction('enable')};
