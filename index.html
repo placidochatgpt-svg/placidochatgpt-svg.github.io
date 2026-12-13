@@ -69,26 +69,60 @@ footer strong{color:#f4f2f6}
 @media(max-width:700px){.site-header{padding:17px 16px 13px}.header-note{display:none}#site-nav{padding:0 10px}.nav-inner{display:flex;overflow-x:auto;scrollbar-width:thin}.nav-item{flex:1 0 92px;min-height:52px;padding:9px 10px;font-size:10px}.nav-item:nth-child(3){flex-basis:70px}main{padding:20px 15px 40px}.hero{padding:27px 22px;border-radius:15px}.hero h1{font-size:clamp(47px,13vw,74px)}.portal-grid{gap:10px}.portal-card{min-height:185px;padding:15px}.portal-card h3{font-size:18px;margin-top:17px}.portal-card p{font-size:12px}.news-grid{grid-template-columns:1fr}.section-heading{margin-top:27px}.community{padding:20px}footer{padding:18px 16px 28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
+<style id="mif-home-r58">
+main{padding-top:26px}
+.hero{min-height:440px;display:flex;align-items:center;padding:clamp(30px,5vw,68px);background:linear-gradient(115deg,#16141d,#1e1928 64%,#20273b);border-radius:18px;border-color:#ffffff20}
+.hero-visual{position:absolute;inset:0 0 0 30%;z-index:-1;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.hero-visual svg{width:100%;height:100%;display:block}
+.hero:after{background:linear-gradient(90deg,#16141d 0%,#16141da8 42%,transparent 80%);mask-image:none}
+.hero-content{max-width:680px;position:relative;z-index:1}
+.hero h1{font-size:clamp(52px,7vw,96px);text-wrap:balance;line-height:.91;margin:20px 0}
+.hero p{max-width:455px}
+.overline{display:flex;align-items:center;gap:8px;letter-spacing:.15em}
+.overline i{width:6px;height:6px;border-radius:50%;background:#ff6575;box-shadow:0 0 13px #f94f68}
+.hero-index{position:absolute;bottom:15px;left:clamp(30px,5vw,68px);right:22px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.14em;color:#d4c3d5;opacity:.7;pointer-events:none}
+.cta{gap:12px}
+.portal-card{isolation:isolate;position:relative;overflow:hidden;min-height:224px;border-top-width:1px;border-color:color-mix(in srgb,var(--accent) 36%,#2b2e38);background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 65%),#191c25}
+.portal-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent)}
+.portal-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.portal-icon{display:grid;place-items:center;width:45px;height:45px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:12px;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.portal-icon svg{width:30px;height:30px}
+.portal-card h3{margin:14px 0 6px}
+.portal-card .card-link{display:flex;align-items:center;justify-content:space-between;color:var(--accent);padding-top:10px;border-top:1px solid #ffffff12}
+.portal-card.pending .card-link{color:var(--accent);opacity:.8}
+.news-card{padding:0;overflow:hidden;gap:0;min-height:285px}
+.news-cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 76% 18%,#653144,transparent 60%),linear-gradient(140deg,#252435,#141620)}
+.news-cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(130deg,transparent 0 38px,#ffffff08 39px 40px,transparent 41px 78px)}
+.news-cover-label{font-size:12px;letter-spacing:.12em;text-align:center;padding:16px;color:#e3bac7;font-weight:850;z-index:0}
+.news-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.news-card-body{display:flex;flex-direction:column;flex:1;gap:9px;padding:17px}
+.news-card-body p{margin:0;color:#b9bbc6;font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-card .project{padding-top:7px;border-top:1px solid #ffffff15}
+.news-credit{position:absolute;right:6px;bottom:5px;max-width:90%;font-size:9px;color:#fff;background:#15151dcc;padding:3px 5px;z-index:2;border-radius:3px}
+.news-status{grid-column:1/-1}
+.community{background:radial-gradient(ellipse at 95% 0%,#3b2539,transparent 50%),#191b24}
+@media(max-width:700px){main{padding-top:14px}.hero{min-height:350px;padding:28px 20px 38px}.hero-visual{inset:0 -35% 0 4%;opacity:.6;mask-image:linear-gradient(90deg,transparent,#000)}.hero:after{background:linear-gradient(90deg,#16141de0,#16141d55)}.hero h1{font-size:clamp(42px,10.6vw,72px);margin:18px 0 14px}.hero-index{left:20px;right:20px;font-size:7px;bottom:12px}.hero p{font-size:14px;max-width:330px}.hero-actions{gap:7px}.hero-actions .cta{font-size:12px;padding:10px 12px;min-height:42px}.overline{font-size:8px}.portal-card{padding:12px;min-height:190px}.portal-card .number{font-size:8px}.portal-icon{width:34px;height:34px;border-radius:8px}.portal-icon svg{width:24px;height:24px}.portal-card h3{font-size:18px;margin-top:12px}.portal-card p{font-size:12px}.section-heading{align-items:flex-start}.section-heading p{max-width:125px;text-align:right}.news-card{min-height:0}.news-card-body{padding:14px}}
+@media(max-width:350px){.hero h1{font-size:36px}.portal-card{padding:10px}.portal-card h3{font-size:16px}.portal-icon{width:28px;height:28px}.portal-card-top{gap:3px}}
+</style>
 <link rel="stylesheet" href="/portal-navigation-v4.css"></head>
 <body class="mif-unified-portal">
 <nav id="site-nav" class="mif-unified-nav" aria-label="Sezioni Marvel Italia Fans"><div class="nav-inner mif-unified-menu"><div class="mif-unified-group"><a class="mif-unified-item nav-item" href="/archivio-tva/">ARCHIVIO TVA</a><a class="mif-unified-item nav-item" href="/marvel-news/">NEWS &amp; UPDATE</a></div><a class="mif-unified-item nav-item mif-unified-home" id="mif-unified-home" href="/" aria-current="page"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>HOME</a><div class="mif-unified-group"><span class="mif-unified-item nav-item pending" aria-disabled="true">GIOCA<small>In arrivo</small></span><span class="mif-unified-item nav-item pending" aria-disabled="true">SHOP<small>In arrivo</small></span></div></div></nav>
 <main>
 <section class="hero" aria-labelledby="home-title">
-<span class="overline">UN SOLO PORTALE · INFINITI UNIVERSI</span>
+<div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 760 540" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="rift"><stop stop-color="#f8a477" stop-opacity=".68"/><stop offset=".38" stop-color="#eb4359" stop-opacity=".3"/><stop offset="1" stop-color="#12131d" stop-opacity="0"/></radialGradient><linearGradient id="orbit" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffce91"/><stop offset=".5" stop-color="#f34b64"/><stop offset="1" stop-color="#8c9aff"/></linearGradient><pattern id="stars" width="93" height="77" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r="1" fill="#fff" opacity=".5"/><circle cx="61" cy="48" r=".7" fill="#fff" opacity=".35"/><circle cx="31" cy="69" r="1" fill="#e2b1ff" opacity=".5"/></pattern></defs><rect width="760" height="540" fill="url(#stars)"/><circle cx="470" cy="264" r="251" fill="url(#rift)"/><g transform="translate(470 264) rotate(-23)" stroke="url(#orbit)"><circle r="177" stroke-width="2" opacity=".8"/><circle r="166" stroke-width="9" stroke-dasharray="86 19 24 39" opacity=".52"/><circle r="145" stroke-width="1" stroke-dasharray="2 10"/><circle r="131" stroke-width="2" opacity=".8"/><circle r="112" stroke-width="1" opacity=".48"/><ellipse rx="255" ry="81" stroke-width="1.5" opacity=".54"/><ellipse rx="253" ry="81" transform="rotate(58)" opacity=".42"/><ellipse rx="253" ry="81" transform="rotate(119)" opacity=".28"/><path d="M-199 0h398M0-199v398" opacity=".18"/><circle cx="177" cy="0" r="5" fill="#ffd7a3" stroke="none"/><circle cx="-86" cy="100" r="4" fill="#ff8192" stroke="none"/><circle cx="0" cy="-177" r="3" fill="#ffddba" stroke="none"/></g><g stroke="#c3a0c9" opacity=".3"><path d="M69 400 225 348 330 458 540 433 719 496M225 348l22-195L95 73M540 433l90-106 90-140"/><circle cx="225" cy="348" r="4"/><circle cx="540" cy="433" r="5"/><circle cx="630" cy="327" r="3"/></g></svg></div>
+<div class="hero-content"><span class="overline"><i></i> UN SOLO PORTALE · INFINITI UNIVERSI</span>
 <h1 id="home-title">MARVEL<br><span>ITALIA FANS</span><b>.</b></h1>
-<p>Esplora il mondo Marvel, segui le ultime notizie, ripercorri produzioni e personaggi e condividi la tua passione.</p>
-<div class="hero-actions">
-<a class="cta" href="/marvel-news/">Scopri le ultime notizie →</a>
-<a class="cta secondary" href="/archivio-tva/">Esplora l'Archivio TVA →</a>
-</div>
+<p>Il tuo punto di riferimento per esplorare il Multiverso, scoprire le ultime notizie e vivere la passione Marvel.</p>
+<div class="hero-actions"><a class="cta" href="/marvel-news/">Ultime notizie <span aria-hidden="true">→</span></a><a class="cta secondary" href="/archivio-tva/">Esplora l'Archivio TVA <span aria-hidden="true">↗</span></a></div>
+</div><div class="hero-index" aria-hidden="true"><span>01 — IL TUO UNIVERSO</span><span>MARVEL ITALIA FANS</span></div>
 </section>
 <section aria-labelledby="portal-title">
-<div class="section-heading"><h2 id="portal-title">Esplora il portale</h2><p>Tutte le sezioni, un solo punto di accesso.</p></div>
+<div class="section-heading"><h2 id="portal-title">Esplora il nostro universo</h2><p>Quattro mondi. Un solo portale.</p></div>
 <div class="portal-grid">
-<a class="portal-card" href="/archivio-tva/" style="--accent:#e5a04d"><span class="number">01 / ESPLORA</span><h3>Archivio TVA</h3><p>Timeline, produzioni, personaggi, squadre e multiverso.</p><span class="card-link">Apri l'archivio →</span></a>
-<a class="portal-card" href="/marvel-news/" style="--accent:#f04d61"><span class="number">02 / INFORMATI</span><h3>News &amp; Update</h3><p>Ultime notizie, rumor, trailer e aggiornamenti Marvel.</p><span class="card-link">Leggi le notizie →</span></a>
-<div class="portal-card pending" style="--accent:#a78af6"><span class="number">03 / SFIDATI</span><h3>Gioca</h3><p>Quiz e sfide per mettere alla prova la tua conoscenza Marvel.</p><span class="card-link">In arrivo</span></div>
-<div class="portal-card pending" style="--accent:#54c9a1"><span class="number">04 / COLLEZIONA</span><h3>Shop</h3><p>Merchandising, fumetti e collezionabili.</p><span class="card-link">In arrivo</span></div>
+<a class="portal-card " href="/archivio-tva/" style="--accent:#e5b86b"><div class="portal-card-top"><span class="number">01 / ARCHIVIO</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="12" stroke-dasharray="2 5"/><path d="M24 13v12l8 5"/><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/></svg></span></div><h3>Archivio TVA</h3><p>Timeline, personaggi, squadre e realtà del Multiverso.</p><span class="card-link">Esplora<span aria-hidden="true">↗</span></span></a>
+<a class="portal-card " href="/marvel-news/" style="--accent:#ff6575"><div class="portal-card-top"><span class="number">02 / NOTIZIE</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="26" height="34" rx="3"/><path d="M35 14h5v23a4 4 0 0 1-4 4M15 14h14M15 20h14M15 27h6v7h-6zM25 27h4M25 34h4"/></svg></span></div><h3>News &amp; Update</h3><p>Notizie, trailer, aggiornamenti e indiscrezioni Marvel.</p><span class="card-link">Leggi le news<span aria-hidden="true">↗</span></span></a>
+<div class="portal-card pending"  style="--accent:#6c9fff"><div class="portal-card-top"><span class="number">03 / SFIDE</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 15h16c6 0 9 5 10 11l1 5c1 6-4 8-8 4l-6-6H19l-6 6c-4 4-9 2-8-4l1-5c1-6 4-11 10-11zM12 23h10m-5-5v10"/><circle cx="32" cy="21" r="2" fill="currentColor" stroke="none"/><circle cx="36" cy="26" r="2" fill="currentColor" stroke="none"/></svg></span></div><h3>Gioca</h3><p>Quiz e sfide per mettere alla prova la tua conoscenza Marvel.</p><span class="card-link">In arrivo</span></div>
+<div class="portal-card pending"  style="--accent:#6bd99e"><div class="portal-card-top"><span class="number">04 / COLLEZIONE</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15h28l3 25H7zM17 16v-5a7 7 0 0 1 14 0v5"/><path d="M19 26h10"/></svg></span></div><h3>Shop</h3><p>Merchandising, fumetti e collezionabili.</p><span class="card-link">In arrivo</span></div>
 </div>
 </section>
 <section aria-labelledby="latest-title">
@@ -113,12 +147,16 @@ footer strong{color:#f4f2f6}
     const date=document.createElement('time');const d=new Date(item.date);date.textContent=Number.isNaN(d.getTime())?'':d.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'});meta.append(date);
     const title=document.createElement('h3');title.textContent=item.title||'Notizia Marvel';
     const project=document.createElement('span');project.className='project';project.textContent=item.project||item.category||'Marvel';
-    link.append(meta,title,project);return link;
+    const cover=document.createElement('div');cover.className='news-cover';const label=document.createElement('span');label.className='news-cover-label';label.textContent=item.project||item.category||'MARVEL';cover.append(label);
+    let image=null,credit='';if(typeof item.image_url==='string'&&/^media\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(item.image_url)){image='/marvel-news/'+item.image_url;credit=item.image_credit||''}
+    else if(item.embed&&item.embed.provider==='photo'&&typeof item.embed.url==='string'){try{const u=new URL(item.embed.url);if(u.protocol==='https:'&&u.hostname==='pbs.twimg.com'&&!u.username&&!u.password&&!u.port&&/^\/media\/[A-Za-z0-9_-]+(?:\.(?:jpg|jpeg|png|webp))?$/.test(u.pathname)){image=u.href;credit=item.embed.credit||''}}catch{}}
+    if(image){const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';const c=document.createElement('span');c.className='news-credit';c.textContent=credit;if(credit)cover.append(c);img.addEventListener('error',()=>{img.remove();c.remove()},{once:true});cover.append(img);img.src=image}
+    const body=document.createElement('div');body.className='news-card-body';body.append(meta,title);if(item.summary){const summary=document.createElement('p');summary.textContent=item.summary;body.append(summary)}body.append(project);link.append(cover,body);return link;
   }
   async function loadLatest(){
     try{
       const response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw new Error('feed');
-      const data=await response.json();const items=Array.isArray(data.items)?data.items.filter(x=>x&&x.id&&x.title&&!x.spoiler).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3):[];
+      const data=await response.json();if(data.schema!=='marvel-news-published-v1'||!Array.isArray(data.items))throw Error('feed schema');const items=data.items.filter(x=>x&&/^[a-f0-9]{16}$/.test(x.id)&&typeof x.title==='string'&&x.title&&!x.spoiler&&Number.isFinite(Date.parse(x.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
       target.replaceChildren();
       if(!items.length){const p=document.createElement('p');p.className='news-status';p.textContent='Le ultime notizie saranno mostrate qui.';target.append(p);return}
       items.forEach(item=>target.append(makeCard(item)));
