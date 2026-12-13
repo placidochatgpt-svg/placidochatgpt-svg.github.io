@@ -1,5 +1,5 @@
 import {startSiteActivity,stopSiteActivity} from './site-progression.js?v=3';
-import {browserUserId,readAvatar,rememberAvatar,paintNav} from './avatar-preview.js?v=2';
+import {browserUserId,readAvatar,rememberAvatar,paintNav} from './avatar-preview.js?v=3';
 import {readEquipped} from './pass-cosmetics.js?v=1';
 import {startProgressSync,stopProgressSync} from './progress-sync.js?v=1';
 const entries=[...document.querySelectorAll('[data-account-entry]')];

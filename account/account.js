@@ -1,6 +1,6 @@
 import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=5';
 import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
-import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=2';
+import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=3';
 import {verificationMessage} from './verification-message.js?v=1';
 import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSync,downloadSyncRecovery,clearSyncRecovery} from './progress-sync.js?v=1';
 const $=id=>document.getElementById(id);
@@ -178,7 +178,7 @@ function rewardArt(r){
  const id='passg'+(++passArtSerial),art=document.createElement('span');art.className='pass-art';art.setAttribute('aria-hidden','true');
  const color=r.type==='game'?'#9caec2':r.color;
  art.style.setProperty('--reward-color',color);
- if(r.type==='avatar'){const img=document.createElement('img');img.src='/account/avatars/pass-'+r.level+'.svg?v=2';img.alt='';img.width=120;img.height=120;art.append(img);return art;}
+ if(r.type==='avatar'){const img=document.createElement('img');img.src='/account/avatars/pass-'+r.level+'.webp?v=1';img.alt='';img.width=120;img.height=120;art.append(img);return art;}
  art.innerHTML='<svg viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fafc"/><stop offset=".35" stop-color="'+color+'"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>'+shapes[r.type].replaceAll('#G','#'+id)+'</svg>';
  return art;
 }
@@ -194,7 +194,7 @@ function renderPassAvatars(){
   card.style.setProperty('--avatar-color',r.color);
   if(open){card.type='button';card.setAttribute('aria-pressed',String(active));card.onclick=()=>equipCosmetic(r,active);}
   else{const lock=document.createElement('span');lock.className='avatar-lock';lock.textContent='🔒';lock.setAttribute('aria-hidden','true');card.append(lock);}
-  const img=document.createElement('img');img.src='/account/avatars/pass-'+r.level+'.svg?v=2';img.alt='';img.width=88;img.height=88;img.decoding='async';
+  const img=document.createElement('img');img.src='/account/avatars/pass-'+r.level+'.webp?v=1';img.alt='';img.width=88;img.height=88;img.decoding='async';
   const title=document.createElement('strong');title.textContent=r.name;
   const note=document.createElement('small');note.textContent=active?'Equipaggiato':open?'Disponibile · LV '+r.level:passStateView?'Si sblocca al livello '+r.level:'Livello '+r.level+' · verifica in corso';
   card.append(img,title,note);grid.append(card);
