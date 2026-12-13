@@ -227,3 +227,14 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 #wardrobe-avatar-panel .avatar-locked .avatar-lock{z-index:2}
 #wardrobe-milestones-panel .milestone:not(.unlocked)>span:last-child strong{opacity:.55}
 @media(max-width:560px){#pass-equipped{grid-template-columns:repeat(2,minmax(0,1fr))}#pass-equipped .wardrobe-category{min-height:116px}#wardrobe-cosmetic-panel .pass-collection{grid-template-columns:repeat(2,minmax(0,1fr))}.wardrobe-reward-art{height:74px}.wardrobe-reward-art .pass-art{width:66px;height:66px}.wardrobe-reward-art .pass-background-art{width:100%;height:auto}.wardrobe-reward{padding:10px 5px}.wardrobe-requirement{font-size:10px}}
+
+/* One inventory, one category, consistent medal cards for both reward sources. */
+#wardrobe-cosmetic-panel .wardrobe-inventory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#wardrobe-cosmetic-panel .wardrobe-inventory-grid>.pass-collection,#wardrobe-milestones-panel:not([hidden]),#wardrobe-milestones-panel .milestone-list{display:contents}
+#wardrobe-cosmetic-panel .wardrobe-inventory-grid .wardrobe-reward.is-locked{order:1}
+#wardrobe-cosmetic-panel .wardrobe-inventory-grid .wardrobe-reward.is-equipped{order:-1}
+.wardrobe-medal-source{font-size:10px;line-height:1.3;color:#b9c9dd}
+.objective-medal-art{display:grid;place-items:center;width:58px;height:58px;border:3px double var(--reward-color);border-radius:50%;background:radial-gradient(circle,#334052,#121927);color:var(--reward-color);font-size:29px;font-weight:800;box-shadow:0 0 8px #0007}
+.objective-medal:not(.is-locked) .wardrobe-medal-source{color:#8ae5b3}
+#pass-equipped .wardrobe-category[data-wardrobe-category="medal"]>small:first-child{overflow-wrap:anywhere}
+@media(max-width:560px){#wardrobe-cosmetic-panel .wardrobe-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

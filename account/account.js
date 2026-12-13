@@ -271,7 +271,7 @@ function applyCosmetics(){
  confirmAvatar(confirmedBase);renderPassAvatars();
  renderWardrobe();
 }
-const wardrobeLabels={avatar:'Avatar',title:'Titoli',frame:'Cornici',background:'Sfondi',effect:'Effetti',icon:'Icone',medal:'Medaglie',milestones:'Traguardi'};
+const wardrobeLabels={avatar:'Avatar',title:'Titoli',frame:'Cornici',background:'Sfondi',effect:'Effetti',icon:'Icone',medal:'Medaglie e obiettivi'};
 function wardrobeRewards(slot){return COSMETIC_REWARDS.filter(r=>r.type===slot).slice().sort((a,b)=>a.level-b.level);}
 function wardrobeUnlocked(r){return !!passStateView&&r.available&&r.level<=passStateView.level;}
 function selectWardrobeCategory(slot){
@@ -283,26 +283,29 @@ function renderWardrobe(){
  for(const slot of Object.keys(wardrobeLabels)){
   const r=equippedReward(slot),item=document.createElement('button'),label=document.createElement('small'),name=document.createElement('strong');
   item.type='button';item.className='pass-slot wardrobe-category'+(wardrobeCategory===slot?' is-selected':'');item.dataset.wardrobeCategory=slot;
-  item.setAttribute('aria-pressed',String(wardrobeCategory===slot));item.setAttribute('aria-controls',slot==='avatar'?'wardrobe-avatar-panel':slot==='milestones'?'wardrobe-milestones-panel':'wardrobe-cosmetic-panel');
+  item.setAttribute('aria-pressed',String(wardrobeCategory===slot));item.setAttribute('aria-controls',slot==='avatar'?'wardrobe-avatar-panel':'wardrobe-cosmetic-panel');
   label.textContent=wardrobeLabels[slot];item.append(label);
   if(slot==='avatar'&&!r){const img=document.createElement('img');img.className='wardrobe-current-avatar';img.src=avatarPath(confirmedBase);img.width=64;img.height=64;img.alt='';item.append(img);name.textContent=avatarThemes[confirmedBase]?.label||'TVA';}
   else if(r){item.style.setProperty('--reward-color',r.color);if(r.type==='title'){name.classList.add('pass-title-text');}else item.append(rewardArt(r));name.textContent=r.name;}
-  else{const placeholder=document.createElement('span');placeholder.className='wardrobe-empty-mark';placeholder.textContent=slot==='milestones'?'☆':'+';placeholder.setAttribute('aria-hidden','true');item.append(placeholder);name.textContent=slot==='milestones'?'Obiettivi TVA':'Predefinito';}
+  else{const placeholder=document.createElement('span');placeholder.className='wardrobe-empty-mark';placeholder.textContent=slot==='medal'?'☆':'+';placeholder.setAttribute('aria-hidden','true');item.append(placeholder);name.textContent=slot==='medal'?'La tua collezione':'Predefinito';}
   item.append(name);const count=document.createElement('small');count.className='wardrobe-category-count';
   if(slot==='avatar')count.textContent=$('avatar-basic-count').textContent;
-  else if(slot==='milestones')count.textContent=$('milestone-count').textContent;
+  else if(slot==='medal')count.textContent=medalCollectionCount();
   else{const all=wardrobeRewards(slot);count.textContent=all.filter(wardrobeUnlocked).length+'/'+all.length+' disponibili';}
   item.append(count);item.onclick=()=>selectWardrobeCategory(slot);container.append(item);
  }
  $('wardrobe-avatar-panel').hidden=wardrobeCategory!=='avatar';
- $('wardrobe-milestones-panel').hidden=wardrobeCategory!=='milestones';
- $('wardrobe-cosmetic-panel').hidden=wardrobeCategory==='avatar'||wardrobeCategory==='milestones';
+ $('wardrobe-milestones-panel').hidden=wardrobeCategory!=='medal';
+ $('wardrobe-medal-hint').hidden=wardrobeCategory!=='medal';
+ $('wardrobe-cosmetic-panel').hidden=wardrobeCategory==='avatar';
  if(!$('wardrobe-cosmetic-panel').hidden)renderWardrobeCollection();
 }
+function medalCollectionCount(){const all=wardrobeRewards('medal');const done=Number($('milestone-count').dataset.done||0);return (all.filter(wardrobeUnlocked).length+done)+'/'+(all.length+milestones.length)+' ottenute';}
+function refreshMedalCount(){const tile=$('pass-equipped').querySelector('[data-wardrobe-category="medal"] .wardrobe-category-count');if(tile)tile.textContent=medalCollectionCount();if(wardrobeCategory==='medal')$('pass-unlocked-count').textContent=medalCollectionCount();}
 function renderWardrobeCollection(){
  const slot=wardrobeCategory,collection=$('pass-collection');collection.replaceChildren();
  const all=wardrobeRewards(slot),available=all.filter(wardrobeUnlocked);
- $('wardrobe-collection-heading').textContent=wardrobeLabels[slot];$('pass-unlocked-count').textContent=available.length+'/'+all.length+' disponibili';
+ $('wardrobe-collection-heading').textContent=wardrobeLabels[slot];$('pass-unlocked-count').textContent=slot==='medal'?medalCollectionCount():available.length+'/'+all.length+' disponibili';
  for(const r of [...available,...all.filter(r=>!wardrobeUnlocked(r))]){
   const open=wardrobeUnlocked(r),active=open&&equipped[slot]===r.level;
   const item=document.createElement('article');item.className='wardrobe-reward'+(!open?' is-locked':'')+(active?' is-equipped':'');item.style.setProperty('--reward-color',r.color);
@@ -313,6 +316,7 @@ function renderWardrobeCollection(){
   item.append(art);
   if(r.type!=='title'){const label=document.createElement('strong');label.textContent=r.name;item.append(label);}
   const note=document.createElement('small');note.className='wardrobe-requirement';note.textContent=active?'Equipaggiato':open?'Disponibile · LV '+r.level:'Raggiungi il livello '+r.level+' · '+THRESHOLDS[r.level-1].toLocaleString('it-IT')+' XP';item.append(note);
+  if(slot==='medal'){const source=document.createElement('small');source.className='wardrobe-medal-source';source.textContent='Community Pass';item.append(source);}
   if(open){const button=document.createElement('button');button.type='button';button.className='secondary wardrobe-equip';button.textContent=active?'Rimuovi':'Equipaggia';button.disabled=cosmeticBusy||!profileReady;button.onclick=()=>equipCosmetic(r,active,true);item.append(button);}
   collection.append(item);
  }
@@ -430,7 +434,7 @@ $('import-legacy').onclick=()=>{const id=userId();if(!id||!profileReady||backupB
 const backupKeys={seen:'marvel-italia-fans-visti-v1',episodes:'marvel-italia-fans-episodes-v1',personal:'marvel-atlas-personal-v1',route:'marvel-atlas-watch-route-v1'};
 function localBackup(){const out={schema:'mif-tva-backup-v1'};for(const [field,key] of Object.entries(backupKeys)){const raw=localStorage.getItem(window.MIFProgress.key(key,userId()));if(raw===null)continue;out[field]=field==='route'?raw:JSON.parse(raw);}if(new TextEncoder().encode(JSON.stringify(out)).length>450000)throw Error('Backup troppo grande');if(!Array.isArray(out.seen)&&!Array.isArray(out.episodes)&&!out.personal)throw Error('Nessun progresso locale da salvare');return out;}
 const milestones=[['Primo viaggio','Completa 1 progetto',s=>s>=1],['Esploratore','Completa 10 progetti',s=>s>=10],['Agente TVA','Completa 25 progetti',s=>s>=25],['Custode del Multiverso','Completa 50 progetti',s=>s>=50],['Maratoneta','Completa 25 episodi',(s,e)=>e>=25],['Maestro delle serie','Completa 100 episodi',(s,e)=>e>=100]];
-function refreshLocalStats(){try{const read=key=>{const v=JSON.parse(localStorage.getItem(window.MIFProgress.key(key,userId()))||'[]');if(!Array.isArray(v))throw Error('Invalid progress');return new Set(v.filter(x=>typeof x==='string'&&x.length>0)).size};const s=read(backupKeys.seen),e=read(backupKeys.episodes);$('dashboard-seen').textContent=$('local-seen').textContent=String(s);$('dashboard-episodes').textContent=$('local-episodes').textContent=String(e);const list=$('milestone-list');list.replaceChildren();let done=0;for(const [title,desc,check] of milestones){const unlocked=check(s,e);done+=Number(unlocked);const row=document.createElement('div'),mark=document.createElement('span'),content=document.createElement('span'),name=document.createElement('strong'),note=document.createElement('small');row.className='milestone'+(unlocked?' unlocked':'');mark.textContent=unlocked?'✓':'🔒';name.textContent=title;note.textContent=desc;content.append(name,note);row.append(mark,content);list.append(row)}$('milestone-count').textContent=done+'/'+milestones.length+' sbloccati';const tile=$('pass-equipped').querySelector('[data-wardrobe-category="milestones"] .wardrobe-category-count');if(tile)tile.textContent=$('milestone-count').textContent}catch{$('dashboard-seen').textContent=$('local-seen').textContent='—';$('dashboard-episodes').textContent=$('local-episodes').textContent='—';$('milestone-list').replaceChildren();$('milestone-count').textContent='—'}}
+function refreshLocalStats(){try{const read=key=>{const v=JSON.parse(localStorage.getItem(window.MIFProgress.key(key,userId()))||'[]');if(!Array.isArray(v))throw Error('Invalid progress');return new Set(v.filter(x=>typeof x==='string'&&x.length>0)).size};const s=read(backupKeys.seen),e=read(backupKeys.episodes);$('dashboard-seen').textContent=$('local-seen').textContent=String(s);$('dashboard-episodes').textContent=$('local-episodes').textContent=String(e);const list=$('milestone-list');list.replaceChildren();let done=0;for(const [index,[title,desc,check]] of milestones.entries()){const unlocked=check(s,e);done+=Number(unlocked);const row=document.createElement('article');row.className='wardrobe-reward objective-medal'+(unlocked?'':' is-locked');row.style.setProperty('--reward-color',['#d5a467','#86bddd','#e4ba74','#b4a1f3','#6fc6c3','#ffd36b'][index]);const art=document.createElement('div');art.className='wardrobe-reward-art';const medal=document.createElement('span');medal.className='objective-medal-art';medal.setAttribute('aria-hidden','true');medal.textContent=['✦','✧','⌛','◇','▶','★'][index];art.append(medal);if(!unlocked){const lock=document.createElement('span');lock.className='wardrobe-lock';lock.textContent='🔒';lock.setAttribute('aria-label','Bloccato');row.append(lock);}const name=document.createElement('strong');name.textContent=title;const note=document.createElement('small');note.className='wardrobe-requirement';note.textContent=desc;const status=document.createElement('small');status.className='wardrobe-medal-source';status.textContent=unlocked?'Obiettivo TVA · Ottenuta':'Obiettivo TVA · Da completare';row.append(art,name,note,status);list.append(row)}$('milestone-count').textContent=done+'/'+milestones.length+' sbloccati';$('milestone-count').dataset.done=String(done);refreshMedalCount()}catch{$('dashboard-seen').textContent=$('local-seen').textContent='—';$('dashboard-episodes').textContent=$('local-episodes').textContent='—';$('milestone-list').replaceChildren();$('milestone-count').textContent='—';$('milestone-count').dataset.done='0';refreshMedalCount()}}
 async function refreshCloudStatus(id,epoch){try{const {data,error}=await client.from('mif_tva_progress').select('revision,updated_at').eq('user_id',id).maybeSingle();if(epoch!==profileEpoch||id!==userId())return;if(error)throw error;$('cloud-state').textContent=data?'Ultima copia: '+new Date(data.updated_at).toLocaleString('it-IT'):'Nessuna copia online salvata.'}catch{if(epoch===profileEpoch&&id===userId())$('cloud-state').textContent='Stato della copia non disponibile.'}}
 function transferPayload(snapshot){if(!snapshot||snapshot.schema!=='mif-tva-backup-v1')throw Error('Unknown backup');const entries={};for(const k of Object.keys(backupKeys)){if(!Object.hasOwn(snapshot,k))continue;const v=snapshot[k];if(k==='route'){if(!['all','main','war','custom'].includes(v))throw Error('Invalid route');entries[k]=v;}else{if(k==='personal'?(!v||typeof v!=='object'||Array.isArray(v)):(!Array.isArray(v)||v.some(x=>typeof x!=='string')))throw Error('Invalid backup');entries[k]=JSON.stringify(v);}}if(!Object.keys(entries).length)throw Error('Empty backup');return {schema:'mif-tva-transfer-v1',createdAt:new Date().toISOString(),entries};}
 async function backupAction(download){if(!backupEnabled||backupBusy||!userId())return;const id=userId(),epoch=profileEpoch;backupBusy=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;try{
