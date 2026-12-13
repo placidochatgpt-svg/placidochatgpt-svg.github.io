@@ -1,4 +1,4 @@
-import {insigniaArt,illustratedIconLevels} from './pass-insignia.js?v=2';
+import {insigniaArt,illustratedIconLevels,atlasIconLevels} from './pass-insignia.js?v=3';
 import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=6';
 import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=4';
@@ -165,6 +165,9 @@ function resetSitePass(){
 }
 // Inline vector UI previews, not final assets for unreleased avatar rewards.
 let passArtSerial=0;
+const iconAtlasUrl='/account/insignia/icons-atlas.webp?v=1';
+let iconAtlasReady;
+function loadIconAtlas(){if(!iconAtlasReady)iconAtlasReady=new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=iconAtlasUrl;});return iconAtlasReady;}
 const shapes={
  title:'<path d="M37 18H83L94 31V69L60 90 26 69V31Z" fill="url(#G)" stroke="#fff" stroke-opacity=".5"/><path d="M60 28 69 44 87 48 73 60 76 78 60 69 44 78 47 60 33 48 51 44Z" fill="#fff5c9" stroke="#fff" stroke-width="1"/><path d="M18 88H102L93 99H27Z" fill="url(#G)"/>',
  frame:'<circle cx="60" cy="58" r="44" fill="#111827" stroke="url(#G)" stroke-width="7"/><circle cx="60" cy="58" r="35" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="3 5"/><path d="M60 27 68 45 87 52 68 60 60 82 52 60 33 52 52 45Z" fill="url(#G)" opacity=".8"/><path d="M49 10 60 4 71 10 60 19Z M49 106 60 97 71 106 60 112Z" fill="#fff5ce"/>',
@@ -180,6 +183,7 @@ function rewardArt(r){
  const color=r.type==='game'?'#9caec2':r.color;
  art.style.setProperty('--reward-color',color);
  if(r.type==='icon'&&illustratedIconLevels.has(r.level)){const img=document.createElement('img');img.src='/account/insignia/icon-'+r.level+'.webp?v=1';img.alt='';img.width=192;img.height=192;img.decoding='async';art.classList.add('pass-insignia-art','pass-icon-art');img.addEventListener('error',()=>{art.innerHTML=insigniaArt(r,id);},{once:true});art.append(img);return art;}
+ if(r.type==='icon'&&atlasIconLevels.has(r.level)){const n=atlasIconLevels.get(r.level);art.classList.add('pass-insignia-art','pass-icon-art');art.innerHTML=insigniaArt(r,id);loadIconAtlas().then(ok=>{if(!ok)return;const glyph=document.createElement('span');glyph.className='pass-icon-sprite';glyph.style.backgroundPosition=((n%4)*100/3)+'% '+(Math.floor(n/4)*20)+'%';art.replaceChildren(glyph);});return art;}
  if(r.type==='icon'||r.type==='medal'){if(r.type==='icon')art.classList.add('pass-icon-art');const insignia=insigniaArt(r,id);if(insignia){art.innerHTML=insignia;art.classList.add('pass-insignia-art');return art;}}
  if(r.type==='avatar'){const img=document.createElement('img');img.src='/account/avatars/pass-'+r.level+'.webp?v=2';img.alt='';img.width=120;img.height=120;art.append(img);return art;}
  art.innerHTML='<svg viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fafc"/><stop offset=".35" stop-color="'+color+'"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>'+shapes[r.type].replaceAll('#G','#'+id)+'</svg>';

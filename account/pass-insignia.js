@@ -53,3 +53,5 @@ export function insigniaArt(r,id){
 export const insigniaLevels={icon:Object.keys(motifs).map(Number),medal:Object.keys(medals).map(Number)};
 
 export const illustratedIconLevels=new Set([6,13,14,29,56,84,93,94]);
+
+export const atlasIconLevels=new Map([[19,0],[23,1],[24,2],[33,3],[34,4],[39,5],[43,6],[44,7],[49,8],[52,9],[54,10],[55,11],[57,12],[58,13],[63,14],[64,15],[69,16],[73,17],[74,18],[79,19],[83,20],[89,21],[98,22]]);
