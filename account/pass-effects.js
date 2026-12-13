@@ -12,29 +12,57 @@ const effects={
 };
 export const effectLevels=Object.keys(effects).map(Number);
 export function effectDescription(level){return effects[level]?.description||''}
-const polar=(a,r)=>[60+Math.cos(a*Math.PI/180)*r,60+Math.sin(a*Math.PI/180)*r];
-const num=n=>n.toFixed(2);
-function arc(a,b,r,color,width=2){const [x,y]=polar(a,r),[u,v]=polar(b,r);return '<path d="M'+num(x)+' '+num(y)+' A'+r+' '+r+' 0 '+(b-a>180?1:0)+' 1 '+num(u)+' '+num(v)+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round"/>'}
-function dots(n,r,color,offset=0){return Array.from({length:n},(_,i)=>{const [x,y]=polar(offset+i*360/n,r);return '<circle cx="'+num(x)+'" cy="'+num(y)+'" r="'+(i%3===0?1.9:1)+'" fill="'+color+'" opacity="'+(i%3===0?1:.65)+'"/>'}).join('')}
-function stars(n,r,color,offset=0){return Array.from({length:n},(_,i)=>{const [x,y]=polar(offset+i*360/n,r);const s=i%2===0?3.5:2.1;return '<path d="M0 '+(-s)+' '+(s*.25)+' '+(-s*.25)+' '+s+' 0 '+(s*.25)+' '+(s*.25)+' 0 '+s+' '+(-s*.25)+' '+(s*.25)+' '+(-s)+' 0 '+(-s*.25)+' '+(-s*.25)+'Z" transform="translate('+num(x)+' '+num(y)+')" fill="'+color+'"/>'}).join('')}
-function ticks(n,r,color){return Array.from({length:n},(_,i)=>{const a=i*360/n;const [x,y]=polar(a,r),[u,v]=polar(a,r+(i%3===0?4:2));return '<path d="M'+num(x)+' '+num(y)+'L'+num(u)+' '+num(v)+'" stroke="'+color+'" stroke-width="'+(i%3===0?1.6:.8)+'" stroke-linecap="round"/>'}).join('')}
-const circle=(r,c,w=1,o=1)=>'<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>';
-const group=(cls,body)=>'<g class="mif-fx-'+cls+'">'+body+'</g>';
+// Each effect uses a different silhouette, geometry and motion vocabulary.
+const point=(a,r)=>[80+Math.cos(a*Math.PI/180)*r,80+Math.sin(a*Math.PI/180)*r];
+const f=n=>Number(n.toFixed(2));
+const line=(pts,c,w=1,o=1)=>'<polyline points="'+pts.map(p=>p.map(f).join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const ring=(r,c,w=1,o=1)=>'<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>';
+const orb=(x,y,r,c,o=1)=>'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>';
+const group=(name,body)=>'<g class="mif-vfx-'+name+'">'+body+'</g>';
+const list=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const star=(x,y,s,c)=>'<path d="M0 '+(-s)+' Q1 -1 '+s+' 0 Q1 1 0 '+s+' Q-1 1 '+(-s)+' 0 Q-1 -1 0 '+(-s)+'Z" transform="translate('+f(x)+' '+f(y)+')" fill="'+c+'"/>';
+const ellipse=(rx,ry,angle,c,w=1,o=1)=>'<ellipse cx="80" cy="80" rx="'+rx+'" ry="'+ry+'" transform="rotate('+angle+' 80 80)" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>';
+const arc=(a,b,r,c,w=1)=>{const [x,y]=point(a,r),[u,v]=point(b,r);return '<path d="M'+f(x)+' '+f(y)+' A'+r+' '+r+' 0 '+(b-a>180?1:0)+' 1 '+f(u)+' '+f(v)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'};
+const path=(d,c,w=1,o=1)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round" stroke-linejoin="round"/>';
 export function effectMarkup(level,card=false){
- const e=effects[level];if(!e)return '';const c=e.color;let a='',b='',s='';
+ const e=effects[level];if(!e)return '';let back='',motion='';
  switch(e.kind){
- case 'spark':s=circle(49,c,.8,.42);a=stars(8,53,c,14)+dots(12,56,'#fff6dc',7);b=arc(25,65,50,'#fff6dc',1.8)+arc(205,245,50,c,1.8);break;
- case 'electric':s=circle(49,c,1.2,.5);a=arc(8,101,51,c,3)+arc(188,281,51,'#8defff',3)+dots(8,55,'#c7f7ff');b=Array.from({length:6},(_,i)=>'<path d="M60 4l-3 5 5 1-3 5" transform="rotate('+(i*60+17)+' 60 60)" fill="none" stroke="#d7faff" stroke-width="1.7" stroke-linejoin="round"/>').join('');break;
- case 'gamma':s=circle(49,c,2,.75);a=circle(53,c,1.5,.9)+circle(57,'#bfff87',1,.6);b=arc(12,72,54,'#efffd0',2)+arc(132,192,54,c,2)+arc(252,312,54,c,2);break;
- case 'magic':s=circle(49,c,1.5,.85)+circle(56,c,.7,.5);a=ticks(24,51,'#ffc980')+Array.from({length:8},(_,i)=>'<path d="M60 4l3 3-3 3-3-3Z" fill="#ffdd9b" transform="rotate('+(i*45)+' 60 60)"/>').join('');b=stars(5,54,'#fff0bd',18);break;
- case 'dust':s=circle(49,c,.6,.35);a=arc(10,155,53,'#a178ff',3)+arc(190,335,53,'#efb8ff',2.5)+dots(22,56,'#f5dfff',5);b=stars(6,51,'#fff2ff',30);break;
- case 'glitch':s=circle(49,c,.7,.4);a=Array.from({length:9},(_,i)=>arc(i*40+3,i*40+23,51,i%2? '#bd86ff':c,2.7)).join('');b=Array.from({length:8},(_,i)=>'<path d="M56 5h8v2h-4v2h-4Z" fill="'+(i%2?'#b894ff':c)+'" opacity=".8" transform="rotate('+(i*45+12)+' 60 60)"/>').join('');break;
- case 'incursion':s=circle(49,c,1,.65);a=arc(15,138,52,c,3)+arc(195,318,52,'#ffb288',2.7);b=Array.from({length:7},(_,i)=>'<path d="M60 3l-2 4 5 2-3 5" transform="rotate('+(i*51+10)+' 60 60)" fill="none" stroke="#ffb5a8" stroke-width="1.8" stroke-linecap="round"/>').join('');break;
- case 'time':s=circle(49,c,1,.7)+circle(56,'#d7eaff',.8,.65);a=ticks(36,51,'#e1efff')+arc(0,55,49,'#fff',2);b=arc(35,90,56,'#80cfff',2)+arc(215,270,56,'#80cfff',2);break;
- case 'infinity':{const colors=['#55b8ff','#ffe55b','#ff596b','#ca7aff','#6cf29a','#ffad59'];s=circle(49,'#ffe7a1',1.8,.95)+circle(56,'#ffd36b',.8,.6);a=colors.map((v,i)=>{const [x,y]=polar(i*60,53);return arc(i*60+8,i*60+48,53,v,2.5)+'<circle cx="'+num(x)+'" cy="'+num(y)+'" r="3" fill="'+v+'" stroke="#fff4d5" stroke-width=".7"/>'}).join('');b=stars(6,57,'#fff2c4',30);break;}
+ case 'spark':
+  back=ellipse(77,32,-27,'#b4a1f2',1,.5)+ellipse(77,32,-27,'#fff2e4',.5,.9);
+  motion=group('twinkle',list(16,i=>{const [x,y]=point(i*137.5,59+(i*11%18));return i%3===0?star(x,y,5+i%3,'#fff0d6'):orb(x,y,1+i%2*.5,'#c7a6ff',.8)}))+group('spark-drift',star(129,37,8,'#fff8db')+star(27,116,6,'#ffe9c3'));break;
+ case 'electric':{
+  const bolts=list(9,i=>{const a=i*40+9;const pts=[point(a,54),point(a-5,61),point(a+5,64),point(a-2,70),point(a+6,77)];return line(pts,'#117cff',5,.7)+line(pts,'#a8f7ff',1.8)+line([pts[2],point(a+13,72),point(a+17,74)],'#4fcaff',1.2)});
+  back=arc(0,115,55,'#25cfff',3)+arc(180,295,55,'#197aff',3);
+  motion=group('lightning',bolts)+group('electric-drift',list(5,i=>arc(i*72+8,i*72+29,59,'#ddfbff',1.6)));break;}
+ case 'gamma':
+  back=list(11,i=>{const [x,y]=point(i*32.7,62+i%3*3);return orb(x,y,7+i%3*2,'#62ed38',.12)})+ring(57,'#93ff55',2,.65);
+  motion=group('gamma-wave',arc(-62,62,64,'#a8ff55',3)+arc(118,242,64,'#a8ff55',3)+arc(-52,52,73,'#76ed37',1.7)+arc(128,232,73,'#76ed37',1.7))+group('gamma-motes',list(9,i=>{const [x,y]=point(i*40,65+i%2*9);return orb(x,y,2.2,'#ceff93',.8)}));break;
+ case 'magic':{
+  const triangle=(a)=>line([point(a,75),point(a+120,75),point(a+240,75),point(a,75)],'#ffb567',1.5,.85);
+  back=ring(68,'#ffb96a',1,.85)+ring(73,'#ffcf94',.65,.8);
+  motion=group('runes',triangle(-90)+triangle(90)+list(12,i=>{const [x,y]=point(i*30,69);return '<g transform="translate('+f(x)+' '+f(y)+') rotate('+(i*30)+')">'+path(i%2?'M-3 -3L3 3M3 -3L-3 3':'M-3 3V-3H3L0 0H3','#ffe1ab',1.4)+'</g>'}))+group('embers',list(7,i=>{const [x,y]=point(i*51.4,77);return star(x,y,2.7,'#ffdf9a')}));break;}
+ case 'dust':{
+  const stream=list(38,i=>{const t=i/37*Math.PI*2;const x=80+74*Math.cos(t),y=80+34*Math.sin(t);return orb(x,y,.8+(i%5)*.45,i%3?'#b994ff':'#fff1ff',.35+i%4*.15)});
+  back='<g transform="rotate(-32 80 80)">'+ellipse(75,35,0,'#8055eb',8,.2)+ellipse(75,35,0,'#b780ff',3,.5)+stream+'</g>';
+  motion=group('galaxy',ellipse(77,42,37,'#a26aff',2,.7)+ellipse(72,39,37,'#f3c9ff',.9,.85)+list(14,i=>{const [x,y]=point(i*137.5,60+i%5*4);return orb(x,y,1.3,'#efdcff',.8)}))+group('dust-twinkle',star(133,29,4,'#fff')+star(27,129,5,'#fff'));break;}
+ case 'glitch':{
+  const stripes=list(16,i=>{const y=20+i*8;const side=i%2;const x=side?112+(i*7%14):4+(i*11%18);const w=12+i%4*5;return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(i%3+1)+'" fill="'+(i%3?'#36e8f4':'#f268e9')+'" opacity=".85"/>'});
+  back=arc(115,255,59,'#21e9f4',3)+arc(-65,75,59,'#ed62e8',3);
+  motion=group('glitch-bars',stripes)+group('glitch-blocks',list(9,i=>{const [x,y]=point(i*40,68+i%2*8);return '<rect x="'+f(x-2)+'" y="'+f(y-2)+'" width="4" height="4" fill="none" stroke="'+(i%2?'#f268e9':'#6dffff')+'" stroke-width="1.5"/>'}));break;}
+ case 'incursion':{
+  back=ellipse(77,30,-32,'#ff264d',2.2,.9)+ellipse(77,30,32,'#ff735a',1.5,.8);
+  const debris=list(10,i=>{const a=i*36+10;const [x,y]=point(a,68+i%3*4);return '<path d="M-5 -3 3 -6 6 1 -2 6Z" fill="#6d182d" stroke="#ff8390" stroke-width="1.3" transform="translate('+f(x)+' '+f(y)+') rotate('+a+')"/>'+line([point(a,55),point(a+4,62),point(a-3,67),point(a+4,74)],'#ffb1b1',1.4)});
+  motion=group('debris',debris)+group('collision',arc(12,86,60,'#ff3359',3)+arc(192,266,60,'#ff6b5b',3));break;}
+ case 'time':
+  back=ring(65,'#82c4ff',1.6,.8)+ring(73,'#d7f0ff',.8,.7)+list(36,i=>line([point(i*10,66),point(i*10,i%3?69:72)],'#c6e8ff',i%3?.8:1.6));
+  motion=group('clock-dial',list(4,i=>{const [x,y]=point(i*90-90,64);return '<text x="'+f(x)+'" y="'+f(y+2)+'" text-anchor="middle" fill="#e1f3ff" font-size="7" font-family="serif">'+['XII','III','VI','IX'][i]+'</text>'})+arc(-90,-25,59,'#e1f3ff',2.5))+group('time-orbit',ellipse(76,29,-25,'#58aaff',2,.9)+ellipse(76,29,-25,'#ccf0ff',.6));break;
+ case 'infinity':{
+  const colors=['#55b8ff','#ffe55b','#ff596b','#ca7aff','#6cf29a','#ffad59'];
+  back=ellipse(75,37,-30,'#ffd56b',1.5,.9)+ellipse(75,37,30,'#ffe9a8',1,.7)+ring(59,'#ffda78',1.5,.75);
+  motion=group('infinity-orbs',colors.map((c,i)=>{const [x,y]=point(i*60+15,69);return orb(x,y,8,c,.2)+orb(x,y,5.4,c)+star(x,y,3.8,'#fff8db')}).join(''))+group('infinity-sparks',list(12,i=>{const [x,y]=point(i*30,76);return star(x,y,i%3===0?3.5:1.6,'#ffe5a0')}));break;}
  }
- const core=card?'<circle cx="60" cy="60" r="38" fill="#101825" stroke="'+c+'" stroke-opacity=".23"/><path d="M60 36 65 54 84 60 65 66 60 84 55 66 36 60 55 54Z" fill="'+c+'" opacity=".85"/><circle cx="60" cy="60" r="4" fill="#fff"/>':'';
- return '<svg class="mif-fx-svg mif-fx-'+e.kind+'" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+core+group('static',s)+group('orbit',a)+group('counter',b)+'</svg>';
+ const core=card?'<circle cx="80" cy="80" r="52" fill="#121a28" stroke="#526071" stroke-width="1.5"/><path d="M80 53 99 64 96 92 80 105 64 92 61 64Z" fill="#46546a" stroke="#8595ae"/><path d="M65 70 80 76 95 70 91 82 80 87 69 82Z" fill="#111a28" stroke="#b3c4d9" stroke-width=".8"/>':'';
+ return '<svg class="mif-fx-svg mif-vfx-'+e.kind+'" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+back+motion+core+'</svg>';
 }
 export function paintProfileEffect(face,reward){
  if(!face)return;face.querySelectorAll('.mif-effect-layer').forEach(n=>n.remove());face.removeAttribute('data-pass-effect');face.style.removeProperty('--pass-effect');if(!reward||!effects[reward.level])return;
