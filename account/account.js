@@ -6,7 +6,7 @@ import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './av
 import {verificationMessage} from './verification-message.js?v=1';
 import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSync,downloadSyncRecovery,clearSyncRecovery} from './progress-sync.js?v=1';
 const $=id=>document.getElementById(id);
-let client=null,mode='login',busy=false,session=null,recovering=false,googleEnabled=false;
+let client=null,mode='login',busy=false,session=null,recovering=false,googleEnabled=false,authReady=false,authInitializing=false;
 let entryMode=new URLSearchParams(location.search).get('mode')==='signup'?'signup':'login';
 const officialOrigin='https://marvelitaliafans.it';
 const redirect=officialOrigin+'/account/';
@@ -35,10 +35,10 @@ function confirmAvatar(theme){const id=userId();if(!id)return;confirmedBase=them
 document.querySelectorAll('input[name="avatar-theme"]').forEach(r=>r.addEventListener('click',()=>{$('pass-avatar-grid').classList.remove('has-pass-avatar');profileDisplay(savedName,selectedTheme());}));
 function showMode(next){$('recovery-verify').hidden=true;$('auth-form').hidden=false;mode=next;const signup=next==='signup',reset=next==='reset',recovery=next==='recovery';$('auth-view').hidden=false;$('signed-view').hidden=true;$('guest-benefits').hidden=false;if(browserUserId()&&!recovering&&!verifyingRecovery&&!recoveryLink){const id=browserUserId();paintNav(document.querySelector('[data-account-entry]'),true,readAvatar(id));}else renderAccountNav(false);$('heading').textContent=signup?'Crea il tuo account':reset?'Recupera password':recovery?'Nuova password':'Il tuo account';$('tabs').hidden=reset||recovery;$('login-tab').setAttribute('aria-pressed',String(!signup));$('signup-tab').setAttribute('aria-pressed',String(signup));$('name-row').hidden=!signup;$('username').required=signup;$('username').disabled=!signup;$('email-row').hidden=recovery;$('email').required=!recovery;$('email').disabled=recovery;$('password-row').hidden=reset;$('password').required=!reset;$('password').disabled=reset;$('password').minLength=signup||recovery?12:0;$('password').autocomplete=signup||recovery?'new-password':'current-password';$('password').value='';resetPasswordVisibility();$('password-hint').hidden=!(signup||recovery);$('resend-row').hidden=reset||recovery;$('submit').textContent=signup?'Registrati':reset?'Invia link di recupero':recovery?'Aggiorna password':'Accedi';$('forgot').hidden=next!=='login';$('back-login').hidden=!reset;$('google').hidden=!googleEnabled||reset||recovery;message('')}
 function showSession(s){const previous=userId();session=s;if(recovering)return;if(s?.user){$('auth-view').hidden=true;$('signed-view').hidden=false;$('guest-benefits').hidden=true;renderAccountNav(true);refreshLocalStats();updateLegacyImport();$('signed-user').textContent=s.user.email||'Account collegato';$('verified-status').textContent=s.user.email_confirmed_at?'✓ Email verificata':'';$('password').value='';if(previous!==userId()||$('profile-editor').hidden)startAccountData();}else{hideAccountData();showMode(entryMode);entryMode='login'}}
-function setBusy(value){busy=value;$('fields').disabled=value||!client;$('logout').disabled=value;}
-$('login-tab').onclick=()=>{if(!busy&&!recovering)showMode('login')};$('signup-tab').onclick=()=>{if(!busy&&!recovering)showMode('signup')};$('forgot').onclick=()=>showMode('reset');$('back-login').onclick=()=>showMode('login');
+function setBusy(value){busy=value;$('fields').disabled=value||!client||!authReady;$('login-tab').disabled=value||!authReady;$('signup-tab').disabled=value||!authReady;$('logout').disabled=value;$('auth-form').setAttribute('aria-busy',String(value||authInitializing));}
+$('login-tab').onclick=()=>{if(authReady&&!busy&&!recovering)showMode('login')};$('signup-tab').onclick=()=>{if(authReady&&!busy&&!recovering)showMode('signup')};$('forgot').onclick=()=>showMode('reset');$('back-login').onclick=()=>showMode('login');
 $('resend').onclick=async()=>{if(!client||busy||recovering)return;const field=$('email');if(!field.value.trim()||!field.checkValidity()){field.reportValidity();field.focus();message('Inserisci prima il tuo indirizzo email.');return}setBusy(true);try{const {error}=await client.auth.resend({type:'signup',email:field.value.trim(),options:{emailRedirectTo:redirect}});if(error)throw error;message('Se l’indirizzo è in attesa di conferma, riceverai una nuova email. Controlla anche lo spam.')}catch{message('Non è stato possibile richiedere una nuova email. Riprova tra qualche minuto.')}finally{setBusy(false)}};
-$('auth-form').addEventListener('submit',async e=>{e.preventDefault();if(!client||busy)return;const email=$('email').value.trim(),password=$('password').value,username=$('username').value.trim();const action=mode;setBusy(true);try{
+$('auth-form').addEventListener('submit',async e=>{e.preventDefault();if(!client||!authReady||busy)return;const email=$('email').value.trim(),password=$('password').value,username=$('username').value.trim();const action=mode;setBusy(true);try{
  let r;if(action==='signup'){r=await client.auth.signUp({email,password,options:{emailRedirectTo:redirect,data:{username}}});if(r.error)throw r.error;if(!r.data.session)message('Se la registrazione è possibile, riceverai un messaggio per confermare l’email. Apri il link nello stesso browser usato per registrarti.');else{showSession(r.data.session);message('Attenzione: accesso senza conferma email. Verificare le impostazioni Auth.');}}
  else if(action==='reset'){r=await client.auth.resetPasswordForEmail(email,{redirectTo:redirect});if(r.error)throw r.error;message('Se l’indirizzo è registrato, riceverai il link di recupero. Apri l’email più recente e segui le istruzioni.');}
  else if(action==='recovery'){if(!recovering||!session)throw Error('Recovery unavailable');r=await client.auth.updateUser({password});if(r.error)throw r.error;recovering=false;showSession(session);message('Password aggiornata.');}
@@ -47,7 +47,48 @@ $('auth-form').addEventListener('submit',async e=>{e.preventDefault();if(!client
 });
 $('logout').onclick=async()=>{if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut();if(error)throw error;recovering=false;showSession(null);message('Disconnessione effettuata. Le spunte locali non sono state modificate.')}catch{message('Disconnessione non riuscita. Riprova.')}finally{setBusy(false)}};
 $('google').onclick=async()=>{if(!client||busy||!googleEnabled)return;setBusy(true);try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});if(error)throw error}catch{message('Accesso Google non disponibile. Riprova.');setBusy(false)}};
-async function init(){try{const response=await fetch('/account/config.json',{cache:'no-store'});if(!response.ok)return;const c=await response.json();if(location.origin!==officialOrigin){$('availability').textContent='Per accedere usa il dominio ufficiale marvelitaliafans.it.';return;}const q=new URLSearchParams(location.search);const callbackError=q.has('error')||q.has('error_code')||initialHash.has('error')||initialHash.has('error_code');const test=c.testEnabled===true&&(q.get('test')==='1'||q.has('code')||callbackError||recoveryLink||initialHash.get('type')==='recovery');if(c.enabled!==true&&!test)return;if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url)||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(c.publishableKey))throw Error('Invalid public config');const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');client=createClient(c.url,c.publishableKey,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});googleEnabled=c.googleEnabled===true;backupEnabled=c.backupEnabled===true;showMode(entryMode);if(recoveryLink){verifyingRecovery=true;showRecoveryPrompt();}client.auth.onAuthStateChange((event,s)=>{if(verifyingRecovery){if(event==='TOKEN_REFRESHED'||event==='USER_UPDATED')session=s;return;}if(event==='PASSWORD_RECOVERY'){session=s;recovering=true;hideAccountData();showMode('recovery')}else if(event==='SIGNED_OUT'){recovering=false;showSession(null)}else if(event==='TOKEN_REFRESHED'||event==='USER_UPDATED'){session=s;}else if(event==='INITIAL_SESSION'||event==='SIGNED_IN'){if(!recovering)showSession(s)}});$('availability').hidden=!test;if(test)$('availability').textContent='Collaudo account: usa un indirizzo email a cui hai accesso. Non è ancora il lancio pubblico.';setBusy(false);if(recoveryLink){$('verify-recovery').disabled=!recoveryToken;}else if(callbackError){setTimeout(()=>{if(!recovering){showMode('reset');message('Il collegamento non è valido o è scaduto. Richiedi una nuova email di recupero.');}},0);}}catch{client=null;setBusy(false);message('Il servizio account non è ancora disponibile.');}}
+function accountAvailable(c){return c.enabled===true||c.testEnabled===true;}
+function authNotice(text,retry=false){$('availability').hidden=false;$('availability').textContent=text;$('auth-retry').hidden=!retry;}
+async function loadAuthSDK(){
+ try{return await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');}
+ catch{return await import('https://esm.sh/@supabase/supabase-js@2.120.0?bundle');}
+}
+async function init(){
+ if(authInitializing||authReady)return;
+ authInitializing=true;setBusy(true);authNotice('Connessione al servizio account…');message('');
+ let timeout;
+ try{
+  if(location.origin!==officialOrigin){authNotice('Per accedere usa il dominio ufficiale marvelitaliafans.it.');return;}
+  const controller=new AbortController();timeout=setTimeout(()=>controller.abort(),12000);
+  const response=await fetch('/account/config.json',{cache:'no-store',signal:controller.signal});
+  clearTimeout(timeout);if(!response.ok)throw Error('Config unavailable');
+  const c=await response.json();if(!accountAvailable(c)){authNotice('Gli account non sono ancora disponibili. Puoi usare il sito come ospite.');return;}
+  const test=c.enabled!==true&&c.testEnabled===true;
+  const q=new URLSearchParams(location.search),callbackError=q.has('error')||q.has('error_code')||initialHash.has('error')||initialHash.has('error_code');
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url)||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(c.publishableKey))throw Error('Invalid public config');
+  const {createClient}=await loadAuthSDK();
+  client=createClient(c.url,c.publishableKey,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  googleEnabled=c.googleEnabled===true;backupEnabled=c.backupEnabled===true;showMode(entryMode);
+  if(recoveryLink){verifyingRecovery=true;showRecoveryPrompt();}
+  // Process auth events outside the SDK lock; keep the callback synchronous.
+  const owner=client;let eventChain=Promise.resolve();
+  client.auth.onAuthStateChange((event,s)=>{
+   setTimeout(()=>{eventChain=eventChain.then(()=>{if(client!==owner)return;
+    if(verifyingRecovery){if(event==='TOKEN_REFRESHED'||event==='USER_UPDATED')session=s;return;}
+    if(event==='PASSWORD_RECOVERY'){session=s;recovering=true;hideAccountData();showMode('recovery');}
+    else if(event==='SIGNED_OUT'){recovering=false;showSession(null);}
+    else if(event==='TOKEN_REFRESHED'||event==='USER_UPDATED'){session=s;}
+    else if(event==='INITIAL_SESSION'||event==='SIGNED_IN'){if(!recovering)showSession(s);}
+   }).catch(()=>{message('Non è stato possibile aggiornare la sessione. Ricarica la pagina e riprova.');});},0);
+  });
+  authReady=true;$('auth-retry').hidden=true;$('availability').hidden=!test;
+  if(test)authNotice('Account in beta: puoi accedere o registrarti con un indirizzo email a cui hai accesso.');
+  if(recoveryLink)$('verify-recovery').disabled=!recoveryToken;
+  else if(callbackError)setTimeout(()=>{if(!recovering&&!session){showMode('reset');message('Il collegamento non è valido o è scaduto. Richiedi una nuova email di recupero.');}},0);
+ }catch{client=null;authReady=false;authNotice('Connessione al servizio account non riuscita. Controlla la rete e riprova.',true);}
+ finally{clearTimeout(timeout);authInitializing=false;setBusy(false);}
+}
+$('auth-retry').onclick=()=>{void init();};
 
 function showRecoveryPrompt(){$('auth-view').hidden=false;$('signed-view').hidden=true;$('heading').textContent='Recupero password';$('tabs').hidden=true;$('auth-form').hidden=true;$('recovery-verify').hidden=false;$('verify-recovery').disabled=!client||!recoveryToken;message(recoveryToken?'':'Collegamento incompleto. Richiedi una nuova email.')}
 $('verify-recovery').onclick=async()=>{if(!client||!recoveryToken||busy||!verifyingRecovery)return;const token=recoveryToken;recoveryToken=null;setBusy(true);$('verify-recovery').disabled=true;$('cancel-recovery').disabled=true;try{const {data,error}=await client.auth.verifyOtp({token_hash:token,type:'recovery'});if(error||!data?.session||!data?.user)throw Error('Recovery verification failed');session=data.session;recovering=true;verifyingRecovery=false;hideAccountData();showMode('recovery');message('Collegamento verificato. Inserisci una nuova password.');}catch{verifyingRecovery=false;recovering=false;session=null;showMode('reset');message('Il collegamento non è valido o è scaduto. Richiedi una nuova email di recupero.');}finally{setBusy(false);$('cancel-recovery').disabled=false}};
