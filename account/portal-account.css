@@ -48,3 +48,17 @@ nav.mif-unified-nav .mif-account-icon,nav.mif-unified-nav .mif-account-icon img{
 :is(#site-nav,#mif-navigation,#mif-global-tva,#mif-article-nav).mif-unified-nav:has(>.mif-account-bar)>.mif-unified-menu{grid-column:1!important;grid-row:1!important;min-width:0!important;width:100%!important}
 :is(#site-nav,#mif-navigation,#mif-global-tva,#mif-article-nav).mif-unified-nav>.mif-account-bar{grid-column:2!important;grid-row:1!important;margin:0!important;align-self:stretch!important}
 @media(max-width:700px){:is(#site-nav,#mif-navigation,#mif-global-tva,#mif-article-nav).mif-unified-nav:has(>.mif-account-bar){grid-template-columns:minmax(0,1fr) 48px!important;grid-template-rows:48px!important}}
+
+/* Desktop-only circular profile medallion. Mobile geometry stays identical. */
+.mif-account-entry.mif-avatar-loading .mif-account-icon{border-radius:50%;background:#ffffff0b}
+@media(min-width:701px){
+ :is(#site-nav,#mif-navigation,#mif-global-tva,#mif-article-nav).mif-unified-nav:has(>.mif-account-bar){grid-template-columns:minmax(0,1fr) 118px!important}
+ nav.mif-unified-nav>.mif-account-bar>.mif-account-entry{border:0;background:transparent;padding:3px 6px;gap:8px;min-height:44px;border-radius:22px;justify-content:center}
+ nav.mif-unified-nav .mif-account-entry .mif-account-icon{width:39px;height:39px;border-radius:50%;border:1px solid #e5b86b88;box-shadow:0 0 9px #e5b86b20}
+ nav.mif-unified-nav .mif-account-entry .mif-account-icon img{width:37px;height:37px;border-radius:50%;object-fit:contain}
+ nav.mif-unified-nav .mif-account-entry .mif-account-icon svg{width:25px;height:25px}
+ nav.mif-unified-nav .mif-account-entry [data-account-label]{font-size:12px;letter-spacing:.02em;overflow:visible}
+ nav.mif-unified-nav .mif-account-entry [data-account-beta]{display:none}
+ nav.mif-unified-nav>.mif-account-bar>.mif-account-entry:hover,nav.mif-unified-nav>.mif-account-bar>.mif-account-entry:focus-visible,nav.mif-unified-nav>.mif-account-bar>.mif-account-entry[aria-current="page"]{background:#e5b86b16;outline:none}
+ nav.mif-unified-nav>.mif-account-bar>.mif-account-entry:focus-visible{outline:2px solid #e5b86b;outline-offset:1px}
+}
