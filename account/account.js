@@ -1,5 +1,6 @@
-import {CHAPTERS,REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=4';
-import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=1';
+import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity} from './site-progression.js?v=5';
+import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
+import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=2';
 import {verificationMessage} from './verification-message.js?v=1';
 import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSync,downloadSyncRecovery,clearSyncRecovery} from './progress-sync.js?v=1';
 const $=id=>document.getElementById(id);
@@ -27,9 +28,9 @@ $('tiktok-claim').onclick=async()=>{if(!userId()||!profileReady||tiktokBusy||tik
 $('tiktok-refresh').onclick=async()=>{if(!userId()||tiktokBusy)return;const id=userId(),epoch=profileEpoch;tiktokBusy=true;tiktokState(tiktokRequest);try{const request=await readTikTok(id);if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);$('tiktok-message').textContent=request?.status==='approved'?'Avatar sbloccato dallo staff.':request?.status==='rejected'?'Richiesta non approvata.':'Verifica ancora in attesa.';void checkUnlockNotices();}catch{if(epoch===profileEpoch)$('tiktok-message').textContent='Stato non disponibile. Riprova.';}finally{tiktokBusy=false;if(epoch===profileEpoch)tiktokState(tiktokRequest)}};
 function selectedTheme(){return document.querySelector('input[name="avatar-theme"]:checked')?.value||'tva'}
 function setTheme(theme){const key=Object.hasOwn(avatarThemes,theme)&&(theme!=='tiktok'||tiktokClaimed)?theme:'tva';document.querySelectorAll('input[name="avatar-theme"]').forEach(r=>r.checked=r.value===key);return key}
-function profileDisplay(name,theme=selectedTheme()){const safe=validName(name)?name:'Il tuo profilo',actual=profileReady?theme:readAvatar(userId()),style=avatarThemes[actual]||avatarThemes.tva;$('profile-display').textContent=safe;paintAvatar($('avatar-image'),actual);$('avatar-initial').style.setProperty('--avatar-color',style.color);}
-function confirmAvatar(theme){const id=userId();if(!id)return;rememberAvatar(id,theme);renderAccountNav(true,theme);profileDisplay(savedName,theme);}
-document.querySelectorAll('input[name="avatar-theme"]').forEach(r=>r.addEventListener('change',()=>profileDisplay(savedName)));
+function profileDisplay(name,theme=equippedReward('avatar')?'pass-'+equipped.avatar:selectedTheme()){const safe=validName(name)?name:'Il tuo profilo',actual=profileReady?theme:readAvatar(userId()),style=avatarThemes[actual]||avatarThemes.tva;$('profile-display').textContent=safe;paintAvatar($('avatar-image'),actual);$('avatar-initial').style.setProperty('--avatar-color',style.color);}
+function confirmAvatar(theme){const id=userId();if(!id)return;confirmedBase=theme;const actual=equippedReward('avatar')?'pass-'+equipped.avatar:theme;rememberAvatar(id,actual);renderAccountNav(true,actual);profileDisplay(savedName,actual);}
+document.querySelectorAll('input[name="avatar-theme"]').forEach(r=>r.addEventListener('change',()=>profileDisplay(savedName,selectedTheme())));
 function showMode(next){$('recovery-verify').hidden=true;$('auth-form').hidden=false;mode=next;const signup=next==='signup',reset=next==='reset',recovery=next==='recovery';$('auth-view').hidden=false;$('signed-view').hidden=true;$('guest-benefits').hidden=false;if(browserUserId()&&!recovering&&!verifyingRecovery&&!recoveryLink){const id=browserUserId();paintNav(document.querySelector('[data-account-entry]'),true,readAvatar(id));}else renderAccountNav(false);$('heading').textContent=signup?'Crea il tuo account':reset?'Recupera password':recovery?'Nuova password':'Il tuo account';$('tabs').hidden=reset||recovery;$('login-tab').setAttribute('aria-pressed',String(!signup));$('signup-tab').setAttribute('aria-pressed',String(signup));$('name-row').hidden=!signup;$('username').required=signup;$('username').disabled=!signup;$('email-row').hidden=recovery;$('email').required=!recovery;$('email').disabled=recovery;$('password-row').hidden=reset;$('password').required=!reset;$('password').disabled=reset;$('password').minLength=signup||recovery?12:0;$('password').autocomplete=signup||recovery?'new-password':'current-password';$('password').value='';resetPasswordVisibility();$('password-hint').hidden=!(signup||recovery);$('resend-row').hidden=reset||recovery;$('submit').textContent=signup?'Registrati':reset?'Invia link di recupero':recovery?'Aggiorna password':'Accedi';$('forgot').hidden=next!=='login';$('back-login').hidden=!reset;$('google').hidden=!googleEnabled||reset||recovery;message('')}
 function showSession(s){const previous=userId();session=s;if(recovering)return;if(s?.user){$('auth-view').hidden=true;$('signed-view').hidden=false;$('guest-benefits').hidden=true;renderAccountNav(true);refreshLocalStats();updateLegacyImport();$('signed-user').textContent=s.user.email||'Account collegato';$('verified-status').textContent=s.user.email_confirmed_at?'✓ Email verificata':'';$('password').value='';if(previous!==userId()||$('profile-editor').hidden)startAccountData();}else{hideAccountData();showMode(entryMode);entryMode='login'}}
 function setBusy(value){busy=value;$('fields').disabled=value||!client;$('logout').disabled=value;}
@@ -68,7 +69,7 @@ async function loadAccountData(id,epoch){try{
  }
  if(epoch!==profileEpoch||userId()!==id)return;
  if(error){profileStatus('Profilo non disponibile. Riprova dopo aver aggiornato la pagina.');return}
- savedName=data?.username||'';profileExists=!!data;nameHistory=data?.username_change_history??[];$('profile-name').value=savedName;profileReady=true;refreshNameEditor();baseTheme=Object.hasOwn(avatarThemes,data?.avatar_theme)&&data.avatar_theme!=='tiktok'?data.avatar_theme:'tva';let request=null;try{request=await readTikTok(id)}catch{$('tiktok-message').textContent='Verifica TikTok momentaneamente non disponibile.';}if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);const theme=tiktokClaimed&&auth.user.user_metadata?.[tiktokActiveKey]===true?'tiktok':baseTheme;setTheme(theme);confirmAvatar(theme);$('avatar-picker').disabled=false;$('profile-save').disabled=false;void checkUnlockNotices();void refreshSitePass();
+ savedName=data?.username||'';profileExists=!!data;nameHistory=data?.username_change_history??[];$('profile-name').value=savedName;profileReady=true;refreshNameEditor();baseTheme=Object.hasOwn(avatarThemes,data?.avatar_theme)&&data.avatar_theme!=='tiktok'?data.avatar_theme:'tva';let request=null;try{request=await readTikTok(id)}catch{$('tiktok-message').textContent='Verifica TikTok momentaneamente non disponibile.';}if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);const theme=tiktokClaimed&&auth.user.user_metadata?.[tiktokActiveKey]===true?'tiktok':baseTheme;setTheme(theme);try{equipped=await readEquipped(client,id)}catch{equipped={};}if(epoch!==profileEpoch||id!==userId())return;confirmAvatar(theme);$('avatar-picker').disabled=false;$('profile-save').disabled=false;void checkUnlockNotices();void refreshSitePass();
  if(backupEnabled){$('backup-panel').hidden=false;refreshLocalStats();$('backup-save').disabled=backupBusy;$('backup-download').disabled=backupBusy;$('backup-merge').disabled=backupBusy;await refreshCloudStatus(id,epoch);}
  }catch{if(epoch===profileEpoch)profileStatus('Impossibile caricare il profilo.')}
 }
@@ -93,7 +94,7 @@ $('save-name').onclick=async()=>{const id=userId(),epoch=profileEpoch,name=$('pr
  if(error){if(error.message?.includes('MIF_USERNAME_COOLDOWN')){await latestName(id,epoch);if(epoch!==profileEpoch||id!==userId())return;$('name-status').textContent='Limite di modifica raggiunto.';}else if(error.code==='23505'){$('name-status').textContent='Nome già utilizzato o profilo appena aggiornato. Riprova.';await latestName(id,epoch);}else{$('name-status').textContent='Modifica non riuscita. Riprova.';}return;}
  savedName=data.username;nameHistory=data.username_change_history;profileExists=true;profileDisplay(savedName);closeNameEditor();$('name-status').textContent='Nome salvato. '+remainingNameChanges()+'/5 modifiche disponibili.'+(remainingNameChanges()===0?' Prossima modifica dal '+nextNameText()+'.':'');
  }catch{if(epoch===profileEpoch)$('name-status').textContent='Modifica non riuscita. Riprova.';}finally{if(epoch===profileEpoch&&id===userId()){nameBusy=false;refreshNameEditor();$('profile-save').disabled=false;}}};
-$('profile-save').onclick=async()=>{const id=userId(),epoch=profileEpoch,theme=selectedTheme();if(!id||!profileReady||nameBusy||avatarBusy||tiktokBusy||(theme==='tiktok'&&!tiktokClaimed))return;if(!profileExists&&!validName(savedName)){profileStatus('Imposta prima il nome con la matitina.');return;}avatarBusy=true;refreshNameEditor();$('profile-save').disabled=true;try{const avatar=theme==='tiktok'?baseTheme:theme;const query=profileExists?client.from('mif_profiles').update({avatar_theme:avatar,updated_at:new Date().toISOString()}).eq('user_id',id):client.from('mif_profiles').insert({user_id:id,username:savedName,avatar_theme:avatar});const {data,error}=await query.select('username,username_change_history').single();if(epoch!==profileEpoch||id!==userId())return;if(error){profileStatus(error.code==='23505'?'Nome già utilizzato: scegli un altro nome.':'Salvataggio non riuscito.');return;}profileExists=true;savedName=data.username;nameHistory=data.username_change_history;if(theme!=='tiktok')baseTheme=theme;const {error:metadataError}=await client.auth.updateUser({data:{[tiktokActiveKey]:theme==='tiktok'}});if(epoch!==profileEpoch||id!==userId())return;if(metadataError){profileStatus('Avatar salvato parzialmente. Riprova.');return;}confirmAvatar(theme);profileStatus('Avatar salvato.');return true;}catch{if(epoch===profileEpoch)profileStatus('Salvataggio non riuscito.');}finally{if(epoch===profileEpoch&&id===userId()){avatarBusy=false;refreshNameEditor();$('profile-save').disabled=false;}}};
+$('profile-save').onclick=async()=>{const id=userId(),epoch=profileEpoch,theme=selectedTheme();if(!id||!profileReady||nameBusy||avatarBusy||cosmeticBusy||tiktokBusy||(theme==='tiktok'&&!tiktokClaimed))return;if(!profileExists&&!validName(savedName)){profileStatus('Imposta prima il nome con la matitina.');return;}avatarBusy=true;refreshNameEditor();$('profile-save').disabled=true;try{const avatar=theme==='tiktok'?baseTheme:theme;const query=profileExists?client.from('mif_profiles').update({avatar_theme:avatar,updated_at:new Date().toISOString()}).eq('user_id',id):client.from('mif_profiles').insert({user_id:id,username:savedName,avatar_theme:avatar});const {data,error}=await query.select('username,username_change_history').single();if(epoch!==profileEpoch||id!==userId())return;if(error){profileStatus(error.code==='23505'?'Nome già utilizzato: scegli un altro nome.':'Salvataggio non riuscito.');return;}profileExists=true;savedName=data.username;nameHistory=data.username_change_history;if(theme!=='tiktok')baseTheme=theme;const {error:metadataError}=await client.auth.updateUser({data:{[tiktokActiveKey]:theme==='tiktok'}});if(epoch!==profileEpoch||id!==userId())return;if(metadataError){profileStatus('Avatar salvato parzialmente. Riprova.');return;}await writeEquipped(client,id,'avatar',null);if(epoch!==profileEpoch||id!==userId())return;delete equipped.avatar;confirmAvatar(theme);if(passStateView)renderSitePass(passStateView);profileStatus('Avatar salvato.');return true;}catch{if(epoch===profileEpoch)profileStatus('Salvataggio non riuscito.');}finally{if(epoch===profileEpoch&&id===userId()){avatarBusy=false;refreshNameEditor();$('profile-save').disabled=false;}}};
 // Notification acknowledgement is not an entitlement; approved rewards are checked separately.
 const unlockRewards={tiktok:{title:'Ambasciatore TikTok',description:'La verifica del tuo follow è stata approvata. Il medaglione della community è ora nella tua collezione.',color:'#54f3ed'}};
 let unlockSeen=new Set(),unlockChecking=false,unlockCurrent=null,unlockEquipping=false,unlockGeneration=0;
@@ -153,11 +154,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refre
 window.addEventListener('focus',refreshAvatarUnlocks);
 setInterval(refreshAvatarUnlocks,30000);
 
-let passRequest=0,passStateView=null,passChapter=null;
+let passRequest=0,passStateView=null,passChapter=null,equipped={},cosmeticBusy=false,confirmedBase='tva';
 const rewardNames={title:'Titolo',frame:'Cornice',background:'Sfondo profilo',effect:'Effetto profilo',icon:'Icona',medal:'Medaglia',avatar:'Avatar esclusivo',game:''};
 const rewardMarks={title:'✦',frame:'◉',background:'▧',effect:'✧',icon:'◆',medal:'✪',avatar:'♙'};
 function resetSitePass(){
- passRequest++;passStateView=null;passChapter=null;
+ passRequest++;passStateView=null;passChapter=null;equipped={};cosmeticBusy=false;confirmedBase='tva';$('pass-equipped').replaceChildren();$('equipped-title').textContent='';$('equipped-emblems').replaceChildren();$('cosmetic-status').textContent='';$('profile-cosmetic-head').style.removeProperty('--equipped-bg');
  $('personal-rank').textContent='—';$('personal-level').textContent='—';$('personal-xp-progress').value=0;$('personal-xp-text').textContent='Caricamento esperienza…';$('pass-today').textContent='';$('pass-grid').replaceChildren();$('pass-chapters').replaceChildren();$('pass-chapter-title').textContent='';$('pass-collection').replaceChildren();$('pass-preview').replaceChildren();$('pass-unlocked-count').textContent='—';$('pass-chapter-progress').textContent='—';
  const avatar=$('avatar-initial');avatar.removeAttribute('data-pass-tier');avatar.removeAttribute('data-pass-custom-frame');avatar.style.removeProperty('--pass-frame');avatar.style.removeProperty('--pass-effect');$('hero-pass').style.removeProperty('--pass-background');
 }
@@ -177,9 +178,30 @@ function rewardArt(r){
  const id='passg'+(++passArtSerial),art=document.createElement('span');art.className='pass-art';art.setAttribute('aria-hidden','true');
  const color=r.type==='game'?'#9caec2':r.color;
  art.style.setProperty('--reward-color',color);
+ if(r.type==='avatar'){const img=document.createElement('img');img.src='/account/avatars/pass-'+r.level+'.svg';img.alt='';img.width=120;img.height=120;art.append(img);return art;}
  art.innerHTML='<svg viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fafc"/><stop offset=".35" stop-color="'+color+'"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>'+shapes[r.type].replaceAll('#G','#'+id)+'</svg>';
  return art;
 }
+function equippedReward(slot){return COSMETIC_REWARDS.find(r=>r.type===slot&&r.level===equipped[slot]&&(!passStateView||r.level<=passStateView.level))||null;}
+function applyCosmetics(){
+ const title=equippedReward('title'),frame=equippedReward('frame'),bg=equippedReward('background'),effect=equippedReward('effect'),avatar=equippedReward('avatar'),medal=equippedReward('medal'),icon=equippedReward('icon');
+ const head=$('profile-cosmetic-head'),face=$('avatar-initial'),label=$('equipped-title');
+ label.textContent=title?.name||'';label.style.setProperty('--title-color',title?.color||'#e5b86b');label.hidden=!title;
+ if(bg)head.style.setProperty('--equipped-bg',bg.color);else head.style.removeProperty('--equipped-bg');
+ face.toggleAttribute('data-pass-custom-frame',!!frame);face.toggleAttribute('data-pass-effect',!!effect);
+ if(frame)face.style.setProperty('--pass-frame',frame.color);else face.style.removeProperty('--pass-frame');
+ if(effect)face.style.setProperty('--pass-effect',effect.color);else face.style.removeProperty('--pass-effect');
+ const emblems=$('equipped-emblems');emblems.replaceChildren();for(const r of [icon,medal].filter(Boolean)){const badge=document.createElement('span');badge.className='equipped-emblem';badge.title=r.name;badge.append(rewardArt(r));const label=document.createElement('span');label.textContent=r.name;badge.append(label);emblems.append(badge);}
+ confirmAvatar(confirmedBase);
+ const container=$('pass-equipped');container.replaceChildren();for(const slot of ['avatar','title','frame','background','effect','icon','medal']){const r=equippedReward(slot),item=document.createElement('div'),label=document.createElement('small'),name=document.createElement('strong');item.className='pass-slot';label.textContent=rewardNames[slot];name.textContent=r?.name||'Predefinito';item.append(label);if(r)item.append(rewardArt(r));item.append(name);if(r){const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Rimuovi';remove.disabled=cosmeticBusy;remove.onclick=()=>equipCosmetic(r,true);item.append(remove)}container.append(item);}
+}
+async function equipCosmetic(r,remove=false){
+ const id=userId(),epoch=profileEpoch;if(!id||!profileReady||!passStateView||cosmeticBusy||avatarBusy||nameBusy||!r.available||r.level>passStateView.level)return;
+ cosmeticBusy=true;passRequest++;$('cosmetic-status').textContent='Salvataggio…';
+ try{await writeEquipped(client,id,r.type,remove?null:r.level);if(epoch!==profileEpoch||id!==userId())return;if(remove)delete equipped[r.type];else equipped[r.type]=r.level;cosmeticBusy=false;applyCosmetics();previewReward(r);$('cosmetic-status').textContent=remove?'Ricompensa rimossa.':'Ricompensa equipaggiata!';}
+ catch{if(epoch===profileEpoch&&id===userId())$('cosmetic-status').textContent='Salvataggio non riuscito. Riprova.';}finally{if(epoch===profileEpoch&&id===userId())cosmeticBusy=false;}
+}
+
 function previewReward(r){
  if(!r||!passStateView)return;
  const box=$('pass-preview'),available=r.available&&r.level<=passStateView.level;
@@ -188,13 +210,13 @@ function previewReward(r){
  kicker.className='pass-preview-kicker';kicker.textContent='LIVELLO '+r.level+(r.type==='game'?'':' · '+rewardNames[r.type].toUpperCase());name.textContent=r.name;
  if(r.type==='game')info.textContent='In arrivo';
  else if(!r.available)info.textContent='Concept illustrativo · ricompensa in preparazione.';
- else if(available)info.textContent='Sbloccato · '+(r.type==='title'?'Titolo del percorso.':['frame','background','effect'].includes(r.type)?'Personalizzazione automatica al livello raggiunto.':'Presente nella collezione.');
+ else if(available)info.textContent=equipped[r.type]===r.level?'Equipaggiato sul profilo.':'Sbloccato · Pronto da equipaggiare.';
  else info.textContent='Si sblocca a '+THRESHOLDS[r.level-1].toLocaleString('it-IT')+' XP.';
  body.append(kicker,name,info);
  if(r.type==='frame'||r.type==='effect'||r.type==='background'){
   const demo=document.createElement('div');demo.className='pass-demo pass-demo-'+r.type;demo.style.setProperty('--preview-color',r.color);const img=document.createElement('img');img.src='/account/avatars/tva.webp';img.alt='Esempio medaglione';img.width=48;img.height=48;demo.append(img);const label=document.createElement('span');label.textContent='Anteprima profilo';demo.append(label);body.append(demo);
  }
- box.append(art,body);
+ if(available){const action=document.createElement('button');action.type='button';action.className='pass-equip-button';action.textContent=equipped[r.type]===r.level?'Rimuovi':'Equipaggia';action.onclick=()=>equipCosmetic(r,equipped[r.type]===r.level);body.append(action);}if(r.type==='title')name.style.color=r.color;box.append(art,body);
 }
 function renderPassChapter(){
  if(!passStateView)return;
@@ -219,15 +241,14 @@ function renderSitePass(state){
  passStateView=state;
  $('personal-rank').textContent=state.title;$('personal-level').textContent='LV '+state.level+' / 100';$('personal-xp-progress').max=state.required;$('personal-xp-progress').value=state.progress;$('personal-xp-text').textContent=state.admin?'Accesso amministratore · Tutti i livelli disponibili · '+state.xp+' XP effettivi':state.xp+' XP totali · '+(state.complete?'Percorso completato':state.progress+'/'+state.required+' XP al prossimo livello');
  $('pass-today').textContent=state.today+' / '+DAILY_XP_CAP+' XP di partecipazione oggi';
- const avatar=$('avatar-initial');avatar.toggleAttribute('data-pass-custom-frame',!!state.frame);if(state.frame)avatar.style.setProperty('--pass-frame',state.frame.color);else avatar.style.removeProperty('--pass-frame');if(state.effect)avatar.style.setProperty('--pass-effect',state.effect.color);else avatar.style.removeProperty('--pass-effect');
- const panel=$('hero-pass');if(state.background)panel.style.setProperty('--pass-background',state.background.color+'16');else panel.style.removeProperty('--pass-background');
+ applyCosmetics();
  const collection=$('pass-collection');collection.replaceChildren();
- const obtained=REWARDS.filter(r=>r.available&&r.level<=state.level);$('pass-unlocked-count').textContent=obtained.length+' ricompense ottenute';
+ const obtained=COSMETIC_REWARDS.filter(r=>r.level<=state.level);$('pass-unlocked-count').textContent=obtained.length+' ricompense ottenute';
  for(const r of obtained.slice().reverse()){const item=document.createElement('button');item.type='button';item.className='pass-collection-item';item.style.setProperty('--reward-color',r.color);const label=document.createElement('span');label.textContent=r.name;const meta=document.createElement('small');meta.textContent=rewardNames[r.type]+' · LV '+r.level;item.append(rewardArt(r),label,meta);item.onclick=()=>{passChapter=Math.floor((r.level-1)/10);renderPassChapter();previewReward(r);const picks=$('pass-grid').querySelectorAll('.pass-card-pick');picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(r.level-1)%10)));$('pass-preview').scrollIntoView({block:'nearest',behavior:'instant'});};collection.append(item);}
  if(!$('pass-chapters').options.length){for(const ch of CHAPTERS){const option=document.createElement('option');option.value=String(ch.index);option.textContent=(ch.index*10+1)+'–'+(ch.index*10+10)+' · '+ch.name;$('pass-chapters').append(option)}}
  if(passChapter===null)passChapter=state.chapter;renderPassChapter();
 }
-async function refreshSitePass(){const id=userId(),epoch=profileEpoch,request=++passRequest;if(!id||!profileReady)return;try{const state=await readSiteXP(client,id);if(request===passRequest&&epoch===profileEpoch&&id===userId())renderSitePass(state);}catch{if(request===passRequest&&epoch===profileEpoch&&id===userId())$('personal-xp-text').textContent='Esperienza non disponibile. Riprova aggiornando il profilo.';}}
+async function refreshSitePass(){const id=userId(),epoch=profileEpoch,request=++passRequest;if(!id||!profileReady)return;try{if(cosmeticBusy)return;const [state,choices]=await Promise.all([readSiteXP(client,id),readEquipped(client,id)]);if(request===passRequest&&epoch===profileEpoch&&id===userId()){equipped=choices;renderSitePass(state);}}catch{if(request===passRequest&&epoch===profileEpoch&&id===userId())$('personal-xp-text').textContent='Esperienza non disponibile. Riprova aggiornando il profilo.';}}
 
 function resetSyncUI(){$('sync-state').textContent='Controllo sincronizzazione…';for(const id of ['sync-enable','sync-disable','sync-local','sync-online','sync-recovery','sync-clear'])$(id).hidden=true;}
 window.addEventListener('mif-sync-state',e=>{const d=e.detail;if(!d||d.uid!==userId())return;$('sync-state').textContent=d.message;$('sync-enable').hidden=d.status!=='off';$('sync-disable').hidden=d.enabled!==true||d.status==='checking';$('sync-local').hidden=$('sync-online').hidden=d.status!=='conflict';$('sync-recovery').hidden=$('sync-clear').hidden=!d.recovery;});

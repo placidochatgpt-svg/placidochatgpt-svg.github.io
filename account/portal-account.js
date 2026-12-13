@@ -1,5 +1,6 @@
 import {startSiteActivity,stopSiteActivity} from './site-progression.js?v=3';
-import {browserUserId,readAvatar,rememberAvatar,paintNav} from './avatar-preview.js?v=1';
+import {browserUserId,readAvatar,rememberAvatar,paintNav} from './avatar-preview.js?v=2';
+import {readEquipped} from './pass-cosmetics.js?v=1';
 import {startProgressSync,stopProgressSync} from './progress-sync.js?v=1';
 const entries=[...document.querySelectorAll('[data-account-entry]')];
 const origin='https://marvelitaliafans.it';
@@ -18,9 +19,9 @@ async function refresh(){const id=++epoch;try{
  if(auth.error||!auth.data?.user){stopSiteActivity();stopProgressSync();render();return;}
  const user=auth.data.user;startSiteActivity(client,user);if(window.MIFProgress)startProgressSync(client,user);
  render(user,readAvatar(user.id));
- const [profile,verification]=await Promise.all([client.from('mif_profiles').select('avatar_theme').eq('user_id',user.id).maybeSingle(),client.from('mif_tiktok_verifications').select('status').eq('user_id',user.id).maybeSingle()]);
+ const [profile,verification,cosmetics]=await Promise.all([client.from('mif_profiles').select('avatar_theme').eq('user_id',user.id).maybeSingle(),client.from('mif_tiktok_verifications').select('status').eq('user_id',user.id).maybeSingle(),readEquipped(client,user.id)]);
  if(id!==epoch||browserUserId()!==user.id||profile.error||verification.error)return;
- const theme=verification.data?.status==='approved'&&user.user_metadata?.mif_tiktok_avatar_active_v1===true?'tiktok':themes.has(profile.data?.avatar_theme)?profile.data.avatar_theme:'tva';
+ const theme=cosmetics.avatar?'pass-'+cosmetics.avatar:verification.data?.status==='approved'&&user.user_metadata?.mif_tiktok_avatar_active_v1===true?'tiktok':themes.has(profile.data?.avatar_theme)?profile.data.avatar_theme:'tva';
  rememberAvatar(user.id,theme);render(user,theme);
  }catch{if(id===epoch)preview();}
 }
