@@ -2,5 +2,6 @@
   "enabled": false,
   "url": "",
   "publishableKey": "",
-  "googleEnabled": false
+  "googleEnabled": false,
+  "backupEnabled": false
 }
