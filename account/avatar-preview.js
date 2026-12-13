@@ -7,6 +7,6 @@ export function browserUserId(){try{const id=JSON.parse(localStorage.getItem(ses
 const cacheKey=id=>'mif-avatar-preview-v1::'+id;
 export function readAvatar(id){try{if(!id||browserUserId()!==id)return null;const t=localStorage.getItem(cacheKey(id));return themes.has(t)?t:null}catch{return null}}
 export function rememberAvatar(id,theme){try{if(id&&browserUserId()===id&&themes.has(theme))localStorage.setItem(cacheKey(id),theme)}catch{}}
-export function avatarUrl(theme){return themes.has(theme)?'/account/avatars/'+(theme==='tiktok'?'tiktok-community.webp':theme+'.webp'):null}
+export function avatarUrl(theme){return themes.has(theme)?'/account/avatars/'+(theme==='tiktok'?'tiktok-community.webp':theme+'.webp'+(theme==='pass-10'?'?v=2':'')):null}
 export function paintAvatar(img,theme){if(!img)return;const url=avatarUrl(theme);if(!url){img.hidden=true;img.removeAttribute('src');return}if(img.getAttribute('src')!==url)img.src=url;img.hidden=false}
 export function paintNav(entry,signed,theme){if(!entry)return;const label=entry.querySelector('[data-account-label]'),img=entry.querySelector('img'),svg=entry.querySelector('.mif-account-icon svg');if(label)label.textContent=signed?'Profilo':'Accedi';paintAvatar(img,signed?theme:null);if(svg)svg.toggleAttribute('hidden',!!signed);entry.classList.toggle('mif-avatar-loading',!!signed&&!avatarUrl(theme));entry.setAttribute('aria-label',signed?'Apri il tuo profilo':'Accedi o registrati')}
