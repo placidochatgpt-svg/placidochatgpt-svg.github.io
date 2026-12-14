@@ -210,7 +210,7 @@ export const FILM_TRIVIA_QUESTIONS = [
     "category": "film",
     "difficulty": "easy",
     "project": null,
-    "q": "Chi interpreta il tassista che compare in Ant-Man?",
+    "q": "Quale attore appare nei panni del conducente del taxi su cui atterra Scott in Ant-Man?",
     "a": [
       "Garrett Morris",
       "Bobby Cannavale",
