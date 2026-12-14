@@ -20,6 +20,7 @@ import {currentEvent,nextEvent,eventForWeek,eventEndMs,normalizeEvents,applyEven
 import {readSoundPreference,writeSoundPreference,playArenaEffect,SOUND_PREFERENCE_KEY} from './effects.js?v=1';
 
 const $=id=>document.getElementById(id);
+const ANSWER_REVEAL_MS=5000;
 let soundEnabled=readSoundPreference(key=>localStorage.getItem(key));
 const dialog=$('game-dialog'),view=$('game-view');
 let preferredTier='normal';
@@ -568,19 +569,19 @@ function answerQuestion(index,timedOut=false){
   const player=state.localPlayers[state.index%state.localPlayers.length];
   player.answered++;
   if(correct){const points=localPoints(true,state.localMode,state.multiplier,state.remaining);player.score+=points;player.correct++;state.score+=points;state.correct++;}
-  if(feedback)feedback.textContent=correct?'Risposta corretta · '+player.name+' guadagna punti.':(timedOut?'Tempo scaduto.':'Risposta errata.')+' La risposta giusta era: '+q.options[q.correct]+'.';
+  if(feedback)feedback.textContent=correct?'Risposta corretta · '+player.name+' guadagna punti. '+(q.why||''):(timedOut?'Tempo scaduto. ':'Risposta errata. ')+'La risposta corretta era: '+q.options[q.correct]+'. '+(q.why||'');
  }else if(correct){
   const points=questionPoints(state.multiplier,state.remaining,state.timePerQuestion);
   state.score+=points;state.correct++;
   if(feedback)feedback.textContent='Corretto! '+(q.why||'Punto conquistato.')+' +'+points+' punti.';
  }else{
   state.lives--;
-  if(feedback)feedback.textContent=(timedOut?'Tempo scaduto. ':'Risposta errata. ')+(q.why||'La risposta giusta era: '+q.options[q.correct]+'.');
+  if(feedback)feedback.textContent=(timedOut?'Tempo scaduto. ':'Risposta errata. ')+'La risposta corretta era: '+q.options[q.correct]+'. '+(q.why||'');
  }
  syncMatchHud();updateTimerBar(state.remaining,state.timePerQuestion);if(feedback){feedback.dataset.correct=String(correct);}
  const current=state,answeredIndex=state.index;
  const advance=()=>{if(state!==current||current.index!==answeredIndex||!current.locked||current.finished)return;current.index++;current.locked=false;current.localReady=false;renderQuizQuestion();};
- if(current.localPlayers){view.append(btn('Continua',advance));}else timer=setTimeout(advance,850);
+ if(current.localPlayers){view.append(btn('Continua',advance));}else{view.append(el('p','g-footnote','La prossima domanda partirà automaticamente tra 5 secondi.'),btn('Continua',advance));timer=setTimeout(advance,ANSWER_REVEAL_MS);}
 }
 
 function verifiedPassLevel(){return passUserId!==null&&scopeCurrent()&&passUserId===arenaScope?passLevel:null;}
