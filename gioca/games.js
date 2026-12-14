@@ -12,10 +12,11 @@ import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from 
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
 import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
-import {matchHud,timerRatio} from './match-hud.js?v=1';
+import {matchHud,timerRatio,heartSlots} from './match-hud.js?v=2';
 
 const $=id=>document.getElementById(id);
-const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
+const dialog=$('game-dialog'),view=$('game-view');
+let preferredTier='normal',spoilerEnabled=true;
 const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
@@ -73,7 +74,17 @@ function setView(){
 }
 function syncMatchHud(host=view.querySelector('.g-match-hud')){
  if(!host)return;host.replaceChildren();
- for(const m of matchHud(state)){const cell=el('div','g-hud-cell');cell.append(el('span','g-hud-label',m.label),el('strong','',m.max===null?String(m.value):m.value+' / '+m.max));if(m.max!==null){const bar=el('progress','g-hud-progress');bar.max=m.max;bar.value=Math.min(m.value,m.max);bar.setAttribute('aria-label',m.label);cell.append(bar);}host.append(cell);}
+ for(const m of matchHud(state)){
+  const cell=el('div','g-hud-cell');cell.append(el('span','g-hud-label',m.label));cell.dataset.metric=m.kind||'number';
+  if(m.kind==='hearts'){
+   const hearts=el('div','g-hud-hearts');hearts.setAttribute('role','img');hearts.setAttribute('aria-label',m.value+' vite rimaste su '+m.max);
+   for(const full of heartSlots(m.value,m.max)){const heart=el('span','g-life-heart '+(full?'is-full':'is-empty'),full?'♥':'♡');heart.setAttribute('aria-hidden','true');hearts.append(heart);}cell.append(hearts);
+  }else{
+   const value=m.kind==='round'?Math.min(m.max,m.value+1):m.value;
+   cell.append(el('strong','',m.max===null?String(value):value+' / '+m.max));
+   if(m.max!==null){const bar=el('progress','g-hud-progress');bar.max=m.max;bar.value=Math.min(m.kind==='round'?m.completed:m.value,m.max);bar.setAttribute('aria-label',m.label);cell.append(bar);}
+  }host.append(cell);
+ }
 }
 function playView(p){
  p.classList.add('g-play-panel');p.dataset.game=state.id;
@@ -86,9 +97,9 @@ function bindGuess(input,submit){
 }
 function updateTimerBar(remaining,total){const bar=$('question-timer-bar');if(bar){bar.style.setProperty('--remaining',String(timerRatio(remaining,total)));bar.dataset.urgent=String(remaining<=3);}}
 
-function getDifficulty(){return getTier(!dialog.hidden?matchTier:difficulty.value);}
+function getDifficulty(){return getTier(!dialog.hidden?matchTier:preferredTier);}
 function getSeen(){return scopedSeen(key=>localStorage.getItem(key),window.MIFProgress,'marvel-italia-fans-visti-v1',productionIds);}
-function filterOn(){return spoiler.checked===true;}
+function filterOn(){return spoilerEnabled;}
 function chars(){return getCharacterPool(getSeen(),filterOn());}
 function questions(category){return getQuestionPool(category,getSeen(),filterOn());}
 function productions(){return getProductionPool(getSeen(),filterOn());}
@@ -351,22 +362,17 @@ function renderQuizQuestion(){
  }
  state.remaining=state.timePerQuestion;
  const q=state.questions[state.index],p=panel();p.classList.add('g-quiz-play');
- const top=el('div','g-metric-row');
- top.append(el('span','g-metric','Domanda '+(state.index+1)+' / '+state.questions.length));
  if(state.localPlayers){
-  const player=state.localPlayers[state.index%state.localPlayers.length];
-  top.append(el('span','g-metric','Turno: '+player.name));
-  top.append(el('span','g-metric',state.localPlayers.map(p=>p.name+' '+p.score).join(' · ')));
- }else{
-  top.append(el('span','g-metric','Vite: '+ '♥'.repeat(Math.max(0,state.lives))));
-  top.append(el('span','g-metric','Punti: '+state.score));
+  const player=state.localPlayers[state.index%state.localPlayers.length],turn=el('div','g-match-context');
+  turn.append(el('strong','','Turno di '+player.name));
+  const scoreboard=el('div','g-local-scoreboard');
+  for(const entry of state.localPlayers){const item=el('span','',entry.name+' · '+entry.score+' pt');if(entry===player)item.classList.add('is-current');scoreboard.append(item);}
+  turn.append(scoreboard);p.append(turn);
  }
  if(state.bosses){
-  const bossIndex=state.bosses.length===state.questions.length?state.index:Math.min(state.bosses.length-1,Math.floor(state.index*state.bosses.length/state.questions.length));const boss=state.bosses[bossIndex];
-  top.append(el('span','g-metric','Boss: '+boss.name));
+  const bossIndex=state.bosses.length===state.questions.length?state.index:Math.min(state.bosses.length-1,Math.floor(state.index*state.bosses.length/state.questions.length));
+  p.append(el('div','g-match-context','Boss: '+state.bosses[bossIndex].name));
  }
- p.append(top);
- const progress=el('div','g-progress'),bar=el('span');bar.style.width=(state.index/state.questions.length*100)+'%';progress.append(bar);p.append(progress);
  if(state.timePerQuestion){
   const timerRow=el('div','g-metric-row');const time=el('span','g-metric','Tempo: '+state.remaining+' s');time.id='question-timer';time.dataset.urgent='false';time.setAttribute('role','timer');timerRow.append(time);const timerBar=el('div','g-timer-track');timerBar.id='question-timer-bar';timerBar.setAttribute('aria-hidden','true');timerBar.append(el('span'));timerRow.append(timerBar);timerRow.classList.add('g-timer-row');p.append(timerRow);
  }
@@ -422,7 +428,7 @@ function startGame(id,variant='',dailyKey=''){
  if(!GAME_BRIEFINGS[id]||!Number.isFinite(requiredGameLevel(id,variant)))return;
  const c=dailyChallenge();if(dailyKey&&(dailyKey!==c.key||id!==c.id||variant)){closeDialog();return;}
  clearTimer();state=null;dailyRun=null;
- briefing={id,variant,tier:dailyKey?c.tier:validPreference(difficulty.value,Object.keys(DIFFICULTY),'normal'),category:'all',dailyKey};
+ briefing={id,variant,tier:dailyKey?c.tier:validPreference(preferredTier,Object.keys(DIFFICULTY),'normal'),category:'all',dailyKey};
  openGameScreen(id,variant,gameTitle(id),dailyKey);renderBriefing();
 }
 function renderBriefing(){
@@ -448,10 +454,10 @@ function renderBriefing(){
  for(const [key,tier] of Object.entries(DIFFICULTY)){const option=el('option','',tier.label);option.value=key;select.append(option);}select.value=current.tier;select.disabled=!!current.dailyKey;
  controls.append(diffLabel);
  if(id==='quiz'&&!variant){const cat=el('select','g-input');cat.id='briefing-category';const label=el('label','');label.append(el('span','','Categoria'),cat);for(const [value,title] of [['all','Misto'],['film','Film'],['comics','Fumetti']]){const o=el('option','',title);o.value=value;cat.append(o);}cat.value=current.category;cat.disabled=!!current.dailyKey;cat.addEventListener('change',()=>{current.category=cat.value;});controls.append(label);}
- const spoilerLabel=el('label','g-briefing-spoiler'),check=el('input');check.type='checkbox';check.id='briefing-spoiler';check.checked=spoiler.checked;check.addEventListener('change',()=>{spoiler.checked=check.checked;spoiler.dispatchEvent(new Event('change'));});spoilerLabel.append(check,el('span','','Protezione spoiler'));controls.append(spoilerLabel);
+ const spoilerLabel=el('label','g-briefing-spoiler'),check=el('input');check.type='checkbox';check.id='briefing-spoiler';check.checked=spoilerEnabled;check.addEventListener('change',()=>{spoilerEnabled=check.checked;try{localStorage.setItem(SPOILER_KEY,spoilerEnabled?'on':'off');}catch{}});spoilerLabel.append(check,el('span','','Protezione spoiler'));controls.append(spoilerLabel);
  settings.append(controls);const metrics=el('div','g-briefing-metrics');metrics.id='briefing-metrics';
  function syncMetrics(){metrics.replaceChildren();for(const m of briefingMetrics(id,current.tier,variant)){const n=el('div','g-briefing-metric');n.append(el('strong','',m.value),el('small','',m.label));metrics.append(n);}const best=saved.difficulty?.[current.tier];if(best!==undefined)metrics.append(el('span','g-footnote','Record in '+getTier(current.tier).label+': '+statNumber(best)));}
- select.addEventListener('change',()=>{current.tier=validPreference(select.value,Object.keys(DIFFICULTY),'normal');difficulty.value=current.tier;difficulty.dispatchEvent(new Event('change'));syncMetrics();});
+ select.addEventListener('change',()=>{current.tier=validPreference(select.value,Object.keys(DIFFICULTY),'normal');preferredTier=current.tier;try{localStorage.setItem(DIFFICULTY_KEY,preferredTier);}catch{}syncMetrics();});
  syncMetrics();settings.append(metrics);
  const actions=el('div','g-briefing-actions');
  if(allowed){actions.append(btn('Inizia partita',()=>{if(briefing!==current)return;launchGame(id,variant,current.tier,current.category,current.dailyKey);},'g-briefing-play'));}
@@ -459,7 +465,7 @@ function renderBriefing(){
  settings.append(actions);shell.append(settings);
  setView(shell);shell.dataset.allowed=String(allowed);
 }
-function launchGame(id,variant='',tier=difficulty.value,category='all',dailyKey=''){
+function launchGame(id,variant='',tier=preferredTier,category='all',dailyKey=''){
  if(STATS_KEY&&!scopeCurrent()){closeDialog();window.MIFProgress?.checkScope();return;}
  if(activeRoute!==id+'|'+variant+(dailyKey?'|'+dailyKey:'')||dialog.hidden)return;
  const c=dailyChallenge();if(dailyKey&&(c.key!==dailyKey||c.id!==id||variant||tier!==c.tier||category!=='all')){closeDialog();return;}
@@ -494,9 +500,6 @@ function startMystery(variant){
 }
 function renderMystery(){
  const p=panel('Indovina il personaggio','Scegli una domanda: il sistema risponde sì o no in base al personaggio nascosto.');
- const metrics=el('div','g-metric-row');
- metrics.append(el('span','g-metric','Domande: '+state.qIndex+'/'+state.questions.length),el('span','g-metric','Tentativi: '+state.guesses+'/'+state.initialGuesses));
- p.append(metrics);
  if(state.qIndex<state.questions.length){
   const row=el('div','g-options');
   state.questions.forEach(q=>{if(!state.history.some(h=>h.q===q.label))row.append(btn(q.label,()=>answerMystery(q),'g-option'));});p.append(row);
@@ -538,7 +541,6 @@ function startRadar(variant){
 }
 function renderRadar(message){
  const p=panel('Trova il bersaglio','Scrivi un altro personaggio Marvel: il numero da 1 a 150 indica quanto è vicino al bersaglio. Più è basso, meglio è.');
- p.append(el('div','g-metric-row', 'Tentativi rimasti: '+state.attempts+' · Difficoltà: '+getDifficulty().label));
  const row=el('div','g-row'),input=el('input','g-input');input.id='radar-guess';input.placeholder='Nome del personaggio';input.autocomplete='off';
  bindGuess(input,submitRadarGuess);row.append(input,btn('Confronta',submitRadarGuess));p.append(row);
  if(message)p.append(el('div','g-feedback',message));
@@ -566,7 +568,7 @@ function startChrono(){
 function renderChrono(){
  if(state.index>=state.questions.length){finishGame('chrono',state.score,state.correct===state.questions.length,state.answered,'Scansione completata!',state.correct+' anni indovinati su '+state.answered+'.');return;}
  const p=panel('Chrono Scanner','Indovina l’anno di uscita della produzione mostrata.');
- const prod=state.questions[state.index];p.append(el('div','g-metric-row','Produzione '+(state.index+1)+' / '+state.questions.length));
+ const prod=state.questions[state.index];
  p.append(el('div','g-question',prod.title));
  const options=yearOptions(prod.year,PRODUCTIONS.map(x=>x.year),matchTier);
  const grid=el('div','g-options');
@@ -617,7 +619,7 @@ function renderWho(message){
  const p=panel('Chi è il personaggio?','Leggi l’indizio e inserisci il nome. Gli indizi sono descrizioni originali, non citazioni testuali.');
  p.append(el('div','g-question',state.target.clue));
  const row=el('div','g-row'),input=el('input','g-input');input.id='who-guess';input.placeholder='Nome del personaggio';input.autocomplete='off';
- bindGuess(input,submitWho);row.append(input,btn('Conferma',submitWho));p.append(row,el('div','g-metric-row','Tentativi rimasti: '+state.attempts+'/'+state.initialAttempts));
+ bindGuess(input,submitWho);row.append(input,btn('Conferma',submitWho));p.append(row);
  if(message)p.append(el('div','g-feedback',message));
  playView(p);if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
 }
@@ -646,7 +648,7 @@ function renderSecret(message){
   img.addEventListener('error',()=>{silhouette.replaceChildren();silhouette.innerHTML='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="25" r="15" fill="#9cc8f3"/><path d="M12 75c1-18 12-29 28-29s27 11 28 29" fill="#9cc8f3"/></svg>';},{once:true});
   silhouette.append(img);
  }else silhouette.innerHTML='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="25" r="15" fill="#9cc8f3"/><path d="M12 75c1-18 12-29 28-29s27 11 28 29" fill="#9cc8f3"/></svg>';
- p.append(silhouette,el('div','g-metric-row','Indizi rivelati: '+state.revealed+'/3 · Tentativi: '+state.attempts+'/'+state.initialAttempts),el('p','g-footnote','Quando disponibile, il ritratto viene caricato da Marvel Database/Fandom. Se la fonte non risponde, il gioco passa automaticamente alla sagoma.'));
+ p.append(silhouette,el('p','g-footnote','Quando disponibile, il ritratto viene caricato da Marvel Database/Fandom. Se la fonte non risponde, il gioco passa automaticamente alla sagoma.'));
  for(let i=0;i<state.revealed;i++)p.append(el('div','g-list-item',String(i+1)+'. '+state.clues[i]));
  const row=el('div','g-row'),input=el('input','g-input');input.id='secret-guess';input.placeholder='Chi si nasconde dietro la sagoma?';input.autocomplete='off';
  bindGuess(input,submitSecret);row.append(input,btn('Indovina',submitSecret));
@@ -673,7 +675,6 @@ function startConnections(){
 }
 function renderConnections(message){
  const p=panel('Trova i collegamenti','Seleziona quattro personaggi che condividono una caratteristica. Trova tutti e quattro i gruppi.');
- p.append(el('div','g-metric-row','Gruppi trovati: '+state.solved.length+'/4 · Errori: '+state.mistakes+'/'+state.maxMistakes));
  const grid=el('div','g-connections');
  state.remaining.forEach(name=>{
   const b=btn(name,()=>toggleConnection(name),'g-connection');
@@ -832,16 +833,15 @@ $('dialog-close').addEventListener('click',()=>closeDialog());
 $('daily-start').addEventListener('click',()=>{const c=dailyChallenge();startGame(c.id,'',c.key);});
 window.addEventListener('popstate',routeGame);
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);const target=document.getElementById(id);if(target){if(target.tagName==='DETAILS')target.open=true;const parent=target.closest('details.g-catalog');if(parent)parent.open=true;}});
-try{spoiler.checked=localStorage.getItem(SPOILER_KEY)!=='off';}catch{spoiler.checked=true;}
-spoiler.addEventListener('change',()=>{try{localStorage.setItem(SPOILER_KEY,spoiler.checked?'on':'off');}catch{}});
-try{difficulty.value=validPreference(localStorage.getItem(DIFFICULTY_KEY),Object.keys(DIFFICULTY),'normal');}catch{}
-difficulty.addEventListener('change',()=>{try{localStorage.setItem(DIFFICULTY_KEY,difficulty.value);}catch{}});
+try{spoilerEnabled=localStorage.getItem(SPOILER_KEY)!=='off';}catch{}
+try{preferredTier=validPreference(localStorage.getItem(DIFFICULTY_KEY),Object.keys(DIFFICULTY),'normal');}catch{}
 window.addEventListener('mif-portal-account-ready',refreshPass);
 window.addEventListener('mif-xp-earned',refreshPass);
 window.addEventListener('hashchange',()=>{lastBonusAnchor='';focusBonusAnchor();});
 window.addEventListener('pageshow',refreshPass);
 window.addEventListener('storage',e=>{
- if(e.key===SPOILER_KEY)spoiler.checked=e.newValue!=='off';
+ if(e.key===SPOILER_KEY){spoilerEnabled=e.newValue!=='off';const check=$('briefing-spoiler');if(check)check.checked=spoilerEnabled;}
+ if(e.key===DIFFICULTY_KEY)preferredTier=validPreference(e.newValue,Object.keys(DIFFICULTY),'normal');
  if(e.key===STATS_KEY||e.key===null){if(storageWritable&&scopeCurrent()){stats=readSavedStats()||normalizeStats(null);renderStats();renderLocalStats();}}
 });
 renderStats();renderLocalStats();renderPassRewards();waitForAccount();routeGame();tickDaily();

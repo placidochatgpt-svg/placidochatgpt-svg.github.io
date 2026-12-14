@@ -13,8 +13,10 @@ export function matchHud(s){
  case 'chrono':return [metric('Produzioni completate',s.answered,s.questions?.length),metric('Risposte corrette',s.correct),metric('Punti',s.score)];
  default:
   if(!Array.isArray(s.questions))return [];
-  if(s.localPlayers){const p=s.localPlayers[s.index%s.localPlayers.length];return [metric('Turni completati',s.answered,s.questions.length),metric('Punti del giocatore',p?.score),metric('Risposte corrette',p?.correct)];}
-  return [metric(s.id==='boss'?'Boss affrontati':'Domande completate',s.answered,s.questions.length),metric('Vite rimaste',s.lives,s.initialLives),metric('Punti',s.score)];
+  if(s.localPlayers){const p=s.localPlayers[s.index%s.localPlayers.length];return [{...metric('Turno',s.index,s.questions.length),kind:'round',completed:n(s.answered)},metric('Punti del giocatore',p?.score),metric('Risposte corrette',p?.correct)];}
+  return [{...metric(s.id==='boss'?'Boss':'Domanda',s.index??Math.max(0,n(s.answered)-1),s.questions.length),kind:'round',completed:n(s.answered)},{...metric('Vite',s.lives,s.initialLives),kind:'hearts'},metric('Punti',s.score)];
  }
 }
 export function timerRatio(remaining,total){return Number.isFinite(remaining)&&Number.isFinite(total)&&total>0?Math.max(0,Math.min(1,remaining/total)):0;}
+
+export function heartSlots(lives,total){const max=Math.min(10,n(total)),remaining=Math.min(max,n(lives));return Array.from({length:max},(_,i)=>i<remaining);}

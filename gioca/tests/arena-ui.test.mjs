@@ -9,12 +9,7 @@ test('twelve playable cards each have original decorative cover and one launch b
  const ids=cards.map(card=>{assert.match(card,/<img src="\/gioca\/art\/[a-z]+\.svg\?v=2" width="640" height="360" alt="" loading="lazy"/);const buttons=[...card.matchAll(/data-game="([^"]+)"/g)];assert.equal(buttons.length,1);return buttons[0][1]});
  assert.equal(new Set(ids).size,12);
 });
-test('quick navigation targets exist and playable content precedes local statistics',()=>{
- const nav=html.match(/<nav class="g-quick-nav".*?<\/nav>/)?.[0];
- assert.ok(nav);
- for(const [,id] of nav.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),id);
- assert.ok(html.indexOf('id="singleplayer"')<html.indexOf('id="arena-progress"'));
-});
+test('lobby has no redundant shortcut or global settings bars',()=>{assert.doesNotMatch(html,/<nav class="g-quick-nav"/);assert.doesNotMatch(html,/<section class="g-controls"/);assert.doesNotMatch(html,/id="(?:difficulty|spoiler-filter)"/);assert.ok(html.indexOf('id="singleplayer"')<html.indexOf('id="arena-progress"'));assert.match(js,/briefing-difficulty/);assert.match(js,/briefing-spoiler/);});
 test('Arena styling respects reduced motion and includes mobile and low-time states',()=>{
  assert.match(html,/\/gioca\/arena\.css\?v=\d+/);
  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));
