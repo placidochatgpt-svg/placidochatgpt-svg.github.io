@@ -79,24 +79,62 @@ function filterOn(){return spoiler.checked===true;}
 function chars(){return getCharacterPool(getSeen(),filterOn());}
 function questions(category){return getQuestionPool(category,getSeen(),filterOn());}
 function productions(){return getProductionPool(getSeen(),filterOn());}
+function statNumber(v){return Number.isFinite(Number(v))?Math.max(0,Math.floor(Number(v))):0;}
 function loadStats(){
  try{
   const s=JSON.parse(localStorage.getItem(STATS_KEY)||'{}');
-  return {played:Number(s.played)||0,wins:Number(s.wins)||0,questions:Number(s.questions)||0,best:s.best&&typeof s.best==='object'?s.best:{},last:s.last||null};
- }catch{return {played:0,wins:0,questions:0,best:{},last:null};}
+  const best=s.best&&typeof s.best==='object'&&!Array.isArray(s.best)?s.best:{};
+  const byGame=s.byGame&&typeof s.byGame==='object'&&!Array.isArray(s.byGame)?s.byGame:{};
+  return {played:statNumber(s.played),wins:statNumber(s.wins),questions:statNumber(s.questions),best,byGame,last:s.last||null};
+ }catch{return {played:0,wins:0,questions:0,best:{},byGame:{},last:null};}
 }
 let stats=loadStats();
 function saveStats(){try{localStorage.setItem(STATS_KEY,JSON.stringify(stats));}catch{}}
+function gameStats(id){
+ const g=stats.byGame[id]||{};
+ return {played:statNumber(g.played),wins:statNumber(g.wins),best:statNumber(stats.best[id]),difficulty:g.difficulty&&typeof g.difficulty==='object'?g.difficulty:{}};
+}
+function mastery(wins){
+ return wins>=25?'Oro':wins>=10?'Argento':wins>=3?'Bronzo':'Da conquistare';
+}
+function renderGameStats(){
+ let details=$('g-personal-records');
+ if(!details){
+  details=el('details','g-panel');details.id='g-personal-records';
+  const summary=el('summary','','Record e maestrie personali');
+  summary.style.cursor='pointer';summary.style.fontWeight='800';
+  details.append(summary,el('p','g-footnote','Progressi locali su questo dispositivo. Bronzo: 3 vittorie · Argento: 10 · Oro: 25. I record precedenti sono conservati; le vittorie per gioco iniziano da questo aggiornamento.'));
+  const list=el('div','g-list');list.id='g-personal-records-list';details.append(list);
+  $('stat-played').closest('.g-stats').after(details);
+ }
+ const list=$('g-personal-records-list');list.replaceChildren();
+ document.querySelectorAll('#game-grid [data-game]').forEach(button=>{
+  const id=button.dataset.game,g=gameStats(id),row=el('div','g-list-item'),body=el('div','');
+  body.style.flex='1';body.append(el('strong','',button.closest('.g-card').querySelector('h3').textContent));
+  body.append(el('div','g-feedback',g.played+' partite · '+g.wins+' vittorie · Record: '+g.best));
+  const diff=Object.entries(DIFFICULTY).filter(([key])=>g.difficulty[key]!==undefined).map(([key,tier])=>tier.label+': '+statNumber(g.difficulty[key])).join(' · ');
+  if(diff)body.append(el('div','g-footnote','Record per difficoltà: '+diff));
+  row.append(body,el('span','g-metric',mastery(g.wins)));list.append(row);
+ });
+}
 function renderStats(){
  $('stat-played').textContent=String(stats.played);
  $('stat-wins').textContent=String(stats.wins);
  $('stat-questions').textContent=String(stats.questions);
- $('stat-best').textContent=String(Math.max(0,...Object.values(stats.best).map(Number).filter(Number.isFinite)));
+ $('stat-best').textContent=String(Math.max(0,...Object.values(stats.best).map(statNumber)));
+ renderGameStats();
 }
 function recordResult(id,score,won,answered){
- stats.played++;if(won)stats.wins++;stats.questions+=Math.max(0,answered||0);
- stats.best[id]=Math.max(Number(stats.best[id])||0,Math.max(0,Math.round(score||0)));
- stats.last={id:id,score:Math.round(score||0),won:!!won,at:new Date().toISOString()};
+ const value=statNumber(Math.round(Number(score)||0)),g=gameStats(id);
+ stats.played++;if(won)stats.wins++;stats.questions+=statNumber(answered);
+ stats.best[id]=Math.max(g.best,value);
+ g.played++;if(won)g.wins++;
+ const tier=difficulty.value;
+ if(Object.prototype.hasOwnProperty.call(DIFFICULTY,tier)){
+  g.difficulty[tier]=Math.max(statNumber(g.difficulty[tier]),value);
+ }
+ stats.byGame[id]=g;
+ stats.last={id:id,score:value,won:!!won,at:new Date().toISOString()};
  saveStats();renderStats();
 }
 function clearTimer(){if(timer!==null){clearInterval(timer);timer=null;}}
