@@ -86,9 +86,31 @@ export const QUESTIONS = [
 {id:"c7",category:"comics",project:null,q:"Come si chiama la Terra alternativa associata a Miles Morales nella sua origine fumettistica?",a:["Terra-1610","Terra-616","Terra-928","Terra-65"],correct:0,why:"Miles Morales nasce nell'universo Ultimate, comunemente identificato come Terra-1610."},
 {id:"c8",category:"comics",project:null,q:"Quale potere caratterizza Magneto?",a:["Manipolazione magnetica","Controllo del tempo","Teletrasporto","Invisibilità"],correct:0,why:"Magneto manipola i campi magnetici."},
 {id:"c9",category:"comics",project:null,q:"Quale entità cosmica è nota per divorare i mondi?",a:["Galactus","Uatu","Eternità","Il Tribunale Vivente"],correct:0,why:"Galactus è il divoratore di mondi."},
-{id:"c10",category:"comics",project:null,q:"Qual è il nome della sorella di Sue Storm?",a:["Nessuna delle risposte: Sue non ha una sorella canonica in questa formazione","Peggy Carter","Sharon Carter","Misty Knight"],correct:0,why:"La domanda evita di attribuire a Sue una parentela non corretta."},
+{id:"c10",category:"comics",project:null,q:"Quale squadra è composta da Reed Richards, Sue Storm, Johnny Storm e Ben Grimm?",a:["Fantastici Quattro","X-Men","Guardiani della Galassia","Inumani"],correct:0,why:"I quattro personaggi formano i Fantastici Quattro."},
 {id:"c11",category:"comics",project:null,q:"Quale mutante è il fondatore della scuola per giovani dotati?",a:["Professor X","Magneto","Apocalisse","Mister Sinister"],correct:0,why:"Charles Xavier fonda la scuola e gli X-Men."},
-{id:"c12",category:"comics",project:null,q:"Quale personaggio è noto come Ghost-Spider?",a:["Gwen Stacy","Mary Jane Watson","Felicia Hardy","Mayday Parker"],correct:0,why:"Gwen Stacy è una delle identità note come Ghost-Spider."}
+{id:"c12",category:"comics",project:null,q:"Quale personaggio è noto come Ghost-Spider?",a:["Gwen Stacy","Mary Jane Watson","Felicia Hardy","Mayday Parker"],correct:0,why:"Gwen Stacy è una delle identità note come Ghost-Spider."},
+{id:"c13",category:"comics",project:null,q:"Quale personaggio Marvel è soprannominato il Mercenario Chiacchierone?",a:["Deadpool","Wolverine","Punisher","Blade"],correct:0,why:"Deadpool è noto per il suo umorismo e la parlantina incessante."},
+{id:"c14",category:"comics",project:null,q:"Quale membro dei Fantastici Quattro crea campi di forza e può diventare invisibile?",a:["Sue Storm","Johnny Storm","Ben Grimm","Reed Richards"],correct:0,why:"Sue Storm è la Donna Invisibile."},
+{id:"c15",category:"comics",project:null,q:"Quale membro dei Fantastici Quattro ha un corpo simile alla roccia?",a:["Ben Grimm","Reed Richards","Johnny Storm","Sue Storm"],correct:0,why:"Ben Grimm è conosciuto come la Cosa."},
+{id:"c16",category:"comics",project:null,q:"Quale potere caratterizza Tempesta degli X-Men?",a:["Controllo del clima","Controllo del metallo","Teletrasporto","Invisibilità"],correct:0,why:"Ororo Munroe può manipolare il clima."},
+{id:"c17",category:"comics",project:null,q:"A quale gruppo sono associati Professor X, Magneto e Ciclope?",a:["X-Men","Avengers","Guardiani","Inumani"],correct:0,why:"I tre personaggi sono legati alla storia degli X-Men."},
+{id:"c18",category:"comics",project:null,q:"Quale personaggio è legato al simbionte alieno chiamato Venom?",a:["Eddie Brock","Matt Murdock","Wade Wilson","Frank Castle"],correct:0,why:"Eddie Brock è uno degli ospiti più noti di Venom."},
+{id:"c19",category:"comics",project:null,q:"Quale personaggio è il sovrano di Latveria?",a:["Doctor Doom","Kingpin","Magneto","Red Skull"],correct:0,why:"Victor von Doom governa Latveria."},
+{id:"c20",category:"comics",project:null,q:"Quale eroe è noto per il martello Mjolnir?",a:["Thor","Hulk","Hawkeye","Daredevil"],correct:0,why:"Mjolnir è il martello associato a Thor."},
+{id:"c21",category:"comics",project:null,q:"Quale membro dei Fantastici Quattro può allungare il proprio corpo?",a:["Mister Fantastic","La Cosa","Torcia Umana","Donna Invisibile"],correct:0,why:"Reed Richards possiede elasticità e capacità di allungamento."},
+{id:"c22",category:"comics",project:null,q:"Quale membro dei Fantastici Quattro può avvolgersi nelle fiamme?",a:["Torcia Umana","Mister Fantastic","La Cosa","Donna Invisibile"],correct:0,why:"Johnny Storm è la Torcia Umana."},
+{id:"f17",category:"film",project:"gotg2",q:"Quale arma controlla Yondu con un fischio?",a:["La freccia Yaka","Un martello Uru","Un blaster Kree","Una lancia di vibranio"],correct:0,why:"Yondu controlla la freccia Yaka tramite il fischio."},
+{id:"f18",category:"film",project:"av",q:"Come si chiama la specie che invade New York in The Avengers?",a:["Chitauri","Skrull","Kree","Frost Giants"],correct:0,why:"L'invasione di New York è condotta dai Chitauri."},
+{id:"f19",category:"film",project:"im3",q:"Qual è il vero nome dell'attore che interpreta il Mandarino in Iron Man 3?",a:["Trevor Slattery","Aldrich Killian","Ho Yinsen","Ivan Vanko"],correct:0,why:"Il Mandarino presentato al pubblico è Trevor Slattery."},
+{id:"f20",category:"film",project:"end",q:"Chi compie il sacrificio finale usando le Gemme dell'Infinito in Endgame?",a:["Tony Stark","Steve Rogers","Bruce Banner","Clint Barton"],correct:0,why:"Tony Stark usa le Gemme per fermare Thanos."},
+{id:"f21",category:"film",project:"home",q:"Qual è il nome civile dell'Avvoltoio in Spider-Man: Homecoming?",a:["Adrian Toomes","Quentin Beck","Mac Gargan","Herman Schultz"],correct:0,why:"L'Avvoltoio è Adrian Toomes."},
+{id:"f22",category:"film",project:"td",q:"Chi è il principale antagonista di Thor: The Dark World?",a:["Malekith","Surtur","Gorr","Loki"],correct:0,why:"Malekith guida gli Elfi Oscuri."},
+{id:"f23",category:"film",project:"iw",q:"Su quale pianeta si trova la Gemma dell'Anima in Infinity War?",a:["Vormir","Morag","Titan","Knowhere"],correct:0,why:"La Gemma dell'Anima si trova su Vormir."},
+{id:"f24",category:"film",project:"rag",q:"Chi è la sorella di Thor in Thor: Ragnarok?",a:["Hela","Sif","Frigga","Valkyrie"],correct:0,why:"Hela è la figlia primogenita di Odino."},
+{id:"f25",category:"film",project:"bp",q:"Come si chiama il corpo di guardia reale del Wakanda?",a:["Dora Milaje","Nova Corps","War Dogs","Midnight Angels"],correct:0,why:"Le Dora Milaje sono le guardie reali wakandiane."},
+{id:"f26",category:"film",project:"ds",q:"Quale luogo è il centro di addestramento delle arti mistiche in Doctor Strange?",a:["Kamar-Taj","Asgard","Knowhere","Sanctum Sanctorum di Londra"],correct:0,why:"Stephen Strange inizia il suo addestramento a Kamar-Taj."},
+{id:"f27",category:"film",project:"ant",q:"Quale tecnologia permette ad Ant-Man di cambiare dimensione?",a:["Particelle Pym","Reattore Arc","Vibranio liquido","Anello del tempo"],correct:0,why:"La tuta usa le particelle Pym."},
+{id:"f28",category:"film",project:"ws",q:"Quale organizzazione si rivela infiltrata nello S.H.I.E.L.D. in The Winter Soldier?",a:["HYDRA","A.I.M.","Ten Rings","Hand"],correct:0,why:"HYDRA si è infiltrata nello S.H.I.E.L.D."}
 ];
 
 export const PRODUCTIONS = [
@@ -122,6 +144,9 @@ export const CONNECTIONS = [
 ];
 
 export const BOSS_ROSTER = [
+{name:"Doctor Doom",first:"comics",tag:"Il sovrano di Latveria"},
+{name:"Green Goblin",first:"comics",tag:"L'avversario di Spider-Man"},
+{name:"Magneto",first:"comics",tag:"Il maestro del magnetismo"},
 {name:"Loki",first:"thor",tag:"L'ingannatore di Asgard"},
 {name:"Ultron",first:"ultron",tag:"L'intelligenza artificiale"},
 {name:"Hela",first:"rag",tag:"La dea della morte"},
