@@ -387,7 +387,7 @@ function submitMysteryGuess(){
   finishGame('mystery',scaledPoints(700+Math.round(200*(1-state.qIndex/state.questions.length))+Math.round(100*state.guesses/state.initialGuesses),matchTier),true,state.answered,'Identità scoperta!',state.target.name+' era il personaggio nascosto.');
  }else{
   state.guesses--;
-  if(state.guesses<=0)finishGame('mystery',scaledPoints(Math.max(0,100-state.qIndex*5),matchTier,false,state.answered,'Tentativi esauriti.','Il personaggio era '+state.target.name+'.');
+  if(state.guesses<=0)finishGame('mystery',scaledPoints(Math.max(0,100-state.qIndex*5),matchTier),false,state.answered,'Tentativi esauriti.','Il personaggio era '+state.target.name+'.');
   else{renderMystery();const f=view.querySelector('.g-feedback');if(f)f.textContent='Non è '+guess.name+'. Tentativi rimasti: '+state.guesses+'.';}
  }
 }
@@ -416,8 +416,8 @@ function submitRadarGuess(){
  if(!guess){view.querySelector('.g-footnote').textContent='Personaggio non riconosciuto nel catalogo disponibile.';return;}
  if(state.history.some(x=>x.id===guess.id)){view.querySelector('.g-footnote').textContent='Hai già provato questo personaggio.';return;}
  const distance=getDistance(state.target,guess);state.history.push({id:guess.id,name:guess.name,distance});state.answered++;state.attempts--;
- if(state.target.id===guess.id){finishGame('radar',scaledPoints(Math.max(100,1000-state.history.length*80),matchTier,true,state.answered,'Bersaglio trovato!',guess.name+' era il personaggio nascosto.');return;}
- if(state.attempts<=0){finishGame('radar',scaledPoints(Math.max(0,500-Math.min(...state.history.map(x=>x.distance))*3),matchTier,false,state.answered,'Tentativi terminati.','Il bersaglio era '+state.target.name+'.');return;}
+ if(state.target.id===guess.id){finishGame('radar',scaledPoints(Math.max(100,1000-state.history.length*80),matchTier),true,state.answered,'Bersaglio trovato!',guess.name+' era il personaggio nascosto.');return;}
+ if(state.attempts<=0){finishGame('radar',scaledPoints(Math.max(0,500-Math.min(...state.history.map(x=>x.distance))*3),matchTier),false,state.answered,'Tentativi terminati.','Il bersaglio era '+state.target.name+'.');return;}
  renderRadar(guess.name+': distanza '+distance+'. '+(distance<=30?'Sei molto vicino!':distance<=75?'Sei nella zona intermedia.':'Sei ancora lontano.'));
 }
 
@@ -468,7 +468,7 @@ function moveTimeline(index,delta){
 function submitTimeline(){
  const correct=timelineCorrectCount(state.order);
  state.answered=state.order.length;
- finishGame('timeline',scaledPoints(correct/state.order.length*1000,matchTier,correct===state.order.length,state.answered,correct===state.order.length?'Ordine perfetto!':'Timeline verificata.',correct+' posizioni corrette su '+state.order.length+'.');
+ finishGame('timeline',scaledPoints(correct/state.order.length*1000,matchTier),correct===state.order.length,state.answered,correct===state.order.length?'Ordine perfetto!':'Timeline verificata.',correct+' posizioni corrette su '+state.order.length+'.');
 }
 
 function startWho(){
@@ -489,7 +489,7 @@ function submitWho(){
  if(!guess){view.querySelector('.g-feedback')?.remove();view.append(el('div','g-feedback','Nome non riconosciuto.'));return;}
  if(state.tried.includes(guess.id)){renderWho('Hai già provato questo personaggio.');return;}state.tried.push(guess.id);
  state.answered++;
- if(guess.id===state.target.id)finishGame('who',scaledPoints(400+Math.round(100*state.attempts/state.initialAttempts),matchTier,true,state.answered,'Identità riconosciuta!',state.target.name+' era la risposta.');
+ if(guess.id===state.target.id)finishGame('who',scaledPoints(400+Math.round(100*state.attempts/state.initialAttempts),matchTier),true,state.answered,'Identità riconosciuta!',state.target.name+' era la risposta.');
  else{state.attempts--;if(state.attempts<=0)finishGame('who',0,false,state.answered,'Non questa volta.','Il personaggio era '+state.target.name+'.');else renderWho('Non è '+guess.name+'. Tentativi rimasti: '+state.attempts+'.');}
 }
 function secretClues(c){
@@ -523,7 +523,7 @@ function submitSecret(){
  if(!guess){view.append(el('div','g-feedback','Personaggio non riconosciuto.'));return;}
  if(state.tried.includes(guess.id)){renderSecret('Hai già provato questo personaggio.');return;}state.tried.push(guess.id);
  state.answered++;
- if(guess.id===state.target.id)finishGame('secret',scaledPoints(Math.max(100,600-(state.revealed-1)*100),matchTier,true,state.answered,'Identità svelata!',state.target.name+' era la risposta.');
+ if(guess.id===state.target.id)finishGame('secret',scaledPoints(Math.max(100,600-(state.revealed-1)*100),matchTier),true,state.answered,'Identità svelata!',state.target.name+' era la risposta.');
  else{state.attempts--;if(state.attempts<=0)finishGame('secret',0,false,state.answered,'Tentativi esauriti.','La sagoma apparteneva a '+state.target.name+'.');else renderSecret('Non è '+guess.name+'. Tentativi rimasti: '+state.attempts+'.');}
 }
 
@@ -560,11 +560,11 @@ function submitConnection(){
  state.answered++;
  if(group){
   state.solved.push(group);state.remaining=state.remaining.filter(n=>!group.items.includes(n));state.selected=[];
-  if(state.solved.length===4)finishGame('connections',scaledPoints(1000-state.mistakes*40,matchTier,true,state.answered,'Tutti i collegamenti trovati!','Hai riconosciuto i quattro gruppi.');
+  if(state.solved.length===4)finishGame('connections',scaledPoints(1000-state.mistakes*40,matchTier),true,state.answered,'Tutti i collegamenti trovati!','Hai riconosciuto i quattro gruppi.');
   else renderConnections('Gruppo corretto: '+group.label+'.');
  }else{
   state.mistakes++;state.selected=[];
-  if(state.mistakes>=state.maxMistakes)finishGame('connections',scaledPoints(state.solved.length*200,matchTier,false,state.answered,'Tentativi terminati.',state.solved.length+' gruppi trovati. Restavano '+(4-state.solved.length)+'.');
+  if(state.mistakes>=state.maxMistakes)finishGame('connections',scaledPoints(state.solved.length*200,matchTier),false,state.answered,'Tentativi terminati.',state.solved.length+' gruppi trovati. Restavano '+(4-state.solved.length)+'.');
   else renderConnections('Questi quattro personaggi non formano un gruppo. Riprova.');
  }
 }
