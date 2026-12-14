@@ -220,7 +220,7 @@ function answerQuestion(index,timedOut=false){
 
 function startGame(id,variant){
  variant=variant||'';
- if(id==='prestige'&&passLevel!==100&&!(passLevel>100)){showMessage('Prestigio bloccato','La modalità Prestigio Multiversale si sblocca al livello 100 del Pass. I giochi base restano disponibili senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
+ if(id==='prestige'&&passLevel<(variant==='marathon'?80:100)){showMessage('Prestigio bloccato','La modalità Prestigio Multiversale si sblocca al livello 100 del Pass. I giochi base restano disponibili senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
  openDialog(gameTitle(id));
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
@@ -237,7 +237,7 @@ function startGame(id,variant){
  else if(id==='connections')startConnections();
  else if(id==='boss')startBoss(variant);
  else if(id==='hardcore')startQuizFlow('hardcore',20,1,'all',Math.min(8,getDifficulty().time),getDifficulty().mult,variant);
- else if(id==='prestige')startQuizFlow('prestige',30,3,'all',8,2.2,variant);
+ else if(id==='prestige'){if(variant==='legendary')startQuizFlow('prestige',40,1,'all',7,2.5,variant);else startQuizFlow('prestige',30,3,'all',10,2.2,variant);}
  else if(id==='local')startLocalSetup();
 }
 function gameTitle(id){
@@ -246,7 +246,7 @@ function gameTitle(id){
 function startMystery(variant){
  const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Con la protezione spoiler attiva sono disponibili pochi personaggi. Segna altre produzioni come viste o disattiva il filtro.');return;}
  const target=pool[Math.floor(Math.random()*pool.length)];
- state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,10),qIndex:0,guesses:2,answered:0,history:[],score:0};
+ state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,10),qIndex:0,guesses:variant==='expert'?1:2,answered:0,history:[],score:0};
  renderMystery();
 }
 function renderMystery(){
@@ -459,9 +459,9 @@ function startBoss(variant){
  const seen=getSeen(),bosses=shuffle(getBossPool(seen,filterOn()));
  if(bosses.length<3){showMessage('Boss non disponibili','Per proteggere gli spoiler servono almeno tre boss provenienti da produzioni già viste. Segna altre produzioni oppure disattiva il filtro.');return;}
  const pool=questionPoolOrWarn('all',5);if(!pool)return;
- const chosen=pool.slice(0,Math.min(10,pool.length));
+ const count=Math.min(10,bosses.length*2,pool.length);
  const lives=variant==='legendary'?1:3;
- startQuizFlow('boss',chosen.length,lives,'all',variant==='legendary'?7:getDifficulty().time,variant==='legendary'?2:getDifficulty().mult,variant,{bosses:bosses.slice(0,5)});
+ startQuizFlow('boss',count,lives,'all',variant==='legendary'?7:getDifficulty().time,variant==='legendary'?2:getDifficulty().mult,variant,{bosses:bosses.slice(0,5)});
 }
 
 function startLocalSetup(){
@@ -522,7 +522,8 @@ document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
 $('dialog-close').addEventListener('click',closeDialog);
 dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
-spoiler.checked=localStorage.getItem(SPOILER_KEY)!=='off';
+dialog.addEventListener('close',()=>{clearTimer();state=null;});
+try{spoiler.checked=localStorage.getItem(SPOILER_KEY)!=='off';}catch{spoiler.checked=true;}
 spoiler.addEventListener('change',()=>{try{localStorage.setItem(SPOILER_KEY,spoiler.checked?'on':'off');}catch{}});
 difficulty.addEventListener('change',()=>{});
 window.addEventListener('mif-portal-account-ready',refreshPass);
