@@ -25,10 +25,13 @@ function identity(card,large=false){
  const details=el('div','mif-social-name'),name=el('strong','',card.username),sub=el('small','', 'LV '+card.level+' · '+(reward('title',card.equipped.title)?.name||defaultTitle(card.level)));
  details.append(name,sub);wrap.append(face,details);return wrap;
 }
-function actionButtons(c,card){
+function actionButtons(c,card,inProfile=false){
  const actions=el('div','mif-social-actions');
  for(const action of socialActions(card.relation)){
-  const b=button(labels[action],()=>action==='profile'?void openProfile(c,card.id):void mutate(c,action,card.id),!['request','accept'].includes(action));
+  if(inProfile&&action==='profile')continue;
+  const b=button(labels[action],()=>action==='profile'?void openProfile(c,card.id,b):void mutate(c,action,card.id),!['request','accept'].includes(action));
+  b.setAttribute('aria-label',labels[action]+' · '+card.username);
+  if(action==='profile')b.setAttribute('aria-controls','social-profile-card');
   b.disabled=c.mutating;actions.append(b);
  }
  return actions;
@@ -81,12 +84,18 @@ async function search(c){
  if(!validSearch(q)){c.results=[];c.searched=false;render(c);status(c,'Inserisci almeno 3 caratteri del nome utente.');return;}
  c.results=[];c.searched=false;render(c);
  status(c,'Ricerca…');
- try{const data=await rpc(c,'search',{p_query:q});if(!valid(c)||request!==c.searchEpoch)return;c.results=(Array.isArray(data)?data:[]).map(socialCard).filter(Boolean);c.searched=true;render(c);status(c,'');}
+ try{const data=await rpc(c,'search',{p_query:q});if(!valid(c)||request!==c.searchEpoch)return;c.results=(Array.isArray(data)?data:[]).map(socialCard).filter(Boolean);c.searched=true;render(c);status(c,c.results.length===1?'1 profilo trovato.':c.results.length+' profili trovati.');}
  catch(e){if(valid(c)&&request===c.searchEpoch)status(c,socialError(e));}
 }
-async function openProfile(c,id){
+function closeProfile(c,restoreFocus=false){
+ if(!valid(c))return;
+ c.profileEpoch++;const panel=$('social-profile-card');panel.hidden=true;panel.replaceChildren();
+ const trigger=c.profileTrigger;c.profileTrigger=null;
+ if(restoreFocus){const target=trigger?.isConnected&&!trigger.disabled?trigger:$('social-query');target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',behavior:'auto'});}
+}
+async function openProfile(c,id,trigger){
  if(!valid(c)||!validSocialId(id))return;
- const request=++c.profileEpoch;
+ const request=++c.profileEpoch;c.profileTrigger=trigger;
  const previous=$('social-profile-card');previous.hidden=true;previous.replaceChildren();
  status(c,'Apertura profilo…');
  try{
@@ -94,12 +103,12 @@ async function openProfile(c,id){
   if(!valid(c)||request!==c.profileEpoch)return;
   const panel=$('social-profile-card');panel.replaceChildren();
   if(!card){panel.hidden=true;status(c,'Profilo non disponibile.');return;}
-  const heading=el('div','mif-social-profile-head');heading.append(identity(card,true),button('Chiudi',()=>{c.profileEpoch++;panel.hidden=true;panel.replaceChildren();},true));panel.append(heading);
+  const heading=el('div','mif-social-profile-head'),close=button('Chiudi',()=>closeProfile(c,true),true);heading.append(identity(card,true),close);panel.append(heading);
   const items=el('div','mif-social-gear');
   for(const [slot,label] of [['frame','Cornice'],['background','Sfondo'],['effect','Effetto'],['icon','Icona'],['medal','Medaglia']]){const r=reward(slot,card.equipped[slot]);if(r){const tile=el('div','mif-social-gear-item');tile.append(el('small','',label),el('strong','',r.name));items.append(tile);}}
   if(items.childElementCount)panel.append(items);
-  panel.append(el('p','hint','Livello guadagnato tramite il Community Pass. Sono visibili solo le personalizzazioni equipaggiate e i dati della community.'),actionButtons(c,card));
-  panel.hidden=false;panel.scrollIntoView({block:'nearest',behavior:'auto'});status(c,'');
+  panel.append(el('p','hint','Livello guadagnato tramite il Community Pass. Sono visibili solo le personalizzazioni equipaggiate e i dati della community.'),actionButtons(c,card,true));
+  panel.setAttribute('aria-label','Profilo di '+card.username);panel.hidden=false;panel.scrollIntoView({block:'nearest',behavior:'auto'});if(document.activeElement===trigger||document.activeElement===document.body)close.focus({preventScroll:true});status(c,'');
  }catch(e){if(valid(c)&&request===c.profileEpoch)status(c,socialError(e));}
 }
 async function mutate(c,action,id){
@@ -123,13 +132,13 @@ export function stopSocial(){
  const host=$('social');if(!host)return;host.hidden=true;host.open=false;
  $('social-query').value='';$('social-status').textContent='';$('social-summary-count').textContent='Amici e richieste';$('social-visible').checked=false;$('social-visible').disabled=true;
  for(const id of ['social-friends','social-incoming','social-outgoing','social-results','social-blocked','social-profile-card'])$(id).replaceChildren();
- $('social-profile-card').hidden=true;
+ $('social-profile-card').hidden=true;$('social-profile-card').removeAttribute('aria-label');
  for(const id of ['social-friends-count','social-incoming-count','social-outgoing-count'])$(id).textContent='0';
 }
 export function startSocial(client,user){
  if(!client||!user?.email_confirmed_at||!validSocialId(user.id)||browserUserId()!==user.id||!$('social')){stopSocial();return;}
  if(active?.id===user.id&&active.client===client){openFromHash();void refresh(active);return;}
- stopSocial();const c={client,id:user.id,version:0,searchEpoch:0,profileEpoch:0,relationships:[],results:[],blocked:[],visible:false,settingsLoaded:false,searched:false,loading:false,mutating:false,renderKeys:new Map()};active=c;
+ stopSocial();const c={client,id:user.id,version:0,searchEpoch:0,profileEpoch:0,relationships:[],results:[],blocked:[],visible:false,settingsLoaded:false,searched:false,loading:false,mutating:false,renderKeys:new Map(),profileTrigger:null};active=c;
  $('social').hidden=false;
  $('social-search').onsubmit=e=>{e.preventDefault();void search(c);};
  $('social-visible').onchange=e=>void changeVisibility(c,e.target.checked);
@@ -141,3 +150,5 @@ window.addEventListener('hashchange',openFromHash);
 window.addEventListener('pageshow',()=>{if(active&&$('social').open)void refresh(active);});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&$('social').open)void refresh(active);});
 $('social')?.addEventListener('toggle',()=>{if(active&&$('social').open)void refresh(active);});
+
+$('social-profile-card')?.addEventListener('keydown',e=>{if(e.key==='Escape'&&active&&valid(active)){e.preventDefault();e.stopPropagation();closeProfile(active,true);}});

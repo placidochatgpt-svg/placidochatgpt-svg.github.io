@@ -8,7 +8,7 @@ import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSyn
 import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=6';
 import {readArenaStats,arenaSummary,arenaStatsKey} from '../gioca/profile-progress.js?v=1';
 import {bonusHref} from '../gioca/rewards.js?v=2';
-import {startSocial,stopSocial} from './social.js?v=4';
+import {startSocial,stopSocial} from './social.js?v=5';
 import {renderCommunityMissions,resetCommunityMissions} from './community-missions.js?v=2';
 const $=id=>document.getElementById(id);
 let client=null,mode='login',busy=false,session=null,recovering=false,googleEnabled=false,authReady=false,authInitializing=false;
