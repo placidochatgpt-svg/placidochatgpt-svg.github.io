@@ -186,5 +186,5 @@ export function getProductionPool(seen=new Set(),filter=true){
 }
 export function getConnectionSets(){return CONNECTIONS.map(g=>({label:g.label,items:g.items.slice()}));}
 export function getBossPool(seen=new Set(),filter=true){
- return BOSS_ROSTER.filter(b=>!filter||seen.has(b.first));
+ return BOSS_ROSTER.filter(b=>!filter||b.first==="comics"||seen.has(b.first));
 }
