@@ -38,7 +38,7 @@ async function quizFinish(count){for(let i=0;i<count;i++){await v.locator('.g-ma
 async function guess(id,input,action){await open(id);await v.locator(input).fill(CHARACTERS[0].name);await button(action).click();await result();await close();}
 try{
  await page.goto(origin+'/gioca/',{waitUntil:'domcontentloaded'});
- await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#game-grid [data-game]').count(),12);
+ await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#game-grid [data-game]').count(),12);assert.equal(await page.locator('#game-grid .g-card-mastery').count(),12);assert.equal(await page.locator('#game-grid .g-mastery[data-rank="unranked"]').count(),12);
  assert.equal(await page.locator('.g-coming').count(),10);assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
  assert.ok(await page.locator('#daily-date').getAttribute('datetime'));assert.equal(await page.locator('#daily-goals .g-daily-goal').count(),2);assert.match(await page.locator('#daily-countdown').innerText(),/^\d{2}:\d{2}:\d{2}$/);
  await page.locator('#daily-start').click();await wait(v.locator('.g-briefing'));assert.ok(new URL(page.url()).searchParams.get('daily'));assert.equal(await v.locator('#briefing-difficulty').isDisabled(),true);await close();
@@ -54,7 +54,7 @@ try{
  await page.evaluate(()=>localStorage.removeItem('marvel-italia-fans-visti-v1'));
  await open('quiz',false);await v.locator('#briefing-spoiler').uncheck();await v.locator('#briefing-difficulty').selectOption('normal');await button('Inizia partita').click();await wait(v.locator('.g-question'));assert.equal(await v.locator('.g-life-heart.is-full').count(),3);assert.equal(await v.locator('.g-match-hud').count(),1);assert.equal(await v.locator('.g-metric-row:not(.g-timer-row)').count(),0);const qText=await v.locator('.g-question').innerText();await v.locator('.g-option').filter({hasNotText:answers.get(qText)}).first().click();await v.locator('.g-life-heart.is-empty').waitFor({state:'visible'});assert.equal(await v.locator('.g-life-heart.is-full').count(),2);await close();await open('quiz',false);await v.locator('#briefing-difficulty').selectOption('easy');await close();
  await open('mystery');assert.ok(await v.locator('.g-match-hud').isVisible());await v.locator('.g-option').first().click();assert.equal(await v.locator('.g-list-item').count(),1);
- await v.locator('#mystery-guess').fill(CHARACTERS[0].name);await v.locator('#mystery-guess').press('Enter');await result();assert.equal(await v.locator('.g-result').getAttribute('data-record'),'first');await wait(v.locator('.g-result-rewards'));await button('Gioca ancora').click();await wait(v.locator('.g-play-panel'));assert.equal(await v.locator('.g-result').count(),0);await close();
+ await v.locator('#mystery-guess').fill(CHARACTERS[0].name);await v.locator('#mystery-guess').press('Enter');await result();assert.equal(await v.locator('.g-result').getAttribute('data-record'),'first');assert.match(await v.locator('.g-result-mastery').innerText(),/2 vittorie al grado Bronzo/);await wait(v.locator('.g-result-rewards'));await button('Gioca ancora').click();await wait(v.locator('.g-play-panel'));assert.equal(await v.locator('.g-result').count(),0);await close();
  await guess('radar','#radar-guess','Confronta');
  await guess('who','#who-guess','Conferma');
  await open('secret');await button('Mostra indizio').click();await v.locator('#secret-guess').fill(CHARACTERS[0].name);await button('Indovina').click();await result();await close();
@@ -65,7 +65,7 @@ try{
  await button('Conferma ordine').click();await result();await close();
  await open('connections');for(const group of getConnectionSets(new Set(),false,()=>0)){for(const name of group.items)await button(name).click();await button('Conferma gruppo').click();}await result();await close();
  for(const [id,count] of [['quiz',10],['survival',15],['hardcore',20],['prestige',20],['boss',3]]){await open(id);await quizFinish(count);await close();}
- let saved=await stats();assert.equal(saved.played,12);assert.equal(saved.wins,12);assert.equal(Object.keys(saved.byGame).length,12);assert.ok(saved.missionCompletions.daily>=1);
+ let saved=await stats();assert.equal(saved.played,12);assert.equal(saved.wins,12);assert.equal(Object.keys(saved.byGame).length,12);assert.equal(await page.locator('#game-grid .g-mastery-wins').first().innerText(),'1 vittorie');assert.ok(saved.missionCompletions.daily>=1);
  await open('local');const selects=v.locator('select');await selects.nth(0).selectOption('4');await selects.nth(1).selectOption('3');await selects.nth(3).selectOption('classic');await button('Inizia sfida').click();
  for(let i=0;i<12;i++){await button('Sono pronto').click();await answerCurrent();await button('Continua').click();}
  await result('tie');await close();saved=await stats();assert.equal(saved.played,12);assert.equal(saved.local.played,1);

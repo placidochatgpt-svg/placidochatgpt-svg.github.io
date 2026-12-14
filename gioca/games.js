@@ -14,6 +14,7 @@ import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
 import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
 import {matchHud,timerRatio,heartSlots} from './match-hud.js?v=2';
 import {resultRecord,resultMetrics} from './result-model.js?v=1';
+import {MASTERY_TIERS,masteryState,masteryPromotion,gameWinRate} from './mastery.js?v=1';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view');
@@ -128,29 +129,48 @@ function gameStats(id){
  const g=stats.byGame[id]||{};
  return {played:statNumber(g.played),wins:statNumber(g.wins),best:statNumber(stats.best[id]),difficulty:g.difficulty&&typeof g.difficulty==='object'?g.difficulty:{}};
 }
-function mastery(wins){
- return wins>=25?'Oro':wins>=10?'Argento':wins>=3?'Bronzo':'Da conquistare';
+function masteryBadge(rank){
+ const badge=el('span','g-mastery-badge');badge.dataset.rank=rank.id;
+ const mark=el('span','g-mastery-mark',rank.mark);mark.setAttribute('aria-hidden','true');badge.append(mark,el('span','',rank.label));return badge;
+}
+function masteryPanel(wins,compact=false){
+ const rank=masteryState(wins),host=el('div','g-mastery'+(compact?' g-mastery-compact':''));
+ host.dataset.rank=rank.tier.id;
+ const top=el('div','g-mastery-head');top.append(masteryBadge(rank.tier),el('span','g-mastery-wins',rank.wins+' vittorie'));host.append(top);
+ const bar=el('progress','g-mastery-progress');bar.max=1;bar.value=rank.progress;bar.setAttribute('aria-label',rank.next?'Progresso verso '+rank.next.label:'Maestria massima raggiunta');host.append(bar);
+ host.append(el('small','g-mastery-next',rank.next?rank.remaining+' vittorie al grado '+rank.next.label:'Grado massimo raggiunto'));
+ return host;
 }
 function renderGameStats(){
  let details=$('g-personal-records');
  if(!details){
-  details=el('details','g-panel');details.id='g-personal-records';
+  details=el('details','g-panel g-mastery-overview');details.id='g-personal-records';
   const summary=el('summary','','Record e maestrie personali');
   summary.style.cursor='pointer';summary.style.fontWeight='800';
-  details.append(summary,el('p','g-footnote','Progressi locali su questo dispositivo. Bronzo: 3 vittorie · Argento: 10 · Oro: 25. I record precedenti sono conservati; le vittorie per gioco iniziano da questo aggiornamento.'));
+  details.append(summary,el('p','g-footnote','Maestria individuale dei 12 giochi singleplayer, basata sulle vittorie già registrate. Progressi locali, senza XP aggiuntivi.'));
+  const ladder=el('div','g-mastery-ladder');
+  for(const rank of MASTERY_TIERS.slice(1)){const item=el('div','g-mastery-step');item.append(masteryBadge(rank),el('small','',rank.goal+' vittorie'));ladder.append(item);}details.append(ladder);
+  const overall=el('p','g-mastery-overall');overall.id='g-mastery-overall';details.append(overall);
   const list=el('div','g-list');list.id='g-personal-records-list';details.append(list);
   $('stat-played').closest('.g-stats').after(details);
  }
  if(!recordsRenderChanged([stats.byGame,stats.best]))return;
  const list=$('g-personal-records-list');list.replaceChildren();
+ let ranked=0,legendary=0;
  document.querySelectorAll('#game-grid [data-game]').forEach(button=>{
-  const id=button.dataset.game,g=gameStats(id),row=el('div','g-list-item'),body=el('div','');
-  body.style.flex='1';body.append(el('strong','',button.closest('.g-card').querySelector('h3').textContent));
-  body.append(el('div','g-feedback',g.played+' partite · '+g.wins+' vittorie · Record: '+g.best));
+  const id=button.dataset.game,g=gameStats(id),rank=masteryState(g.wins),card=button.closest('.g-card'),row=el('div','g-list-item g-mastery-list-row'),body=el('div','g-mastery-record-copy');
+  if(rank.tier.goal>0)ranked++;if(!rank.next)legendary++;
+  body.append(el('strong','',card.querySelector('h3').textContent));
+  const rate=gameWinRate(g.played,g.wins);
+  body.append(el('div','g-feedback',g.played+' partite · '+g.wins+' vittorie · Record: '+g.best+(rate===null?'':' · '+rate+'% vittorie')));
   const diff=Object.entries(DIFFICULTY).filter(([key])=>g.difficulty[key]!==undefined).map(([key,tier])=>tier.label+': '+statNumber(g.difficulty[key])).join(' · ');
   if(diff)body.append(el('div','g-footnote','Record per difficoltà: '+diff));
-  row.append(body,el('span','g-metric',mastery(g.wins)));list.append(row);
+  row.append(body,masteryPanel(g.wins,true));list.append(row);
+  let cardStatus=card.querySelector('.g-card-mastery');
+  if(!cardStatus){cardStatus=el('div','g-card-mastery');card.querySelector('.g-card-foot').before(cardStatus);}
+  cardStatus.replaceChildren(masteryPanel(g.wins,true),el('small','g-card-record','Record: '+g.best.toLocaleString('it-IT')));
  });
+ $('g-mastery-overall').textContent=ranked+' / 12 giochi con maestria · '+legendary+' / 12 Leggendari';
 }
 function renderDaily(){
  const date=$('daily-date'),host=$('daily-goals');if(!date||!host)return;
@@ -323,8 +343,11 @@ function finishGame(id,score,won,answered,headline,detail){
  if(metrics.length){const performance=el('section','g-result-performance');performance.append(el('h3','','Prestazioni'));const grid=el('div','g-result-metrics');for(const m of metrics){const cell=el('div','g-result-metric');cell.append(el('span','',m.label),el('strong','',m.value));grid.append(cell);}performance.append(grid);box.append(performance);}
  if(local){const podium=el('section','g-result-performance');podium.append(el('h3','','Classifica finale'));const list=el('div','g-list g-result-ranking');for(const [i,player] of local.ranking.entries()){const row=el('div','g-list-item');const rank=local.ranking.findIndex(p=>p.score===player.score)+1;row.append(el('span','g-result-rank',String(rank)),el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));if(rank===1)row.classList.add('is-winner');list.append(row);}podium.append(list);box.append(podium);}
  const earned=newAchievements(previous,stats);
- if(dailyAwarded||earned.length){const rewards=el('section','g-result-rewards');rewards.setAttribute('role','status');rewards.append(el('h3','','Ricompense ottenute'));
+ const promoted=id==='local'?null:masteryPromotion(prior.wins,gameStats(id).wins);
+ if(id!=='local'){const progress=el('section','g-result-performance g-result-mastery');progress.append(el('h3','','Maestria del gioco'),masteryPanel(gameStats(id).wins));box.append(progress);}
+ if(dailyAwarded||earned.length||promoted){const rewards=el('section','g-result-rewards');rewards.setAttribute('role','status');rewards.append(el('h3','','Ricompense ottenute'));
  if(dailyAwarded){const reward=el('div','g-result-reward g-daily-medal');reward.append(el('span','g-result-reward-mark','✦'),el('strong','','Medaglia della sfida giornaliera conquistata!'));rewards.append(reward);}
+ if(promoted){const reward=el('div','g-result-reward g-mastery-promotion');reward.append(masteryBadge(promoted),el('strong','','Nuovo grado di maestria!'));rewards.append(reward);}
  for(const achievement of earned){const reward=el('div','g-result-reward');const copy=el('div');copy.append(el('strong','',achievement.name),el('small','',achievement.description));reward.append(el('span','g-result-reward-mark',achievement.mark),copy);rewards.append(reward);}rewards.append(el('p','g-footnote','Traguardi locali · nessun XP extra del Community Pass.'));box.append(rewards);}
  if(!storageWritable)box.append(el('p','g-feedback','Salvataggio non disponibile: i progressi restano in memoria fino alla chiusura della pagina.'));
  const actions=el('div','g-dialog-actions g-result-actions');
@@ -464,7 +487,7 @@ function renderBriefing(){
  const record=el('section','g-panel g-briefing-panel'),saved=id==='local'?{played:statNumber(stats.local?.played),best:statNumber(stats.local?.best)}:gameStats(id);
  record.append(el('h3','','I tuoi record'));const summary=el('div','g-briefing-stats');
  for(const [label,value] of [['Record',saved.best],['Partite',saved.played],...(id==='local'?[]:[['Vittorie',saved.wins]])]){const n=el('div','');n.append(el('strong','',value.toLocaleString('it-IT')),el('small','',label));summary.append(n);}
- record.append(summary,el('p','g-footnote',id==='local'?'Record locale sul dispositivo.':'Maestria: '+mastery(saved.wins)+' · Record su questo dispositivo.'));
+ record.append(summary);if(id!=='local'){record.append(masteryPanel(saved.wins));const rate=gameWinRate(saved.played,saved.wins);if(rate!==null)record.append(el('p','g-footnote','Percentuale vittorie: '+rate+'%'));}record.append(el('p','g-footnote','Record locali su questo dispositivo.'));
  content.append(rules,record);shell.append(content);
  const settings=el('section','g-panel g-briefing-panel g-briefing-settings');settings.append(el('h3','','Imposta la partita'));
  const controls=el('div','g-briefing-controls');
