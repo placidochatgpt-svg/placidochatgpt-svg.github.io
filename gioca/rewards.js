@@ -8,6 +8,8 @@ export const BONUS_MODES=Object.freeze({
  80:{id:'prestige',variant:'marathon',description:'Maratona di 30 domande'},
  100:{id:'prestige',variant:'legendary',description:'40 domande, una vita, timer fino a 7 secondi'}
 });
+export function bonusAnchor(level){return Object.hasOwn(BONUS_MODES,level)?'pass-bonus-lv-'+Number(level):'pass-bonus';}
+export function bonusHref(level){return '/gioca/#'+bonusAnchor(level);}
 export function requiredGameLevel(id,variant){
  if(!variant)return 0;
  return Number(Object.keys(BONUS_MODES).find(level=>BONUS_MODES[level].id===id&&BONUS_MODES[level].variant===variant))||Infinity;

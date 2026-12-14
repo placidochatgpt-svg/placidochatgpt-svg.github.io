@@ -1,4 +1,5 @@
-import {readSiteXP,REWARDS,BONUS_REWARDS,OBJECTIVE_MEDALS} from './site-progression.js?v=7';
+import {readSiteXP,REWARDS,BONUS_REWARDS,OBJECTIVE_MEDALS} from './site-progression.js?v=8';
+import {bonusHref} from '../gioca/rewards.js?v=2';
 const STORE='mif-progress-notices-v1::';
 let active=null,timer=null,toast=null,toastTimer=null,toastItems=[];
 const memory=new Map();
@@ -17,11 +18,12 @@ function makeNotice(previous,current){
  const notices=[];
  if(levelGain>0){
   let detail='';
-  if(previous.level<100&&current.level>=100)detail='Pacchetto leggendario: 5 ricompense sbloccate.';
+  if(previous.level<100&&current.level>=100)detail='Pacchetto leggendario: 5 ricompense cosmetiche e una modalità Gioca.';
   else if(newRewards.length===1)detail='Nuova ricompensa: '+newRewards[0].name+'.';
   else if(newRewards.length>1)detail=newRewards.length+' ricompense sbloccate: '+compactNames(newRewards.map(r=>r.name))+'.';
   else detail='Hai raggiunto un nuovo traguardo nel Pass.';
-  notices.push({title:levelGain===1?'Livello '+current.level+' raggiunto':levelGain+' livelli raggiunti · LV '+current.level,detail});
+  const game=newRewards.length===1&&newRewards[0].type==='game'?newRewards[0]:null;
+  notices.push({title:levelGain===1?'Livello '+current.level+' raggiunto':levelGain+' livelli raggiunti · LV '+current.level,detail,href:game?bonusHref(game.level):null});
  }
  if(newMedals.length)notices.push({title:newMedals.length===1?'Nuova medaglia ottenuta':newMedals.length+' medaglie ottenute',detail:compactNames(newMedals.map(r=>r.name))+'.'});
  return notices;
@@ -41,6 +43,8 @@ function ensureToast(){
 function renderToast(){
  const node=ensureToast(),title=node.querySelector('.mif-progression-toast-title'),detail=node.querySelector('.mif-progression-toast-detail');
  title.textContent=toastItems.length===1?toastItems[0].title:'Nuovi traguardi sbloccati';
+ const link=node.querySelector('.mif-progression-toast-link'),href=toastItems.length===1?toastItems[0].href:null;
+ link.href=href||'/account/#hero-pass';link.textContent=href?'Apri Gioca':'Apri il Pass';
  const lines=toastItems.map(x=>x.detail).filter(Boolean);
  detail.textContent=lines.slice(0,2).join(' ');
  if(lines.length>2)detail.textContent+=' + altri sblocchi';
@@ -51,11 +55,11 @@ function renderToast(){
 function showNotices(notices){if(!notices.length||document.hidden)return;toastItems.push(...notices);if(toastItems.length>3)toastItems=toastItems.slice(-3);renderToast();}
 function hideToast(){if(toastTimer){clearTimeout(toastTimer);toastTimer=null;}if(!toast)return;const old=toast;toast=null;toastItems=[];old.classList.remove('is-visible');setTimeout(()=>old.remove(),220);}
 async function check(c){
- if(!c||active!==c||c.checking||document.hidden||!c.user.email_confirmed_at)return;
+ if(!c||active!==c||c.checking||document.hidden||document.querySelector('dialog[open]')||!c.user.email_confirmed_at)return;
  c.checking=true;
  try{
   const state=snapshot(await readSiteXP(c.client,c.id));
-  if(active!==c)return;
+  if(active!==c||document.hidden||document.querySelector('dialog[open]'))return;
   // Read the baseline after the network request to avoid duplicate notices across tabs.
   const previous=readSaved(c.id);save(c.id,state);
   if(!previous||state.admin||state.level<previous.level)return;
@@ -66,6 +70,7 @@ function trigger(){if(active)void check(active);}
 window.addEventListener('mif-xp-earned',trigger);
 window.addEventListener('mif-progress-local-changed',trigger);
 window.addEventListener('pageshow',trigger);
+document.addEventListener('close',trigger,true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)trigger();});
 export function stopProgressNotices(){active=null;if(timer){clearInterval(timer);timer=null;}hideToast();}
 export function startProgressNotices(client,user){

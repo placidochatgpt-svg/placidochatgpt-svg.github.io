@@ -3,16 +3,19 @@ import {
  findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=8';
-import {BONUS_MODES,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js';
+import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
+import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=1';
 import {normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
-import {safeCount,normalizeStats,parseStats,validResult,scopedSeen} from './integrity.js';
+import {safeCount,normalizeStats,validResult,scopedSeen} from './integrity.js';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
-const STATS_KEY='mif-gioca-stats-v1',SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
+const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
+const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
+const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
 const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard();
 let returnFocus=null,matchTier='normal',storageWritable=true;
 const productionIds=PRODUCTIONS.map(p=>p.id);
@@ -72,13 +75,25 @@ function chars(){return getCharacterPool(getSeen(),filterOn());}
 function questions(category){return getQuestionPool(category,getSeen(),filterOn());}
 function productions(){return getProductionPool(getSeen(),filterOn());}
 function statNumber(v){return safeCount(v);}
-function readSavedStats(){try{return parseStats(localStorage.getItem(STATS_KEY));}catch{return null;}}
+function readSavedStats(){return scopeCurrent()?readArenaStats(key=>localStorage.getItem(key),arenaScope):null;}
 let stats=readSavedStats()||normalizeStats(null);
 function saveStats(){
  stats=normalizeStats(stats);
+ if(!scopeCurrent()){storageWritable=false;return;}
  try{localStorage.setItem(STATS_KEY,JSON.stringify(stats));storageWritable=true;}catch{storageWritable=false;}
 }
-function reloadStats(){if(storageWritable){const latest=readSavedStats();if(latest)stats=latest;}}
+function reloadStats(){if(storageWritable&&scopeCurrent()){const latest=readSavedStats();if(latest)stats=latest;}}
+function renderArenaScope(){
+ const host=$('arena-scope-info');if(!host)return;
+ host.replaceChildren();
+ host.append(el('span','g-footnote',!scopeCurrent()?'Archivio locale non disponibile.':arenaScope===null?'Progressi ospite · solo su questo dispositivo.':'Progressi del tuo profilo · solo su questo dispositivo.'));
+ if(!scopeCurrent()||arenaScope===null||!guestImportCandidate(key=>localStorage.getItem(key),arenaScope))return;
+ host.append(btn('Importa record ospite',()=>{
+  if(!scopeCurrent()||!confirm('Copiare i record ospite nel tuo profilo? Continua solo se sono tuoi. I record ospite resteranno disponibili e non verranno assegnati XP.'))return;
+  const candidate=guestImportCandidate(key=>localStorage.getItem(key),arenaScope);if(!candidate)return;
+  stats=candidate;saveStats();renderStats();renderLocalStats();
+ },'secondary'));
+}
 function gameStats(id){
  const g=stats.byGame[id]||{};
  return {played:statNumber(g.played),wins:statNumber(g.wins),best:statNumber(stats.best[id]),difficulty:g.difficulty&&typeof g.difficulty==='object'?g.difficulty:{}};
@@ -159,7 +174,7 @@ function renderStats(){
  $('stat-wins').textContent=String(stats.wins);
  $('stat-questions').textContent=String(stats.questions);
  $('stat-best').textContent=String(Math.max(0,...Object.values(stats.best).map(statNumber)));
- renderGameStats();renderMissions();renderAchievements();
+ renderGameStats();renderMissions();renderAchievements();renderArenaScope();
 }
 function recordResult(id,score,won,answered){
  const value=statNumber(Math.round(Number(score)||0)),g=gameStats(id);
@@ -192,6 +207,7 @@ function showMessage(title,message,actionLabel,action){
 }
 function finishGame(id,score,won,answered,headline,detail){
  if(!validResult(state,id,score,won,answered))return;
+ if(!scopeCurrent()&&STATS_KEY){closeDialog();window.MIFProgress?.checkScope();return;}
  state.finished=true;
  reloadStats();
  const previous={played:stats.played,wins:stats.wins,byGame:{...stats.byGame},local:stats.local,missionCompletions:stats.missionCompletions};
@@ -325,6 +341,7 @@ function answerQuestion(index,timedOut=false){
 }
 
 function startGame(id,variant){
+ if(STATS_KEY&&!scopeCurrent()){window.MIFProgress?.checkScope();return;}
  variant=variant||'';
  const requiredPassLevel=requiredGameLevel(id,variant);
  matchTier=validPreference(difficulty.value,Object.keys(DIFFICULTY),'normal');
@@ -619,9 +636,17 @@ function startLocalSetup(){
 function bonusMode(level){
  const bonus=BONUS_MODES[level];if(bonus)startGame(bonus.id,bonus.variant);
 }
+let lastBonusAnchor='';
+function focusBonusAnchor(){
+ const target=location.hash.slice(1);
+ if(!/^pass-bonus-lv-(5|15|25|40|60|80|100)$/.test(target)){lastBonusAnchor='';return;}
+ if(target===lastBonusAnchor)return;
+ const card=document.getElementById(target);if(!card)return;
+ lastBonusAnchor=target;requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:'start',behavior:'auto'}));
+}
 function renderPassRewards(){
  const grid=$('pass-bonus-grid');
- if(!passRenderChanged([passLevel,passInfo?.today,passInfo?.admin]))return;
+ if(!passRenderChanged([passLevel,passInfo?.today,passInfo?.admin,passUserId])){focusBonusAnchor();return;}
  grid.replaceChildren();
  let info=$('g-pass-info');
  if(!info){info=el('p','g-footnote');info.id='g-pass-info';grid.before(info);}
@@ -629,13 +654,14 @@ function renderPassRewards(){
  GAME_REWARDS.forEach(reward=>{
   const bonus=BONUS_MODES[reward.level];if(!bonus)return;
   const unlocked=canPlay(bonus.id,bonus.variant,passLevel);
-  const card=el('article','g-pass-card'+(unlocked?'':' is-locked'));
+  const card=el('article','g-pass-card'+(unlocked?'':' is-locked'));card.id=bonusAnchor(reward.level);card.style.scrollMarginTop='90px';
   card.append(el('span','g-pass-level','LIVELLO '+reward.level),el('strong','',reward.name),el('small','',bonus.description));
   card.append(el('small','',unlocked?'Ricompensa sbloccata':passLevel===null?'Accedi per verificare il livello del Pass.':'Si sblocca al livello '+reward.level+'.'));
   if(unlocked)card.append(btn('Apri modalità',()=>bonusMode(reward.level)));
   else if(passLevel===null)card.append(btn('Apri account',()=>location.href='/account/','secondary'));
   grid.append(card);
  });
+ focusBonusAnchor();
 }
 function clearPass(){
  passEpoch++;passLevel=null;passInfo=null;passUserId=null;renderPassRewards();
@@ -687,11 +713,13 @@ try{difficulty.value=validPreference(localStorage.getItem(DIFFICULTY_KEY),Object
 difficulty.addEventListener('change',()=>{try{localStorage.setItem(DIFFICULTY_KEY,difficulty.value);}catch{}});
 window.addEventListener('mif-portal-account-ready',refreshPass);
 window.addEventListener('mif-xp-earned',refreshPass);
+window.addEventListener('hashchange',()=>{lastBonusAnchor='';focusBonusAnchor();});
+window.addEventListener('pageshow',refreshPass);
 window.addEventListener('storage',e=>{
  if(e.key===SPOILER_KEY)spoiler.checked=e.newValue!=='off';
- if(e.key===STATS_KEY||e.key===null){if(storageWritable){stats=readSavedStats()||normalizeStats(null);renderStats();renderLocalStats();}}
+ if(e.key===STATS_KEY||e.key===null){if(storageWritable&&scopeCurrent()){stats=readSavedStats()||normalizeStats(null);renderStats();renderLocalStats();}}
 });
 renderStats();renderLocalStats();renderPassRewards();waitForAccount();
 window.addEventListener('focus',renderMissions);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderMissions();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderMissions();void refreshPass();}});
 setInterval(()=>{if(!document.hidden)renderMissions();},60000);
