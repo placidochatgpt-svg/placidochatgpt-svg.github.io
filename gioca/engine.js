@@ -137,10 +137,10 @@ export const PRODUCTIONS = [
 ];
 
 export const CONNECTIONS = [
-{label:"Gli Avengers fondatori",items:["Iron Man","Captain America","Thor","Hulk"]},
+{label:"Avengers del film del 2012",items:["Iron Man","Captain America","Thor","Hulk"]},
 {label:"I Guardiani della Galassia",items:["Star-Lord","Gamora","Drax","Rocket"]},
 {label:"Gli eroi del Wakanda",items:["Black Panther","Shuri","Okoye","M'Baku"]},
-{label:"La Spider-family",items:["Spider-Man","Miles Morales","Spider-Gwen","Venom"]}
+{label:"Personaggi legati a Spider-Man",items:["Spider-Man","Miles Morales","Spider-Gwen","Venom"]}
 ];
 
 export const BOSS_ROSTER = [
@@ -176,7 +176,7 @@ export function getDistance(a,b){
  const fields=[["species",25],["role",15],["power",25],["origin",20],["era",15]];
  let similarity=0;
  for(const [field,weight] of fields)if(a[field]===b[field])similarity+=weight;
- return Math.max(1,Math.min(150,1+Math.round((1-similarity/100)*149)));
+ return Math.max(2,Math.min(150,1+Math.round((1-similarity/100)*149)));
 }
 export function getQuestionPool(category="all",seen=new Set(),filter=true){
  return QUESTIONS.filter(q=>(category==="all"||q.category===category)&&(!filter||!q.project||seen.has(q.project)));
@@ -188,3 +188,10 @@ export function getConnectionSets(){return CONNECTIONS.map(g=>({label:g.label,it
 export function getBossPool(seen=new Set(),filter=true){
  return BOSS_ROSTER.filter(b=>!filter||b.first==="comics"||seen.has(b.first));
 }
+
+// R24 public-offline: exact year ties, safe fixed groups, balanced local rounds.
+export function timelineCorrectCount(order){const years=order.map(p=>p.year).sort((a,b)=>a-b);return order.reduce((n,p,i)=>n+(p.year===years[i]?1:0),0);}
+export function mysteryAnswer(question,target){return Boolean(question.test(target));}
+export function localRules(rule){return ({classic:{time:null,lives:null},lightning:{time:8,lives:null},survival:{time:null,lives:3}})[rule]||{time:null,lives:null};}
+export function localOutcome(players,rule){if(rule==='survival'&&players[0].lives!==players[1].lives)return players[0].lives>players[1].lives?0:1;return players[0].score===players[1].score?-1:players[0].score>players[1].score?0:1;}
+export function safeConnectionSets(seen,filter){if(!filter)return getConnectionSets();const required=['av','gotg','bp','home'];if(!required.every(id=>seen.has(id)))return [];return getConnectionSets();}

@@ -39,9 +39,9 @@ jobs:
           js = Path('gioca/games.js').read_text(encoding='utf-8')
           progression = Path('account/site-progression.js').read_text(encoding='utf-8')
           assert html.count('data-game=') == 13
-          assert html.count('class="g-coming"') == 10
+          assert html.count('class="g-coming"') == 18
           assert 'href="/gioca/" aria-current="page"' in html
           assert "GAME_REWARDS=REWARDS.filter(r=>r.type==='game')" in progression
-          assert "if(id==='prestige'&&passLevel<(variant==='marathon'?80:100))" in js
+          assert "if(id==='prestige'&&(passLevel===null||passLevel<(variant==='marathon'?80:100)))" in js
           print('Gioca static contract: PASS')
           PY
