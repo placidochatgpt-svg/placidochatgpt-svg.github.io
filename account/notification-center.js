@@ -8,8 +8,8 @@ const valid=c=>active===c&&browserUserId()===c.id;
 function button(label,fn,cls){const n=el('button',cls,label);n.type='button';n.addEventListener('click',fn);return n;}
 function position(){if(!ui)return;const rect=ui.bell.getBoundingClientRect();ui.panel.style.setProperty('--mif-notice-top',Math.max(8,Math.round(rect.bottom+8))+'px');}
 function closeCenter(focus=false){if(!ui)return;ui.panel.hidden=true;ui.bell.setAttribute('aria-expanded','false');if(focus)ui.bell.focus({preventScroll:true});}
-function openCenter(){if(!ui||!active||!valid(active)||document.querySelector('dialog[open]'))return;ui.panel.hidden=false;ui.bell.setAttribute('aria-expanded','true');position();ui.close.focus({preventScroll:true});void refresh(active);}
-function setFilter(filter){const c=active;if(!c||!valid(c))return;c.filter=filter;c.page=0;c.version++;render(c);void refresh(c);}
+function openCenter(){if(!ui||!active||!valid(active)||document.querySelector('dialog[open]'))return;ui.panel.hidden=false;ui.bell.setAttribute('aria-expanded','true');position();ui.close.focus({preventScroll:true});render(active);void refresh(active);}
+function setFilter(filter){const c=active;if(!c||!valid(c)||c.filter===filter)return;c.filter=filter;c.page=0;c.rows=[];c.total=0;c.listLoaded=false;c.version++;render(c);void refresh(c);}
 function createUI(){
  const nav=document.querySelector('nav.mif-unified-nav');if(!nav)return null;
  if(!document.getElementById('mif-notification-style')){const style=el('style');style.id='mif-notification-style';style.textContent=css;document.head.append(style);}
@@ -34,7 +34,7 @@ function createUI(){
  panel.append(head,tools,status,list,paging);document.body.append(panel);
  return {nav,bar,madeBar,bell,badge,panel,meta,close,all,unread,markAll,status,list,paging,previous,next,pageLabel};
 }
-function goPage(delta){const c=active;if(!c||!valid(c))return;const p=noticePage(c.page+delta,c.total).page;if(p===c.page)return;c.page=p;c.version++;void refresh(c);}
+function goPage(delta){const c=active;if(!c||!valid(c))return;const p=noticePage(c.page+delta,c.total).page;if(p===c.page)return;c.page=p;c.rows=[];c.listLoaded=false;c.version++;render(c);void refresh(c);}
 const dateText=value=>{try{return new Date(value).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'});}catch{return '';}};
 function render(c){
  if(!ui||!valid(c))return;
@@ -44,7 +44,7 @@ function render(c){
  ui.meta.textContent=c.loaded?(c.unread===0?'Nessuna notifica da leggere':c.unread+' non '+(c.unread===1?'letta':'lette')):'Caricamento…';
  ui.all.setAttribute('aria-pressed',String(c.filter==='all'));ui.unread.setAttribute('aria-pressed',String(c.filter==='unread'));
  ui.markAll.disabled=c.mutating||!c.unread;
- ui.status.textContent=c.error?'Centro notifiche temporaneamente non disponibile. Riprova.':c.mutating?'Salvataggio…':c.busy&&!c.loaded?'Caricamento…':'';
+ ui.status.textContent=c.error?'Centro notifiche temporaneamente non disponibile. Riprova.':c.mutating?'Salvataggio…':!c.listLoaded?'Caricamento…':'';
  ui.list.replaceChildren();
  for(const row of c.rows){
   const item=notificationView(row,REWARDS,OBJECTIVE_MEDALS);if(!item)continue;
@@ -56,7 +56,7 @@ function render(c){
   if(!row.read_at){const read=button('Segna letta',()=>void markRead(c,row.id));read.disabled=c.mutating;actions.append(read);}
   body.append(title,detail,date,actions);article.append(mark,body);ui.list.append(article);
  }
- if(c.loaded&&!c.rows.length&&!c.error)ui.list.append(el('p','mif-n-detail',c.filter==='unread'?'Hai letto tutte le notifiche.':'Qui troverai i prossimi sblocchi e le risposte ai commenti.'));
+ if(c.listLoaded&&!c.rows.length&&!c.error)ui.list.append(el('p','mif-n-detail',c.filter==='unread'?'Hai letto tutte le notifiche.':'Qui troverai i prossimi sblocchi e le risposte ai commenti.'));
  const page=noticePage(c.page,c.total);ui.paging.hidden=!page.previous&&!page.next;ui.previous.disabled=!page.previous||c.busy;ui.next.disabled=!page.next||c.busy;ui.pageLabel.textContent='Pagina '+(page.page+1);
 }
 async function refresh(c){
@@ -78,7 +78,7 @@ async function refresh(c){
   if(!valid(c)||version!==c.version)return;
   if(unread.error||!Number.isInteger(unread.count)||(list&&(list.error||!Array.isArray(list.data)||!Number.isInteger(list.count))))throw Error('Notifications unavailable');
   c.unread=unread.count;c.loaded=true;c.error=false;
-  if(list){c.total=list.count;const actual=noticePage(c.page,c.total).page;if(actual!==c.page){c.page=actual;c.pending=true;}else c.rows=list.data;}
+  if(list){c.total=list.count;const actual=noticePage(c.page,c.total).page;if(actual!==c.page){c.page=actual;c.pending=true;}else{c.rows=list.data;c.listLoaded=true;}}
  }catch{if(valid(c)&&version===c.version)c.error=true;}
  finally{c.busy=false;if(valid(c)){render(c);if(c.pending){c.pending=false;void refresh(c);}}}
 }
@@ -109,7 +109,7 @@ export function startNotificationCenter(client,user){
  if(!client||!user?.email_confirmed_at||!user.id||browserUserId()!==user.id){stopNotificationCenter();return;}
  if(active?.id===user.id&&active.client===client){trigger();return;}
  stopNotificationCenter();
- const c={client,id:user.id,filter:'all',page:0,version:0,unread:0,total:0,rows:[],loaded:false,error:false,busy:false,mutating:false,pending:false};
+ const c={client,id:user.id,filter:'all',page:0,version:0,unread:0,total:0,rows:[],loaded:false,listLoaded:false,error:false,busy:false,mutating:false,pending:false};
  active=c;ui=createUI();if(!ui){active=null;return;}
  void refresh(c);timer=setInterval(()=>refresh(c),45000);
 }
