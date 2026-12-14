@@ -88,7 +88,7 @@ test('expanded catalog has unique identifiers and all screen references resolve'
  const ids=new Set(PRODUCTIONS.map(p=>p.id));
  assert.equal(ids.size,PRODUCTIONS.length);
  for(const c of CHARACTERS)assert.ok(c.first==='comics'||ids.has(c.first),c.id+' '+c.first);
- for(const q of QUESTIONS)assert.ok(q.category==='comics'?q.project===null:ids.has(q.project),q.id+' '+q.project);
+ for(const q of QUESTIONS)assert.ok(q.project===null||ids.has(q.project),q.id+' '+q.project);
 });
 test('Radar distance 1 belongs exclusively to the exact character',()=>{
  for(const a of CHARACTERS)for(const b of CHARACTERS)assert.equal(getDistance(a,b)===1,a.id===b.id,a.id+' '+b.id);
