@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'gioca/**'
+      - 'index.html'
       - 'account/site-progression.js'
       - 'account/account.js'
       - 'account/profile-sections.js'
@@ -50,7 +51,8 @@ jobs:
           assert 'href="/gioca/" aria-current="page"' in html
           assert "GAME_REWARDS=REWARDS.filter(r=>r.type==='game')" in progression
           assert 'requiredGameLevel(id,variant)' in js
-          assert 'canPlay(id,variant,passLevel)' in js
+          assert 'canPlay(id,variant,verifiedLevel)' in js
+          assert 'arenaPassIdentity(arenaScope,window.MIFProgress?.current(),data.user)' in js
           assert 'mif_site_xp_sessions' not in js
           assert 'mif_claim_extra_rewards' not in js
           print('Gioca static contract: PASS')
