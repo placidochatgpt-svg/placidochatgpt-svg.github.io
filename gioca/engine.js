@@ -173,7 +173,7 @@ export function findCharacter(value,pool=CHARACTERS){
 export function getDistance(a,b){
  if(!a||!b)return 150;
  if(a.id===b.id)return 1;
- const fields=[["team",26],["species",20],["role",12],["power",18],["origin",14],["era",10]];
+ const fields=[["species",25],["role",15],["power",25],["origin",20],["era",15]];
  let similarity=0;
  for(const [field,weight] of fields)if(a[field]===b[field])similarity+=weight;
  return Math.max(1,Math.min(150,1+Math.round((1-similarity/100)*149)));
