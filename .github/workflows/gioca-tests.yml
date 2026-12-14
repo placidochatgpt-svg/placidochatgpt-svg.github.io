@@ -7,6 +7,7 @@ on:
       - 'index.html'
       - 'account/site-progression.js'
       - 'account/account.js'
+      - 'account/staff/**'
       - 'account/profile-sections.js'
       - 'account/profile-dashboard.css'
       - 'account/index.html'
@@ -34,7 +35,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           cd gioca
-          for file in *.js tests/*.mjs ../account/notification-*.js ../account/social*.js ../account/mission*.js ../account/community-missions.js ../account/profile-sections.js ../account/site-progression.js ../account/progress-notices.js; do node --check "$file"; done
+          for file in *.js tests/*.mjs ../account/notification-*.js ../account/social*.js ../account/mission*.js ../account/community-missions.js ../account/profile-sections.js ../account/staff/staff.js ../account/site-progression.js ../account/progress-notices.js; do node --check "$file"; done
       - name: Run offline game engine tests
         run: |
           cd gioca

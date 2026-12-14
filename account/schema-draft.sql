@@ -1,8 +1,9 @@
--- Draft migration. Apply only after reviewing and connecting the intended project.
+-- Historical draft only, not the current production schema. Do not apply to the existing database.
+-- Current username requirements are 5–24 characters; live moderation and rate limits must be verified separately.
 begin;
 create table if not exists public.mif_profiles (
  user_id uuid primary key references auth.users(id) on delete cascade,
- username text not null check (username ~ '^[A-Za-z0-9_]{3,24}$'),
+ username text not null check (username ~ '^[A-Za-z0-9_]{5,24}$'),
  updated_at timestamptz not null default now()
 );
 create unique index if not exists mif_profiles_username_unique on public.mif_profiles(lower(username));
