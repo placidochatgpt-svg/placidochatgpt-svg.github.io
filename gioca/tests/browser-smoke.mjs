@@ -19,7 +19,7 @@ const button=name=>v.getByRole('button',{name,exact:true});
 const wait=async loc=>loc.waitFor({state:'visible',timeout:8000});
 const stats=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mif-gioca-stats-v1')||'{}'));
 const close=async()=>{await page.locator('#dialog-close').click();await dialog.waitFor({state:'hidden'});assert.equal(await page.locator('#arena-lobby').isVisible(),true);assert.equal(new URL(page.url()).searchParams.has('game'),false);};
-async function open(id){await page.locator('[data-game="'+id+'"]').click();await wait(dialog);assert.equal(new URL(page.url()).searchParams.get('game'),id);assert.equal(await page.locator('#arena-lobby').isVisible(),false);assert.equal(await dialog.evaluate(n=>n.tagName),'MAIN');}
+async function open(id,launch=true){await page.locator('[data-game="'+id+'"]').click();await wait(dialog);assert.equal(new URL(page.url()).searchParams.get('game'),id);assert.equal(await page.locator('#arena-lobby').isVisible(),false);assert.equal(await dialog.evaluate(n=>n.tagName),'MAIN');await wait(v.locator('.g-briefing'));assert.equal(await v.locator('#question-timer').count(),0);if(launch)await button('Inizia partita').click();}
 async function result(outcome='win'){await wait(v.locator('.g-result'));assert.equal(await v.locator('.g-result').getAttribute('data-outcome'),outcome);}
 async function checkNoOverflow(){
  const report=await page.evaluate(()=>{
@@ -43,7 +43,9 @@ try{
  assert.ok(await page.locator('#daily-date').getAttribute('datetime'));assert.equal(await page.locator('#daily-goals progress').count(),2);
  const summary=page.locator('#singleplayer > summary');await summary.click();assert.equal(await page.locator('#game-grid').isVisible(),false);await summary.click();await wait(page.locator('#game-grid'));
  const multi=page.locator('#multiplayer > summary');await multi.click();assert.equal(await page.locator('#local').isVisible(),false);await multi.click();await wait(page.locator('#local'));
- await open('mystery');await page.goBack();await dialog.waitFor({state:'hidden'});await page.goForward();await wait(dialog);await close();
+ await open('mystery',false);await page.goBack();await dialog.waitFor({state:'hidden'});await page.goForward();await wait(v.locator('.g-briefing'));await close();
+ await open('quiz',false);await v.locator('#briefing-difficulty').selectOption('expert');await v.locator('#briefing-category').selectOption('comics');assert.match(await v.locator('#briefing-metrics').innerText(),/10/);await checkNoOverflow();await close();
+ assert.equal((await stats()).played||0,0,'opening a briefing must not record a game');
  await checkNoOverflow();
  await open('chrono');await wait(v.getByText('Archivio non sufficiente',{exact:true}));await close();
  await page.evaluate(()=>localStorage.setItem('marvel-italia-fans-visti-v1',JSON.stringify(['im','hulk','im2','cap','thor'])));
@@ -62,7 +64,7 @@ try{
  for(let i=0;i<24;i++){const titles=await v.locator('.g-list-item strong').allTextContents();const ys=titles.map(t=>years.get(t.replace(/^\d+\. /,'')));assert.ok(ys.every(Number.isInteger));const index=ys.findIndex((y,j)=>j>0&&y<ys[j-1]);if(index<0)break;await v.locator('.g-list-item').nth(index).getByRole('button',{name:'↑',exact:true}).click();}
  await button('Conferma ordine').click();await result();await close();
  await open('connections');for(const group of getConnectionSets(new Set(),false,()=>0)){for(const name of group.items)await button(name).click();await button('Conferma gruppo').click();}await result();await close();
- for(const [id,count] of [['quiz',10],['survival',15],['hardcore',20],['prestige',20],['boss',3]]){await open(id);if(id==='quiz')await button('Misto').click();await quizFinish(count);await close();}
+ for(const [id,count] of [['quiz',10],['survival',15],['hardcore',20],['prestige',20],['boss',3]]){await open(id);await quizFinish(count);await close();}
  let saved=await stats();assert.equal(saved.played,12);assert.equal(saved.wins,12);assert.equal(Object.keys(saved.byGame).length,12);assert.ok(saved.missionCompletions.daily>=1);
  await open('local');const selects=v.locator('select');await selects.nth(0).selectOption('4');await selects.nth(1).selectOption('3');await selects.nth(3).selectOption('classic');await button('Inizia sfida').click();
  for(let i=0;i<12;i++){await button('Sono pronto').click();await answerCurrent();await button('Continua').click();}
@@ -70,7 +72,7 @@ try{
  for(const tier of Object.keys(DIFFICULTY)){
   await page.locator('#difficulty').selectOption(tier);
   for(const id of ['mystery','radar','quiz','chrono','timeline','survival','who','secret','connections','boss','hardcore','prestige']){
-   await open(id);if(id==='quiz')await button('Misto').click();await wait(v.locator('.g-panel'));await close();
+   await open(id);await wait(v.locator('.g-panel'));await close();
   }
  }
  assert.equal((await stats()).played,12,'aborted games must not count');
@@ -89,7 +91,7 @@ try{
  assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),0);
  for(const [index,mode] of Object.values(BONUS_MODES).entries()){
   await page.locator('#pass-bonus-grid').getByRole('button',{name:'Apri modalità'}).nth(index).click();
-  await wait(dialog);await wait(v.locator('.g-panel'));assert.equal(await v.getByText('Modalità bonus bloccata',{exact:true}).count(),0);await close();
+  await wait(dialog);await wait(v.locator('.g-briefing'));assert.equal(await v.locator('.g-briefing').getAttribute('data-allowed'),'true');await button('Inizia partita').click();await wait(v.locator('.g-panel'));await close();
  }
  await page.locator('#pass-bonus-grid').getByRole('button',{name:'Apri modalità'}).first().click();await wait(dialog);
  await page.evaluate(()=>window.__arenaSignOut());await dialog.waitFor({state:'hidden'});assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);

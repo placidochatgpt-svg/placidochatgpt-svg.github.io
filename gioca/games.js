@@ -10,6 +10,7 @@ import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSecond
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
 import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=2';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
+import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
@@ -17,7 +18,7 @@ const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
 const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard();
-let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false;
+let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null;
 const productionIds=PRODUCTIONS.map(p=>p.id);
 let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
 
@@ -212,6 +213,7 @@ function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
 function openGameScreen(id,variant,title){
  const lobby=$('arena-lobby');
  $('dialog-title').textContent=title;
+ document.title=title+' · Arena Marvel Italia Fans';
  $('game-page-art').src='/gioca/art/'+id+'.svg?v=2';
  if(dialog.hidden){returnFocus=document.activeElement;lobbyScroll=window.scrollY;if(!routing)lobbyUrl=location.pathname+location.search+location.hash;}
  const url=new URL('/gioca/',location.origin);url.searchParams.set('game',id);if(variant)url.searchParams.set('variant',variant);
@@ -221,7 +223,7 @@ function openGameScreen(id,variant,title){
 }
 function closeDialog(restoreUrl=true){
  if(dialog.hidden)return;
- clearTimer();state=null;activeRoute='';view.replaceChildren();dialog.hidden=true;$('arena-lobby').hidden=false;
+ clearTimer();state=null;briefing=null;activeRoute='';view.replaceChildren();dialog.hidden=true;$('arena-lobby').hidden=false;document.title='Giochi e quiz Marvel gratuiti · Marvel Italia Fans';
  if(restoreUrl)history.replaceState(null,'',lobbyUrl);
  const target=returnFocus;returnFocus=null;
  if(target?.isConnected&&!target.hidden)target.focus({preventScroll:true});
@@ -376,22 +378,61 @@ function answerQuestion(index,timedOut=false){
  if(current.localPlayers){view.append(btn('Continua',advance));}else setTimeout(advance,850);
 }
 
-function startGame(id,variant){
+function verifiedPassLevel(){return passUserId!==null&&scopeCurrent()&&passUserId===arenaScope?passLevel:null;}
+function startGame(id,variant=''){
  if(STATS_KEY&&!scopeCurrent()){window.MIFProgress?.checkScope();return;}
- variant=variant||'';
- const requiredPassLevel=requiredGameLevel(id,variant);
- matchTier=validPreference(difficulty.value,Object.keys(DIFFICULTY),'normal');
- if(![...SINGLEPLAYER_IDS,'local'].includes(id))return;
- openGameScreen(id,variant,gameTitle(id));
- const verifiedLevel=passUserId!==null&&scopeCurrent()&&passUserId===arenaScope?passLevel:null;
- if(!canPlay(id,variant,verifiedLevel)){showMessage('Modalità bonus bloccata',Number.isFinite(requiredPassLevel)?'Questa variante si sblocca al livello '+requiredPassLevel+' del Pass. Le modalità base sono gratuite.':'Variante non disponibile.', 'Apri il Pass',()=>location.href='/account/?test=1#hero-pass');return;}
+ if(!GAME_BRIEFINGS[id]||!Number.isFinite(requiredGameLevel(id,variant)))return;
+ clearTimer();state=null;
+ briefing={id,variant,tier:validPreference(difficulty.value,Object.keys(DIFFICULTY),'normal'),category:'all'};
+ openGameScreen(id,variant,gameTitle(id));renderBriefing();
+}
+function renderBriefing(){
+ const current=briefing;if(!current||dialog.hidden)return;
+ const {id,variant}=current,info=GAME_BRIEFINGS[id],required=requiredGameLevel(id,variant);
+ const allowed=canPlay(id,variant,verifiedPassLevel());
+ const shell=el('section','g-briefing');shell.dataset.game=id;
+ const hero=el('div','g-briefing-hero'),art=el('img');art.src='/gioca/art/'+id+'.svg?v=2';art.width=640;art.height=360;art.alt='';art.decoding='async';
+ const intro=el('div','g-briefing-copy');intro.append(el('span','g-briefing-label',info.genre+(required?' · Bonus Pass':' · Gioca gratis')),el('h2','',info.title),el('p','',info.tagline));
+ if(required){const reward=GAME_REWARDS.find(r=>r.level===required);intro.append(el('p','g-briefing-variant',(reward?.name||'Modalità bonus')+' · Livello '+required),el('p','',BONUS_MODES[required]?.description||''));}
+ hero.append(art,intro);shell.append(hero);
+ const content=el('div','g-briefing-grid');
+ const rules=el('section','g-panel g-briefing-panel');rules.append(el('h3','','Come si gioca'));const list=el('ol','g-briefing-rules');for(const rule of info.rules)list.append(el('li','',rule));rules.append(list);
+ const record=el('section','g-panel g-briefing-panel'),saved=id==='local'?{played:statNumber(stats.local?.played),best:statNumber(stats.local?.best)}:gameStats(id);
+ record.append(el('h3','','I tuoi record'));const summary=el('div','g-briefing-stats');
+ for(const [label,value] of [['Record',saved.best],['Partite',saved.played],...(id==='local'?[]:[['Vittorie',saved.wins]])]){const n=el('div','');n.append(el('strong','',value.toLocaleString('it-IT')),el('small','',label));summary.append(n);}
+ record.append(summary,el('p','g-footnote',id==='local'?'Record locale sul dispositivo.':'Maestria: '+mastery(saved.wins)+' · Record su questo dispositivo.'));
+ content.append(rules,record);shell.append(content);
+ const settings=el('section','g-panel g-briefing-panel g-briefing-settings');settings.append(el('h3','','Imposta la partita'));
+ const controls=el('div','g-briefing-controls');
+ const select=el('select','g-input');select.id='briefing-difficulty';const diffLabel=el('label','');diffLabel.append(el('span','','Difficoltà'),select);
+ for(const [key,tier] of Object.entries(DIFFICULTY)){const option=el('option','',tier.label);option.value=key;select.append(option);}select.value=current.tier;
+ controls.append(diffLabel);
+ if(id==='quiz'&&!variant){const cat=el('select','g-input');cat.id='briefing-category';const label=el('label','');label.append(el('span','','Categoria'),cat);for(const [value,title] of [['all','Misto'],['film','Film'],['comics','Fumetti']]){const o=el('option','',title);o.value=value;cat.append(o);}cat.value=current.category;cat.addEventListener('change',()=>{current.category=cat.value;});controls.append(label);}
+ const spoilerLabel=el('label','g-briefing-spoiler'),check=el('input');check.type='checkbox';check.id='briefing-spoiler';check.checked=spoiler.checked;check.addEventListener('change',()=>{spoiler.checked=check.checked;spoiler.dispatchEvent(new Event('change'));});spoilerLabel.append(check,el('span','','Protezione spoiler'));controls.append(spoilerLabel);
+ settings.append(controls);const metrics=el('div','g-briefing-metrics');metrics.id='briefing-metrics';
+ function syncMetrics(){metrics.replaceChildren();for(const m of briefingMetrics(id,current.tier,variant)){const n=el('div','g-briefing-metric');n.append(el('strong','',m.value),el('small','',m.label));metrics.append(n);}const best=saved.difficulty?.[current.tier];if(best!==undefined)metrics.append(el('span','g-footnote','Record in '+getTier(current.tier).label+': '+statNumber(best)));}
+ select.addEventListener('change',()=>{current.tier=validPreference(select.value,Object.keys(DIFFICULTY),'normal');difficulty.value=current.tier;difficulty.dispatchEvent(new Event('change'));syncMetrics();});
+ syncMetrics();settings.append(metrics);
+ const actions=el('div','g-briefing-actions');
+ if(allowed){actions.append(btn('Inizia partita',()=>{if(briefing!==current)return;launchGame(id,variant,current.tier,current.category);},'g-briefing-play'));}
+ else{actions.append(el('p','g-briefing-locked','Modalità bonus bloccata · livello '+required+' richiesto'),btn('Apri il Pass',()=>location.href='/account/?test=1#hero-pass','secondary'));}
+ settings.append(actions);shell.append(settings);
+ setView(shell);shell.dataset.allowed=String(allowed);
+}
+function launchGame(id,variant='',tier=difficulty.value,category='all'){
+ if(STATS_KEY&&!scopeCurrent()){closeDialog();window.MIFProgress?.checkScope();return;}
+ if(activeRoute!==id+'|'+variant||dialog.hidden)return;
+ const verifiedLevel=verifiedPassLevel();
+ if(!canPlay(id,variant,verifiedLevel)){if(briefing)renderBriefing();return;}
+ matchTier=validPreference(tier,Object.keys(DIFFICULTY),'normal');briefing=null;
+ window.scrollTo(0,0);
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
  else if(id==='radar')startRadar(variant);
  else if(['quiz','survival','hardcore','prestige'].includes(id)){
   const rules=quizRules(id,matchTier,variant);
   const launch=category=>startQuizFlow(id,rules.count,rules.lives,category,rules.time,rules.mult,variant);
-  if(id==='quiz'&&variant!=='blitz')chooseCategory('Quiz a tempo','Scegli il tipo di domande per la partita.',launch);else launch('all');
+  launch(id==='quiz'&&variant!=='blitz'?category:'all');
  }
  else if(id==='chrono')startChrono();
  else if(id==='timeline'){const base=getDifficulty().timelineCount;startTimeline(variant==='pro'?Math.min(10,base+2):base,variant);}
@@ -684,6 +725,7 @@ function focusBonusAnchor(){
 }
 function renderPassRewards(){
  renderEvents();
+ if(briefing&&view.querySelector('.g-briefing')?.dataset.allowed!==String(canPlay(briefing.id,briefing.variant,verifiedPassLevel())))renderBriefing();
  const grid=$('pass-bonus-grid');
  if(!passRenderChanged([passLevel,passInfo?.today,passInfo?.admin,passUserId])){focusBonusAnchor();return;}
  grid.replaceChildren();
@@ -692,7 +734,7 @@ function renderPassRewards(){
  info.textContent=passInfo?'Livello '+passLevel+' · '+(passInfo.admin?'Accesso amministratore · ':'')+'XP di attività oggi: '+statNumber(passInfo.today)+'/'+DAILY_XP_CAP+'. '+XP_PER_CREDIT+' XP ogni '+ACTIVE_SECONDS+' secondi di attività qualificata.':'Accedi per ottenere XP di attività. I giochi base, i record e i traguardi locali sono utilizzabili senza account.';
  GAME_REWARDS.forEach(reward=>{
   const bonus=BONUS_MODES[reward.level];if(!bonus)return;
-  const unlocked=canPlay(bonus.id,bonus.variant,passLevel);
+  const unlocked=canPlay(bonus.id,bonus.variant,verifiedPassLevel());
   const card=el('article','g-pass-card'+(unlocked?'':' is-locked'));card.id=bonusAnchor(reward.level);card.style.scrollMarginTop='90px';
   card.append(el('span','g-pass-level','LIVELLO '+reward.level),el('strong','',reward.name),el('small','',bonus.description));
   card.append(el('small','',unlocked?'Ricompensa sbloccata':passLevel===null?'Accedi per verificare il livello del Pass.':'Si sblocca al livello '+reward.level+'.'));
@@ -703,8 +745,9 @@ function renderPassRewards(){
  focusBonusAnchor();
 }
 function clearPass(){
+ const wasVerified=passUserId!==null;
  passEpoch++;passLevel=null;passInfo=null;passUserId=null;renderPassRewards();
- if(state?.variant&&requiredGameLevel(state.id,state.variant)>0)closeDialog();
+ if((state?.variant&&requiredGameLevel(state.id,state.variant)>0)||(wasVerified&&briefing?.variant))closeDialog();
 }
 function bindPassAuth(client){
  if(passAuthClient===client)return;
