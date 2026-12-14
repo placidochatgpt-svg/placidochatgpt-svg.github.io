@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {FILM_EXPANSION_QUESTIONS} from '../question-bank/film-expansion.js';
 import {FILM_TRIVIA_QUESTIONS} from '../question-bank/film-trivia-bank.js';
+import {FILM_DETAILS_QUESTIONS} from '../question-bank/film-details-expansion.js';
 import {COMICS_EXPANSION_QUESTIONS} from '../question-bank/comics-expansion.js';
 import {COMICS_CORE_QUESTIONS} from '../question-bank/comics-core.js';
 import {COMICS_CHARACTER_QUESTIONS} from '../question-bank/comics-character-data.js';
@@ -63,15 +64,15 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
 test('il catalogo Quiz contiene 4.664 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,4664);
+  assert.equal(QUESTIONS.length,4724);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:837,normal:884,hard:1185,expert:950,legendary:808});
+  assert.deepEqual(counts,{easy:857,normal:899,hard:1185,expert:955,legendary:828});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[337,384,594,450,308]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[357,399,594,455,328]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
 
@@ -118,13 +119,22 @@ test('catalogo storico Comics aggiunge 566 domande con quattro opzioni e fonti',
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
-test('catalogo MCU aggiunge 50 domande Film con fonti puntuali',()=>{
+test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
  const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,FILM_TRIVIA_QUESTIONS.filter(q=>q.difficulty===t).length]));
  assert.deepEqual(distribution,{easy:35,normal:25,expert:9,legendary:31});
  assert.ok(FILM_TRIVIA_QUESTIONS.every(q=>q.category==='film'&&q.sourcePool==='marvel-details-trivia'&&q.source?.startsWith('https://marvelcinematicuniverse.fandom.com/wiki/')));
  assert.ok(FILM_TRIVIA_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
 });
+
+test('espansione dettagli Film aggiunge 60 domande italiane con fonti puntuali',()=>{
+ assert.equal(FILM_DETAILS_QUESTIONS.length,60);
+ const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,FILM_DETAILS_QUESTIONS.filter(q=>q.difficulty===t).length]));
+ assert.deepEqual(distribution,{easy:20,normal:15,expert:5,legendary:20});
+ assert.ok(FILM_DETAILS_QUESTIONS.every(q=>q.category==='film'&&q.sourcePool==='marvel-details-trivia-adaptation'&&q.source?.startsWith('https://')&&q.wikiSource?.startsWith('https://marvelcinematicuniverse.fandom.com/wiki/')));
+ assert.ok(FILM_DETAILS_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.why));
+});
+
 test('il catalogo non contiene ID di domanda duplicati',()=>{
   const ids=QUESTIONS.map(q=>q.id);
   assert.equal(new Set(ids).size,ids.length);

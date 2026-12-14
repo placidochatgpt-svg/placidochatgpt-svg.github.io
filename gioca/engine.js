@@ -5,6 +5,7 @@ import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js';
 import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js';
 import {FILM_EXPANSION_QUESTIONS} from './question-bank/film-expansion.js';
 import {FILM_TRIVIA_QUESTIONS} from './question-bank/film-trivia-bank.js?v=2';
+import {FILM_DETAILS_QUESTIONS} from './question-bank/film-details-expansion.js?v=1';
 import {COMICS_EXPANSION_QUESTIONS} from './question-bank/comics-expansion.js';
 import {COMICS_CORE_QUESTIONS} from './question-bank/comics-core.js';
 import {COMICS_CHARACTER_QUESTIONS} from './question-bank/comics-character-data.js';
@@ -123,7 +124,7 @@ const BASE_QUESTIONS = [
 ...EXTRA_QUESTIONS
 ];
 const QUESTION_DIFFICULTIES = new Set(["easy","normal","hard","expert","legendary"]);
-export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS].map(q => {
+export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS].map(q => {
  if (!QUESTION_DIFFICULTIES.has(q.difficulty)) {
   throw new Error("Domanda "+(q.id||"(senza ID)")+": difficoltà mancante o non valida.");
  }
