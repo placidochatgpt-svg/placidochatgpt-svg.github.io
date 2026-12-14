@@ -16,6 +16,16 @@ const DIFFICULTY={
  expert:{label:'Esperto',time:10,mult:1.8,lives:2,radar:5},
  legendary:{label:'Leggendario',time:8,mult:2.2,lives:1,radar:4}
 };
+const BOSS_QUESTION_BANK={
+ "Doctor Doom":{id:"boss-doom",category:"comics",project:null,q:"Quale nazione governa Doctor Doom?",a:["Latveria","Wakanda","Genosha","Atlantide"],correct:0,why:"Victor von Doom è il sovrano di Latveria."},
+ "Green Goblin":{id:"boss-goblin",category:"comics",project:null,q:"Qual è l'identità civile del Green Goblin classico?",a:["Norman Osborn","Adrian Toomes","Otto Octavius","Mac Gargan"],correct:0,why:"Norman Osborn è il Green Goblin classico."},
+ "Magneto":{id:"boss-magneto",category:"comics",project:null,q:"Quale capacità distingue Magneto?",a:["Manipolare i campi magnetici","Controllare il clima","Diventare invisibile","Assorbire ricordi"],correct:0,why:"Magneto controlla i campi magnetici."},
+ "Loki":{id:"boss-loki",category:"film",project:"thor",q:"Da quale regno proviene Loki?",a:["Jotunheim","Xandar","Sakaar","Knowhere"],correct:0,why:"Loki è nato a Jotunheim ed è cresciuto ad Asgard."},
+ "Ultron":{id:"boss-ultron",category:"film",project:"ultron",q:"Chi contribuisce alla creazione di Ultron nel MCU?",a:["Tony Stark e Bruce Banner","Steve Rogers e Clint Barton","Thor e Loki","Natasha Romanoff e Sam Wilson"],correct:0,why:"Tony Stark e Bruce Banner lavorano al programma Ultron."},
+ "Hela":{id:"boss-hela",category:"film",project:"rag",q:"Qual è il legame di Hela con Thor?",a:["È sua sorella maggiore","È sua cugina","È sua maestra","È sua alleata di Asgard"],correct:0,why:"Hela è la figlia primogenita di Odino e sorella di Thor."},
+ "Killmonger":{id:"boss-killmonger",category:"film",project:"bp",q:"Quale regno intende conquistare Killmonger?",a:["Wakanda","Asgard","Latveria","Genosha"],correct:0,why:"Killmonger rivendica il trono del Wakanda."},
+ "Thanos":{id:"boss-thanos",category:"film",project:"iw",q:"Qual è l'obiettivo di Thanos in Infinity War?",a:["Raccogliere le Gemme dell'Infinito","Distruggere la TVA","Conquistare Xandar","Creare Ultron"],correct:0,why:"Thanos cerca tutte le Gemme dell'Infinito."}
+};
 const MYSTERY_QUESTIONS=[
  {label:'È un essere umano?',test:c=>c.species.includes('umano')},
  {label:'È un mutante?',test:c=>c.species==='mutante'},
@@ -134,7 +144,7 @@ function prepareQuestion(q){
 }
 function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
  const pool=questionPoolOrWarn(category,Math.min(5,count));if(!pool)return;
- const chosen=pool.slice(0,Math.min(count,pool.length));
+ const chosen=extra?.questions?extra.questions.slice(0,count):pool.slice(0,Math.min(count,pool.length));
  if(chosen.length<count&&extra?.requireFull){showMessage('Catalogo non sufficiente','Con il filtro spoiler attivo sono disponibili '+chosen.length+' domande. Disattiva il filtro o segna altre produzioni come viste.');return;}
  state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localCategory:category};
  renderQuizQuestion();
@@ -166,7 +176,7 @@ function renderQuizQuestion(){
   top.append(el('span','g-metric','Punti: '+state.score));
  }
  if(state.bosses){
-  const boss=state.bosses[Math.min(state.bosses.length-1,Math.floor(state.index/2))];
+  const bossIndex=state.bosses.length===state.questions.length?state.index:Math.min(state.bosses.length-1,Math.floor(state.index*state.bosses.length/state.questions.length));const boss=state.bosses[bossIndex];
   top.append(el('span','g-metric','Boss: '+boss.name));
  }
  p.append(top);
@@ -454,12 +464,12 @@ function submitConnection(){
 }
 
 function startBoss(variant){
- const seen=getSeen(),bosses=shuffle(getBossPool(seen,filterOn()));
+ const seen=getSeen(),available=shuffle(getBossPool(seen,filterOn()));
+ const bosses=available.filter(b=>BOSS_QUESTION_BANK[b.name]&&(!BOSS_QUESTION_BANK[b.name].project||!filterOn()||seen.has(BOSS_QUESTION_BANK[b.name].project))).slice(0,5);
  if(bosses.length<3){showMessage('Boss non disponibili','Per proteggere gli spoiler servono almeno tre boss provenienti da produzioni già viste. Segna altre produzioni oppure disattiva il filtro.');return;}
- const pool=questionPoolOrWarn('all',5);if(!pool)return;
- const count=Math.min(10,bosses.length*2,pool.length);
+ const bossQuestions=bosses.map(b=>BOSS_QUESTION_BANK[b.name]);
  const lives=variant==='legendary'?1:3;
- startQuizFlow('boss',count,lives,'all',variant==='legendary'?7:getDifficulty().time,variant==='legendary'?2:getDifficulty().mult,variant,{bosses:bosses.slice(0,5)});
+ startQuizFlow('boss',bossQuestions.length,lives,'all',variant==='legendary'?7:getDifficulty().time,variant==='legendary'?2:getDifficulty().mult,variant,{bosses:bosses,questions:bossQuestions});
 }
 
 function startLocalSetup(){
