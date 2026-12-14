@@ -110,3 +110,37 @@
 }
 @media(hover:none){.g-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.g-wrap *,.g-dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep controls usable on narrow screens, landscape and enlarged text. */
+.g-wrap,.g-wrap section,.g-control,.g-card-foot,.g-pass-grid>*,.g-dialog .g-row>*{min-width:0}
+.g-card h3,.g-card p,.g-stat small,.g-metric,.g-pass-card small,.g-connection,.g-control label{overflow-wrap:anywhere}
+.g-card-foot .g-play{flex-shrink:0}
+.g-dialog{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overscroll-behavior:contain}
+.g-dialog .g-view{overscroll-behavior:contain}
+.g-dialog .g-list-item>strong{min-width:0}
+.g-dialog .g-mini{flex:none}
+.g-dialog .g-option,.g-dialog .g-btn{white-space:normal}
+.g-quick-nav a,.g-filter{touch-action:manipulation}
+.g-secret-image{aspect-ratio:250/190}
+@supports(content-visibility:auto){
+ #local,#pass-bonus,#online{content-visibility:auto;contain-intrinsic-size:auto 440px}
+}
+@media(max-width:380px){
+ .g-wrap{width:calc(100% - 16px)}
+ .g-hero{padding:16px}
+ .g-controls .g-control{flex-wrap:wrap}
+ .g-control select{max-width:100%}
+ .g-pass-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .g-pass-card{padding:10px}
+ .g-pass-card .g-btn{width:100%;padding-inline:7px}
+ .g-dialog .g-metric-row{gap:5px}
+ .g-dialog .g-metric{padding:5px 7px}
+ .g-dialog .g-question{font-size:19px}
+ .g-dialog .g-list-item{padding:8px;gap:5px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .g-dialog{max-height:calc(100vh - 10px);max-height:calc(100dvh - 10px)}
+ .g-dialog-head{padding:6px 12px}
+ .g-dialog .g-view{padding:10px}
+ .g-dialog .g-question{margin:8px 0 12px;font-size:20px}
+}
