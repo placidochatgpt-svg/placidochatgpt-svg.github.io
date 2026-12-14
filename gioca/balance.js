@@ -1,7 +1,7 @@
 // Shared difficulty contract for all offline games.
 export const DIFFICULTY=Object.freeze(Object.fromEntries([
  ['easy','Facile',22,1,4,10,12,3,5,4,3,3,5,3],
- ['normal','Normale',17,1.2,3,8,10,2,8,5,2,3,4,4],
+ ['normal','Medio',17,1.2,3,8,10,2,8,5,2,3,4,4],
  ['hard','Difficile',13,1.5,3,6,8,2,10,6,2,2,3,5],
  ['expert','Esperto',10,1.8,2,5,6,1,12,7,1,2,2,5],
  ['legendary','Leggendario',8,2.2,1,4,5,1,15,8,1,1,1,5]

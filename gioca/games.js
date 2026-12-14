@@ -6,11 +6,11 @@ import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from 
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
 import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=5';
 import {SINGLEPLAYER_IDS,normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
-import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js?v=2';
+import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js?v=3';
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
 import {safeCount,normalizeStats,validResult,arenaPassIdentity} from './integrity.js?v=6';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
-import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=2';
+import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=3';
 import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
 import {matchHud,timerRatio,heartSlots} from './match-hud.js?v=2';
 import {resultRecord,resultMetrics} from './result-model.js?v=1';

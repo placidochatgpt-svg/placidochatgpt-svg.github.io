@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from '../balance.js';
 const tiers=Object.keys(DIFFICULTY);
+assert.deepEqual(Object.values(DIFFICULTY).map(t=>t.label),['Facile','Medio','Difficile','Esperto','Leggendario']);
 test('other minigames retain their tiered challenge settings',()=>{
  assert.equal(tiers.length,5);
  for(let i=1;i<tiers.length;i++){
