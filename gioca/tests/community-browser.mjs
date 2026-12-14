@@ -19,8 +19,8 @@ try{
   const key='sb-guxonnjrnavumagsgbcr-auth-token';
   localStorage.setItem(key,JSON.stringify({user:{id:uid}}));
   const user={id:uid,email_confirmed_at:'2026-01-01'};
-  const social=await import('/account/social.js?v=3');
-  const missions=await import('/account/community-missions.js?v=1');
+  const social=await import('/account/social.js?v=4');
+  const missions=await import('/account/community-missions.js?v=2');
   const {missionStatus}=await import('/account/mission-model.js');
   const card=(id,username,relation)=>({id,username,relation,level:5,avatar:'arc',equipped:{title:3},email:'private-fixture@example.invalid'});
   const incoming=card(other,'MarvelFriend','incoming');
@@ -53,15 +53,21 @@ try{
   }
   window.__communityFixture={calls,social,missions,client,user,switchAccount(){localStorage.setItem(key,JSON.stringify({user:{id:third}}));social.stopSocial();missions.resetCommunityMissions();slowResolve?.();},hasSlow:()=>!!slowResolve};
   social.startSocial(client,user);
-  missions.renderCommunityMissions(missionStatus({total_xp:30,awarded:0,missions:[
+  const initialMissions=missionStatus({total_xp:30,awarded:0,missions:[
    {key:'daily',kind:'daily',title:'Agente in missione',start:'2026-12-14',end:'2026-12-15',target:3,progress:2,xp:10,claimed:false,active:true},
    {key:'weekly',kind:'weekly',title:'Guardiano della settimana',start:'2026-12-14',end:'2026-12-21',target:4,progress:4,xp:30,claimed:true,active:true},
    {key:'multiverse-2026-12',kind:'event',title:'Operazione Multiverso',start:'2026-12-14',end:'2027-01-01',target:5,progress:1,xp:50,claimed:false,active:true}
-  ]}));
+  ]});
+  missions.renderCommunityMissions(initialMissions);
+  window.__communityFixture.repeatMissions=()=>missions.renderCommunityMissions({...initialMissions,awarded:30});
  });
  const social=page.locator('#social'),visibility=page.locator('#social-visible'),incoming=page.locator('#social-incoming'),friends=page.locator('#social-friends'),results=page.locator('#social-results'),query=page.locator('#social-query');
  await incoming.getByText('MarvelFriend',{exact:true}).waitFor();
  assert.equal(await visibility.isChecked(),false);
+ await page.evaluate(()=>{window.__sameIncoming=document.querySelector('#social-incoming article');window.__listCalls=window.__communityFixture.calls.filter(x=>x.p_action==='list').length;});
+ await social.locator('#social-refresh').click();
+ await page.waitForFunction(()=>window.__communityFixture.calls.filter(x=>x.p_action==='list').length>window.__listCalls);
+ assert.ok(await page.evaluate(()=>window.__sameIncoming===document.querySelector('#social-incoming article')),'Unchanged friendship row was rebuilt');
  await visibility.check();
  await page.waitForFunction(()=>document.querySelector('#social-visible').checked&&!document.querySelector('#social-visible').disabled);
  await incoming.getByRole('button',{name:'Accetta',exact:true}).click();
@@ -91,6 +97,7 @@ try{
  const missions=page.locator('#community-missions');
  await missions.getByText('Operazione Multiverso',{exact:true}).waitFor();
  assert.equal(await missions.locator('article').count(),3);
+ assert.ok(await page.evaluate(()=>{const card=document.querySelector('#community-missions article');window.__communityFixture.repeatMissions();return card===document.querySelector('#community-missions article');}),'Unchanged mission card was rebuilt');
  assert.equal(await missions.locator('#community-missions-xp').innerText(),'30 XP');
  assert.equal(await missions.getByText('Premio accreditato',{exact:true}).count(),1);
  assert.deepEqual(await missions.locator('progress').evaluateAll(nodes=>nodes.map(n=>[n.value,n.max])),[[2,3],[4,4],[1,5]]);

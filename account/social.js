@@ -37,7 +37,9 @@ function row(c,card){
  const node=el('article','mif-social-row');node.append(identity(card),actionButtons(c,card));return node;
 }
 function renderGroup(c,id,cards,empty){
- const host=$(id);host.replaceChildren();
+ const host=$(id),key=JSON.stringify([cards,empty,c.mutating]);
+ if(c.renderKeys.get(id)===key)return;
+ c.renderKeys.set(id,key);host.replaceChildren();
  if(!cards.length){host.append(el('p','hint',empty));return;}
  for(const card of cards)host.append(row(c,card));
 }
@@ -54,8 +56,10 @@ function render(c){
  renderGroup(c,'social-incoming',groups.incoming,'Nessuna richiesta ricevuta.');
  renderGroup(c,'social-outgoing',groups.outgoing,'Nessuna richiesta inviata.');
  renderGroup(c,'social-results',c.results,c.searched?'Nessun profilo disponibile per questa ricerca.':'Cerca per nome utente (almeno 3 caratteri).');
- const blocked=$('social-blocked');blocked.replaceChildren();
- for(const item of c.blocked){if(!validSocialId(item?.id)||typeof item.username!=='string')continue;const line=el('div','mif-social-row');line.append(el('strong','',item.username),button('Sblocca',()=>void mutate(c,'unblock',item.id),true));blocked.append(line);}
+ const blocked=$('social-blocked'),blockedKey=JSON.stringify([c.blocked,c.mutating]);
+ if(c.renderKeys.get('social-blocked')===blockedKey)return;
+ c.renderKeys.set('social-blocked',blockedKey);blocked.replaceChildren();
+ for(const item of c.blocked){if(!validSocialId(item?.id)||typeof item.username!=='string')continue;const line=el('div','mif-social-row');const b=button('Sblocca',()=>void mutate(c,'unblock',item.id),true);b.disabled=c.mutating;line.append(el('strong','',item.username),b);blocked.append(line);}
  if(!blocked.childElementCount)blocked.append(el('p','hint','Nessun utente bloccato.'));
 }
 async function refresh(c){
@@ -125,7 +129,7 @@ export function stopSocial(){
 export function startSocial(client,user){
  if(!client||!user?.email_confirmed_at||!validSocialId(user.id)||browserUserId()!==user.id||!$('social')){stopSocial();return;}
  if(active?.id===user.id&&active.client===client){openFromHash();void refresh(active);return;}
- stopSocial();const c={client,id:user.id,version:0,searchEpoch:0,profileEpoch:0,relationships:[],results:[],blocked:[],visible:false,settingsLoaded:false,searched:false,loading:false,mutating:false};active=c;
+ stopSocial();const c={client,id:user.id,version:0,searchEpoch:0,profileEpoch:0,relationships:[],results:[],blocked:[],visible:false,settingsLoaded:false,searched:false,loading:false,mutating:false,renderKeys:new Map()};active=c;
  $('social').hidden=false;
  $('social-search').onsubmit=e=>{e.preventDefault();void search(c);};
  $('social-visible').onchange=e=>void changeVisibility(c,e.target.checked);
@@ -134,6 +138,6 @@ export function startSocial(client,user){
  timer=setInterval(()=>{if($('social').open)void refresh(c);},45000);
 }
 window.addEventListener('hashchange',openFromHash);
-window.addEventListener('pageshow',()=>{if(active)void refresh(active);});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active)void refresh(active);});
+window.addEventListener('pageshow',()=>{if(active&&$('social').open)void refresh(active);});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&$('social').open)void refresh(active);});
 $('social')?.addEventListener('toggle',()=>{if(active&&$('social').open)void refresh(active);});

@@ -12,7 +12,7 @@ export function renderCommunityMissions(status){
  const section=$('community-missions');if(!section||!status||!Array.isArray(status.missions))return;
  section.hidden=false;
  if(location.hash==='#community-missions')section.open=true;
- const fingerprint=JSON.stringify(status);if(fingerprint===rendered)return;rendered=fingerprint;
+ const fingerprint=JSON.stringify([status.totalXP,status.missions]);if(fingerprint===rendered)return;rendered=fingerprint;
  const cards=status.missions;
  $('community-missions-summary').textContent=cards.filter(x=>x.claimed).length+'/'+cards.length+' completate';
  $('community-missions-xp').textContent=status.totalXP.toLocaleString('it-IT')+' XP';
