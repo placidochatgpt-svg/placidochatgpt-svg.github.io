@@ -202,3 +202,13 @@
 
 /* HUD cleanup — no duplicate status row and no lobby-wide settings. */
 .g-hud-hearts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:36px;margin:6px 0 0}.g-life-heart{font-size:clamp(23px,3vw,34px);line-height:1;font-family:Arial,sans-serif}.g-life-heart.is-full{color:#ff7189;text-shadow:0 2px 9px #ff55794a}.g-life-heart.is-empty{color:#8e9aaf}.g-match-context{padding:9px 13px;border:1px solid #ffffff20;background:#111b2c;border-radius:10px;margin-bottom:12px;color:#c5d5e7;font-size:13px}.g-local-scoreboard{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.g-local-scoreboard span{padding:5px 8px;border-radius:7px;background:#1f3048;font-size:12px}.g-local-scoreboard .is-current{color:#a8ddff;border:1px solid #79b9ff70}.g-match-hud{margin-bottom:16px}.g-event-banner+.g-catalog{margin-top:16px}@media(max-width:600px){.g-hud-hearts{gap:3px;min-height:27px}.g-life-heart{font-size:23px}.g-hud-cell[data-metric=hearts]{min-width:0}}
+
+/* Desktop-only life HUD emphasis; keep mobile and touch layouts unchanged. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine){
+ .g-hud-hearts{gap:9px;min-height:44px;margin-top:8px;align-items:center}
+ .g-life-heart{font-size:clamp(35px,3.8vw,42px)}
+ .g-life-heart.is-full{color:#ff597b;text-shadow:0 1px 5px #ff597b60,0 0 12px #ff597b40}
+ .g-life-heart.is-empty{color:#a5afc0}
+ .g-hud-cell[data-metric=hearts]{border-color:#ff718950;background:linear-gradient(145deg,#281c30,#101927 76%)}
+ .g-hud-cell[data-metric=hearts] .g-hud-label{color:#ffd2dd}
+}
