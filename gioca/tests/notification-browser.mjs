@@ -29,7 +29,7 @@ try{
     return Promise.resolve({error:null,count:selected.length,data:head?null:structuredClone(selected.slice(start,end+1))}).then(resolve,reject);
    }};return q;
   }};
-  const mod=await import('/account/notification-center.js?v=2');window.__notificationTestStop=mod.stopNotificationCenter;window.__notificationTestRows=rows;mod.startNotificationCenter(client,user);
+  const mod=await import('/account/notification-center.js?v=4');window.__notificationTestStop=mod.stopNotificationCenter;window.__notificationTestRows=rows;mod.startNotificationCenter(client,user);
  });
  const bell=page.locator('#mif-notification-button'),panel=page.locator('#mif-notification-center'),badge=page.locator('#mif-notification-badge');
  await bell.waitFor({state:'visible'});await page.waitForFunction(()=>document.querySelector('#mif-notification-badge')?.textContent==='2');
