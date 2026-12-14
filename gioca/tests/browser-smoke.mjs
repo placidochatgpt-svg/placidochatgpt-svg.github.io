@@ -28,7 +28,7 @@ const bossAnswers=new Map([
 const answers=new Map(QUESTIONS.map(q=>[q.q,q.a[q.correct]]));
 for(const [q,a] of bossAnswers)answers.set(q,a);
 async function answerCurrent(){const q=await v.locator('.g-question').innerText();const a=answers.get(q);assert.ok(a,'answer missing: '+q);await button(a).click();}
-async function quizFinish(count){for(let i=0;i<count;i++){await wait(v.locator('.g-question'));assert.match(await v.locator('.g-metric-row').first().innerText(),new RegExp('Domanda '+(i+1)+' / '+count+'(?:\\D|$)'));await answerCurrent();await page.waitForTimeout(900);}await result();}
+async function quizFinish(count){for(let i=0;i<count;i++){await v.locator('.g-metric-row').first().filter({hasText:new RegExp('Domanda '+(i+1)+' / '+count+'(?:\\D|$)')}).waitFor({state:'visible',timeout:8000});await wait(v.locator('.g-question'));await answerCurrent();await page.waitForTimeout(900);}await result();}
 async function guess(id,input,action){await open(id);await v.locator(input).fill(CHARACTERS[0].name);await button(action).click();await result();await close();}
 try{
  await page.goto(origin+'/gioca/',{waitUntil:'domcontentloaded'});
@@ -36,6 +36,9 @@ try{
  assert.equal(await page.locator('.g-coming').count(),10);assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
  await checkNoOverflow();
  await open('chrono');await wait(v.getByText('Archivio non sufficiente',{exact:true}));await close();
+ await page.evaluate(()=>localStorage.setItem('marvel-italia-fans-visti-v1',JSON.stringify(['im','hulk','im2','cap','thor'])));
+ await open('chrono');await wait(v.locator('.g-question'));assert.ok(['Iron Man',"L'incredibile Hulk",'Iron Man 2','Captain America: Il primo Vendicatore','Thor'].includes(await v.locator('.g-question').innerText()));await close();
+ await page.evaluate(()=>localStorage.removeItem('marvel-italia-fans-visti-v1'));
  await page.locator('#spoiler-filter').uncheck();
  await page.locator('#difficulty').selectOption('easy');
  await open('mystery');await v.locator('.g-option').first().click();assert.equal(await v.locator('.g-list-item').count(),1);
@@ -76,6 +79,10 @@ try{
   await wait(dialog);await wait(v.locator('.g-panel'));assert.equal(await v.getByText('Modalità bonus bloccata',{exact:true}).count(),0);await close();
  }
  await page.evaluate(()=>window.__arenaSignOut());assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
- await checkNoOverflow();assert.deepEqual(errors,[]);
+ await open('hardcore');await wait(v.locator('#question-timer'));await v.locator('.g-result').waitFor({state:'visible',timeout:12000});await result('loss');await close();
+ saved=await stats();assert.equal(saved.played,13);assert.equal(saved.wins,12);
+ await checkNoOverflow();
+ if(mobile){await page.setViewportSize({width:844,height:390});await checkNoOverflow();await open('mystery');await close();}
+ assert.deepEqual(errors,[]);
  console.log('ARENA_BROWSER_PASS '+browserName+' '+(mobile?'mobile':'desktop')+' · 12 completions · 60 tier launches · local 4-player · 7 pass modes · persistence');
 }finally{await browser.close();}
