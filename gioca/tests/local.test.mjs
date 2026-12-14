@@ -15,7 +15,7 @@ test('invalid player counts, duplicate names and modes are rejected',()=>{
  assert.equal(localSetup(['A','B'],4,'classic'),null);
  assert.equal(localSetup(['A','B'],3,'ranked'),null);
 });
-test('insufficient spoiler-safe pool cannot cause unequal turns',()=>{
+test('insufficient question pool cannot cause unequal turns',()=>{
  assert.equal(localQuestionCount(9,2,5),0);
  assert.equal(localQuestionCount(10,2,5),10);
  assert.equal(localQuestionCount(39,4,10),0);
