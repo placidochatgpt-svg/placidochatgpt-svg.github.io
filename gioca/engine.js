@@ -49,7 +49,7 @@ export const CHARACTERS = [
 {id:"jean",name:"Jean Grey",aliases:["Fenice","Phoenix"],first:"comics",team:"X-Men",species:"mutante",role:"eroe",power:"telepatia",origin:"Terra",era:"classico",clue:"Una mutante legata a straordinarie capacità telepatiche e telecinetiche."},
 {id:"venom",name:"Venom",aliases:["Eddie Brock"],first:"comics",team:"nessuna",species:"simbionte",role:"antieroe",power:"forza",origin:"Klyntar",era:"moderno",clue:"Un simbionte alieno che forma un legame con un ospite umano."},
 {id:"goblin",name:"Green Goblin",aliases:["Goblin","Norman Osborn"],first:"comics",team:"nessuna",species:"umano",role:"villain",power:"tecnologia",origin:"Terra",era:"classico",clue:"Un avversario di Spider-Man che usa un aliante e gadget."},
-{id:"thanos",name:"Thanos",aliases:[],first:"gotg",team:"nessuna",species:"eterno deviato",role:"villain",power:"cosmico",origin:"Titano",era:"cosmico",clue:"Un potente antagonista ossessionato dall'equilibrio dell'universo."},
+{id:"thanos",name:"Thanos",aliases:[],first:"iw",team:"nessuna",species:"eterno deviato",role:"villain",power:"cosmico",origin:"Titano",era:"cosmico",clue:"Un potente antagonista ossessionato dall'equilibrio dell'universo."},
 {id:"ultron",name:"Ultron",aliases:[],first:"ultron",team:"nessuna",species:"androide",role:"villain",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Un'intelligenza artificiale che considera l'umanità una minaccia."},
 {id:"hela",name:"Hela",aliases:[],first:"rag",team:"nessuna",species:"asgardiana",role:"villain",power:"magia",origin:"Asgard",era:"cosmico",clue:"Una potente antagonista legata al trono di Asgard."},
 {id:"killmonger",name:"Killmonger",aliases:["Erik Stevens"],first:"bp",team:"nessuna",species:"umano",role:"villain",power:"abilità",origin:"Terra",era:"moderno",clue:"Un avversario di T'Challa con un passato legato al Wakanda."},
@@ -151,7 +151,7 @@ export const BOSS_ROSTER = [
 {name:"Ultron",first:"ultron",tag:"L'intelligenza artificiale"},
 {name:"Hela",first:"rag",tag:"La dea della morte"},
 {name:"Killmonger",first:"bp",tag:"Il rivale del Wakanda"},
-{name:"Thanos",first:"gotg",tag:"Il titano pazzo"}
+{name:"Thanos",first:"iw",tag:"Il titano pazzo"}
 ];
 
 export function normalise(value){
