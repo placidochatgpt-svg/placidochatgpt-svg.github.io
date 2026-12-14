@@ -4,11 +4,11 @@ import {
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
-import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=3';
+import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=4';
 import {SINGLEPLAYER_IDS,normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
-import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=4';
+import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=5';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
 import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
@@ -16,6 +16,7 @@ import {matchHud,timerRatio,heartSlots} from './match-hud.js?v=2';
 import {resultRecord,resultMetrics} from './result-model.js?v=1';
 import {MASTERY_TIERS,masteryState,masteryPromotion,gameWinRate} from './mastery.js?v=1';
 import {boardModes,boardCategories,boardPartition} from './leaderboard.js?v=1';
+import {currentEvent,nextEvent,eventForWeek,eventEndMs,normalizeEvents,applyEventResult} from './events.js?v=1';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view');
@@ -23,8 +24,8 @@ let preferredTier='normal',spoilerEnabled=true;
 const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
-const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard();
-let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0,closingRoute=false;
+const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard(),eventRenderChanged=createRenderGuard();
+let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0,closingRoute=false,eventRunKey='',eventDeadline=0;
 const productionIds=PRODUCTIONS.map(p=>p.id);
 let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
 
@@ -190,15 +191,47 @@ function renderDaily(){
 function tickDaily(){
  if(document.hidden)return;
  const now=new Date(),key=dailyChallenge(now).key;
- if(key!==dailyClockKey||now.getTime()>=dailyDeadline){dailyClockKey=key;dailyDeadline=now.getTime()+dailySecondsLeft(now)*1000;renderDaily();}
+ if(key!==dailyClockKey||now.getTime()>=dailyDeadline){dailyClockKey=key;dailyDeadline=now.getTime()+dailySecondsLeft(now)*1000;renderDaily();renderEvents();}
  const seconds=Math.max(0,Math.ceil((dailyDeadline-now.getTime())/1000)),pad=n=>String(n).padStart(2,'0');
  const clock=$('daily-countdown'),label=pad(Math.floor(seconds/3600))+':'+pad(Math.floor(seconds%3600/60))+':'+pad(seconds%60);
- if(clock.textContent!==label)clock.textContent=label;
+ if(clock.textContent!==label)clock.textContent=label;tickEvent();
+}
+function eventDateLabel(key){return new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(key+'T12:00:00Z'));}
+function tickEvent(){
+ const clock=$('arena-event-countdown');if(!clock)return;
+ const seconds=Math.max(0,Math.ceil((eventDeadline-Date.now())/1000));
+ const days=Math.floor(seconds/86400),hours=Math.floor(seconds%86400/3600),minutes=Math.floor(seconds%3600/60);
+ const text=seconds<=0?'Evento concluso':(days?days+' g · ':'')+hours+' h '+String(minutes).padStart(2,'0')+' min';
+ if(clock.textContent!==text)clock.textContent=text;
 }
 function renderEvents(){
- const section=$('arena-events'),list=$('arena-event-list');if(!section||!list)return;
- const events=(passInfo?.missions?.missions||[]).filter(m=>m.kind==='event'&&m.active);
- section.hidden=!events.length;list.textContent=events.map(m=>m.title+' · '+m.progress+'/'+m.target+' · '+m.xp+' XP').join(' | ');
+ const section=$('arena-events'),list=$('arena-event-list'),community=$('arena-community-events');if(!section||!list||!community)return;
+ const event=currentEvent(),progress=normalizeEvents(stats.arenaEvents),next=nextEvent(),server=(passInfo?.missions?.missions||[]).filter(m=>m.kind==='event'&&m.active);
+ section.hidden=!event&&!next&&!server.length;community.hidden=!server.length;
+ $('arena-community-event-list').textContent=server.map(m=>m.title+' · '+m.progress+'/'+m.target+' · '+m.xp+' XP').join(' | ');
+ if(!eventRenderChanged([event?.key,progress,next?.key])){tickEvent();return;}
+ list.replaceChildren();if(!event){if(next)list.append(el('p','','Prossimo evento: '+next.title+' · dal '+eventDateLabel(next.key)));return;}
+ eventDeadline=eventEndMs(event);
+ const card=el('article','g-arena-event-card');card.dataset.event=event.id;
+ const header=el('div','g-arena-event-heading'),copy=el('div');
+ const complete=progress.medals.includes(event.key);
+ copy.append(el('span','g-arena-event-kicker',complete?'✓ EVENTO COMPLETATO':'EVENTO SETTIMANALE'),el('h3','',event.title),el('p','',event.description));
+ const time=el('div','g-arena-event-clock');time.append(el('span','','Termina tra'));const clock=el('strong');clock.id='arena-event-countdown';clock.setAttribute('role','timer');time.append(clock,el('small','',eventDateLabel(event.key)+' – '+eventDateLabel(event.lastDay)));
+ header.append(copy,time);card.append(header);
+ const progressRow=el('div','g-arena-event-progress');const bar=el('progress');bar.max=event.games.length;bar.value=progress.won.length;bar.setAttribute('aria-label','Giochi dell’evento vinti');progressRow.append(el('strong','',progress.won.length+' / '+event.games.length+' vittorie'),bar);card.append(progressRow);
+ const games=el('div','g-arena-event-games');
+ for(const id of event.games){const won=progress.won.includes(id),row=el('div','g-arena-event-game');row.dataset.complete=String(won);
+ const art=el('img');art.src='/gioca/art/'+id+'.svg?v=2';art.width=640;art.height=360;art.alt='';art.loading='lazy';art.decoding='async';
+ const text=el('div');text.append(el('strong','',gameTitle(id)),el('small','',won?'✓ Obiettivo raggiunto':'Vinci · Normale o superiore'));
+ const play=btn(won?'Rigioca':'Gioca',()=>{if(currentEvent()?.key!==event.key){renderEvents();return;}startGame(id);if(briefing&&briefing.tier==='easy'){briefing.tier='normal';syncLeaderboardPreferences(briefing);renderBriefing();}},'secondary');
+ row.append(art,text,play);games.append(row);}
+ card.append(games);
+ const reward=el('div','g-arena-event-reward');reward.append(el('span','g-arena-event-mark',event.mark),el('div','',complete?'Medaglia conquistata · '+event.title:'Premio: medaglia '+event.title));
+ card.append(reward,el('p','g-footnote','Contano le vittorie ottenute durante l’evento, dalla difficoltà Normale in su. Premio locale, nessun XP extra.'));
+ list.append(card);
+ if(next){const upcoming=el('div','g-arena-event-upcoming');upcoming.append(el('span','','PROSSIMO EVENTO'),el('strong','',next.title),el('small','','Dal '+eventDateLabel(next.key)));list.append(upcoming);}
+ const collection=el('details','g-arena-event-collection');collection.append(el('summary','','Medaglie degli eventi · '+progress.medals.length));if(progress.medals.length){const medals=el('div','g-arena-event-medals');for(const key of [...progress.medals].reverse()){const old=eventForWeek(key);if(!old)continue;const item=el('div','g-arena-event-medal');item.append(el('span','g-arena-event-mark',old.mark),el('div','',old.title+' · '+eventDateLabel(key)));medals.append(item);}collection.append(medals);}else collection.append(el('p','g-footnote','Nessuna medaglia evento ancora conquistata.'));list.append(collection);
+ tickEvent();
 }
 function renderMissions(){
  let section=$('g-missions');
@@ -212,7 +245,7 @@ function renderMissions(){
   $('g-personal-records').after(section);
  }
  const missions=missionStatus(stats.missions);
- renderDaily();
+ renderDaily();renderEvents();
  if(!missionRenderChanged(missions))return;
  const grid=$('g-missions-grid');grid.replaceChildren();
  for(const mission of missions){
@@ -270,7 +303,8 @@ function recordResult(id,score,won,answered){
  stats.missionCompletions=countMissionTransitions(stats.missionCompletions,before,missionStatus(stats.missions,now));
  stats.last={id:id,score:value,won:!!won,at:new Date().toISOString()};
  const daily=awardDaily(stats.dailyChallenge,dailyRun,{id,tier:matchTier,won:!!won,score:value},now);stats.dailyChallenge=daily.data;
- saveStats();renderStats();return daily.awarded;
+ const event=applyEventResult(stats.arenaEvents,eventRunKey,{id,tier:matchTier,won:!!won},now);stats.arenaEvents=event.data;
+ saveStats();renderStats();return {dailyAwarded:daily.awarded,eventAwarded:event.awarded,eventAdvanced:event.advanced};
 }
 function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
 function openGameScreen(id,variant,title,dailyKey=''){
@@ -325,7 +359,7 @@ function finishGame(id,score,won,answered,headline,detail){
  const metrics=resultMetrics(state,answered,id==='timeline'?timelineCorrectCount(state.order):0);
  clearTimer();
  if(local){stats.local=updateLocalStats(stats.local,state.localPlayers,state.localMode);saveStats();renderLocalStats();renderAchievements();}
- let dailyAwarded=false;if(id!=='local')dailyAwarded=recordResult(id,score,won,answered);
+ const {dailyAwarded,eventAwarded,eventAdvanced}=id==='local'?{dailyAwarded:false,eventAwarded:false,eventAdvanced:false}:recordResult(id,score,won,answered);
  const box=el('section','g-result g-result-v2');
  box.dataset.outcome=local?.tie?'tie':won?'win':'loss';box.dataset.record=record.status;
  const outcome=box.dataset.outcome;
@@ -346,8 +380,9 @@ function finishGame(id,score,won,answered,headline,detail){
  const earned=newAchievements(previous,stats);
  const promoted=id==='local'?null:masteryPromotion(prior.wins,gameStats(id).wins);
  if(id!=='local'){const progress=el('section','g-result-performance g-result-mastery');progress.append(el('h3','','Maestria del gioco'),masteryPanel(gameStats(id).wins));box.append(progress);}
- if(dailyAwarded||earned.length||promoted){const rewards=el('section','g-result-rewards');rewards.setAttribute('role','status');rewards.append(el('h3','','Ricompense ottenute'));
+ if(dailyAwarded||earned.length||promoted||eventAwarded||eventAdvanced){const rewards=el('section','g-result-rewards');rewards.setAttribute('role','status');rewards.append(el('h3','','Ricompense ottenute'));
  if(dailyAwarded){const reward=el('div','g-result-reward g-daily-medal');reward.append(el('span','g-result-reward-mark','✦'),el('strong','','Medaglia della sfida giornaliera conquistata!'));rewards.append(reward);}
+ if(eventAdvanced){const event=currentEvent(),p=normalizeEvents(stats.arenaEvents);if(event){const reward=el('div','g-result-reward g-event-result');reward.append(el('span','g-result-reward-mark',event.mark),el('strong','',eventAwarded?'Medaglia evento conquistata: '+event.title:event.title+' · '+p.won.length+'/'+event.games.length+' obiettivi'));rewards.append(reward);}}
  if(promoted){const reward=el('div','g-result-reward g-mastery-promotion');reward.append(masteryBadge(promoted),el('strong','','Nuovo grado di maestria!'));rewards.append(reward);}
  for(const achievement of earned){const reward=el('div','g-result-reward');const copy=el('div');copy.append(el('strong','',achievement.name),el('small','',achievement.description));reward.append(el('span','g-result-reward-mark',achievement.mark),copy);rewards.append(reward);}rewards.append(el('p','g-footnote','Traguardi locali · nessun XP extra del Community Pass.'));box.append(rewards);}
  if(!storageWritable)box.append(el('p','g-feedback','Salvataggio non disponibile: i progressi restano in memoria fino alla chiusura della pagina.'));
@@ -469,7 +504,7 @@ function startGame(id,variant='',dailyKey=''){
  if(STATS_KEY&&!scopeCurrent()){window.MIFProgress?.checkScope();return;}
  if(!GAME_BRIEFINGS[id]||!Number.isFinite(requiredGameLevel(id,variant)))return;
  const c=dailyChallenge();if(dailyKey&&(dailyKey!==c.key||id!==c.id||variant)){closeDialog();return;}
- clearTimer();state=null;dailyRun=null;
+ clearTimer();state=null;dailyRun=null;eventRunKey='';
  briefing={id,variant,tier:dailyKey?c.tier:validPreference(preferredTier,Object.keys(DIFFICULTY),'normal'),category:'all',dailyKey};
  openGameScreen(id,variant,gameTitle(id),dailyKey);renderLeaderboard(id,variant,briefing.tier,briefing.category);renderBriefing();
 }
@@ -548,7 +583,7 @@ function launchGame(id,variant='',tier=preferredTier,category='all',dailyKey='')
  const c=dailyChallenge();if(dailyKey&&(c.key!==dailyKey||c.id!==id||variant||tier!==c.tier||category!=='all')){closeDialog();return;}
  const verifiedLevel=verifiedPassLevel();
  if(!canPlay(id,variant,verifiedLevel)){if(briefing)renderBriefing();return;}
- matchTier=validPreference(tier,Object.keys(DIFFICULTY),'normal');dailyRun=dailyKey?c:null;briefing=null;
+ matchTier=validPreference(tier,Object.keys(DIFFICULTY),'normal');dailyRun=dailyKey?c:null;eventRunKey=currentEvent()?.key||'';briefing=null;
  window.scrollTo(0,0);
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
