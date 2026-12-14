@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+const html=read('index.html'),css=read('arena.css'),js=read('games.js');
+test('twelve playable cards each have original decorative vector icon and one launch button',()=>{
+ const cards=[...html.matchAll(/<article class="g-card" data-category="[^"]+">.*?<\/article>/g)].map(m=>m[0]);
+ assert.equal(cards.length,12);
+ const ids=cards.map(card=>{assert.match(card,/<span class="g-icon" aria-hidden="true"><svg viewBox="0 0 24 24">/);const buttons=[...card.matchAll(/data-game="([^"]+)"/g)];assert.equal(buttons.length,1);return buttons[0][1]});
+ assert.equal(new Set(ids).size,12);
+});
+test('quick navigation targets exist and playable content precedes local statistics',()=>{
+ const nav=html.match(/<nav class="g-quick-nav".*?<\/nav>/)?.[0];
+ assert.ok(nav);
+ for(const [,id] of nav.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),id);
+ assert.ok(html.indexOf('id="singleplayer"')<html.indexOf('id="arena-progress"'));
+});
+test('Arena styling respects reduced motion and includes mobile and low-time states',()=>{
+ assert.ok(html.includes('/gioca/arena.css?v=1'));
+ assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));
+ assert.ok(css.includes('@media(max-width:600px)'));
+ assert.ok(css.includes('data-urgent=true'));
+ assert.ok(js.includes('current.remaining<=3'));
+ for(const outcome of ['win','loss','tie'])assert.ok(css.includes('data-outcome='+outcome));
+});
+test('online previews remain unavailable and do not receive playable controls',()=>{
+ const cards=[...html.matchAll(/<article class="g-card online">.*?<\/article>/g)].map(m=>m[0]);
+ assert.equal(cards.length,10);
+ for(const card of cards){assert.ok(card.includes('IN ARRIVO'));assert.ok(!card.includes('data-game='));}
+});
