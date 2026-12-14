@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   CHARACTERS,QUESTIONS,PRODUCTIONS,CONNECTIONS,BOSS_ROSTER,
   normalise,findCharacter,getCharacterPool,getDistance,getQuestionPool,
-  getProductionPool,getConnectionSets,getBossPool
+  getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
 } from '../engine.js';
 
 test('catalogo personaggi: ID e nomi univoci',()=>{
@@ -87,4 +87,26 @@ test('i gruppi di collegamento corrispondono a personaggi del catalogo',()=>{
 });
 test('tutti i boss hanno nome e primo riferimento valido',()=>{
   for(const boss of BOSS_ROSTER)assert.ok(boss.name&&boss.first&&boss.tag);
+});
+
+test('expanded catalog has unique identifiers and all screen references resolve',()=>{
+ assert.ok(CHARACTERS.length>=90);assert.ok(QUESTIONS.length>=110);assert.ok(PRODUCTIONS.length>=110);
+ const ids=new Set(PRODUCTIONS.map(p=>p.id));
+ assert.equal(ids.size,PRODUCTIONS.length);
+ for(const c of CHARACTERS)assert.ok(c.first==='comics'||ids.has(c.first),c.id+' '+c.first);
+ for(const q of QUESTIONS)assert.ok(q.category==='comics'?q.project===null:ids.has(q.project),q.id+' '+q.project);
+});
+test('Radar distance 1 belongs exclusively to the exact character',()=>{
+ for(const a of CHARACTERS)for(const b of CHARACTERS)assert.equal(getDistance(a,b)===1,a.id===b.id,a.id+' '+b.id);
+});
+test('Timeline accepts either order within equal release years',()=>{
+ const a={id:'a',year:2010},b={id:'b',year:2010},c={id:'c',year:2011};
+ assert.equal(timelineCorrectCount([b,a,c]),3);
+ assert.equal(timelineCorrectCount([c,b,a]),1);
+});
+test('Connections rotates unique groups without leaking unseen character dossiers',()=>{
+ for(const seen of [new Set(),new Set(['im','thor']),new Set(PRODUCTIONS.map(p=>p.id))]){
+  const names=new Set(getCharacterPool(seen,true).map(c=>c.name));
+  for(let i=0;i<20;i++){const groups=getConnectionSets(seen,true);assert.equal(groups.length,4);const items=groups.flatMap(g=>g.items);assert.equal(new Set(items).size,16);assert.ok(items.every(n=>names.has(n)));}
+ }
 });
