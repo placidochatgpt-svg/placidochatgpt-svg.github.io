@@ -60,15 +60,15 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
 test('il database Quiz integra 3.546 domande importate e 32 nuove domande Film, mantenendo i cinque livelli',()=>{
-  assert.equal(QUESTIONS.length,3796);
+  assert.equal(QUESTIONS.length,3846);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:621,normal:676,hard:1185,expert:736,legendary:578});
+  assert.deepEqual(counts,{easy:621,normal:676,hard:1185,expert:761,legendary:603});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.equal(getQuestionPool('film','easy').length,302);
-  assert.equal(getQuestionPool('comics','legendary').length,327);
+  assert.equal(getQuestionPool('comics','legendary').length,352);
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
 });
 
@@ -99,7 +99,7 @@ test('espansione Film mantiene attribuzione e fonti puntuali',()=>{
  assert.ok(FILM_EXPANSION_QUESTIONS.every(q=>q.source?.startsWith('https://')&&q.sourcePool==='mcu-trivia-expansion'));
 });
 test('espansione Fumetti mantiene attribuzione e fonti puntuali',()=>{
- assert.equal(COMICS_EXPANSION_QUESTIONS.length,50);
+ assert.equal(COMICS_EXPANSION_QUESTIONS.length,100);
  assert.ok(COMICS_EXPANSION_QUESTIONS.every(q=>q.source?.startsWith('https://')&&q.sourcePool==='mcu-comics-reference'));
 });
 test('il catalogo non contiene ID di domanda duplicati',()=>{
