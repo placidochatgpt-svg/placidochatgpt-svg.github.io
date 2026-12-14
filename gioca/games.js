@@ -15,6 +15,7 @@ import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v
 import {matchHud,timerRatio,heartSlots} from './match-hud.js?v=2';
 import {resultRecord,resultMetrics} from './result-model.js?v=1';
 import {MASTERY_TIERS,masteryState,masteryPromotion,gameWinRate} from './mastery.js?v=1';
+import {boardModes,boardCategories,boardPartition} from './leaderboard.js?v=1';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view');
@@ -288,7 +289,7 @@ function closeDialog(restoreUrl=true){
  if(dialog.hidden||closingRoute&&restoreUrl)return;
  if(restoreUrl&&history.state?.arena===true){closingRoute=true;clearTimer();state=null;briefing=null;dailyRun=null;view.replaceChildren();$('dialog-close').disabled=true;history.back();return;}
  closingRoute=false;$('dialog-close').disabled=false;
- clearTimer();state=null;briefing=null;dailyRun=null;activeRoute='';view.replaceChildren();dialog.hidden=true;$('arena-lobby').hidden=false;document.title='Giochi e quiz Marvel gratuiti · Marvel Italia Fans';
+ clearTimer();state=null;briefing=null;dailyRun=null;activeRoute='';view.replaceChildren();$('game-leaderboard').replaceChildren();$('game-leaderboard').hidden=true;dialog.hidden=true;$('arena-lobby').hidden=false;document.title='Giochi e quiz Marvel gratuiti · Marvel Italia Fans';
  if(restoreUrl)history.replaceState(null,'',lobbyUrl);
  const target=returnFocus;returnFocus=null;
  if(target?.isConnected&&!target.hidden)target.focus({preventScroll:true});
@@ -470,7 +471,42 @@ function startGame(id,variant='',dailyKey=''){
  const c=dailyChallenge();if(dailyKey&&(dailyKey!==c.key||id!==c.id||variant)){closeDialog();return;}
  clearTimer();state=null;dailyRun=null;
  briefing={id,variant,tier:dailyKey?c.tier:validPreference(preferredTier,Object.keys(DIFFICULTY),'normal'),category:'all',dailyKey};
- openGameScreen(id,variant,gameTitle(id),dailyKey);renderBriefing();
+ openGameScreen(id,variant,gameTitle(id),dailyKey);renderLeaderboard(id,variant,briefing.tier,briefing.category);renderBriefing();
+}
+// The global board never reads or publishes local scores as competitive results.
+function renderLeaderboard(id,variant='',tier=preferredTier,category='all'){
+ const host=$('game-leaderboard');if(!host)return;
+ const modes=boardModes(id);host.hidden=!modes.length;
+ host.replaceChildren();if(!modes.length)return;
+ const details=el('details','g-leaderboard-panel');details.open=matchMedia('(min-width:1050px)').matches;
+ const summary=el('summary','g-leaderboard-heading'),heading=el('span','g-leaderboard-heading-copy');
+ heading.append(el('strong','','Classifica'),el('small','',gameTitle(id)));summary.append(heading,el('span','g-leaderboard-chevron','⌄'));details.append(summary);
+ const content=el('div','g-leaderboard-content'),status=el('div','g-leaderboard-status');status.append(el('span','g-coming','IN ARRIVO'),el('p','','Migliori punteggi della community'));content.append(status);
+ const controls=el('div','g-leaderboard-filters');
+ function selectField(label,id,items){const wrap=el('label');wrap.append(el('span','',label));const select=el('select','g-input');select.id=id;for(const item of items){const option=el('option','',item.label+(item.level?' · Lv. '+item.level:''));option.value=item.value;select.append(option);}wrap.append(select);controls.append(wrap);return select;}
+ const mode=selectField('Modalità','leaderboard-mode',modes);
+ mode.value=modes.some(m=>m.value===variant)?variant:'';
+ const diff=selectField('Difficoltà','leaderboard-difficulty',Object.entries(DIFFICULTY).map(([value,d])=>({value,label:d.label})));
+ diff.value=validPreference(tier,Object.keys(DIFFICULTY),'normal');
+ const cat=selectField('Categoria','leaderboard-category',boardCategories(id,mode.value));
+ function categories(value){const opts=boardCategories(id,mode.value);cat.replaceChildren();for(const item of opts){const option=el('option','',item.label);option.value=item.value;cat.append(option);}cat.value=opts.some(c=>c.value===value)?value:'all';cat.closest('label').hidden=opts.length===1;}
+ categories(category);content.append(controls);
+ const board=el('div','g-leaderboard-empty');board.setAttribute('role','status');
+ const mark=el('span','g-leaderboard-trophy','♜');mark.setAttribute('aria-hidden','true');
+ board.append(mark,el('strong','','Classifica globale in arrivo'),el('p','','I migliori 10 risultati verificati saranno disponibili dopo l’attivazione del sistema online.'));content.append(board);
+ const partitionText=el('p','g-leaderboard-selection');content.append(partitionText);
+ const note=el('p','g-footnote','I record locali non vengono inseriti nella classifica online. Per partecipare servirà un account.');content.append(note);
+ function sync(){const p=boardPartition(id,mode.value,diff.value,cat.value);if(!p)return;host.dataset.partition=p.key;partitionText.textContent=modes.find(m=>m.value===p.variant).label+' · '+getTier(p.tier).label+(id==='quiz'&&!p.variant?' · '+boardCategories(id,p.variant).find(c=>c.value===p.category).label:'');}
+ mode.addEventListener('change',()=>{categories(cat.value);sync();});diff.addEventListener('change',sync);cat.addEventListener('change',sync);
+ details.append(content);host.append(details);sync();
+}
+function syncLeaderboardPreferences(current){
+ const host=$('game-leaderboard');if(!host||host.hidden)return;
+ const mode=$('leaderboard-mode'),diff=$('leaderboard-difficulty'),cat=$('leaderboard-category');
+ if(!mode||!diff||!cat)return;
+ if(mode.value!==current.variant){mode.value=current.variant;mode.dispatchEvent(new Event('change'));}
+ diff.value=current.tier;diff.dispatchEvent(new Event('change'));
+ if([...cat.options].some(o=>o.value===current.category)){cat.value=current.category;cat.dispatchEvent(new Event('change'));}
 }
 function renderBriefing(){
  const current=briefing;if(!current||dialog.hidden)return;
@@ -494,11 +530,11 @@ function renderBriefing(){
  const select=el('select','g-input');select.id='briefing-difficulty';const diffLabel=el('label','');diffLabel.append(el('span','','Difficoltà'),select);
  for(const [key,tier] of Object.entries(DIFFICULTY)){const option=el('option','',tier.label);option.value=key;select.append(option);}select.value=current.tier;select.disabled=!!current.dailyKey;
  controls.append(diffLabel);
- if(id==='quiz'&&!variant){const cat=el('select','g-input');cat.id='briefing-category';const label=el('label','');label.append(el('span','','Categoria'),cat);for(const [value,title] of [['all','Misto'],['film','Film'],['comics','Fumetti']]){const o=el('option','',title);o.value=value;cat.append(o);}cat.value=current.category;cat.disabled=!!current.dailyKey;cat.addEventListener('change',()=>{current.category=cat.value;});controls.append(label);}
+ if(id==='quiz'&&!variant){const cat=el('select','g-input');cat.id='briefing-category';const label=el('label','');label.append(el('span','','Categoria'),cat);for(const [value,title] of [['all','Misto'],['film','Film'],['comics','Fumetti']]){const o=el('option','',title);o.value=value;cat.append(o);}cat.value=current.category;cat.disabled=!!current.dailyKey;cat.addEventListener('change',()=>{current.category=cat.value;syncLeaderboardPreferences(current);});controls.append(label);}
  const spoilerLabel=el('label','g-briefing-spoiler'),check=el('input');check.type='checkbox';check.id='briefing-spoiler';check.checked=spoilerEnabled;check.addEventListener('change',()=>{spoilerEnabled=check.checked;try{localStorage.setItem(SPOILER_KEY,spoilerEnabled?'on':'off');}catch{}});spoilerLabel.append(check,el('span','','Protezione spoiler'));controls.append(spoilerLabel);
  settings.append(controls);const metrics=el('div','g-briefing-metrics');metrics.id='briefing-metrics';
  function syncMetrics(){metrics.replaceChildren();for(const m of briefingMetrics(id,current.tier,variant)){const n=el('div','g-briefing-metric');n.append(el('strong','',m.value),el('small','',m.label));metrics.append(n);}const best=saved.difficulty?.[current.tier];if(best!==undefined)metrics.append(el('span','g-footnote','Record in '+getTier(current.tier).label+': '+statNumber(best)));}
- select.addEventListener('change',()=>{current.tier=validPreference(select.value,Object.keys(DIFFICULTY),'normal');preferredTier=current.tier;try{localStorage.setItem(DIFFICULTY_KEY,preferredTier);}catch{}syncMetrics();});
+ select.addEventListener('change',()=>{current.tier=validPreference(select.value,Object.keys(DIFFICULTY),'normal');preferredTier=current.tier;try{localStorage.setItem(DIFFICULTY_KEY,preferredTier);}catch{}syncMetrics();syncLeaderboardPreferences(current);});
  syncMetrics();settings.append(metrics);
  const actions=el('div','g-briefing-actions');
  if(allowed){actions.append(btn('Inizia partita',()=>{if(briefing!==current)return;launchGame(id,variant,current.tier,current.category,current.dailyKey);},'g-briefing-play'));}

@@ -137,7 +137,7 @@ a{color:inherit}
 @media(max-width:600px){.g-wrap{width:calc(100% - 22px);padding-top:14px}.g-controls{grid-template-columns:1fr}.g-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-stat{padding:12px}.g-stat b{font-size:21px}.g-grid{grid-template-columns:1fr}.g-card{min-height:175px}.g-local{grid-template-columns:1fr}.g-pass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.g-options{grid-template-columns:1fr}.g-connections{grid-template-columns:repeat(2,minmax(0,1fr))}.g-section-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.g-card{transition:none}.g-card:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="/gioca/arena.css?v=13">
+<link rel="stylesheet" href="/gioca/arena.css?v=14">
 </head>
 <body class="mif-unified-portal">
 <nav id="site-nav" class="mif-unified-nav" aria-label="Sezioni Marvel Italia Fans">
@@ -219,9 +219,12 @@ a{color:inherit}
 </main>
 <main class="g-wrap g-dialog g-game-page" id="game-dialog" aria-labelledby="dialog-title" hidden>
  <div class="g-dialog-head"><button class="g-close" id="dialog-close" type="button">← Tutti i giochi</button><div class="g-game-title"><small>MARVEL ITALIA FANS · ARENA</small><h1 id="dialog-title" tabindex="-1">Partita</h1></div><img id="game-page-art" src="/gioca/art/daily.svg?v=2" width="640" height="360" alt="" decoding="async"></div>
- <div class="g-view" id="game-view"></div>
+ <div class="g-game-layout" id="game-layout">
+  <div class="g-view" id="game-view"></div>
+  <aside class="g-leaderboard" id="game-leaderboard" aria-label="Classifica del gioco" hidden></aside>
+ </div>
 </main>
 <script type="module" src="/account/portal-account.js?v=19"></script>
-<script type="module" src="/gioca/games.js?v=21"></script>
+<script type="module" src="/gioca/games.js?v=22"></script>
 </body>
 </html>

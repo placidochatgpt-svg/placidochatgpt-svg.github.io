@@ -17,3 +17,9 @@ Scope: offline Arena, Community Pass integration, account profile, notification 
 - Review database changes separately, never using production data for simulated browser tests.
 - At this checkpoint account/config.json has enabled=false, testEnabled=true, backupEnabled=true. Do not change these flags automatically. The live behavior must be verified before a general account launch.
 - No performance timings or full accessibility conformance audit are claimed by the automated tests.
+
+## Per-game global leaderboard (deferred)
+
+The public UI shows IN ARRIVO with selectable game, base/Pass variant, difficulty and applicable quiz category. It performs no score uploads or ranking RPCs. Existing personal records remain local. Shared-device multiplayer is not a global competitive mode.
+
+Before enabling: server-issued run identifiers, authoritative question selection and scoring, verified account ownership, replay/idempotency and abuse controls, explicit public ranking visibility with username/avatar only, no email or private profile fields. Partition rankings by game, variant, difficulty, category, spoiler eligibility/question-set rules and scoring version; exclude daily/special-event runs from ordinary boards or give them dedicated partitions. Keep one verified personal best per partition, deterministic tie handling, bounded top-ten results and own rank. Validate authorization and concurrent submissions in staging before production. Never import client-supplied historical scores as verified results.
