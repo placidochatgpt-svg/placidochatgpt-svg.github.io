@@ -27,7 +27,7 @@ const BOSS_QUESTION_BANK={
  "Thanos":{id:"boss-thanos",category:"film",project:"iw",q:"Qual è l'obiettivo di Thanos in Infinity War?",a:["Raccogliere le Gemme dell'Infinito","Distruggere la TVA","Conquistare Xandar","Creare Ultron"],correct:0,why:"Thanos cerca tutte le Gemme dell'Infinito."}
 };
 const MYSTERY_QUESTIONS=[
- {label:'È un essere umano?',test:c=>c.species.includes('umano')},
+ {label:'È un essere umano?',test:c=>c.species.includes('uman')},
  {label:'È un mutante?',test:c=>c.species==='mutante'},
  {label:'È un villain?',test:c=>c.role==='villain'},
  {label:'È un eroe?',test:c=>c.role==='eroe'},
@@ -41,7 +41,7 @@ const MYSTERY_QUESTIONS=[
  {label:'È un personaggio di origine cosmica?',test:c=>c.era==='cosmico'},
  {label:'Possiede un fattore rigenerante?',test:c=>c.power==='rigenerazione'},
  {label:'È noto soprattutto per la forza fisica?',test:c=>c.power==='forza'},
- {label:'È un essere non umano?',test:c=>!c.species.includes('umano')&&c.species!=='mutante'},
+ {label:'È un essere non umano?',test:c=>!c.species.includes('uman')&&c.species!=='mutante'},
  {label:'La sua origine è legata alla Terra?',test:c=>c.origin==='Terra'}
 ];
 
