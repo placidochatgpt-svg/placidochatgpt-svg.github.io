@@ -229,7 +229,7 @@ function answerQuestion(index,timedOut=false){
 function startGame(id,variant){
  variant=variant||'';
  const requiredPassLevel=variant==='marathon'?80:variant==='legendary'?100:0;
- if(id==='prestige'&&requiredPassLevel>0&&passLevel<requiredPassLevel){showMessage('Prestigio bloccato','La modalità Prestigio Multiversale si sblocca al livello 100 del Pass. I giochi base restano disponibili senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
+ if(id==='prestige'&&requiredPassLevel>0&&passLevel<requiredPassLevel){showMessage('Prestigio bloccato','Questa variante si sblocca al livello '+requiredPassLevel+' del Pass. La modalità base resta disponibile senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
  openDialog(gameTitle(id));
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
