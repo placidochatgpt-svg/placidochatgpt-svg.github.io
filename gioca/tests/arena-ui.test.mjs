@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
-const html=read('index.html'),css=read('arena.css'),js=read('games.js');
+const html=read('index.html'),css=read('arena.css'),js=read('games.js'),engine=read('engine.js');
 test('twelve playable cards each have original decorative cover and one launch button',()=>{
  const cards=[...html.matchAll(/<article class="g-card" data-category="[^"]+">.*?<\/article>/g)].map(m=>m[0]);
  assert.equal(cards.length,12);
  const ids=cards.map(card=>{assert.match(card,/<img src="\/gioca\/art\/[a-z]+\.svg\?v=2" width="640" height="360" alt="" loading="lazy"/);const buttons=[...card.matchAll(/data-game="([^"]+)"/g)];assert.equal(buttons.length,1);return buttons[0][1]});
  assert.equal(new Set(ids).size,12);
 });
-test('updated timed-quiz modules use fresh cache versions',()=>{assert.ok(html.includes('src="/gioca/games.js?v=43"'));assert.ok(js.includes("from './engine.js?v=12'"));assert.ok(js.includes("from './question-bank/film-details-expansion.js?v=1'"));assert.ok(html.includes('href="/gioca/arena.css?v=21"'));assert.ok(js.includes("from './balance.js?v=3'"));assert.ok(js.includes("from './briefing.js?v=3'"));});
+test('updated timed-quiz modules use fresh cache versions',()=>{assert.ok(html.includes('src="/gioca/games.js?v=43"'));assert.ok(js.includes("from './engine.js?v=12'"));assert.ok(engine.includes("from './question-bank/film-details-expansion.js?v=1'"));assert.ok(html.includes('href="/gioca/arena.css?v=21"'));assert.ok(js.includes("from './balance.js?v=3'"));assert.ok(js.includes("from './briefing.js?v=3'"));});
 test('timed quiz gives a brief verdict and moves explanations to the final review',()=>{
  assert.ok(js.includes('const ANSWER_REVEAL_MS=1500;'));
  assert.ok(js.includes('localReady:false,review:[]'));
