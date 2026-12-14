@@ -21,7 +21,13 @@ const stats=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mif-gioca-sta
 const close=async()=>{await page.locator('#dialog-close').click();await dialog.waitFor({state:'hidden'});};
 async function open(id){await page.locator('[data-game="'+id+'"]').click();await wait(dialog);}
 async function result(outcome='win'){await wait(v.locator('.g-result'));assert.equal(await v.locator('.g-result').getAttribute('data-outcome'),outcome);}
-async function checkNoOverflow(){const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);assert.equal(overflow,false,'horizontal overflow');}
+async function checkNoOverflow(){
+ const report=await page.evaluate(()=>{
+  const root=document.documentElement,width=window.innerWidth;
+  return {viewport:width,scrollWidth:root.scrollWidth,clientWidth:root.clientWidth,bodyWidth:document.body.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'svg',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,position:c.position,overflow:c.overflowX};}).filter(e=>e.right>width+2||e.left<-2).sort((a,b)=>b.right-a.right).slice(0,20)};
+ });
+ assert.ok(report.scrollWidth<=report.viewport+2,'horizontal overflow: '+JSON.stringify(report));
+}
 const bossAnswers=new Map([
  ['Quale nazione governa Doctor Doom?','Latveria'],["Qual è l'identità civile del Green Goblin classico?",'Norman Osborn'],['Quale capacità distingue Magneto?','Manipolare i campi magnetici'],['Da quale regno proviene Loki?','Jotunheim'],['Chi contribuisce alla creazione di Ultron nel MCU?','Tony Stark e Bruce Banner'],['Qual è il legame di Hela con Thor?','È sua sorella maggiore'],['Quale regno intende conquistare Killmonger?','Wakanda'],["Qual è l'obiettivo di Thanos in Infinity War?",'Raccogliere le Gemme dell\'Infinito']
 ]);
