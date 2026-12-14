@@ -1,0 +1,531 @@
+import {
+ CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
+ findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool
+} from './engine.js';
+import {readSiteXP,GAME_REWARDS} from '../account/site-progression.js?v=8';
+
+const $=id=>document.getElementById(id);
+const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
+const STATS_KEY='mif-gioca-stats-v1',SPOILER_KEY='mif-gioca-spoiler-v1';
+let state=null,timer=null,passLevel=null,portalClient=null,activeFilter='all';
+
+const DIFFICULTY={
+ easy:{label:'Facile',time:22,mult:1,lives:4,radar:10},
+ normal:{label:'Normale',time:17,mult:1.2,lives:3,radar:8},
+ hard:{label:'Difficile',time:13,mult:1.5,lives:3,radar:6},
+ expert:{label:'Esperto',time:10,mult:1.8,lives:2,radar:5},
+ legendary:{label:'Leggendario',time:8,mult:2.2,lives:1,radar:4}
+};
+const MYSTERY_QUESTIONS=[
+ {label:'È un essere umano?',test:c=>c.species.includes('umano')},
+ {label:'È un mutante?',test:c=>c.species==='mutante'},
+ {label:'È legato agli Avengers?',test:c=>c.team==='Avengers'},
+ {label:'È un villain?',test:c=>c.role==='villain'},
+ {label:'È un eroe?',test:c=>c.role==='eroe'},
+ {label:'Proviene da un luogo diverso dalla Terra?',test:c=>c.origin!=='Terra'},
+ {label:'Usa principalmente tecnologia?',test:c=>c.power==='tecnologia'},
+ {label:'È associato alla magia?',test:c=>c.power==='magia'},
+ {label:'È legato agli X-Men?',test:c=>c.team==='X-Men'},
+ {label:'È uno dei Guardiani della Galassia?',test:c=>c.team==='Guardiani'},
+ {label:'È legato al Wakanda?',test:c=>c.team==='Wakanda'},
+ {label:'Fa parte della Spider-family?',test:c=>c.team==='Spider-family'},
+ {label:'È un androide o un cyborg?',test:c=>c.species==='androide'||c.species==='cyborg'},
+ {label:'È associato ai Fantastici Quattro?',test:c=>c.team==='Fantastic Four'},
+ {label:'Ha poteri legati all’energia?',test:c=>c.power==='energia'},
+ {label:'È un antieroe?',test:c=>c.role==='antieroe'},
+ {label:'È legato ai Defenders?',test:c=>c.team==='Defenders'},
+ {label:'È un personaggio di origine cosmica?',test:c=>c.era==='cosmico'}
+];
+
+function el(tag,cls,text){
+ const n=document.createElement(tag);
+ if(cls)n.className=cls;
+ if(text!==undefined&&text!==null)n.textContent=String(text);
+ return n;
+}
+function btn(label,fn,cls){
+ const b=el('button','g-btn'+(cls?' '+cls:''),label);b.type='button';b.addEventListener('click',fn);return b;
+}
+function panel(title,description){
+ const p=el('section','g-panel');
+ if(title)p.append(el('h3','',title));
+ if(description)p.append(el('p','',description));
+ return p;
+}
+function setView(){
+ clearTimer();view.replaceChildren(...arguments);
+}
+function getDifficulty(){return DIFFICULTY[difficulty.value]||DIFFICULTY.normal;}
+function getSeen(){
+ const base='marvel-italia-fans-visti-v1';
+ try{
+  const uid=window.MIFProgress?.current();
+  const key=window.MIFProgress?.key(base,uid===undefined?null:uid)||base;
+  const raw=localStorage.getItem(key)||'[]',data=JSON.parse(raw);
+  return new Set(Array.isArray(data)?data.filter(x=>typeof x==='string'):[]);
+ }catch{
+  try{const data=JSON.parse(localStorage.getItem(base)||'[]');return new Set(Array.isArray(data)?data:[]);}catch{return new Set();}
+ }
+}
+function filterOn(){return spoiler.checked===true;}
+function chars(){return getCharacterPool(getSeen(),filterOn());}
+function questions(category){return getQuestionPool(category,getSeen(),filterOn());}
+function productions(){return getProductionPool(getSeen(),filterOn());}
+function loadStats(){
+ try{
+  const s=JSON.parse(localStorage.getItem(STATS_KEY)||'{}');
+  return {played:Number(s.played)||0,wins:Number(s.wins)||0,questions:Number(s.questions)||0,best:s.best&&typeof s.best==='object'?s.best:{},last:s.last||null};
+ }catch{return {played:0,wins:0,questions:0,best:{},last:null};}
+}
+let stats=loadStats();
+function saveStats(){try{localStorage.setItem(STATS_KEY,JSON.stringify(stats));}catch{}}
+function renderStats(){
+ $('stat-played').textContent=String(stats.played);
+ $('stat-wins').textContent=String(stats.wins);
+ $('stat-questions').textContent=String(stats.questions);
+ $('stat-best').textContent=String(Math.max(0,...Object.values(stats.best).map(Number).filter(Number.isFinite)));
+}
+function recordResult(id,score,won,answered){
+ stats.played++;if(won)stats.wins++;stats.questions+=Math.max(0,answered||0);
+ stats.best[id]=Math.max(Number(stats.best[id])||0,Math.max(0,Math.round(score||0)));
+ stats.last={id:id,score:Math.round(score||0),won:!!won,at:new Date().toISOString()};
+ saveStats();renderStats();
+}
+function clearTimer(){if(timer!==null){clearInterval(timer);timer=null;}}
+function openDialog(title){
+ $('dialog-title').textContent=title;
+ if(!dialog.open)dialog.showModal();
+}
+function closeDialog(){clearTimer();if(dialog.open)dialog.close();state=null;}
+function showMessage(title,message,actionLabel,action){
+ const p=panel(title,message);
+ const row=el('div','g-row');
+ if(actionLabel)row.append(btn(actionLabel,action||closeDialog));
+ row.append(btn('Chiudi',closeDialog,'secondary'));
+ p.append(row);setView(p);
+}
+function finishGame(id,score,won,answered,headline,detail){
+ clearTimer();
+ recordResult(id,score,won,answered);
+ const box=el('section','g-result');
+ box.append(el('div','big',String(Math.round(score||0))));
+ box.append(el('h3','',headline|| (won?'Ottimo lavoro!':'Partita terminata')));
+ box.append(el('p','',detail||('Hai risposto a '+answered+' domande.')));
+ const actions=el('div','g-dialog-actions');
+ actions.append(btn('Gioca ancora',()=>startGame(id,state?.variant||'')));
+ actions.append(btn('Torna a Gioca',closeDialog,'secondary'));
+ box.append(actions);setView(box);
+}
+function chooseCategory(title,description,onChoose){
+ const p=panel(title,description),row=el('div','g-row');
+ [['Film','film'],['Fumetti','comics'],['Misto','all']].forEach(([label,value])=>row.append(btn(label,()=>onChoose(value))));
+ p.append(row,el('p','g-footnote','Con la protezione spoiler attiva, le domande dei film sono limitate alle produzioni che hai segnato come viste nell’Archivio TVA.'));
+ setView(p);
+}
+function questionPoolOrWarn(category,min){
+ const pool=shuffle(questions(category));
+ if(pool.length<(min||5)){
+  showMessage('Poche domande disponibili','La protezione spoiler sta limitando il catalogo. Segna altre produzioni come viste nell’Archivio TVA oppure disattiva temporaneamente il filtro spoiler.');
+  return null;
+ }
+ return pool;
+}
+function prepareQuestion(q){
+ const options=shuffle(q.a.map((text,index)=>({text,correct:index===q.correct})));
+ return {q:q.q,options:options.map(x=>x.text),correct:options.findIndex(x=>x.correct),why:q.why||''};
+}
+function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
+ const pool=questionPoolOrWarn(category,Math.min(5,count));if(!pool)return;
+ const chosen=pool.slice(0,Math.min(count,pool.length));
+ if(chosen.length<count&&extra?.requireFull){showMessage('Catalogo non sufficiente','Con il filtro spoiler attivo sono disponibili '+chosen.length+' domande. Disattiva il filtro o segna altre produzioni come viste.');return;}
+ state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localCategory:category};
+ renderQuizQuestion();
+}
+function renderQuizQuestion(){
+ clearTimer();
+ if(!state)return;
+ if(state.index>=state.questions.length||state.lives<=0){
+  const local=!!state.localPlayers;
+  if(local){
+   const a=state.localPlayers[0],b=state.localPlayers[1];
+   const winner=a.score===b.score?'Pareggio':(a.score>b.score?a.name:b.name)+' vince!';
+   finishGame('local',a.score+b.score,a.score!==b.score,state.answered,winner,a.name+': '+a.score+' punti · '+b.name+': '+b.score+' punti.');
+  }else{
+   const won=state.index>=state.questions.length&&state.lives>0;
+   finishGame(state.id,state.score,won,state.answered,won?'Sfida completata!':'Le vite sono terminate.',state.correct+' risposte corrette su '+state.answered+'.');
+  }
+  return;
+ }
+ const q=state.questions[state.index],p=panel();
+ const top=el('div','g-metric-row');
+ top.append(el('span','g-metric','Domanda '+(state.index+1)+' / '+state.questions.length));
+ if(state.localPlayers){
+  const player=state.localPlayers[state.index%2];
+  top.append(el('span','g-metric','Turno: '+player.name));
+  top.append(el('span','g-metric',state.localPlayers[0].name+' '+state.localPlayers[0].score+' · '+state.localPlayers[1].name+' '+state.localPlayers[1].score));
+ }else{
+  top.append(el('span','g-metric','Vite: '+ '♥'.repeat(Math.max(0,state.lives))));
+  top.append(el('span','g-metric','Punti: '+state.score));
+ }
+ if(state.bosses){
+  const boss=state.bosses[Math.min(state.bosses.length-1,Math.floor(state.index/2))];
+  top.append(el('span','g-metric','Boss: '+boss.name));
+ }
+ p.append(top);
+ const progress=el('div','g-progress'),bar=el('span');bar.style.width=(state.index/state.questions.length*100)+'%';progress.append(bar);p.append(progress);
+ if(state.timePerQuestion){
+  const timerRow=el('div','g-metric-row');const time=el('span','g-metric','Tempo: '+state.remaining+' s');time.id='question-timer';timerRow.append(time);p.append(timerRow);
+ }
+ p.append(el('div','g-question',q.q));
+ const options=el('div','g-options');
+ q.options.forEach((text,index)=>options.append(btn(text,()=>answerQuestion(index), 'g-option')));
+ p.append(options);
+ const feedback=el('div','g-feedback','Seleziona una risposta.');feedback.id='question-feedback';p.append(feedback);
+ setView(p);
+ if(state.timePerQuestion){
+  state.remaining=state.timePerQuestion;
+  timer=setInterval(()=>{
+   if(!state||state.locked)return;
+   state.remaining--;
+   const node=$('question-timer');if(node)node.textContent='Tempo: '+state.remaining+' s';
+   if(state.remaining<=0)answerQuestion(-1,true);
+  },1000);
+ }
+}
+function answerQuestion(index,timedOut=false){
+ if(!state||state.locked)return;
+ state.locked=true;clearTimer();
+ const q=state.questions[state.index],correct=index===q.correct;
+ state.answered++;
+ const buttons=[...view.querySelectorAll('.g-option')];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});
+ const feedback=$('question-feedback');
+ if(state.localPlayers){
+  const player=state.localPlayers[state.index%2];
+  if(correct){const points=Math.round(100*state.multiplier+Math.max(0,state.remaining)*4);player.score+=points;state.score+=points;state.correct++;}
+  if(feedback)feedback.textContent=correct?'Risposta corretta · '+player.name+' guadagna punti.':(timedOut?'Tempo scaduto.':'Risposta errata.')+' La risposta giusta era: '+q.options[q.correct]+'.';
+ }else if(correct){
+  const points=Math.round(100*state.multiplier+Math.max(0,state.remaining)*4);
+  state.score+=points;state.correct++;
+  if(feedback)feedback.textContent='Corretto! '+(q.why||'Punto conquistato.')+' +'+points+' punti.';
+ }else{
+  state.lives--;
+  if(feedback)feedback.textContent=(timedOut?'Tempo scaduto. ':'Risposta errata. ')+(q.why||'La risposta giusta era: '+q.options[q.correct]+'.');
+ }
+ setTimeout(()=>{
+  if(!state)return;
+  state.index++;state.locked=false;renderQuizQuestion();
+ },850);
+}
+
+function startGame(id,variant){
+ variant=variant||'';
+ if(id==='prestige'&&passLevel!==100&&!(passLevel>100)){showMessage('Prestigio bloccato','La modalità Prestigio Multiversale si sblocca al livello 100 del Pass. I giochi base restano disponibili senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
+ openDialog(gameTitle(id));
+ state={id:id,variant:variant};
+ if(id==='mystery')startMystery(variant);
+ else if(id==='radar')startRadar(variant);
+ else if(id==='quiz'){
+  if(variant==='blitz')startQuizFlow('quiz',15,3,'all',10,1.5,'blitz');
+  else chooseCategory('Quiz a tempo','Scegli il tipo di domande per la partita.',category=>startQuizFlow('quiz',10,3,category,getDifficulty().time,getDifficulty().mult,variant));
+ }
+ else if(id==='chrono')startChrono();
+ else if(id==='timeline')startTimeline(variant==='pro'?7:5,variant);
+ else if(id==='survival')startQuizFlow('survival',15,3,'all',getDifficulty().time,getDifficulty().mult,variant);
+ else if(id==='who')startWho();
+ else if(id==='secret')startSecret();
+ else if(id==='connections')startConnections();
+ else if(id==='boss')startBoss(variant);
+ else if(id==='hardcore')startQuizFlow('hardcore',20,1,'all',Math.min(8,getDifficulty().time),getDifficulty().mult,variant);
+ else if(id==='prestige')startQuizFlow('prestige',30,3,'all',8,2.2,variant);
+ else if(id==='local')startLocalSetup();
+}
+function gameTitle(id){
+ return ({mystery:'Marvel Mystery',radar:'Marvel Radar',quiz:'Quiz a tempo',chrono:'Chrono Scanner',timeline:'Timeline Chaos',survival:'Marvel Survival',who:'Who Said It?',secret:'Secret Identity',connections:'Marvel Connections',boss:'Boss Rush',hardcore:'Hardcore Challenge',prestige:'Prestigio Multiversale',local:'Modalità Locale'})[id]||'Partita';
+}
+function startMystery(variant){
+ const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Con la protezione spoiler attiva sono disponibili pochi personaggi. Segna altre produzioni come viste o disattiva il filtro.');return;}
+ const target=pool[Math.floor(Math.random()*pool.length)];
+ state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,10),qIndex:0,guesses:2,answered:0,history:[],score:0};
+ renderMystery();
+}
+function renderMystery(){
+ const p=panel('Indovina il personaggio','Hai 10 domande sì/no e 2 tentativi per trovare il personaggio nascosto.');
+ const metrics=el('div','g-metric-row');
+ metrics.append(el('span','g-metric','Domande: '+state.qIndex+'/10'),el('span','g-metric','Tentativi: '+state.guesses+'/2'));
+ p.append(metrics);
+ if(state.qIndex<10){
+  const q=state.questions[state.qIndex];
+  p.append(el('div','g-question',q.label));
+  const row=el('div','g-row');
+  row.append(btn('Sì',()=>answerMystery(true)),btn('No',()=>answerMystery(false),'secondary'));
+  p.append(row);
+ }else p.append(el('p','','Hai esaurito le 10 domande. Puoi ancora usare i tentativi rimasti.'));
+ const guess=el('div','g-row'),input=el('input','g-input');input.id='mystery-guess';input.placeholder='Scrivi il nome del personaggio';input.autocomplete='off';
+ guess.append(input,btn('Indovina',submitMysteryGuess));p.append(guess);
+ const history=el('div','g-list');
+ state.history.forEach(h=>{const row=el('div','g-list-item');row.append(el('strong','',h.q),el('span','g-metric',h.answer?'Sì':'No'));history.append(row);});
+ if(state.history.length)p.append(el('h4','','Risposte precedenti'),history);
+ const hint=el('div','g-feedback','Le risposte non consumano tentativi: i due tentativi sono riservati alle ipotesi sul personaggio.');p.append(hint);
+ setView(p);
+ input.focus();
+}
+function answerMystery(answer){
+ if(!state||state.qIndex>=10)return;
+ const q=state.questions[state.qIndex];state.history.push({q:q.label,answer:answer});state.answered++;state.qIndex++;
+ renderMystery();
+}
+function submitMysteryGuess(){
+ const input=$('mystery-guess'),value=input?.value||'',guess=findCharacter(value,state.pool);
+ if(!guess){$('game-view').querySelector('.g-feedback').textContent='Personaggio non riconosciuto. Controlla il nome e riprova.';return;}
+ if(guess.id===state.target.id){
+  finishGame('mystery',700+Math.max(0,10-state.qIndex)*20+state.guesses*50,true,state.answered,'Identità scoperta!',state.target.name+' era il personaggio nascosto.');
+ }else{
+  state.guesses--;
+  if(state.guesses<=0)finishGame('mystery',Math.max(0,100-state.qIndex*5),false,state.answered,'Tentativi esauriti.','Il personaggio era '+state.target.name+'.');
+  else{renderMystery();const f=view.querySelector('.g-feedback');if(f)f.textContent='Non è '+guess.name+'. Ti resta un altro tentativo.';}
+ }
+}
+
+function startRadar(variant){
+ const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Segna altre produzioni come viste oppure disattiva il filtro spoiler.');return;}
+ const target=pool[Math.floor(Math.random()*pool.length)];
+ const attempts=variant==='master'?3:getDifficulty().radar;
+ state={id:'radar',variant:variant,target:target,pool:pool,attempts:attempts,initialAttempts:attempts,history:[],answered:0,score:0};
+ renderRadar();
+}
+function renderRadar(message){
+ const p=panel('Trova il bersaglio','Scrivi un altro personaggio Marvel: il numero da 1 a 150 indica quanto è vicino al bersaglio. Più è basso, meglio è.');
+ p.append(el('div','g-metric-row', 'Tentativi rimasti: '+state.attempts+' · Difficoltà: '+getDifficulty().label));
+ const row=el('div','g-row'),input=el('input','g-input');input.id='radar-guess';input.placeholder='Nome del personaggio';input.autocomplete='off';
+ row.append(input,btn('Confronta',submitRadarGuess));p.append(row);
+ if(message)p.append(el('div','g-feedback',message));
+ const history=el('div','g-list');
+ state.history.forEach(h=>{const item=el('div','g-list-item');item.append(el('strong','',h.name));const d=el('span','g-distance',String(h.distance));d.style.color=h.distance<=30?'#72e0b0':h.distance<=75?'#f3d28b':'#f29a9a';item.append(d);history.append(item);});
+ if(state.history.length)p.append(el('h4','','Le tue distanze'),history);
+ p.append(el('p','g-footnote','Distanza calcolata in base a somiglianze di squadra, specie, ruolo, poteri, origine ed epoca. Il bersaglio resta nascosto.'));
+ setView(p);input.focus();
+}
+function submitRadarGuess(){
+ const input=$('radar-guess'),guess=findCharacter(input?.value||'',state.pool);
+ if(!guess){view.querySelector('.g-footnote').textContent='Personaggio non riconosciuto nel catalogo disponibile.';return;}
+ if(state.history.some(x=>x.id===guess.id)){view.querySelector('.g-footnote').textContent='Hai già provato questo personaggio.';return;}
+ const distance=getDistance(state.target,guess);state.history.push({id:guess.id,name:guess.name,distance});state.answered++;state.attempts--;
+ if(distance===1){finishGame('radar',Math.max(100,1000-state.history.length*80),true,state.answered,'Bersaglio trovato!',guess.name+' era il personaggio nascosto.');return;}
+ if(state.attempts<=0){finishGame('radar',Math.max(0,500-Math.min(...state.history.map(x=>x.distance))*3),false,state.answered,'Tentativi terminati.','Il bersaglio era '+state.target.name+'.');return;}
+ renderRadar(guess.name+': distanza '+distance+'. '+(distance<=30?'Sei molto vicino!':distance<=75?'Sei nella zona intermedia.':'Sei ancora lontano.'));
+}
+
+function startChrono(){
+ const pool=productions();if(pool.length<4){showMessage('Archivio non sufficiente','Chrono Scanner usa soltanto produzioni che hai già segnato come viste. Segna almeno quattro produzioni oppure disattiva il filtro spoiler.','Apri Archivio TVA',()=>location.href='/archivio-tva/');return;}
+ state={id:'chrono',variant:'',pool:pool,questions:shuffle(pool).slice(0,Math.min(8,pool.length)),index:0,score:0,answered:0,correct:0};
+ renderChrono();
+}
+function renderChrono(){
+ if(state.index>=state.questions.length){finishGame('chrono',state.score,state.correct===state.questions.length,state.answered,'Scansione completata!',state.correct+' anni indovinati su '+state.answered+'.');return;}
+ const p=panel('Chrono Scanner','Indovina l’anno di uscita della produzione mostrata.');
+ const prod=state.questions[state.index];p.append(el('div','g-metric-row','Produzione '+(state.index+1)+' / '+state.questions.length));
+ p.append(el('div','g-question',prod.title));
+ const years=shuffle([...new Set(PRODUCTIONS.map(x=>x.year))]).slice(0,3);years.push(prod.year);const options=shuffle([...new Set(years)]);
+ const grid=el('div','g-options');
+ options.forEach(y=>grid.append(btn(String(y),()=>{state.answered++;if(y===prod.year){state.correct++;state.score+=Math.round(100*getDifficulty().mult);showChronoFeedback('Corretto: '+prod.year+'.');}else showChronoFeedback('Non esatto. L’anno corretto è '+prod.year+'.');},'g-option')));
+ p.append(grid);setView(p);
+}
+function showChronoFeedback(message){
+ const buttons=[...view.querySelectorAll('.g-option')];buttons.forEach(b=>b.disabled=true);
+ const feedback=el('div','g-feedback',message);view.append(feedback);
+ const next=btn(state.index===state.questions.length-1?'Risultato':'Prossima produzione',()=>{state.index++;renderChrono();});view.append(next);
+}
+
+function startTimeline(count,variant){
+ const pool=productions();if(pool.length<count){showMessage('Archivio non sufficiente','Timeline Chaos richiede '+count+' produzioni già viste. Segna altre produzioni nell’Archivio TVA oppure disattiva il filtro spoiler.','Apri Archivio TVA',()=>location.href='/archivio-tva/');return;}
+ const selected=shuffle(pool).slice(0,count);
+ state={id:'timeline',variant:variant||'',correctOrder:selected.slice().sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title)),order:shuffle(selected),answered:0};
+ renderTimeline();
+}
+function renderTimeline(){
+ const p=panel('Riordina la timeline','Sposta le produzioni dalla più vecchia alla più recente secondo l’anno di uscita.');
+ const list=el('div','g-list');
+ state.order.forEach((prod,index)=>{
+  const row=el('div','g-list-item');row.append(el('strong','',String(index+1)+'. '+prod.title));
+  const up=el('button','g-mini','↑');up.disabled=index===0;up.addEventListener('click',()=>moveTimeline(index,-1));
+  const down=el('button','g-mini','↓');down.disabled=index===state.order.length-1;down.addEventListener('click',()=>moveTimeline(index,1));
+  row.append(up,down);list.append(row);
+ });
+ p.append(list,el('p','g-footnote','Il controllo usa l’ordine di uscita, non la cronologia interna degli eventi.'));
+ p.append(btn('Conferma ordine',submitTimeline));
+ setView(p);
+}
+function moveTimeline(index,delta){
+ const target=index+delta;if(target<0||target>=state.order.length)return;
+ [state.order[index],state.order[target]]=[state.order[target],state.order[index]];renderTimeline();
+}
+function submitTimeline(){
+ let correct=0;state.correctOrder.forEach((p,i)=>{if(state.order[i].id===p.id)correct++;});
+ state.answered=state.order.length;
+ finishGame('timeline',Math.round(correct/state.order.length*1000),correct===state.order.length,state.answered,correct===state.order.length?'Ordine perfetto!':'Timeline verificata.',correct+' posizioni corrette su '+state.order.length+'.');
+}
+
+function startWho(){
+ const pool=chars().filter(c=>c.clue);if(pool.length<5){showMessage('Personaggi insufficienti','Segna altre produzioni come viste oppure disattiva il filtro spoiler.');return;}
+ state={id:'who',variant:'',pool:pool,target:pool[Math.floor(Math.random()*pool.length)],attempts:2,answered:0};
+ renderWho();
+}
+function renderWho(message){
+ const p=panel('Chi è il personaggio?','Leggi l’indizio e inserisci il nome. Gli indizi sono descrizioni originali, non citazioni testuali.');
+ p.append(el('div','g-question',state.target.clue));
+ const row=el('div','g-row'),input=el('input','g-input');input.id='who-guess';input.placeholder='Nome del personaggio';input.autocomplete='off';
+ row.append(input,btn('Conferma',submitWho));p.append(row,el('div','g-metric-row','Tentativi rimasti: '+state.attempts+'/2'));
+ if(message)p.append(el('div','g-feedback',message));
+ setView(p);input.focus();
+}
+function submitWho(){
+ const guess=findCharacter($('who-guess')?.value||'',state.pool);
+ if(!guess){view.querySelector('.g-feedback')?.remove();view.append(el('div','g-feedback','Nome non riconosciuto.'));return;}
+ state.answered++;
+ if(guess.id===state.target.id)finishGame('who',500,true,state.answered,'Identità riconosciuta!',state.target.name+' era la risposta.');
+ else{state.attempts--;if(state.attempts<=0)finishGame('who',0,false,state.answered,'Non questa volta.','Il personaggio era '+state.target.name+'.');else renderWho('Non è '+guess.name+'. Ti resta un tentativo.');}
+}
+function secretClues(c){
+ return ['Il personaggio è associato a '+c.team+'.','La sua origine o provenienza è '+c.origin+'.',c.clue];
+}
+function startSecret(){
+ const pool=chars().filter(c=>c.clue);if(pool.length<5){showMessage('Personaggi insufficienti','Segna altre produzioni come viste oppure disattiva il filtro spoiler.');return;}
+ state={id:'secret',variant:'',pool:pool,target:pool[Math.floor(Math.random()*pool.length)],clues:[],revealed:1,attempts:2,answered:0};
+ state.clues=secretClues(state.target);renderSecret();
+}
+function renderSecret(message){
+ const p=panel('Secret Identity','La sagoma nasconde il personaggio. Puoi rivelare tre indizi e hai due tentativi.');
+ const silhouette=el('div','g-silhouette');
+ silhouette.innerHTML='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="25" r="15" fill="#9cc8f3"/><path d="M12 75c1-18 12-29 28-29s27 11 28 29" fill="#9cc8f3"/></svg>';
+ p.append(silhouette,el('div','g-metric-row','Indizi rivelati: '+state.revealed+'/3 · Tentativi: '+state.attempts+'/2'));
+ for(let i=0;i<state.revealed;i++)p.append(el('div','g-list-item',String(i+1)+'. '+state.clues[i]));
+ const row=el('div','g-row'),input=el('input','g-input');input.id='secret-guess';input.placeholder='Chi si nasconde dietro la sagoma?';input.autocomplete='off';
+ row.append(input,btn('Indovina',submitSecret));
+ if(state.revealed<3)row.append(btn('Mostra indizio',()=>{state.revealed++;renderSecret();},'secondary'));
+ p.append(row);
+ if(message)p.append(el('div','g-feedback',message));
+ setView(p);input.focus();
+}
+function submitSecret(){
+ const guess=findCharacter($('secret-guess')?.value||'',state.pool);
+ if(!guess){view.append(el('div','g-feedback','Personaggio non riconosciuto.'));return;}
+ state.answered++;
+ if(guess.id===state.target.id)finishGame('secret',Math.max(100,600-(state.revealed-1)*100),true,state.answered,'Identità svelata!',state.target.name+' era la risposta.');
+ else{state.attempts--;if(state.attempts<=0)finishGame('secret',0,false,state.answered,'Tentativi esauriti.','La sagoma apparteneva a '+state.target.name+'.');else renderSecret('Non è '+guess.name+'. Ti resta un tentativo.');}
+}
+
+function startConnections(){
+ const sets=getConnectionSets(),all=shuffle(sets.flatMap(g=>g.items));
+ state={id:'connections',variant:'',sets:sets,remaining:all,selected:[],solved:[],mistakes:0,answered:0};
+ renderConnections();
+}
+function renderConnections(message){
+ const p=panel('Trova i collegamenti','Seleziona quattro personaggi che condividono una caratteristica. Trova tutti e quattro i gruppi.');
+ p.append(el('div','g-metric-row','Gruppi trovati: '+state.solved.length+'/4 · Errori: '+state.mistakes+'/4'));
+ const grid=el('div','g-connections');
+ state.remaining.forEach(name=>{
+  const b=btn(name,()=>toggleConnection(name),'g-connection');
+  b.setAttribute('aria-pressed',String(state.selected.includes(name)));grid.append(b);
+ });
+ p.append(grid);
+ if(state.solved.length){
+  const done=el('div','g-list');state.solved.forEach(s=>done.append(el('div','g-list-item','✓ '+s.label)));p.append(done);
+ }
+ p.append(btn('Conferma gruppo',submitConnection),el('div','g-feedback',message||'Seleziona esattamente quattro carte.'));
+ setView(p);
+}
+function toggleConnection(name){
+ if(state.selected.includes(name))state.selected=state.selected.filter(x=>x!==name);
+ else if(state.selected.length<4)state.selected.push(name);
+ renderConnections();
+}
+function submitConnection(){
+ if(state.selected.length!==4){renderConnections('Seleziona quattro personaggi prima di confermare.');return;}
+ const group=state.sets.find(s=>s.items.every(n=>state.selected.includes(n)));
+ state.answered++;
+ if(group){
+  state.solved.push(group);state.remaining=state.remaining.filter(n=>!group.items.includes(n));state.selected=[];
+  if(state.solved.length===4)finishGame('connections',1000,true,state.answered,'Tutti i collegamenti trovati!','Hai riconosciuto i quattro gruppi.');
+  else renderConnections('Gruppo corretto: '+group.label+'.');
+ }else{
+  state.mistakes++;state.selected=[];
+  if(state.mistakes>=4)finishGame('connections',state.solved.length*200,false,state.answered,'Tentativi terminati.',state.solved.length+' gruppi trovati. Restavano '+(4-state.solved.length)+'.');
+  else renderConnections('Questi quattro personaggi non formano un gruppo. Riprova.');
+ }
+}
+
+function startBoss(variant){
+ const seen=getSeen(),bosses=shuffle(getBossPool(seen,filterOn()));
+ if(bosses.length<3){showMessage('Boss non disponibili','Per proteggere gli spoiler servono almeno tre boss provenienti da produzioni già viste. Segna altre produzioni oppure disattiva il filtro.');return;}
+ const pool=questionPoolOrWarn('all',5);if(!pool)return;
+ const chosen=pool.slice(0,Math.min(10,pool.length));
+ const lives=variant==='legendary'?1:3;
+ startQuizFlow('boss',chosen.length,lives,'all',variant==='legendary'?7:getDifficulty().time,variant==='legendary'?2:getDifficulty().mult,variant,{bosses:bosses.slice(0,5)});
+}
+
+function startLocalSetup(){
+ const p=panel('Sfida locale 1 contro 1','Inserite i nomi e scegliete il tipo di domande. Il dispositivo passa da un giocatore all’altro.');
+ const row=el('div','g-row'),a=el('input','g-input'),b=el('input','g-input');
+ a.id='local-player-a';b.id='local-player-b';a.placeholder='Nome giocatore 1';b.placeholder='Nome giocatore 2';a.maxLength=18;b.maxLength=18;
+ const category=el('select','g-input');category.id='local-category';
+ [['Misto','all'],['Film','film'],['Fumetti','comics']].forEach(x=>{const o=el('option','',x[0]);o.value=x[1];category.append(o);});
+ p.append(row);row.append(a,b,category);
+ p.append(el('p','g-footnote','Dieci domande, cinque turni per ciascun giocatore. Il punteggio viene salvato solo su questo browser.'));
+ p.append(btn('Inizia sfida',()=>{
+  const n1=(a.value||'Giocatore 1').trim().slice(0,18),n2=(b.value||'Giocatore 2').trim().slice(0,18);
+  const pool=questionPoolOrWarn(category.value,5);if(!pool)return;
+  const selected=pool.slice(0,Math.min(10,pool.length));
+  startQuizFlow('local',selected.length,999,category.value,getDifficulty().time,getDifficulty().mult,'',{localPlayers:[{name:n1,score:0},{name:n2,score:0}]});
+ }));
+ setView(p);
+}
+
+function bonusMode(level){
+ const map={5:()=>startGame('quiz','blitz'),15:()=>startGame('radar','master'),25:()=>startGame('mystery','expert'),40:()=>startGame('timeline','pro'),60:()=>startGame('boss','legendary'),80:()=>startGame('prestige','marathon'),100:()=>startGame('prestige','legendary')};
+ if(map[level])map[level]();
+}
+function renderPassRewards(){
+ const grid=$('pass-bonus-grid');grid.replaceChildren();
+ GAME_REWARDS.forEach(reward=>{
+  const unlocked=passLevel!==null&&passLevel>=reward.level;
+  const card=el('article','g-pass-card'+(unlocked?'':' is-locked'));
+  card.append(el('span','g-pass-level','LIVELLO '+reward.level),el('strong','',reward.name));
+  card.append(el('small','',unlocked?'Ricompensa sbloccata · variante bonus disponibile.':passLevel===null?'Accedi per verificare il livello del Pass.':'Si sblocca al livello '+reward.level+'.'));
+  if(unlocked)card.append(btn('Apri modalità',()=>bonusMode(reward.level)));
+  else if(passLevel===null)card.append(btn('Apri account',()=>location.href='/account/','secondary'));
+  grid.append(card);
+ });
+}
+async function refreshPass(){
+ const client=window.MIFPortalAccountClient;
+ if(!client){renderPassRewards();return;}
+ try{
+  const {data,error}=await client.auth.getUser();
+  if(error||!data?.user||!data.user.email_confirmed_at){passLevel=null;renderPassRewards();return;}
+  const pass=await readSiteXP(client,data.user.id);
+  passLevel=Number(pass.level)||1;renderPassRewards();
+ }catch{passLevel=null;renderPassRewards();}
+}
+function waitForAccount(){
+ if(window.MIFPortalAccountClient){portalClient=window.MIFPortalAccountClient;void refreshPass();return;}
+ window.addEventListener('mif-portal-account-ready',()=>{portalClient=window.MIFPortalAccountClient;void refreshPass();},{once:true});
+ setTimeout(()=>{if(!portalClient)renderPassRewards();},3500);
+}
+function applyFilter(category){
+ activeFilter=category;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
+ document.querySelectorAll('#game-grid .g-card').forEach(card=>{card.hidden=category!=='all'&&card.dataset.category!==category;});
+}
+
+document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.game)));
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
+$('dialog-close').addEventListener('click',closeDialog);
+dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
+spoiler.checked=localStorage.getItem(SPOILER_KEY)!=='off';
+spoiler.addEventListener('change',()=>{try{localStorage.setItem(SPOILER_KEY,spoiler.checked?'on':'off');}catch{}});
+difficulty.addEventListener('change',()=>{});
+window.addEventListener('mif-portal-account-ready',refreshPass);
+window.addEventListener('mif-xp-earned',refreshPass);
+window.addEventListener('storage',e=>{if(e.key===SPOILER_KEY)spoiler.checked=e.newValue!=='off';});
+renderStats();renderPassRewards();waitForAccount();
