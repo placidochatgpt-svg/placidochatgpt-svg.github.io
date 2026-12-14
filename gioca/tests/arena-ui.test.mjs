@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const html=read('index.html'),css=read('arena.css'),js=read('games.js');
-test('twelve playable cards each have original decorative vector icon and one launch button',()=>{
+test('twelve playable cards each have original decorative cover and one launch button',()=>{
  const cards=[...html.matchAll(/<article class="g-card" data-category="[^"]+">.*?<\/article>/g)].map(m=>m[0]);
  assert.equal(cards.length,12);
- const ids=cards.map(card=>{assert.match(card,/<span class="g-icon" aria-hidden="true"><svg viewBox="0 0 24 24">/);const buttons=[...card.matchAll(/data-game="([^"]+)"/g)];assert.equal(buttons.length,1);return buttons[0][1]});
+ const ids=cards.map(card=>{assert.match(card,/<img src="\/gioca\/art\/[a-z]+\.svg\?v=2" width="640" height="360" alt="" loading="lazy"/);const buttons=[...card.matchAll(/data-game="([^"]+)"/g)];assert.equal(buttons.length,1);return buttons[0][1]});
  assert.equal(new Set(ids).size,12);
 });
 test('quick navigation targets exist and playable content precedes local statistics',()=>{

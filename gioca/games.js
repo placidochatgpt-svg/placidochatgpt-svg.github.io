@@ -212,7 +212,7 @@ function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
 function openGameScreen(id,variant,title){
  const lobby=$('arena-lobby');
  $('dialog-title').textContent=title;
- $('game-page-art').src='/gioca/art/'+id+'.svg';
+ $('game-page-art').src='/gioca/art/'+id+'.svg?v=2';
  if(dialog.hidden){returnFocus=document.activeElement;lobbyScroll=window.scrollY;if(!routing)lobbyUrl=location.pathname+location.search+location.hash;}
  const url=new URL('/gioca/',location.origin);url.searchParams.set('game',id);if(variant)url.searchParams.set('variant',variant);
  activeRoute=id+'|'+variant;

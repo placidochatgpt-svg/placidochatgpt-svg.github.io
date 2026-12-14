@@ -170,3 +170,20 @@
 @media(max-width:850px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.g-daily{grid-template-columns:minmax(0,1fr);padding:17px;gap:10px}.g-daily-art{display:none}.g-daily h1{font-size:clamp(29px,9vw,43px)}.g-daily-goal{padding:9px}.g-event-banner{align-items:flex-start;flex-direction:column}.g-catalog-summary{padding:15px 13px}.g-catalog-body{padding:9px}.g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-card[data-category] h3,.g-card.online h3{font-size:17px;margin:10px 10px 5px}.g-card[data-category] p,.g-card.online p{font-size:12px;margin:0 10px 10px}.g-card[data-category] .g-card-foot,.g-card.online .g-card-foot{margin:auto 10px 10px;gap:6px}.g-card[data-category] .g-card-foot small{font-size:10px}.g-card[data-category] .g-play{width:100%;min-width:0}.g-card-top .g-tag,.g-card-top .g-coming{top:5px;left:5px;font-size:8px;padding:4px 5px}.g-game-page.g-dialog{width:calc(100% - 18px);padding-top:12px}.g-game-page .g-dialog-head{grid-template-columns:minmax(0,1fr);padding:13px;gap:10px}.g-game-page .g-dialog-head .g-close{justify-self:start}.g-game-page #game-page-art{display:none}.g-game-page .g-view{padding:13px 0}.g-game-page .g-panel{padding:14px}.g-game-page .g-question{font-size:23px}}
 @media(max-width:340px){.g-grid{grid-template-columns:1fr}}
+
+/* Cover collection v2: full-width 16:9 art and individual color accents. */
+.g-card[data-category] .g-card-top,.g-card.online .g-card-top{aspect-ratio:16/9;isolation:isolate}.g-card-top img{transition:transform .28s ease}.g-card[data-category]:hover .g-card-top img{transform:scale(1.035)}.g-card-top .g-tag,.g-card-top .g-coming{backdrop-filter:blur(8px);box-shadow:0 2px 10px #0005}.g-card[data-category]{border-color:rgb(var(--card-rgb)/.36)}.g-card[data-category] .g-card-top:after{background:none}.g-card.online .g-card-top img{opacity:.82}.g-card[data-category] h3,.g-card.online h3{font-weight:850}.g-card[data-category] .g-card-foot small{flex:1;min-width:0}.g-daily-art{aspect-ratio:16/9;object-fit:cover}.g-game-page #game-page-art{aspect-ratio:16/9;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.g-card-top img{transition:none!important;transform:none!important}}
+.g-card:has([data-game="mystery"]){--card-accent:#b5a2ff;--card-rgb:181 162 255;background:linear-gradient(155deg,#111126,#141e2e 75%)}
+.g-card:has([data-game="radar"]){--card-accent:#70ffe0;--card-rgb:112 255 224;background:linear-gradient(155deg,#091c25,#141e2e 75%)}
+.g-card:has([data-game="quiz"]){--card-accent:#77dbff;--card-rgb:119 219 255;background:linear-gradient(155deg,#101b35,#141e2e 75%)}
+.g-card:has([data-game="chrono"]){--card-accent:#ffdb98;--card-rgb:255 219 152;background:linear-gradient(155deg,#251a27,#141e2e 75%)}
+.g-card:has([data-game="timeline"]){--card-accent:#ffc778;--card-rgb:255 199 120;background:linear-gradient(155deg,#21192a,#141e2e 75%)}
+.g-card:has([data-game="survival"]){--card-accent:#ff8496;--card-rgb:255 132 150;background:linear-gradient(155deg,#251429,#141e2e 75%)}
+.g-card:has([data-game="who"]){--card-accent:#deb8ff;--card-rgb:222 184 255;background:linear-gradient(155deg,#20182e,#141e2e 75%)}
+.g-card:has([data-game="secret"]){--card-accent:#a5e0ff;--card-rgb:165 224 255;background:linear-gradient(155deg,#111b35,#141e2e 75%)}
+.g-card:has([data-game="connections"]){--card-accent:#72f3de;--card-rgb:114 243 222;background:linear-gradient(155deg,#12252e,#141e2e 75%)}
+.g-card:has([data-game="boss"]){--card-accent:#ffb295;--card-rgb:255 178 149;background:linear-gradient(155deg,#281927,#141e2e 75%)}
+.g-card:has([data-game="hardcore"]){--card-accent:#ffbf7f;--card-rgb:255 191 127;background:linear-gradient(155deg,#2c1924,#141e2e 75%)}
+.g-card:has([data-game="prestige"]){--card-accent:#d1a5ff;--card-rgb:209 165 255;background:linear-gradient(155deg,#211732,#141e2e 75%)}
+.g-card:has([data-game="local"]){--card-accent:#a1e2ff;--card-rgb:161 226 255;background:linear-gradient(155deg,#14233a,#141e2e 75%)}
