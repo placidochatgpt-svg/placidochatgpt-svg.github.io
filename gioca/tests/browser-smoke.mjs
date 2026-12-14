@@ -18,8 +18,8 @@ const v=page.locator('#game-view'),dialog=page.locator('#game-dialog');
 const button=name=>v.getByRole('button',{name,exact:true});
 const wait=async loc=>loc.waitFor({state:'visible',timeout:8000});
 const stats=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mif-gioca-stats-v1')||'{}'));
-const close=async()=>{await page.locator('#dialog-close').click();await dialog.waitFor({state:'hidden'});};
-async function open(id){await page.locator('[data-game="'+id+'"]').click();await wait(dialog);}
+const close=async()=>{await page.locator('#dialog-close').click();await dialog.waitFor({state:'hidden'});assert.equal(await page.locator('#arena-lobby').isVisible(),true);assert.equal(new URL(page.url()).searchParams.has('game'),false);};
+async function open(id){await page.locator('[data-game="'+id+'"]').click();await wait(dialog);assert.equal(new URL(page.url()).searchParams.get('game'),id);assert.equal(await page.locator('#arena-lobby').isVisible(),false);assert.equal(await dialog.evaluate(n=>n.tagName),'MAIN');}
 async function result(outcome='win'){await wait(v.locator('.g-result'));assert.equal(await v.locator('.g-result').getAttribute('data-outcome'),outcome);}
 async function checkNoOverflow(){
  const report=await page.evaluate(()=>{
@@ -40,6 +40,10 @@ try{
  await page.goto(origin+'/gioca/',{waitUntil:'domcontentloaded'});
  await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#game-grid [data-game]').count(),12);
  assert.equal(await page.locator('.g-coming').count(),10);assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
+ assert.ok(await page.locator('#daily-date').getAttribute('datetime'));assert.equal(await page.locator('#daily-goals progress').count(),2);
+ const summary=page.locator('#singleplayer > summary');await summary.click();assert.equal(await page.locator('#game-grid').isVisible(),false);await summary.click();await wait(page.locator('#game-grid'));
+ const multi=page.locator('#multiplayer > summary');await multi.click();assert.equal(await page.locator('#local').isVisible(),false);await multi.click();await wait(page.locator('#local'));
+ await open('mystery');await page.goBack();await dialog.waitFor({state:'hidden'});await page.goForward();await wait(dialog);await close();
  await checkNoOverflow();
  await open('chrono');await wait(v.getByText('Archivio non sufficiente',{exact:true}));await close();
  await page.evaluate(()=>localStorage.setItem('marvel-italia-fans-visti-v1',JSON.stringify(['im','hulk','im2','cap','thor'])));
