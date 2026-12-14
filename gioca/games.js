@@ -8,7 +8,7 @@ import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progr
 import {SINGLEPLAYER_IDS,normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
-import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=6';
+import {safeCount,normalizeStats,validResult,arenaPassIdentity} from './integrity.js?v=6';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
 import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
@@ -22,13 +22,12 @@ import {readSoundPreference,writeSoundPreference,playArenaEffect,SOUND_PREFERENC
 const $=id=>document.getElementById(id);
 let soundEnabled=readSoundPreference(key=>localStorage.getItem(key));
 const dialog=$('game-dialog'),view=$('game-view');
-let preferredTier='normal',spoilerEnabled=true;
+let preferredTier='normal';
 const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
-const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
+const STATS_KEY=arenaStatsKey(arenaScope),DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
 const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard(),eventRenderChanged=createRenderGuard();
 let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0,closingRoute=false,eventRunKey='',eventDeadline=0;
-const productionIds=PRODUCTIONS.map(p=>p.id);
 let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
 const catalogCards=Array.from($('game-grid').querySelectorAll('.g-card'));
 const catalogCardById=new Map(catalogCards.map(card=>[card.querySelector('[data-game]')?.dataset.game,card]).filter(([id])=>!!id));
@@ -118,11 +117,9 @@ function bindGuess(input,submit){
 function updateTimerBar(remaining,total){const bar=$('question-timer-bar');if(bar){bar.style.setProperty('--remaining',String(timerRatio(remaining,total)));bar.dataset.urgent=String(remaining<=3);}}
 
 function getDifficulty(){return getTier(!dialog.hidden?matchTier:preferredTier);}
-function getSeen(){return scopedSeen(key=>localStorage.getItem(key),window.MIFProgress,'marvel-italia-fans-visti-v1',productionIds);}
-function filterOn(){return spoilerEnabled;}
-function chars(){return getCharacterPool(getSeen(),filterOn());}
-function questions(category){return getQuestionPool(category,getSeen(),filterOn());}
-function productions(){return getProductionPool(getSeen(),filterOn());}
+function chars(){return getCharacterPool(new Set(),false);}
+function questions(category){return getQuestionPool(category,new Set(),false);}
+function productions(){return getProductionPool(new Set(),false);}
 function statNumber(v){return safeCount(v);}
 function readSavedStats(){return scopeCurrent()?readArenaStats(key=>localStorage.getItem(key),arenaScope):null;}
 let stats=readSavedStats()||normalizeStats(null);
@@ -481,13 +478,13 @@ function finishGame(id,score,won,answered,headline,detail){
 function chooseCategory(title,description,onChoose){
  const p=panel(title,description),row=el('div','g-row');
  [['Film','film'],['Fumetti','comics'],['Misto','all']].forEach(([label,value])=>row.append(btn(label,()=>onChoose(value))));
- p.append(row,el('p','g-footnote','Con la protezione spoiler attiva, le domande dei film sono limitate alle produzioni che hai segnato come viste nell’Archivio TVA.'));
+ p.append(row);
  setView(p);
 }
 function questionPoolOrWarn(category,min){
  const pool=shuffle(questions(category));
  if(pool.length<(min||5)){
-  showMessage('Poche domande disponibili','La protezione spoiler sta limitando il catalogo. Segna altre produzioni come viste nell’Archivio TVA oppure disattiva temporaneamente il filtro spoiler.');
+  showMessage('Poche domande disponibili','Il catalogo non contiene abbastanza domande per questa modalità.');
   return null;
  }
  return pool;
@@ -499,7 +496,7 @@ function prepareQuestion(q){
 function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
  const pool=extra?.questions||shuffle(questions(category));
  const chosen=pool.slice(0,count);
- if(chosen.length<count){showMessage('Catalogo non sufficiente','Con il filtro spoiler attivo sono disponibili '+chosen.length+' domande. Disattiva il filtro o segna altre produzioni come viste.');return;}
+ if(chosen.length<count){showMessage('Catalogo non sufficiente','Sono disponibili '+chosen.length+' domande, ma questa modalità ne richiede '+count+'.');return;}
  state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false};
  renderQuizQuestion();
 }
@@ -653,7 +650,6 @@ function renderBriefing(){
  for(const [key,tier] of Object.entries(DIFFICULTY)){const option=el('option','',tier.label);option.value=key;select.append(option);}select.value=current.tier;select.disabled=!!current.dailyKey;
  controls.append(diffLabel);
  if(id==='quiz'&&!variant){const cat=el('select','g-input');cat.id='briefing-category';const label=el('label','');label.append(el('span','','Categoria'),cat);for(const [value,title] of [['all','Misto'],['film','Film'],['comics','Fumetti']]){const o=el('option','',title);o.value=value;cat.append(o);}cat.value=current.category;cat.disabled=!!current.dailyKey;cat.addEventListener('change',()=>{current.category=cat.value;syncLeaderboardPreferences(current);});controls.append(label);}
- const spoilerLabel=el('label','g-briefing-spoiler'),check=el('input');check.type='checkbox';check.id='briefing-spoiler';check.checked=spoilerEnabled;check.addEventListener('change',()=>{spoilerEnabled=check.checked;try{localStorage.setItem(SPOILER_KEY,spoilerEnabled?'on':'off');}catch{}});spoilerLabel.append(check,el('span','','Protezione spoiler'));controls.append(spoilerLabel);
  settings.append(controls);const metrics=el('div','g-briefing-metrics');metrics.id='briefing-metrics';
  function syncMetrics(){metrics.replaceChildren();for(const m of briefingMetrics(id,current.tier,variant)){const n=el('div','g-briefing-metric');n.append(el('strong','',m.value),el('small','',m.label));metrics.append(n);}const best=saved.difficulty?.[current.tier];if(best!==undefined)metrics.append(el('span','g-footnote','Record in '+getTier(current.tier).label+': '+statNumber(best)));}
  select.addEventListener('change',()=>{current.tier=validPreference(select.value,Object.keys(DIFFICULTY),'normal');preferredTier=current.tier;try{localStorage.setItem(DIFFICULTY_KEY,preferredTier);}catch{}syncMetrics();syncLeaderboardPreferences(current);});
@@ -693,7 +689,7 @@ function gameTitle(id){
  return ({mystery:'Marvel Mystery',radar:'Marvel Radar',quiz:'Quiz a tempo',chrono:'Chrono Scanner',timeline:'Timeline Chaos',survival:'Marvel Survival',who:'Who Said It?',secret:'Secret Identity',connections:'Marvel Connections',boss:'Boss Rush',hardcore:'Hardcore Challenge',prestige:'Prestigio Multiversale',local:'Modalità Locale'})[id]||'Partita';
 }
 function startMystery(variant){
- const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Con la protezione spoiler attiva sono disponibili pochi personaggi. Segna altre produzioni come viste o disattiva il filtro.');return;}
+ const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Il catalogo non contiene abbastanza personaggi per avviare questa modalità.');return;}
  const target=pool[Math.floor(Math.random()*pool.length)];
  state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,getDifficulty().mysteryQuestions),qIndex:0,guesses:variant==='expert'?1:getDifficulty().mysteryGuesses,initialGuesses:variant==='expert'?1:getDifficulty().mysteryGuesses,answered:0,history:[],tried:[],score:0};
  renderMystery();
@@ -733,7 +729,7 @@ function submitMysteryGuess(){
 }
 
 function startRadar(variant){
- const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Segna altre produzioni come viste oppure disattiva il filtro spoiler.');return;}
+ const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Il catalogo non contiene abbastanza personaggi per avviare questa modalità.');return;}
  const target=pool[Math.floor(Math.random()*pool.length)];
  const attempts=variant==='master'?3:getDifficulty().radar;
  state={id:'radar',variant:variant,target:target,pool:pool,attempts:attempts,initialAttempts:attempts,history:[],answered:0,score:0};
@@ -761,7 +757,7 @@ function submitRadarGuess(){
 }
 
 function startChrono(){
- const pool=productions();if(pool.length<4){showMessage('Archivio non sufficiente','Chrono Scanner usa soltanto produzioni che hai già segnato come viste. Segna almeno quattro produzioni oppure disattiva il filtro spoiler.','Apri Archivio TVA',()=>location.href='/archivio-tva/');return;}
+ const pool=productions();if(pool.length<4){showMessage('Archivio non sufficiente','Servono almeno quattro produzioni nel catalogo per avviare Chrono Scanner.');return;}
  state={id:'chrono',variant:'',pool:pool,questions:shuffle(pool).slice(0,Math.min(getDifficulty().chronoCount,pool.length)),index:0,score:0,answered:0,correct:0};
  renderChrono();
 }
@@ -783,7 +779,7 @@ function showChronoFeedback(message,correctYear,chosenYear){
 }
 
 function startTimeline(count,variant){
- const pool=productions();if(pool.length<count){showMessage('Archivio non sufficiente','Timeline Chaos richiede '+count+' produzioni già viste. Segna altre produzioni nell’Archivio TVA oppure disattiva il filtro spoiler.','Apri Archivio TVA',()=>location.href='/archivio-tva/');return;}
+ const pool=productions();if(pool.length<count){showMessage('Archivio non sufficiente','Il catalogo non contiene abbastanza produzioni per questa difficoltà.');return;}
  const selected=shuffle(pool).slice(0,count);
  state={id:'timeline',variant:variant||'',correctOrder:selected.slice().sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title)),order:shuffle(selected),answered:0};
  renderTimeline();
@@ -812,7 +808,7 @@ function submitTimeline(){
 }
 
 function startWho(){
- const pool=chars().filter(c=>c.clue);if(pool.length<5){showMessage('Personaggi insufficienti','Segna altre produzioni come viste oppure disattiva il filtro spoiler.');return;}
+ const pool=chars().filter(c=>c.clue);if(pool.length<5){showMessage('Personaggi insufficienti','Il catalogo non contiene abbastanza personaggi per avviare questa modalità.');return;}
  state={id:'who',variant:'',pool:pool,target:pool[Math.floor(Math.random()*pool.length)],attempts:getDifficulty().whoAttempts,initialAttempts:getDifficulty().whoAttempts,tried:[],answered:0};
  renderWho();
 }
@@ -836,7 +832,7 @@ function secretClues(c){
  return ['La sua specie è: '+c.species+'.','Il tratto o potere principale è: '+c.power+'.',c.clue];
 }
 function startSecret(){
- const pool=chars().filter(c=>c.clue);if(pool.length<5){showMessage('Personaggi insufficienti','Segna altre produzioni come viste oppure disattiva il filtro spoiler.');return;}
+ const pool=chars().filter(c=>c.clue);if(pool.length<5){showMessage('Personaggi insufficienti','Il catalogo non contiene abbastanza personaggi per avviare questa modalità.');return;}
  state={id:'secret',variant:'',pool:pool,target:pool[Math.floor(Math.random()*pool.length)],clues:[],revealed:1,attempts:getDifficulty().secretAttempts,initialAttempts:getDifficulty().secretAttempts,tried:[],answered:0};
  state.clues=secretClues(state.target);renderSecret();
 }
@@ -868,8 +864,8 @@ function submitSecret(){
 }
 
 function startConnections(){
- const sets=getConnectionSets(getSeen(),filterOn());
- if(sets.length<4){showMessage('Catalogo non sufficiente','Per questa sfida servono quattro gruppi di personaggi compatibili con il filtro spoiler.');return;}
+ const sets=getConnectionSets(new Set(),false);
+ if(sets.length<4){showMessage('Catalogo non sufficiente','Non sono disponibili quattro gruppi completi per questa sfida.');return;}
  const all=shuffle(sets.flatMap(g=>g.items));
  state={id:'connections',variant:'',sets:sets,remaining:all,selected:[],solved:[],mistakes:0,maxMistakes:getDifficulty().connectionMistakes,answered:0};
  renderConnections();
@@ -909,9 +905,9 @@ function submitConnection(){
 }
 
 function startBoss(variant){
- const seen=getSeen(),available=shuffle(getBossPool(seen,filterOn()));
- const bosses=available.filter(b=>BOSS_QUESTION_BANK[b.name]&&(!BOSS_QUESTION_BANK[b.name].project||!filterOn()||seen.has(BOSS_QUESTION_BANK[b.name].project))).slice(0,getDifficulty().bossCount);
- if(bosses.length<3){showMessage('Boss non disponibili','Per proteggere gli spoiler servono almeno tre boss provenienti da produzioni già viste. Segna altre produzioni oppure disattiva il filtro.');return;}
+ const available=shuffle(getBossPool(new Set(),false));
+ const bosses=available.filter(b=>BOSS_QUESTION_BANK[b.name]).slice(0,getDifficulty().bossCount);
+ if(bosses.length<3){showMessage('Boss non disponibili','Non sono disponibili almeno tre boss con domande configurate.');return;}
  const bossQuestions=bosses.map(b=>BOSS_QUESTION_BANK[b.name]);
  const lives=variant==='legendary'?1:getDifficulty().lives;
  startQuizFlow('boss',bossQuestions.length,lives,'all',variant==='legendary'?Math.min(7,getDifficulty().time):getDifficulty().time,variant==='legendary'?getDifficulty().mult*1.25:getDifficulty().mult,variant,{bosses:bosses,questions:bossQuestions});
@@ -1034,7 +1030,7 @@ $('dialog-close').addEventListener('click',()=>closeDialog());
 $('daily-start').addEventListener('click',()=>{const c=dailyChallenge();startGame(c.id,'',c.key);});
 window.addEventListener('popstate',routeGame);
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);const target=document.getElementById(id);if(target){if(target.tagName==='DETAILS')target.open=true;const parent=target.closest('details.g-catalog');if(parent)parent.open=true;}});
-try{spoilerEnabled=localStorage.getItem(SPOILER_KEY)!=='off';}catch{}
+try{localStorage.removeItem('mif-gioca-spoiler-v1');}catch{}
 try{preferredTier=validPreference(localStorage.getItem(DIFFICULTY_KEY),Object.keys(DIFFICULTY),'normal');}catch{}
 window.addEventListener('mif-portal-account-ready',refreshPass);
 window.addEventListener('mif-xp-earned',refreshPass);
@@ -1042,7 +1038,6 @@ window.addEventListener('hashchange',()=>{lastBonusAnchor='';focusBonusAnchor();
 window.addEventListener('pageshow',refreshPass);
 window.addEventListener('storage',e=>{
  if(e.key===SOUND_PREFERENCE_KEY||e.key===null){soundEnabled=e.key===null?true:e.newValue!=='off';syncSoundControls();}
- if(e.key===SPOILER_KEY){spoilerEnabled=e.newValue!=='off';const check=$('briefing-spoiler');if(check)check.checked=spoilerEnabled;}
  if(e.key===DIFFICULTY_KEY)preferredTier=validPreference(e.newValue,Object.keys(DIFFICULTY),'normal');
  if(e.key===STATS_KEY||e.key===null){if(storageWritable&&scopeCurrent()){stats=readSavedStats()||normalizeStats(null);renderStats();renderLocalStats();}}
 });
