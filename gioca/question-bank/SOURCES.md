@@ -8,3 +8,7 @@ Le domande contenute in `film-expansion.js` sono adattamenti in lingua italiana,
 - Licenza dichiarata dal dataset: https://creativecommons.org/licenses/by-sa/3.0/
 - Le fonti puntuali sono conservate nel campo `source` di ogni domanda.
 - Il solo contenuto editoriale adattato in `film-expansion.js` è distribuito secondo CC BY-SA 3.0; il codice del sito resta disciplinato dalle proprie condizioni.
+
+## Espansione Fumetti — riferimenti editoriali
+
+Le domande contenute in `comics-expansion.js` sono adattamenti in lingua italiana di riferimenti ai fumetti presenti nel dataset [Marvel Details](https://github.com/dugwdn/marvel-details), `public/data/trivia.json`. Il dataset indica come fonte la **Marvel Cinematic Universe Wiki (Fandom)** e la licenza **CC BY-SA 3.0**. Le domande sono state riscritte per chiedere direttamente il dato fumettistico; il collegamento alla pagina di origine è conservato nel campo `source`.
