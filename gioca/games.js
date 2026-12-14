@@ -17,8 +17,10 @@ import {resultRecord,resultMetrics} from './result-model.js?v=1';
 import {MASTERY_TIERS,masteryState,masteryPromotion,gameWinRate} from './mastery.js?v=1';
 import {boardModes,boardCategories,boardPartition} from './leaderboard.js?v=1';
 import {currentEvent,nextEvent,eventForWeek,eventEndMs,normalizeEvents,applyEventResult} from './events.js?v=1';
+import {readSoundPreference,writeSoundPreference,playArenaEffect,SOUND_PREFERENCE_KEY} from './effects.js?v=1';
 
 const $=id=>document.getElementById(id);
+let soundEnabled=readSoundPreference(key=>localStorage.getItem(key));
 const dialog=$('game-dialog'),view=$('game-view');
 let preferredTier='normal',spoilerEnabled=true;
 const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
@@ -75,6 +77,18 @@ function panel(title,description){
 }
 function setView(){
  clearTimer();view.replaceChildren(...arguments);
+}
+function syncSoundControls(){
+ document.querySelectorAll('[data-arena-sound-toggle]').forEach(control=>{
+  control.checked=soundEnabled;
+  const status=control.closest('.g-audio-toggle')?.querySelector('[data-arena-sound-state]');
+  if(status)status.textContent=soundEnabled?'Attivi':'Disattivati';
+ });
+}
+function updateSoundPreference(enabled){
+ soundEnabled=!!enabled;
+ writeSoundPreference((key,value)=>localStorage.setItem(key,value),soundEnabled);
+ syncSoundControls();
 }
 function syncMatchHud(host=view.querySelector('.g-match-hud')){
  if(!host)return;host.replaceChildren();
@@ -429,6 +443,9 @@ function finishGame(id,score,won,answered,headline,detail){
  if(local){const podium=el('section','g-result-performance');podium.append(el('h3','','Classifica finale'));const list=el('div','g-list g-result-ranking');for(const [i,player] of local.ranking.entries()){const row=el('div','g-list-item');const rank=local.ranking.findIndex(p=>p.score===player.score)+1;row.append(el('span','g-result-rank',String(rank)),el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));if(rank===1)row.classList.add('is-winner');list.append(row);}podium.append(list);box.append(podium);}
  const earned=newAchievements(previous,stats);
  const promoted=id==='local'?null:masteryPromotion(prior.wins,gameStats(id).wins);
+ const soundOutcome=local?.tie?'draw':won?'victory':'defeat';
+ const rewardCue=record.status==='new'||!!promoted||earned.length>0||dailyAwarded||eventAwarded;
+ playArenaEffect(rewardCue?'reward':soundOutcome,soundEnabled);
  if(id!=='local'){const progress=el('section','g-result-performance g-result-mastery');progress.append(el('h3','','Maestria del gioco'),masteryPanel(gameStats(id).wins));box.append(progress);}
  if(dailyAwarded||earned.length||promoted||eventAwarded||eventAdvanced){const rewards=el('section','g-result-rewards');rewards.setAttribute('role','status');rewards.append(el('h3','','Ricompense ottenute'));
  if(dailyAwarded){const reward=el('div','g-result-reward g-daily-medal');reward.append(el('span','g-result-reward-mark','✦'),el('strong','','Medaglia della sfida giornaliera conquistata!'));rewards.append(reward);}
@@ -526,6 +543,7 @@ function answerQuestion(index,timedOut=false){
  if(state.timePerQuestion){state.remaining=remainingSeconds(state.deadline,performance.now());if(state.remaining===0){index=-1;timedOut=true;}}
  state.locked=true;clearTimer();
  const q=state.questions[state.index],correct=index===q.correct;
+ playArenaEffect(correct?'correct':'incorrect',soundEnabled);
  state.answered++;
  const buttons=[...view.querySelectorAll('.g-option')];
  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});
@@ -691,7 +709,7 @@ function submitMysteryGuess(){
  }else{
   state.guesses--;
   if(state.guesses<=0)finishGame('mystery',scaledPoints(Math.max(0,100-state.qIndex*5),matchTier),false,state.answered,'Tentativi esauriti.','Il personaggio era '+state.target.name+'.');
-  else{renderMystery();const f=view.querySelector('.g-feedback');if(f)f.textContent='Non è '+guess.name+'. Tentativi rimasti: '+state.guesses+'.';}
+  else{playArenaEffect('incorrect',soundEnabled);renderMystery();const f=view.querySelector('.g-feedback');if(f)f.textContent='Non è '+guess.name+'. Tentativi rimasti: '+state.guesses+'.';}
  }
 }
 
@@ -739,6 +757,7 @@ function renderChrono(){
  p.append(grid);playView(p);
 }
 function showChronoFeedback(message,correctYear,chosenYear){
+ playArenaEffect(correctYear===chosenYear?'correct':'incorrect',soundEnabled);
  const buttons=[...view.querySelectorAll('.g-option')];buttons.forEach(b=>{b.disabled=true;if(b.textContent===String(correctYear))b.classList.add('correct');else if(b.textContent===String(chosenYear))b.classList.add('wrong');});syncMatchHud();
  const feedback=el('div','g-feedback g-answer-feedback',message);feedback.dataset.correct=String(correctYear===chosenYear);feedback.setAttribute('role','status');view.append(feedback);
  const next=btn(state.index===state.questions.length-1?'Risultato':'Prossima produzione',()=>{if(!state.locked||state.finished)return;state.index++;state.locked=false;renderChrono();});view.append(next);
@@ -792,7 +811,7 @@ function submitWho(){
  if(state.tried.includes(guess.id)){renderWho('Hai già provato questo personaggio.');return;}state.tried.push(guess.id);
  state.answered++;
  if(guess.id===state.target.id)finishGame('who',scaledPoints(400+Math.round(100*state.attempts/state.initialAttempts),matchTier),true,state.answered,'Identità riconosciuta!',state.target.name+' era la risposta.');
- else{state.attempts--;if(state.attempts<=0)finishGame('who',0,false,state.answered,'Non questa volta.','Il personaggio era '+state.target.name+'.');else renderWho('Non è '+guess.name+'. Tentativi rimasti: '+state.attempts+'.');}
+ else{state.attempts--;if(state.attempts<=0)finishGame('who',0,false,state.answered,'Non questa volta.','Il personaggio era '+state.target.name+'.');else{playArenaEffect('incorrect',soundEnabled);renderWho('Non è '+guess.name+'. Tentativi rimasti: '+state.attempts+'.');}}
 }
 function secretClues(c){
  return ['La sua specie è: '+c.species+'.','Il tratto o potere principale è: '+c.power+'.',c.clue];
@@ -826,7 +845,7 @@ function submitSecret(){
  if(state.tried.includes(guess.id)){renderSecret('Hai già provato questo personaggio.');return;}state.tried.push(guess.id);
  state.answered++;
  if(guess.id===state.target.id)finishGame('secret',scaledPoints(Math.max(100,600-(state.revealed-1)*100),matchTier),true,state.answered,'Identità svelata!',state.target.name+' era la risposta.');
- else{state.attempts--;if(state.attempts<=0)finishGame('secret',0,false,state.answered,'Tentativi esauriti.','La sagoma apparteneva a '+state.target.name+'.');else renderSecret('Non è '+guess.name+'. Tentativi rimasti: '+state.attempts+'.');}
+ else{state.attempts--;if(state.attempts<=0)finishGame('secret',0,false,state.answered,'Tentativi esauriti.','La sagoma apparteneva a '+state.target.name+'.');else{playArenaEffect('incorrect',soundEnabled);renderSecret('Non è '+guess.name+'. Tentativi rimasti: '+state.attempts+'.');}}
 }
 
 function startConnections(){
@@ -862,11 +881,11 @@ function submitConnection(){
  if(group){
   state.solved.push(group);state.remaining=state.remaining.filter(n=>!group.items.includes(n));state.selected=[];
   if(state.solved.length===4)finishGame('connections',scaledPoints(1000-state.mistakes*40,matchTier),true,state.answered,'Tutti i collegamenti trovati!','Hai riconosciuto i quattro gruppi.');
-  else renderConnections('Gruppo corretto: '+group.label+'.');
+  else{playArenaEffect('correct',soundEnabled);renderConnections('Gruppo corretto: '+group.label+'.');}
  }else{
   state.mistakes++;state.selected=[];
   if(state.mistakes>=state.maxMistakes)finishGame('connections',scaledPoints(state.solved.length*200,matchTier),false,state.answered,'Tentativi terminati.',state.solved.length+' gruppi trovati. Restavano '+(4-state.solved.length)+'.');
-  else renderConnections('Questi quattro personaggi non formano un gruppo. Riprova.');
+  else{playArenaEffect('incorrect',soundEnabled);renderConnections('Questi quattro personaggi non formano un gruppo. Riprova.');}
  }
 }
 
@@ -993,6 +1012,8 @@ function applyFilter(category){
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.game)));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
 document.querySelectorAll('[data-quick-tab]').forEach(b=>b.addEventListener('click',()=>{activeQuickTab=b.dataset.quickTab;renderQuickAccess();}));
+document.querySelectorAll('[data-arena-sound-toggle]').forEach(control=>control.addEventListener('change',()=>updateSoundPreference(control.checked)));
+syncSoundControls();
 $('dialog-close').addEventListener('click',()=>closeDialog());
 $('daily-start').addEventListener('click',()=>{const c=dailyChallenge();startGame(c.id,'',c.key);});
 window.addEventListener('popstate',routeGame);
@@ -1004,6 +1025,7 @@ window.addEventListener('mif-xp-earned',refreshPass);
 window.addEventListener('hashchange',()=>{lastBonusAnchor='';focusBonusAnchor();});
 window.addEventListener('pageshow',refreshPass);
 window.addEventListener('storage',e=>{
+ if(e.key===SOUND_PREFERENCE_KEY||e.key===null){soundEnabled=e.key===null?true:e.newValue!=='off';syncSoundControls();}
  if(e.key===SPOILER_KEY){spoilerEnabled=e.newValue!=='off';const check=$('briefing-spoiler');if(check)check.checked=spoilerEnabled;}
  if(e.key===DIFFICULTY_KEY)preferredTier=validPreference(e.newValue,Object.keys(DIFFICULTY),'normal');
  if(e.key===STATS_KEY||e.key===null){if(storageWritable&&scopeCurrent()){stats=readSavedStats()||normalizeStats(null);renderStats();renderLocalStats();}}

@@ -137,7 +137,7 @@ a{color:inherit}
 @media(max-width:600px){.g-wrap{width:calc(100% - 22px);padding-top:14px}.g-controls{grid-template-columns:1fr}.g-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-stat{padding:12px}.g-stat b{font-size:21px}.g-grid{grid-template-columns:1fr}.g-card{min-height:175px}.g-local{grid-template-columns:1fr}.g-pass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.g-options{grid-template-columns:1fr}.g-connections{grid-template-columns:repeat(2,minmax(0,1fr))}.g-section-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.g-card{transition:none}.g-card:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="/gioca/arena.css?v=16">
+<link rel="stylesheet" href="/gioca/arena.css?v=17">
 </head>
 <body class="mif-unified-portal">
 <nav id="site-nav" class="mif-unified-nav" aria-label="Sezioni Marvel Italia Fans">
@@ -154,6 +154,10 @@ a{color:inherit}
   <h1 id="daily-title">Sfida del giorno</h1><h2 id="daily-game-title">Sfida in caricamento</h2><div class="g-daily-clock"><span>Prossima sfida tra</span><strong id="daily-countdown" role="timer" aria-label="Tempo rimanente">--:--:--</strong></div><p id="daily-description">Completa le sfide e conquista il tuo traguardo quotidiano.</p>
   <div id="daily-goals" class="g-daily-goals" aria-live="polite"></div><div class="g-daily-actions"><button type="button" class="g-play" id="daily-start">Gioca ora <span aria-hidden="true">→</span></button><span id="daily-state"></span></div></div>
   <img id="daily-art" class="g-daily-art" src="/gioca/art/daily.svg?v=2" width="640" height="360" alt="" decoding="async">
+ </section>
+ <section class="g-audio-settings" aria-label="Preferenze audio Arena">
+  <div class="g-audio-settings-copy"><strong>Audio Arena</strong><small>Effetti sonori discreti per risposte, vittorie e traguardi.</small></div>
+  <label class="g-audio-toggle"><span class="g-audio-label">Effetti sonori <small data-arena-sound-state>Attivi</small></span><input type="checkbox" data-arena-sound-toggle checked aria-label="Attiva gli effetti sonori dell’Arena"></label>
  </section>
  <section class="g-section g-arena-events" id="arena-events" aria-labelledby="arena-events-title" hidden>
   <div class="g-section-head"><div><h2 id="arena-events-title">Eventi speciali</h2><p>Sfide a tempo limitato e medaglie da collezionare.</p></div></div>
@@ -228,12 +232,16 @@ a{color:inherit}
 </main>
 <main class="g-wrap g-dialog g-game-page" id="game-dialog" aria-labelledby="dialog-title" hidden>
  <div class="g-dialog-head"><button class="g-close" id="dialog-close" type="button">← Tutti i giochi</button><div class="g-game-title"><small>MARVEL ITALIA FANS · ARENA</small><h1 id="dialog-title" tabindex="-1">Partita</h1></div><img id="game-page-art" src="/gioca/art/daily.svg?v=2" width="640" height="360" alt="" decoding="async"></div>
+ <div class="g-game-preferences" aria-label="Preferenze di gioco">
+  <span>Preferenze di gioco</span>
+  <label class="g-audio-toggle"><span class="g-audio-label">Effetti sonori <small data-arena-sound-state>Attivi</small></span><input type="checkbox" data-arena-sound-toggle checked aria-label="Attiva gli effetti sonori dell’Arena"></label>
+ </div>
  <div class="g-game-layout" id="game-layout">
   <div class="g-view" id="game-view"></div>
   <aside class="g-leaderboard" id="game-leaderboard" aria-label="Classifica del gioco" hidden></aside>
  </div>
 </main>
 <script type="module" src="/account/portal-account.js?v=19"></script>
-<script type="module" src="/gioca/games.js?v=24"></script>
+<script type="module" src="/gioca/games.js?v=25"></script>
 </body>
 </html>

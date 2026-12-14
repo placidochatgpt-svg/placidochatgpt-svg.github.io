@@ -9,10 +9,12 @@ test('twelve playable cards each have original decorative cover and one launch b
  const ids=cards.map(card=>{assert.match(card,/<img src="\/gioca\/art\/[a-z]+\.svg\?v=2" width="640" height="360" alt="" loading="lazy"/);const buttons=[...card.matchAll(/data-game="([^"]+)"/g)];assert.equal(buttons.length,1);return buttons[0][1]});
  assert.equal(new Set(ids).size,12);
 });
-test('lobby has no redundant shortcut or global settings bars',()=>{assert.doesNotMatch(html,/<nav class="g-quick-nav"/);assert.doesNotMatch(html,/<section class="g-controls"/);assert.doesNotMatch(html,/id="(?:difficulty|spoiler-filter)"/);assert.ok(html.indexOf('id="singleplayer"')<html.indexOf('id="arena-progress"'));assert.match(js,/briefing-difficulty/);assert.match(js,/briefing-spoiler/);});
+test('lobby keeps navigation minimal while exposing only the useful global sound preference',()=>{assert.doesNotMatch(html,/<nav class="g-quick-nav"/);assert.doesNotMatch(html,/<section class="g-controls"/);assert.doesNotMatch(html,/id="(?:difficulty|spoiler-filter)"/);assert.equal((html.match(/data-arena-sound-toggle/g)||[]).length,2);assert.ok(html.indexOf('id="singleplayer"')<html.indexOf('id="arena-progress"'));assert.match(js,/briefing-difficulty/);assert.match(js,/briefing-spoiler/);});
 test('Arena styling respects reduced motion and includes mobile and low-time states',()=>{
  assert.match(html,/\/gioca\/arena\.css\?v=\d+/);
  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));
+ assert.ok(css.includes('@media(prefers-reduced-motion:no-preference)'));
+ assert.ok(css.includes('arena-correct')&&css.includes('arena-wrong')&&css.includes('arena-win-pop'));
  assert.ok(css.includes('@media(max-width:600px)'));
  assert.ok(css.includes('data-urgent=true'));
  assert.ok(js.includes('current.remaining<=3'));
