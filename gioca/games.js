@@ -61,7 +61,7 @@ function panel(title,description){
  return p;
 }
 function setView(){
- clearTimer();view.replaceChildren(...arguments);view.scrollTop=0;dialog.scrollTop=0;
+ clearTimer();view.replaceChildren(...arguments);
 }
 function getDifficulty(){return getTier(difficulty.value);}
 function getSeen(){
@@ -191,7 +191,7 @@ function recordResult(id,score,won,answered){
 function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
 function openDialog(title){
  $('dialog-title').textContent=title;
- if(!dialog.open){returnFocus=document.activeElement;dialog.showModal();}
+ if(!dialog.open){returnFocus=document.activeElement;dialog.showModal();}view.scrollTop=0;dialog.scrollTop=0;
 }
 function closeDialog(){clearTimer();if(dialog.open)dialog.close();state=null;}
 function showMessage(title,message,actionLabel,action){
@@ -220,7 +220,7 @@ function finishGame(id,score,won,answered,headline,detail){
  const actions=el('div','g-dialog-actions');
  actions.append(btn('Gioca ancora',()=>startGame(id,state?.variant||'')));
  actions.append(btn('Torna a Gioca',closeDialog,'secondary'));
- box.append(actions);setView(box);
+ box.append(actions);setView(box);view.scrollTop=0;dialog.scrollTop=0;
 }
 function chooseCategory(title,description,onChoose){
  const p=panel(title,description),row=el('div','g-row');
@@ -265,7 +265,7 @@ function renderQuizQuestion(){
  if(state.localPlayers&&!state.localReady){
   const current=state,player=state.localPlayers[state.index%state.localPlayers.length];
   const handoff=panel('Turno di '+player.name,'Passa il dispositivo al giocatore indicato. La domanda e il timer si avviano soltanto quando è pronto.');
-  handoff.append(btn('Sono pronto',()=>{if(state!==current||state.localReady)return;state.localReady=true;renderQuizQuestion();}));setView(handoff);return;
+  handoff.append(btn('Sono pronto',()=>{if(state!==current||state.localReady)return;state.localReady=true;renderQuizQuestion();}));setView(handoff);view.scrollTop=0;dialog.scrollTop=0;return;
  }
  state.remaining=state.timePerQuestion;
  const q=state.questions[state.index],p=panel();
@@ -293,7 +293,7 @@ function renderQuizQuestion(){
  q.options.forEach((text,index)=>options.append(btn(text,()=>answerQuestion(index), 'g-option')));
  p.append(options);
  const feedback=el('div','g-feedback','Seleziona una risposta.');feedback.id='question-feedback';p.append(feedback);
- setView(p);
+ setView(p);view.scrollTop=0;dialog.scrollTop=0;
  if(state.timePerQuestion){
   const current=state;current.deadline=performance.now()+current.timePerQuestion*1000;
   const updateClock=()=>{
