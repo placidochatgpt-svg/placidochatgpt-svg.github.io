@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   CHARACTERS,QUESTIONS,PRODUCTIONS,CONNECTIONS,BOSS_ROSTER,
   normalise,findCharacter,getCharacterPool,getDistance,getQuestionPool,
-  getProductionPool,getConnectionSets,getBossPool
+  getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount,mysteryAnswer,localRules,localOutcome,safeConnectionSets
 } from '../engine.js';
 
 test('catalogo personaggi: ID e nomi univoci',()=>{
@@ -88,3 +88,9 @@ test('i gruppi di collegamento corrispondono a personaggi del catalogo',()=>{
 test('tutti i boss hanno nome e primo riferimento valido',()=>{
   for(const boss of BOSS_ROSTER)assert.ok(boss.name&&boss.first&&boss.tag);
 });
+
+test('Radar non confonde personaggi simili con il bersaglio esatto',()=>{for(const a of CHARACTERS)for(const b of CHARACTERS)assert.equal(getDistance(a,b)===1,a.id===b.id);});
+test('Timeline accetta parità di anno',()=>{assert.equal(timelineCorrectCount([{id:'b',year:2011},{id:'a',year:2011},{id:'c',year:2012}]),3);assert.equal(timelineCorrectCount([{year:2012},{year:2011}]),0);});
+test('Mystery risponde in base al bersaglio',()=>{assert.equal(mysteryAnswer({test:c=>c.id==='tony'},CHARACTERS[0]),true);assert.equal(mysteryAnswer({test:c=>c.id==='steve'},CHARACTERS[0]),false);});
+test('locale: tre regole e risultati',()=>{assert.equal(localRules('lightning').time,8);assert.equal(localRules('survival').lives,3);assert.equal(localOutcome([{score:50,lives:0},{score:10,lives:1}],'survival'),1);assert.equal(localOutcome([{score:50},{score:50}],'classic'),-1);});
+test('Connections non mostra gruppi MCU a chi non li ha ancora visti',()=>{assert.equal(safeConnectionSets(new Set(),true).length,0);assert.equal(safeConnectionSets(new Set(['av','gotg','bp','home']),true).length,4);assert.equal(safeConnectionSets(new Set(),false).length,4);});

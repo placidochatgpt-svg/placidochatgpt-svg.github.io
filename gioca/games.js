@@ -1,13 +1,14 @@
 import {
  CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
  findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool
-} from './engine.js';
+ ,timelineCorrectCount,mysteryAnswer,localRules,localOutcome,safeConnectionSets
+} from './engine.js?v=2';
 import {readSiteXP,GAME_REWARDS} from '../account/site-progression.js?v=8';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
 const STATS_KEY='mif-gioca-stats-v1',SPOILER_KEY='mif-gioca-spoiler-v1';
-let state=null,timer=null,passLevel=null,portalClient=null,activeFilter='all';
+let state=null,timer=null,passLevel=null,portalClient=null,activeFilter='all',passEpoch=0,passSubscription=null;
 
 const DIFFICULTY={
  easy:{label:'Facile',time:22,mult:1,lives:4,radar:10},
@@ -27,7 +28,7 @@ const BOSS_QUESTION_BANK={
  "Thanos":{id:"boss-thanos",category:"film",project:"iw",q:"Qual è l'obiettivo di Thanos in Infinity War?",a:["Raccogliere le Gemme dell'Infinito","Distruggere la TVA","Conquistare Xandar","Creare Ultron"],correct:0,why:"Thanos cerca tutte le Gemme dell'Infinito."}
 };
 const MYSTERY_QUESTIONS=[
- {label:'È un essere umano?',test:c=>c.species.includes('umano')},
+ {label:'È un essere umano?',test:c=>/^uman[oa]/.test(c.species)},
  {label:'È un mutante?',test:c=>c.species==='mutante'},
  {label:'È un villain?',test:c=>c.role==='villain'},
  {label:'È un eroe?',test:c=>c.role==='eroe'},
@@ -41,7 +42,7 @@ const MYSTERY_QUESTIONS=[
  {label:'È un personaggio di origine cosmica?',test:c=>c.era==='cosmico'},
  {label:'Possiede un fattore rigenerante?',test:c=>c.power==='rigenerazione'},
  {label:'È noto soprattutto per la forza fisica?',test:c=>c.power==='forza'},
- {label:'È un essere non umano?',test:c=>!c.species.includes('umano')&&c.species!=='mutante'},
+ {label:'È un essere non umano?',test:c=>!/^uman[oa]/.test(c.species)&&c.species!=='mutante'},
  {label:'La sua origine è legata alla Terra?',test:c=>c.origin==='Terra'}
 ];
 
@@ -71,9 +72,7 @@ function getSeen(){
   const key=window.MIFProgress?.key(base,uid===undefined?null:uid)||base;
   const raw=localStorage.getItem(key)||'[]',data=JSON.parse(raw);
   return new Set(Array.isArray(data)?data.filter(x=>typeof x==='string'):[]);
- }catch{
-  try{const data=JSON.parse(localStorage.getItem(base)||'[]');return new Set(Array.isArray(data)?data:[]);}catch{return new Set();}
- }
+ }catch{return new Set();}
 }
 function filterOn(){return spoiler.checked===true;}
 function chars(){return getCharacterPool(getSeen(),filterOn());}
@@ -113,7 +112,7 @@ function showMessage(title,message,actionLabel,action){
  p.append(row);setView(p);
 }
 function finishGame(id,score,won,answered,headline,detail){
- clearTimer();
+ if(!state||state.finished)return;state.finished=true;clearTimer();
  recordResult(id,score,won,answered);
  const box=el('section','g-result');
  box.append(el('div','big',String(Math.round(score||0))));
@@ -143,21 +142,21 @@ function prepareQuestion(q){
  return {q:q.q,options:options.map(x=>x.text),correct:options.findIndex(x=>x.correct),why:q.why||''};
 }
 function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
- const pool=questionPoolOrWarn(category,Math.min(5,count));if(!pool)return;
- const chosen=extra?.questions?extra.questions.slice(0,count):pool.slice(0,Math.min(count,pool.length));
- if(chosen.length<count&&extra?.requireFull){showMessage('Catalogo non sufficiente','Con il filtro spoiler attivo sono disponibili '+chosen.length+' domande. Disattiva il filtro o segna altre produzioni come viste.');return;}
- state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localCategory:category};
+ const pool=extra?.questions||questionPoolOrWarn(category,count);if(!pool)return;
+ const chosen=pool.slice(0,count);
+ if(chosen.length<count){showMessage('Catalogo non sufficiente','Con il filtro spoiler attivo sono disponibili '+chosen.length+' domande. Disattiva il filtro o segna altre produzioni come viste.');return;}
+ state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localRule:extra?.localRule||'classic',localCategory:category};
  renderQuizQuestion();
 }
 function renderQuizQuestion(){
  clearTimer();
  if(!state)return;
- if(state.index>=state.questions.length||state.lives<=0){
+ if(state.index>=state.questions.length||state.lives<=0||(state.localRule==='survival'&&state.localPlayers?.some(p=>p.lives<=0))){
   const local=!!state.localPlayers;
   if(local){
    const a=state.localPlayers[0],b=state.localPlayers[1];
-   const winner=a.score===b.score?'Pareggio':(a.score>b.score?a.name:b.name)+' vince!';
-   finishGame('local',a.score+b.score,a.score!==b.score,state.answered,winner,a.name+': '+a.score+' punti · '+b.name+': '+b.score+' punti.');
+   const winnerIndex=localOutcome([a,b],state.localRule),winner=winnerIndex===-1?'Pareggio':state.localPlayers[winnerIndex].name+' vince!';
+   finishGame('local',a.score+b.score,winnerIndex!==-1,state.answered,winner,a.name+': '+a.score+' punti · '+b.name+': '+b.score+' punti.');
   }else{
    const won=state.index>=state.questions.length&&state.lives>0;
    finishGame(state.id,state.score,won,state.answered,won?'Sfida completata!':'Le vite sono terminate.',state.correct+' risposte corrette su '+state.answered+'.');
@@ -170,7 +169,7 @@ function renderQuizQuestion(){
  if(state.localPlayers){
   const player=state.localPlayers[state.index%2];
   top.append(el('span','g-metric','Turno: '+player.name));
-  top.append(el('span','g-metric',state.localPlayers[0].name+' '+state.localPlayers[0].score+' · '+state.localPlayers[1].name+' '+state.localPlayers[1].score));
+  top.append(el('span','g-metric',state.localPlayers.map(p=>p.name+' '+p.score+(state.localRule==='survival'?' · '+p.lives+' ♥':'')).join(' / ')));
  }else{
   top.append(el('span','g-metric','Vite: '+ '♥'.repeat(Math.max(0,state.lives))));
   top.append(el('span','g-metric','Punti: '+state.score));
@@ -201,7 +200,7 @@ function renderQuizQuestion(){
  }
 }
 function answerQuestion(index,timedOut=false){
- if(!state||state.locked)return;
+ if(!state||state.locked||state.finished)return;
  state.locked=true;clearTimer();
  const q=state.questions[state.index],correct=index===q.correct;
  state.answered++;
@@ -210,7 +209,7 @@ function answerQuestion(index,timedOut=false){
  const feedback=$('question-feedback');
  if(state.localPlayers){
   const player=state.localPlayers[state.index%2];
-  if(correct){const points=Math.round(100*state.multiplier+Math.max(0,state.remaining)*4);player.score+=points;state.score+=points;state.correct++;}
+  if(correct){const points=Math.round(100*state.multiplier+Math.max(0,state.remaining)*4);player.score+=points;state.score+=points;state.correct++;}else if(state.localRule==='survival')player.lives--;
   if(feedback)feedback.textContent=correct?'Risposta corretta · '+player.name+' guadagna punti.':(timedOut?'Tempo scaduto.':'Risposta errata.')+' La risposta giusta era: '+q.options[q.correct]+'.';
  }else if(correct){
   const points=Math.round(100*state.multiplier+Math.max(0,state.remaining)*4);
@@ -220,16 +219,18 @@ function answerQuestion(index,timedOut=false){
   state.lives--;
   if(feedback)feedback.textContent=(timedOut?'Tempo scaduto. ':'Risposta errata. ')+(q.why||'La risposta giusta era: '+q.options[q.correct]+'.');
  }
- setTimeout(()=>{
-  if(!state)return;
-  state.index++;state.locked=false;renderQuizQuestion();
+ const round=state;setTimeout(()=>{
+  if(state!==round||round.finished||!dialog.open)return;
+  round.index++;round.locked=false;renderQuizQuestion();
  },850);
 }
 
 function startGame(id,variant){
  variant=variant||'';
- if(id==='prestige'&&passLevel<(variant==='marathon'?80:100)){showMessage('Prestigio bloccato','La modalità Prestigio Multiversale si sblocca al livello 100 del Pass. I giochi base restano disponibili senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
  openDialog(gameTitle(id));
+ if(id==='prestige'&&(passLevel===null||passLevel<(variant==='marathon'?80:100))){showMessage('Prestigio bloccato','La modalità Prestigio Multiversale si sblocca al livello 100 del Pass. I giochi base restano disponibili senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
+ const minimum=({blitz:5,master:15,expert:25,pro:40,marathon:80,legendary:id==='boss'?60:100})[variant]||1;
+ if(minimum>1&&(passLevel===null||passLevel<minimum)){showMessage('Modalità bloccata','Si sblocca al livello '+minimum+' del Pass.','Apri il Pass',()=>location.href='/account/');return;}
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
  else if(id==='radar')startRadar(variant);
@@ -254,21 +255,20 @@ function gameTitle(id){
 function startMystery(variant){
  const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Con la protezione spoiler attiva sono disponibili pochi personaggi. Segna altre produzioni come viste o disattiva il filtro.');return;}
  const target=pool[Math.floor(Math.random()*pool.length)];
- state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,10),qIndex:0,guesses:variant==='expert'?1:2,initialGuesses:variant==='expert'?1:2,answered:0,history:[],score:0};
+ const limits=variant==='expert'?[6,1]:({easy:[15,3],normal:[10,2],hard:[8,2],expert:[6,2],legendary:[5,1]}[difficulty.value]||[10,2]);
+ state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS),limit:limits[0],qIndex:0,guesses:limits[1],initialGuesses:limits[1],answered:0,history:[],score:0};
  renderMystery();
 }
 function renderMystery(){
- const p=panel('Indovina il personaggio','Hai 10 domande sì/no e 2 tentativi per trovare il personaggio nascosto.');
+ const p=panel('Indovina il personaggio','Scegli fino a '+state.limit+' domande. Il gioco risponde sì/no sul personaggio nascosto. Hai '+state.initialGuesses+' tentativi.');
  const metrics=el('div','g-metric-row');
- metrics.append(el('span','g-metric','Domande: '+state.qIndex+'/10'),el('span','g-metric','Tentativi: '+state.guesses+'/'+state.initialGuesses));
+ metrics.append(el('span','g-metric','Domande: '+state.qIndex+'/'+state.limit),el('span','g-metric','Tentativi: '+state.guesses+'/'+state.initialGuesses));
  p.append(metrics);
- if(state.qIndex<10){
-  const q=state.questions[state.qIndex];
-  p.append(el('div','g-question',q.label));
-  const row=el('div','g-row');
-  row.append(btn('Sì',()=>answerMystery(true)),btn('No',()=>answerMystery(false),'secondary'));
-  p.append(row);
- }else p.append(el('p','','Hai esaurito le 10 domande. Puoi ancora usare i tentativi rimasti.'));
+ if(state.qIndex<state.limit){
+  const select=el('select','g-input');select.setAttribute('aria-label','Domanda sul personaggio');
+  state.questions.forEach((q,i)=>{const o=el('option','',q.label);o.value=String(i);select.append(o);});
+  const row=el('div','g-row');row.append(select,btn('Chiedi',()=>answerMystery(Number(select.value))));p.append(row);
+ }else p.append(el('p','','Hai esaurito le domande. Puoi ancora usare i tentativi rimasti.'));
  const guess=el('div','g-row'),input=el('input','g-input');input.id='mystery-guess';input.placeholder='Scrivi il nome del personaggio';input.autocomplete='off';
  guess.append(input,btn('Indovina',submitMysteryGuess));p.append(guess);
  const history=el('div','g-list');
@@ -278,20 +278,20 @@ function renderMystery(){
  setView(p);
  input.focus();
 }
-function answerMystery(answer){
- if(!state||state.qIndex>=10)return;
- const q=state.questions[state.qIndex];state.history.push({q:q.label,answer:answer});state.answered++;state.qIndex++;
+function answerMystery(index){
+ if(!state||state.finished||state.qIndex>=state.limit||!Number.isInteger(index)||!state.questions[index])return;
+ const [q]=state.questions.splice(index,1);state.history.push({q:q.label,answer:mysteryAnswer(q,state.target)});state.answered++;state.qIndex++;
  renderMystery();
 }
 function submitMysteryGuess(){
  const input=$('mystery-guess'),value=input?.value||'',guess=findCharacter(value,state.pool);
  if(!guess){$('game-view').querySelector('.g-feedback').textContent='Personaggio non riconosciuto. Controlla il nome e riprova.';return;}
  if(guess.id===state.target.id){
-  finishGame('mystery',700+Math.max(0,10-state.qIndex)*20+state.guesses*50,true,state.answered,'Identità scoperta!',state.target.name+' era il personaggio nascosto.');
+  finishGame('mystery',700+Math.max(0,state.limit-state.qIndex)*20+state.guesses*50,true,state.answered,'Identità scoperta!',state.target.name+' era il personaggio nascosto.');
  }else{
   state.guesses--;
   if(state.guesses<=0)finishGame('mystery',Math.max(0,100-state.qIndex*5),false,state.answered,'Tentativi esauriti.','Il personaggio era '+state.target.name+'.');
-  else{renderMystery();const f=view.querySelector('.g-feedback');if(f)f.textContent='Non è '+guess.name+'. Ti resta un altro tentativo.';}
+  else{renderMystery();const f=view.querySelector('.g-feedback');if(f)f.textContent='Non è '+guess.name+'. Tentativi rimasti: '+state.guesses+'.';}
  }
 }
 
@@ -311,7 +311,7 @@ function renderRadar(message){
  const history=el('div','g-list');
  state.history.forEach(h=>{const item=el('div','g-list-item');item.append(el('strong','',h.name));const d=el('span','g-distance',String(h.distance));d.style.color=h.distance<=30?'#72e0b0':h.distance<=75?'#f3d28b':'#f29a9a';item.append(d);history.append(item);});
  if(state.history.length)p.append(el('h4','','Le tue distanze'),history);
- p.append(el('p','g-footnote','Distanza calcolata in base a somiglianze di squadra, specie, ruolo, poteri, origine ed epoca. Il bersaglio resta nascosto.'));
+ p.append(el('p','g-footnote','Distanza calcolata in base a somiglianze di specie, ruolo, poteri, origine ed epoca. Solo il bersaglio esatto vale 1. Il bersaglio resta nascosto.'));
  setView(p);input.focus();
 }
 function submitRadarGuess(){
@@ -319,7 +319,7 @@ function submitRadarGuess(){
  if(!guess){view.querySelector('.g-footnote').textContent='Personaggio non riconosciuto nel catalogo disponibile.';return;}
  if(state.history.some(x=>x.id===guess.id)){view.querySelector('.g-footnote').textContent='Hai già provato questo personaggio.';return;}
  const distance=getDistance(state.target,guess);state.history.push({id:guess.id,name:guess.name,distance});state.answered++;state.attempts--;
- if(distance===1){finishGame('radar',Math.max(100,1000-state.history.length*80),true,state.answered,'Bersaglio trovato!',guess.name+' era il personaggio nascosto.');return;}
+ if(guess.id===state.target.id){finishGame('radar',Math.max(100,1000-state.history.length*80),true,state.answered,'Bersaglio trovato!',guess.name+' era il personaggio nascosto.');return;}
  if(state.attempts<=0){finishGame('radar',Math.max(0,500-Math.min(...state.history.map(x=>x.distance))*3),false,state.answered,'Tentativi terminati.','Il bersaglio era '+state.target.name+'.');return;}
  renderRadar(guess.name+': distanza '+distance+'. '+(distance<=30?'Sei molto vicino!':distance<=75?'Sei nella zona intermedia.':'Sei ancora lontano.'));
 }
@@ -334,7 +334,7 @@ function renderChrono(){
  const p=panel('Chrono Scanner','Indovina l’anno di uscita della produzione mostrata.');
  const prod=state.questions[state.index];p.append(el('div','g-metric-row','Produzione '+(state.index+1)+' / '+state.questions.length));
  p.append(el('div','g-question',prod.title));
- const years=shuffle([...new Set(PRODUCTIONS.map(x=>x.year))]).slice(0,3);years.push(prod.year);const options=shuffle([...new Set(years)]);
+ const years=shuffle([...new Set(state.pool.map(x=>x.year))].filter(y=>y!==prod.year)).slice(0,3);for(let offset=1;years.length<3;offset++){for(const y of [prod.year-offset,prod.year+offset])if(years.length<3&&!years.includes(y))years.push(y);}years.push(prod.year);const options=shuffle(years);
  const grid=el('div','g-options');
  options.forEach(y=>grid.append(btn(String(y),()=>{state.answered++;if(y===prod.year){state.correct++;state.score+=Math.round(100*getDifficulty().mult);showChronoFeedback('Corretto: '+prod.year+'.');}else showChronoFeedback('Non esatto. L’anno corretto è '+prod.year+'.');},'g-option')));
  p.append(grid);setView(p);
@@ -360,7 +360,7 @@ function renderTimeline(){
   const down=el('button','g-mini','↓');down.disabled=index===state.order.length-1;down.addEventListener('click',()=>moveTimeline(index,1));
   row.append(up,down);list.append(row);
  });
- p.append(list,el('p','g-footnote','Il controllo usa l’ordine di uscita, non la cronologia interna degli eventi.'));
+ p.append(list,el('p','g-footnote','Il controllo usa l’anno di uscita. Le produzioni dello stesso anno possono essere scambiate.'));
  p.append(btn('Conferma ordine',submitTimeline));
  setView(p);
 }
@@ -369,7 +369,7 @@ function moveTimeline(index,delta){
  [state.order[index],state.order[target]]=[state.order[target],state.order[index]];renderTimeline();
 }
 function submitTimeline(){
- let correct=0;state.correctOrder.forEach((p,i)=>{if(state.order[i].id===p.id)correct++;});
+ const correct=timelineCorrectCount(state.order);
  state.answered=state.order.length;
  finishGame('timeline',Math.round(correct/state.order.length*1000),correct===state.order.length,state.answered,correct===state.order.length?'Ordine perfetto!':'Timeline verificata.',correct+' posizioni corrette su '+state.order.length+'.');
 }
@@ -429,7 +429,7 @@ function submitSecret(){
 }
 
 function startConnections(){
- const sets=getConnectionSets(),all=shuffle(sets.flatMap(g=>g.items));
+ const sets=safeConnectionSets(getSeen(),filterOn());if(sets.length!==4){showMessage('Gruppi non disponibili','Per evitare di anticipare i gruppi del gioco, segna The Avengers, Guardiani della Galassia, Black Panther e Spider-Man: Homecoming come visti, oppure disattiva il filtro.');return;}const all=shuffle(sets.flatMap(g=>g.items));
  state={id:'connections',variant:'',sets:sets,remaining:all,selected:[],solved:[],mistakes:0,maxMistakes:({easy:5,normal:4,hard:3,expert:2,legendary:1}[difficulty.value]||4),answered:0};
  renderConnections();
 }
@@ -483,13 +483,13 @@ function startLocalSetup(){
  a.id='local-player-a';b.id='local-player-b';a.placeholder='Nome giocatore 1';b.placeholder='Nome giocatore 2';a.maxLength=18;b.maxLength=18;
  const category=el('select','g-input');category.id='local-category';
  [['Misto','all'],['Film','film'],['Fumetti','comics']].forEach(x=>{const o=el('option','',x[0]);o.value=x[1];category.append(o);});
- p.append(row);row.append(a,b,category);
- p.append(el('p','g-footnote','Dieci domande, cinque turni per ciascun giocatore. Il punteggio viene salvato solo su questo browser.'));
+ const rule=el('select','g-input');rule.id='local-rule';rule.setAttribute('aria-label','Regole della sfida');[['Duello classico','classic'],['Sfida lampo · 8 secondi','lightning'],['Sopravvivenza · 3 vite','survival']].forEach(([label,value])=>{const o=el('option','',label);o.value=value;rule.append(o);});
+ p.append(row);row.append(a,b,category,rule);
+ p.append(el('p','g-footnote','Dieci domande, cinque turni per ciascun giocatore. Nella sopravvivenza la sfida termina quando un giocatore perde tutte le vite.'));
  p.append(btn('Inizia sfida',()=>{
-  const n1=(a.value||'Giocatore 1').trim().slice(0,18),n2=(b.value||'Giocatore 2').trim().slice(0,18);
-  const pool=questionPoolOrWarn(category.value,5);if(!pool)return;
-  const selected=pool.slice(0,Math.min(10,pool.length));
-  startQuizFlow('local',selected.length,999,category.value,getDifficulty().time,getDifficulty().mult,'',{localPlayers:[{name:n1,score:0},{name:n2,score:0}]});
+  const n1=a.value.trim().slice(0,18)||'Giocatore 1',n2=b.value.trim().slice(0,18)||'Giocatore 2';
+  const pool=questionPoolOrWarn(category.value,10);if(!pool)return;
+  const rules=localRules(rule.value);startQuizFlow('local',10,999,category.value,rules.time||getDifficulty().time,getDifficulty().mult,'',{questions:pool,localRule:rule.value,localPlayers:[{name:n1,score:0,lives:rules.lives},{name:n2,score:0,lives:rules.lives}]});
  }));
  setView(p);
 }
@@ -511,19 +511,18 @@ function renderPassRewards(){
  });
 }
 async function refreshPass(){
- const client=window.MIFPortalAccountClient;
+ const epoch=++passEpoch;const client=window.MIFPortalAccountClient;
  if(!client){renderPassRewards();return;}
  try{
   const {data,error}=await client.auth.getUser();
-  if(error||!data?.user||!data.user.email_confirmed_at){passLevel=null;renderPassRewards();return;}
+  if(epoch!==passEpoch)return;if(error||!data?.user||data.user.is_anonymous||!data.user.email_confirmed_at){passLevel=null;renderPassRewards();return;}
   const pass=await readSiteXP(client,data.user.id);
-  passLevel=Number(pass.level)||1;renderPassRewards();
- }catch{passLevel=null;renderPassRewards();}
+  if(epoch!==passEpoch)return;passLevel=Number.isInteger(pass.level)&&pass.level>=1&&pass.level<=100?pass.level:null;renderPassRewards();
+ }catch{if(epoch===passEpoch){passLevel=null;renderPassRewards();}}
 }
 function waitForAccount(){
- if(window.MIFPortalAccountClient){portalClient=window.MIFPortalAccountClient;void refreshPass();return;}
- window.addEventListener('mif-portal-account-ready',()=>{portalClient=window.MIFPortalAccountClient;void refreshPass();},{once:true});
- setTimeout(()=>{if(!portalClient)renderPassRewards();},3500);
+ const attach=()=>{const c=window.MIFPortalAccountClient;if(!c||c===portalClient)return;passSubscription?.unsubscribe();portalClient=c;passSubscription=c.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){++passEpoch;passLevel=null;closeDialog();renderPassRewards();}else if(['INITIAL_SESSION','SIGNED_IN','USER_UPDATED','TOKEN_REFRESHED'].includes(event))setTimeout(refreshPass,0);}).data.subscription;void refreshPass();};
+ window.addEventListener('mif-portal-account-ready',attach);attach();setTimeout(()=>{if(!portalClient)renderPassRewards();},3500);
 }
 function applyFilter(category){
  activeFilter=category;
@@ -539,7 +538,6 @@ dialog.addEventListener('close',()=>{clearTimer();state=null;});
 try{spoiler.checked=localStorage.getItem(SPOILER_KEY)!=='off';}catch{spoiler.checked=true;}
 spoiler.addEventListener('change',()=>{try{localStorage.setItem(SPOILER_KEY,spoiler.checked?'on':'off');}catch{}});
 difficulty.addEventListener('change',()=>{});
-window.addEventListener('mif-portal-account-ready',refreshPass);
 window.addEventListener('mif-xp-earned',refreshPass);
 window.addEventListener('storage',e=>{if(e.key===SPOILER_KEY)spoiler.checked=e.newValue!=='off';});
 renderStats();renderPassRewards();waitForAccount();
