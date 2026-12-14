@@ -1,5 +1,6 @@
 // Marvel Italia Fans · Gioca offline engine R24
 // Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
+import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expansion.js';
 export const CHARACTERS = [
 {id:"tony",name:"Iron Man",aliases:["Tony Stark","Iron Man"],first:"im",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/3/3e/Anthony_Stark_%28Earth-199999%29_from_Iron_Man_%28film%29_013.jpg/revision/latest/scale-to-width-down/450",clue:"Un inventore geniale che combatte con un'armatura tecnologica."},
 {id:"steve",name:"Captain America",aliases:["Steve Rogers","Capitan America"],first:"cap",team:"Avengers",species:"umano",role:"eroe",power:"forza",origin:"Terra",era:"classico",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/f/fd/Steven_Rogers_%28Earth-199999%29_from_Captain_America_The_First_Avenger_0003.jpg/revision/latest/scale-to-width-down/450",clue:"Un soldato simbolo di coraggio, disciplina e senso del dovere."},
@@ -7,7 +8,7 @@ export const CHARACTERS = [
 {id:"hulk",name:"Hulk",aliases:["Bruce Banner","Bruce"],first:"hulk",team:"Avengers",species:"umano",role:"eroe",power:"forza",origin:"Terra",era:"moderno",clue:"Uno scienziato che si trasforma in una creatura dalla forza enorme."},
 {id:"natasha",name:"Black Widow",aliases:["Natasha Romanoff","Vedova Nera"],first:"im2",team:"Avengers",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Una spia e combattente addestrata, senza superpoteri."},
 {id:"clint",name:"Hawkeye",aliases:["Clint Barton","Occhio di Falco"],first:"thor",team:"Avengers",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un arciere dalla mira eccezionale."},
-{id:"wanda",name:"Scarlet Witch",aliases:["Wanda Maximoff","Scarlet Witch","Wanda"],first:"ultron",team:"Avengers",species:"umana",role:"eroe",power:"magia",origin:"Terra",era:"moderno",clue:"Una potente utilizzatrice di energia e magia del caos."},
+{id:"wanda",name:"Scarlet Witch",aliases:["Wanda Maximoff","Scarlet Witch","Wanda"],first:"wv",team:"Avengers",species:"umana",role:"eroe",power:"magia",origin:"Terra",era:"moderno",clue:"Una potente utilizzatrice di energia e magia del caos."},
 {id:"vision",name:"Visione",aliases:["Vision"],first:"ultron",team:"Avengers",species:"androide",role:"eroe",power:"energia",origin:"Terra",era:"moderno",clue:"Un essere artificiale con una gemma sulla fronte."},
 {id:"loki",name:"Loki",aliases:["Loki Laufeyson"],first:"thor",team:"nessuna",species:"gigante di ghiaccio",role:"antieroe",power:"magia",origin:"Asgard",era:"cosmico",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/0/0b/Loki_Laufeyson_%28Earth-199999%29_from_Thor_%28film%29_Promo_001.jpg/revision/latest/scale-to-width-down/450",clue:"Un maestro degli inganni legato ad Asgard."},
 {id:"peter",name:"Spider-Man",aliases:["Peter Parker","Uomo Ragno"],first:"cw",team:"Spider-family",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un giovane eroe che si muove tra i palazzi usando ragnatele."},
@@ -25,14 +26,14 @@ export const CHARACTERS = [
 {id:"mantis",name:"Mantis",aliases:[],first:"gotg2",team:"Guardiani",species:"alieno",role:"eroe",power:"empatia",origin:"Ego",era:"cosmico",clue:"Una creatura empatica capace di percepire le emozioni."},
 {id:"nebula",name:"Nebula",aliases:[],first:"gotg",team:"Guardiani",species:"cyborg",role:"antieroe",power:"tecnologia",origin:"Luphom",era:"cosmico",clue:"Una guerriera in parte cibernetica, legata a Gamora."},
 {id:"scott",name:"Ant-Man",aliases:["Scott Lang"],first:"ant",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Un ex ladro che può rimpicciolirsi grazie a una tuta speciale."},
-{id:"hope",name:"Wasp",aliases:["Hope van Dyne"],first:"ant",team:"Avengers",species:"umana",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Una combattente che vola e cambia dimensioni con una tuta."},
+{id:"hope",name:"Wasp",aliases:["Hope van Dyne"],first:"aw",team:"Avengers",species:"umana",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Una combattente che vola e cambia dimensioni con una tuta."},
 {id:"hank",name:"Hank Pym",aliases:["Ant-Man originale"],first:"ant",team:"nessuna",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"classico",clue:"Uno scienziato legato alla tecnologia di riduzione delle dimensioni."},
 {id:"strange",name:"Doctor Strange",aliases:["Stephen Strange","Dottor Strange"],first:"ds",team:"Avengers",species:"umano",role:"eroe",power:"magia",origin:"Terra",era:"moderno",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/9/9a/Stephen_Strange_%28Earth-199999%29_from_Doctor_Strange_%28film%29_002.jpg/revision/latest/scale-to-width-down/450",clue:"Un ex chirurgo diventato maestro delle arti mistiche."},
 {id:"wong",name:"Wong",aliases:[],first:"ds",team:"nessuna",species:"umano",role:"eroe",power:"magia",origin:"Terra",era:"moderno",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/c/ce/Wong_%28Earth-199999%29_from_Doctor_Strange_%28film%29_001.png/revision/latest/scale-to-width-down/450",clue:"Un custode delle arti mistiche e della biblioteca di Kamar-Taj."},
 {id:"carol",name:"Captain Marvel",aliases:["Carol Danvers"],first:"cm",team:"Avengers",species:"umana",role:"eroe",power:"energia",origin:"Terra",era:"cosmico",clue:"Un'eroina capace di assorbire e sprigionare enormi quantità di energia."},
 {id:"fury",name:"Nick Fury",aliases:[],first:"im",team:"S.H.I.E.L.D.",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"classico",clue:"Un direttore dello S.H.I.E.L.D. famoso per il suo occhio coperto."},
-{id:"yelena",name:"Yelena Belova",aliases:["Yelena"],first:"bw",team:"Thunderbolts",species:"umana",role:"antieroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Una spia addestrata nella Stanza Rossa."},
-{id:"kate",name:"Kate Bishop",aliases:[],first:"hawk",team:"Young Avengers",species:"umana",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Una giovane arciera che ammira Hawkeye."},
+{id:"yelena",name:"Yelena Belova",aliases:["Yelena"],first:"bw",team:"Stanza Rossa",species:"umana",role:"antieroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Una spia addestrata nella Stanza Rossa."},
+{id:"kate",name:"Kate Bishop",aliases:[],first:"hawk",team:"nessuna",species:"umana",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Una giovane arciera che ammira Hawkeye."},
 {id:"shang",name:"Shang-Chi",aliases:["Shang Chi"],first:"shang",team:"nessuna",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un artista marziale legato ai Dieci Anelli."},
 {id:"wenwu",name:"Wenwu",aliases:["Mandarino"],first:"shang",team:"Dieci Anelli",species:"umano",role:"antieroe",power:"energia",origin:"Terra",era:"classico",clue:"Il capo di un'organizzazione antica che utilizza dieci anelli."},
 {id:"matt",name:"Daredevil",aliases:["Matt Murdock"],first:"d1",team:"Defenders",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un avvocato cieco che protegge Hell's Kitchen."},
@@ -57,7 +58,8 @@ export const CHARACTERS = [
 {id:"reed",name:"Mister Fantastic",aliases:["Reed Richards"],first:"comics",team:"Fantastic Four",species:"umano",role:"eroe",power:"elasticità",origin:"Terra",era:"classico",clue:"Uno scienziato geniale capace di allungare il proprio corpo."},
 {id:"sue",name:"Donna Invisibile",aliases:["Sue Storm","Invisible Woman"],first:"comics",team:"Fantastic Four",species:"umana",role:"eroe",power:"energia",origin:"Terra",era:"classico",clue:"Una componente dei Fantastici Quattro che crea campi di forza e diventa invisibile."},
 {id:"johnny",name:"Torcia Umana",aliases:["Johnny Storm","Human Torch"],first:"comics",team:"Fantastic Four",species:"umano",role:"eroe",power:"energia",origin:"Terra",era:"classico",clue:"Un membro dei Fantastici Quattro capace di incendiarsi e volare."},
-{id:"ben",name:"La Cosa",aliases:["Ben Grimm","The Thing"],first:"comics",team:"Fantastic Four",species:"umano trasformato",role:"eroe",power:"forza",origin:"Terra",era:"classico",clue:"Un membro dei Fantastici Quattro con un corpo roccioso e una forza enorme."}
+{id:"ben",name:"La Cosa",aliases:["Ben Grimm","The Thing"],first:"comics",team:"Fantastic Four",species:"umano trasformato",role:"eroe",power:"forza",origin:"Terra",era:"classico",clue:"Un membro dei Fantastici Quattro con un corpo roccioso e una forza enorme."},
+...EXTRA_CHARACTERS
 ];
 
 export const QUESTIONS = [
@@ -101,7 +103,7 @@ export const QUESTIONS = [
 {id:"c22",category:"comics",project:null,q:"Quale membro dei Fantastici Quattro può avvolgersi nelle fiamme?",a:["Torcia Umana","Mister Fantastic","La Cosa","Donna Invisibile"],correct:0,why:"Johnny Storm è la Torcia Umana."},
 {id:"f17",category:"film",project:"gotg2",q:"Quale arma controlla Yondu con un fischio?",a:["La freccia Yaka","Un martello Uru","Un blaster Kree","Una lancia di vibranio"],correct:0,why:"Yondu controlla la freccia Yaka tramite il fischio."},
 {id:"f18",category:"film",project:"av",q:"Come si chiama la specie che invade New York in The Avengers?",a:["Chitauri","Skrull","Kree","Frost Giants"],correct:0,why:"L'invasione di New York è condotta dai Chitauri."},
-{id:"f19",category:"film",project:"im3",q:"Qual è il vero nome dell'attore che interpreta il Mandarino in Iron Man 3?",a:["Trevor Slattery","Aldrich Killian","Ho Yinsen","Ivan Vanko"],correct:0,why:"Il Mandarino presentato al pubblico è Trevor Slattery."},
+{id:"f19",category:"film",project:"im3",q:"Come si chiama il personaggio che recita la parte del Mandarino in Iron Man 3?",a:["Trevor Slattery","Aldrich Killian","Ho Yinsen","Ivan Vanko"],correct:0,why:"Il Mandarino presentato al pubblico è Trevor Slattery."},
 {id:"f20",category:"film",project:"end",q:"Chi compie il sacrificio finale usando le Gemme dell'Infinito in Endgame?",a:["Tony Stark","Steve Rogers","Bruce Banner","Clint Barton"],correct:0,why:"Tony Stark usa le Gemme per fermare Thanos."},
 {id:"f21",category:"film",project:"home",q:"Qual è il nome civile dell'Avvoltoio in Spider-Man: Homecoming?",a:["Adrian Toomes","Quentin Beck","Mac Gargan","Herman Schultz"],correct:0,why:"L'Avvoltoio è Adrian Toomes."},
 {id:"f22",category:"film",project:"td",q:"Chi è il principale antagonista di Thor: The Dark World?",a:["Malekith","Surtur","Gorr","Loki"],correct:0,why:"Malekith guida gli Elfi Oscuri."},
@@ -110,7 +112,8 @@ export const QUESTIONS = [
 {id:"f25",category:"film",project:"bp",q:"Come si chiama il corpo di guardia reale del Wakanda?",a:["Dora Milaje","Nova Corps","War Dogs","Midnight Angels"],correct:0,why:"Le Dora Milaje sono le guardie reali wakandiane."},
 {id:"f26",category:"film",project:"ds",q:"Quale luogo è il centro di addestramento delle arti mistiche in Doctor Strange?",a:["Kamar-Taj","Asgard","Knowhere","Sanctum Sanctorum di Londra"],correct:0,why:"Stephen Strange inizia il suo addestramento a Kamar-Taj."},
 {id:"f27",category:"film",project:"ant",q:"Quale tecnologia permette ad Ant-Man di cambiare dimensione?",a:["Particelle Pym","Reattore Arc","Vibranio liquido","Anello del tempo"],correct:0,why:"La tuta usa le particelle Pym."},
-{id:"f28",category:"film",project:"ws",q:"Quale organizzazione si rivela infiltrata nello S.H.I.E.L.D. in The Winter Soldier?",a:["HYDRA","A.I.M.","Ten Rings","Hand"],correct:0,why:"HYDRA si è infiltrata nello S.H.I.E.L.D."}
+{id:"f28",category:"film",project:"ws",q:"Quale organizzazione si rivela infiltrata nello S.H.I.E.L.D. in The Winter Soldier?",a:["HYDRA","A.I.M.","Ten Rings","Hand"],correct:0,why:"HYDRA si è infiltrata nello S.H.I.E.L.D."},
+...EXTRA_QUESTIONS
 ];
 
 export const PRODUCTIONS = [
@@ -133,14 +136,22 @@ export const PRODUCTIONS = [
 {id:"rag",title:"Thor: Ragnarok",year:2017},
 {id:"bp",title:"Black Panther",year:2018},
 {id:"iw",title:"Avengers: Infinity War",year:2018},
-{id:"end",title:"Avengers: Endgame",year:2019}
+{id:"end",title:"Avengers: Endgame",year:2019},
+...EXTRA_PRODUCTIONS
 ];
 
 export const CONNECTIONS = [
 {label:"Gli Avengers fondatori",items:["Iron Man","Captain America","Thor","Hulk"]},
 {label:"I Guardiani della Galassia",items:["Star-Lord","Gamora","Drax","Rocket"]},
 {label:"Gli eroi del Wakanda",items:["Black Panther","Shuri","Okoye","M'Baku"]},
-{label:"La Spider-family",items:["Spider-Man","Miles Morales","Spider-Gwen","Venom"]}
+{label:"Personaggi legati a Spider-Man",items:["Spider-Man","Miles Morales","Spider-Gwen","Venom"]},
+{label:"I Fantastici Quattro",items:["Mister Fantastic","Donna Invisibile","Torcia Umana","La Cosa"]},
+{label:"Gli X-Men",items:["Professor X","Tempesta","Ciclope","Jean Grey"]},
+{label:"I Sinistri Sei",items:["Doctor Octopus","Kraven","Electro","Mysterio"]},
+{label:"Personaggi delle saghe cosmiche",items:["Galactus","Silver Surfer","Uatu","Nova"]},
+{label:"Gli alleati asgardiani",items:["Sif","Heimdall","Odino","Valkyrie"]},
+{label:"I Defenders",items:["Daredevil","Jessica Jones","Luke Cage","Iron Fist"]},
+{label:"Legati alla Stark Industries",items:["Pepper Potts","Ho Yinsen","Obadiah Stane","James Rhodes"]}
 ];
 
 export const BOSS_ROSTER = [
@@ -176,7 +187,7 @@ export function getDistance(a,b){
  const fields=[["species",25],["role",15],["power",25],["origin",20],["era",15]];
  let similarity=0;
  for(const [field,weight] of fields)if(a[field]===b[field])similarity+=weight;
- return Math.max(1,Math.min(150,1+Math.round((1-similarity/100)*149)));
+ return Math.max(2,Math.min(150,1+Math.round((1-similarity/100)*149)));
 }
 export function getQuestionPool(category="all",seen=new Set(),filter=true){
  return QUESTIONS.filter(q=>(category==="all"||q.category===category)&&(!filter||!q.project||seen.has(q.project)));
@@ -184,7 +195,21 @@ export function getQuestionPool(category="all",seen=new Set(),filter=true){
 export function getProductionPool(seen=new Set(),filter=true){
  return PRODUCTIONS.filter(p=>!filter||seen.has(p.id));
 }
-export function getConnectionSets(){return CONNECTIONS.map(g=>({label:g.label,items:g.items.slice()}));}
+export function getConnectionSets(seen=new Set(),filter=false,random=Math.random){
+ const names=new Set(getCharacterPool(seen,filter).map(c=>c.name));
+ const eligible=CONNECTIONS.filter(g=>g.items.every(name=>names.has(name)));
+ const chosen=[],used=new Set();
+ for(const group of shuffle(eligible,random)){
+  if(group.items.some(name=>used.has(name)))continue;
+  chosen.push({label:group.label,items:group.items.slice()});group.items.forEach(name=>used.add(name));
+  if(chosen.length===4)break;
+ }
+ return chosen;
+}
+export function timelineCorrectCount(order){
+ const years=order.map(p=>p.year).sort((a,b)=>a-b);
+ return order.filter((p,i)=>p.year===years[i]).length;
+}
 export function getBossPool(seen=new Set(),filter=true){
  return BOSS_ROSTER.filter(b=>!filter||b.first==="comics"||seen.has(b.first));
 }
