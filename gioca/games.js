@@ -3,6 +3,7 @@ import {
  findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS} from '../account/site-progression.js?v=8';
+import {normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
@@ -85,8 +86,8 @@ function loadStats(){
   const s=JSON.parse(localStorage.getItem(STATS_KEY)||'{}');
   const best=s.best&&typeof s.best==='object'&&!Array.isArray(s.best)?s.best:{};
   const byGame=s.byGame&&typeof s.byGame==='object'&&!Array.isArray(s.byGame)?s.byGame:{};
-  return {played:statNumber(s.played),wins:statNumber(s.wins),questions:statNumber(s.questions),best,byGame,last:s.last||null};
- }catch{return {played:0,wins:0,questions:0,best:{},byGame:{},last:null};}
+  return {played:statNumber(s.played),wins:statNumber(s.wins),questions:statNumber(s.questions),best,byGame,missions:normalizeMissions(s.missions),last:s.last||null};
+ }catch{return {played:0,wins:0,questions:0,best:{},byGame:{},missions:normalizeMissions(null),last:null};}
 }
 let stats=loadStats();
 function saveStats(){try{localStorage.setItem(STATS_KEY,JSON.stringify(stats));}catch{}}
@@ -117,12 +118,38 @@ function renderGameStats(){
   row.append(body,el('span','g-metric',mastery(g.wins)));list.append(row);
  });
 }
+function renderMissions(){
+ let section=$('g-missions');
+ if(!section){
+  section=el('section','g-section');section.id='g-missions';
+  const heading=el('div','g-section-head'),copy=el('div','');
+  copy.append(el('h2','','Sfide del Multiverso'),el('p','','Nuovi obiettivi ogni giorno e ogni lunedì, senza account.'));
+  heading.append(copy);section.append(heading);
+  const grid=el('div','g-local');grid.id='g-missions-grid';section.append(grid);
+  section.append(el('p','g-footnote','Progressi salvati solo su questo browser. Rinnovo a mezzanotte, ora italiana. Nessun XP account o premio competitivo.'));
+  $('g-personal-records').after(section);
+ }
+ const grid=$('g-missions-grid');grid.replaceChildren();
+ for(const mission of missionStatus(stats.missions)){
+  const card=el('article','g-local-panel');
+  card.append(el('h3','',mission.period+' · '+(mission.complete?'Completata!':'In corso')));
+  for(const goal of mission.goals){
+   const value=Math.min(goal.value,goal.target);
+   card.append(el('p','',goal.label+' · '+value+'/'+goal.target));
+   const progress=el('div','g-progress');progress.setAttribute('role','progressbar');
+   progress.setAttribute('aria-label',goal.label);
+   progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(goal.target));progress.setAttribute('aria-valuenow',String(value));
+   const fill=el('span','');fill.style.width=(100*value/goal.target)+'%';progress.append(fill);card.append(progress);
+  }
+  grid.append(card);
+ }
+}
 function renderStats(){
  $('stat-played').textContent=String(stats.played);
  $('stat-wins').textContent=String(stats.wins);
  $('stat-questions').textContent=String(stats.questions);
  $('stat-best').textContent=String(Math.max(0,...Object.values(stats.best).map(statNumber)));
- renderGameStats();
+ renderGameStats();renderMissions();
 }
 function recordResult(id,score,won,answered){
  const value=statNumber(Math.round(Number(score)||0)),g=gameStats(id);
@@ -134,6 +161,7 @@ function recordResult(id,score,won,answered){
   g.difficulty[tier]=Math.max(statNumber(g.difficulty[tier]),value);
  }
  stats.byGame[id]=g;
+ stats.missions=applyMissionResult(stats.missions,id,!!won);
  stats.last={id:id,score:value,won:!!won,at:new Date().toISOString()};
  saveStats();renderStats();
 }
@@ -151,6 +179,8 @@ function showMessage(title,message,actionLabel,action){
  p.append(row);setView(p);
 }
 function finishGame(id,score,won,answered,headline,detail){
+ if(!state||state.finished)return;
+ state.finished=true;
  clearTimer();
  recordResult(id,score,won,answered);
  const box=el('section','g-result');
@@ -582,3 +612,5 @@ window.addEventListener('mif-portal-account-ready',refreshPass);
 window.addEventListener('mif-xp-earned',refreshPass);
 window.addEventListener('storage',e=>{if(e.key===SPOILER_KEY)spoiler.checked=e.newValue!=='off';});
 renderStats();renderPassRewards();waitForAccount();
+window.addEventListener('focus',renderMissions);
+setInterval(()=>{if(!document.hidden)renderMissions();},60000);
