@@ -228,7 +228,8 @@ function answerQuestion(index,timedOut=false){
 
 function startGame(id,variant){
  variant=variant||'';
- if(id==='prestige'&&passLevel<(variant==='marathon'?80:100)){showMessage('Prestigio bloccato','La modalità Prestigio Multiversale si sblocca al livello 100 del Pass. I giochi base restano disponibili senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
+ const requiredPassLevel=variant==='marathon'?80:variant==='legendary'?100:0;
+ if(id==='prestige'&&requiredPassLevel>0&&passLevel<requiredPassLevel){showMessage('Prestigio bloccato','La modalità Prestigio Multiversale si sblocca al livello 100 del Pass. I giochi base restano disponibili senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
  openDialog(gameTitle(id));
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
@@ -245,7 +246,7 @@ function startGame(id,variant){
  else if(id==='connections')startConnections();
  else if(id==='boss')startBoss(variant);
  else if(id==='hardcore')startQuizFlow('hardcore',20,1,'all',Math.min(8,getDifficulty().time),getDifficulty().mult,variant);
- else if(id==='prestige'){if(variant==='legendary')startQuizFlow('prestige',40,1,'all',7,2.5,variant);else startQuizFlow('prestige',30,3,'all',10,2.2,variant);}
+ else if(id==='prestige'){if(variant==='legendary')startQuizFlow('prestige',40,1,'all',7,2.5,variant);else if(variant==='marathon')startQuizFlow('prestige',30,3,'all',10,2.2,variant);else startQuizFlow('prestige',20,3,'all',getDifficulty().time,getDifficulty().mult,variant);}
  else if(id==='local')startLocalSetup();
 }
 function gameTitle(id){
