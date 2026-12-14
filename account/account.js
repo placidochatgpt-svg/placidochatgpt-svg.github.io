@@ -1,6 +1,6 @@
 import {effectMarkup,effectDescription,paintProfileEffect} from './pass-effects.js?v=5';
 import {insigniaArt,illustratedIconLevels,atlasIconLevels} from './pass-insignia.js?v=4';
-import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity,OBJECTIVE_MEDALS,claimExtraRewards} from './site-progression.js?v=7';
+import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity,OBJECTIVE_MEDALS,claimExtraRewards} from './site-progression.js?v=8';
 import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=4';
 import {verificationMessage} from './verification-message.js?v=1';
@@ -201,7 +201,7 @@ window.addEventListener('focus',refreshAvatarUnlocks);
 setInterval(refreshAvatarUnlocks,30000);
 
 let passRequest=0,passStateView=null,passChapter=null,equipped={},cosmeticBusy=false,confirmedBase='tva',wardrobeCategory='avatar';
-const rewardNames={title:'Titolo',frame:'Cornice',background:'Sfondo profilo',effect:'Effetto profilo',icon:'Icona',medal:'Medaglia',avatar:'Avatar esclusivo',game:''};
+const rewardNames={title:'Titolo',frame:'Cornice',background:'Sfondo profilo',effect:'Effetto profilo',icon:'Icona',medal:'Medaglia',avatar:'Avatar esclusivo',game:'Modalità Gioca'};
 const rewardMarks={title:'✦',frame:'◉',background:'▧',effect:'✧',icon:'◆',medal:'✪',avatar:'♙'};
 function resetSitePass(){
  passRequest++;passStateView=null;passChapter=null;wardrobeCategory='avatar';equipped={};cosmeticBusy=false;confirmedBase='tva';$('pass-equipped').replaceChildren();$('pass-avatar-grid').querySelectorAll('[data-pass-avatar]').forEach(n=>n.remove());$('pass-avatar-grid').classList.remove('has-pass-avatar');$('avatar-cosmetic-status').textContent='';$('equipped-title').textContent='';$('equipped-title').hidden=true;paintProfileEffect($('avatar-initial'),null);$('equipped-emblems').replaceChildren();$('cosmetic-status').textContent='';paintProfileBackground($('profile-cosmetic-head'),null);
@@ -234,6 +234,11 @@ function rewardArt(r){
  const id='passg'+(++passArtSerial),art=document.createElement('span');art.className='pass-art';art.setAttribute('aria-hidden','true');
  const color=r.type==='game'?'#9caec2':r.color;
  art.style.setProperty('--reward-color',color);
+ if(r.type==='game'){
+  art.classList.add('pass-game-art');
+  art.innerHTML='<svg viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'G"><stop stop-color="#f8fafc"/><stop offset=".45" stop-color="'+color+'"/><stop offset="1" stop-color="#334155"/></linearGradient></defs><path d="M37 38h46c9 0 15 7 18 17l7 24c2 8-7 14-14 9L78 74H42L26 88c-7 5-16-1-14-9l7-24c3-10 9-17 18-17Z" fill="url(#'+id+'G)" stroke="#fff" stroke-opacity=".65" stroke-width="2"/><path d="M38 52v18m-9-9h18M80 57h.1M91 68h.1" stroke="#142033" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="57" r="3" fill="#142033"/><circle cx="91" cy="68" r="3" fill="#142033"/></svg>';
+  return art;
+ }
  if(backgroundImage(r)){const img=document.createElement('img');img.src=backgroundImage(r);img.alt='';img.width=552;img.height=308;img.decoding='async';img.loading='lazy';art.classList.add('pass-background-art');img.addEventListener('error',()=>{art.classList.remove('pass-background-art');art.innerHTML='<svg viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'G"><stop stop-color="#f8fafc"/><stop offset=".5" stop-color="'+color+'"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>'+shapes.background.replaceAll('#G','#'+id+'G')+'</svg>';},{once:true});art.append(img);return art;}
  if(r.type==='effect'){const fx=effectMarkup(r.level,true);if(fx){art.classList.add('pass-effect-art');art.innerHTML=fx;return art;}}
  if(r.type==='icon'&&illustratedIconLevels.has(r.level)){const img=document.createElement('img');img.src='/account/insignia/icon-'+r.level+'.webp?v=1';img.alt='';img.width=192;img.height=192;img.decoding='async';art.classList.add('pass-insignia-art','pass-icon-art');img.addEventListener('error',()=>{art.innerHTML=insigniaArt(r,id);},{once:true});art.append(img);return art;}
@@ -355,9 +360,14 @@ function previewFinalBundle(){
  const box=$('pass-preview');box.replaceChildren();box.classList.remove('pass-preview-title','pass-preview-has-background');box.classList.add('pass-preview-final');box.style.setProperty('--preview-color','#ffd36b');
  const kicker=document.createElement('small');kicker.className='pass-preview-kicker';kicker.textContent='LIVELLO 100 · PACCHETTO LEGGENDARIO';
  const name=document.createElement('strong');name.className='pass-final-heading';name.textContent='Leggenda del Multiverso';
- const info=document.createElement('p');info.textContent=passStateView.level>=100?'5 ricompense sbloccate · Equipaggiale singolarmente.':'5 ricompense · Si sbloccano al livello 100 ('+THRESHOLDS[99].toLocaleString('it-IT')+' XP).';
- const future=document.createElement('small');future.className='pass-final-future';future.textContent='Modalità di gioco · In arrivo';
- box.append(kicker,name,info,finalRewardTiles(),future);
+ const info=document.createElement('p');info.textContent=passStateView.level>=100?'5 ricompense cosmetiche e il Pacchetto Gioca Leggendario sono sbloccati.':'5 ricompense cosmetiche e il Pacchetto Gioca Leggendario si sbloccano al livello 100 ('+THRESHOLDS[99].toLocaleString('it-IT')+' XP).';
+ const game=REWARDS.find(r=>r.type==='game'&&r.level===100),gameTile=document.createElement('div');gameTile.className='pass-final-tile pass-final-game';gameTile.style.setProperty('--reward-color',game?.color||'#60a5fa');
+ const gameCategory=document.createElement('small');gameCategory.className='pass-final-category';gameCategory.textContent='MODALITÀ GIOCA';
+ const gameName=document.createElement('span');gameName.className='pass-final-name';gameName.textContent=game?.name||'Pacchetto Gioca Leggendario';
+ if(game)gameTile.append(rewardArt(game));gameTile.append(gameCategory,gameName);
+ if(passStateView.level>=100){const link=document.createElement('a');link.href='/gioca/';link.className='pass-equip-button';link.textContent='Apri Gioca';gameTile.append(link);}
+ const future=document.createElement('small');future.className='pass-final-future';future.textContent=passStateView.level>=100?'Modalità bonus sbloccata nella sezione Gioca.':'La ricompensa include anche una variante speciale di gioco.';
+ box.append(kicker,name,info,finalRewardTiles(),gameTile,future);
 }
 function previewReward(r){
  if(!r||!passStateView)return;
@@ -369,7 +379,7 @@ function previewReward(r){
  box.classList.toggle('pass-preview-title',r.type==='title');
  const art=r.type==='title'?null:rewardArt(r),body=document.createElement('div'),kicker=document.createElement('small'),name=document.createElement('strong'),info=document.createElement('p');
  kicker.className='pass-preview-kicker';kicker.textContent='LIVELLO '+r.level+(r.type==='game'?'':' · '+rewardNames[r.type].toUpperCase());name.textContent=r.name;
- if(r.type==='game')info.textContent='In arrivo';
+ if(r.type==='game')info.textContent=available?'Sbloccato · apri Gioca per usare questa modalità bonus.':'Si sblocca al livello '+r.level+' ('+THRESHOLDS[r.level-1].toLocaleString('it-IT')+' XP).';
  else if(!r.available)info.textContent='Concept illustrativo · ricompensa in preparazione.';
  else if(available)info.textContent=equipped[r.type]===r.level?'Equipaggiato sul profilo.':'Sbloccato · Pronto da equipaggiare.';
  else info.textContent='Si sblocca a '+THRESHOLDS[r.level-1].toLocaleString('it-IT')+' XP.';
@@ -381,7 +391,7 @@ function previewReward(r){
   if(r.type==='background'){paintProfileBackground(demo,r);const sample=document.createElement('small');sample.textContent=$('profile-display').textContent||'Il tuo profilo';label.prepend(sample);}
   body.append(demo);if(r.type==='effect'){const description=document.createElement('p');description.className='pass-effect-description';description.textContent=effectDescription(r.level);body.append(description);}
  }
- if(available){const action=document.createElement('button');action.type='button';action.className='pass-equip-button';action.textContent=equipped[r.type]===r.level?'Rimuovi':'Equipaggia';action.onclick=()=>equipCosmetic(r,equipped[r.type]===r.level);body.append(action);}if(r.type==='title'){name.classList.add('pass-title-text');name.style.setProperty('--reward-color',r.color);}if(art)box.append(art);box.append(body);
+ if(available&&r.type==='game'){const action=document.createElement('a');action.href='/gioca/';action.className='pass-equip-button';action.textContent='Apri Gioca';body.append(action);}else if(available){const action=document.createElement('button');action.type='button';action.className='pass-equip-button';action.textContent=equipped[r.type]===r.level?'Rimuovi':'Equipaggia';action.onclick=()=>equipCosmetic(r,equipped[r.type]===r.level);body.append(action);}if(r.type==='title'){name.classList.add('pass-title-text');name.style.setProperty('--reward-color',r.color);}if(art)box.append(art);box.append(body);
 }
 function chapterEdge(index,direction){
  const target=CHAPTERS[index+direction];if(!target)return null;
@@ -413,8 +423,8 @@ function renderPassChapter(preferredLevel=null,focusSelected=false){
   const isFinal=r.level===100,reached=r.level<=state.level,open=reached&&(r.available||isFinal),card=document.createElement('article');card.className='pass-card'+(open?' pass-earned':'')+(r.level===state.level?' pass-current':'') +(!r.available&&!isFinal?' pass-future':'')+(isFinal?' pass-card-final':'');card.style.setProperty('--reward-color',r.color);
   const head=document.createElement('span');head.className='pass-level';head.textContent='LV '+String(r.level).padStart(2,'0');const flag=document.createElement('span');flag.className='pass-card-flag';flag.textContent=open?'✓':r.type==='game'&&!isFinal?'':'🔒';const title=document.createElement('strong');title.textContent=r.name;
   const extra=document.createElement('small');extra.textContent=rewardNames[r.type];const status=document.createElement('small');status.className='pass-status';
-  status.textContent=r.type==='game'?'':!r.available?(reached?'Premio in preparazione':'In preparazione · '+THRESHOLDS[r.level-1]+' XP'):open?(r.level===state.level?'Livello attuale':'Sbloccato'):THRESHOLDS[r.level-1]+' XP';
-  const pick=document.createElement('button');pick.type='button';pick.className='pass-card-pick';pick.dataset.level=String(r.level);pick.setAttribute('aria-label','Anteprima livello '+r.level+': '+(isFinal?'Pacchetto leggendario, cinque ricompense':r.name));pick.append(head,flag);if(isFinal){const main=BONUS_REWARDS.find(reward=>reward.type==='avatar'),art=rewardArt(main),more=document.createElement('span');more.className='pass-final-more';more.textContent='+'+(BONUS_REWARDS.length-1);more.setAttribute('aria-label',(BONUS_REWARDS.length-1)+' altre ricompense');art.append(more);title.textContent=main.name;pick.append(art,title);extra.textContent='5 ricompense';status.textContent=open?'Sbloccato':THRESHOLDS[99].toLocaleString('it-IT')+' XP';}else if(r.type==='title'){card.classList.add('pass-card-title');title.classList.add('pass-title-text');pick.append(title);}else pick.append(rewardArt(r),title);if(extra.textContent)pick.append(extra);if(status.textContent)pick.append(status);pick.onclick=()=>{previewReward(r);grid.querySelectorAll('.pass-card-pick').forEach(b=>b.setAttribute('aria-pressed',String(b===pick)));};pick.setAttribute('aria-pressed','false');card.append(pick);grid.append(card);
+  status.textContent=r.type==='game'?(open?'Bonus Gioca sbloccato':'Bonus Gioca · '+THRESHOLDS[r.level-1].toLocaleString('it-IT')+' XP'):!r.available?(reached?'Premio in preparazione':'In preparazione · '+THRESHOLDS[r.level-1]+' XP'):open?(r.level===state.level?'Livello attuale':'Sbloccato'):THRESHOLDS[r.level-1]+' XP';
+  const pick=document.createElement('button');pick.type='button';pick.className='pass-card-pick';pick.dataset.level=String(r.level);pick.setAttribute('aria-label','Anteprima livello '+r.level+': '+(isFinal?'Pacchetto leggendario, cinque ricompense':r.name));pick.append(head,flag);if(isFinal){const main=BONUS_REWARDS.find(reward=>reward.type==='avatar'),art=rewardArt(main),more=document.createElement('span');more.className='pass-final-more';more.textContent='+'+(BONUS_REWARDS.length-1);more.setAttribute('aria-label',(BONUS_REWARDS.length-1)+' altre ricompense');art.append(more);title.textContent=main.name;pick.append(art,title);extra.textContent='5 cosmetici + Gioca';status.textContent=open?'Sbloccato':THRESHOLDS[99].toLocaleString('it-IT')+' XP';}else if(r.type==='title'){card.classList.add('pass-card-title');title.classList.add('pass-title-text');pick.append(title);}else pick.append(rewardArt(r),title);if(extra.textContent)pick.append(extra);if(status.textContent)pick.append(status);pick.onclick=()=>{previewReward(r);grid.querySelectorAll('.pass-card-pick').forEach(b=>b.setAttribute('aria-pressed',String(b===pick)));};pick.setAttribute('aria-pressed','false');card.append(pick);grid.append(card);
  }
  if(next)grid.append(next);
  const selected=chapter.rewards.find(r=>r.level===preferredLevel)||chapter.rewards.find(r=>r.level===state.level)||chapter.rewards[0];previewReward(selected);
