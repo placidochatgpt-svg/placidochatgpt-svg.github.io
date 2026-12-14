@@ -64,6 +64,17 @@ try{
  const social=page.locator('#social'),visibility=page.locator('#social-visible'),incoming=page.locator('#social-incoming'),friends=page.locator('#social-friends'),results=page.locator('#social-results'),query=page.locator('#social-query');
  await incoming.getByText('MarvelFriend',{exact:true}).waitFor();
  assert.equal(await visibility.isChecked(),false);
+ const shortcut=page.locator('#profile-shortcuts a[href="#social"]');
+ await shortcut.waitFor({state:'visible'});
+ await page.evaluate(()=>{document.getElementById('social').open=false;});
+ await shortcut.click();
+ assert.ok(await social.evaluate(n=>n.open));
+ assert.ok(await page.evaluate(()=>document.activeElement===document.querySelector('#social > summary')));
+ assert.equal(await page.locator('#profile-shortcuts a[href="#backup-panel"]').isVisible(),false);
+ await page.evaluate(()=>{location.hash='#backup-panel';document.getElementById('backup-panel').hidden=false;});
+ await page.waitForFunction(()=>document.getElementById('backup-panel').open);
+ await page.evaluate(()=>{document.getElementById('backup-panel').hidden=true;location.hash='#social';});
+ await page.locator('#social-incoming').getByText('MarvelFriend',{exact:true}).waitFor();
  await page.evaluate(()=>{window.__sameIncoming=document.querySelector('#social-incoming article');window.__listCalls=window.__communityFixture.calls.filter(x=>x.p_action==='list').length;});
  await social.locator('#social-refresh').click();
  await page.waitForFunction(()=>window.__communityFixture.calls.filter(x=>x.p_action==='list').length>window.__listCalls);

@@ -375,3 +375,11 @@ main:has(#auth-view:not([hidden])){width:100%;max-width:560px;min-width:0;margin
 #wardrobe-avatar-panel .avatar-selection-message:empty{display:none}
 #profile-save[hidden]{display:none!important}
 @media(max-width:480px){#avatar-picker{--collection-avatar-size:72px}}
+
+/* Shortcuts to the existing profile panels, without duplicating account data. */
+.profile-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0 16px}
+.profile-shortcuts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 4px;color:#e5e9f2;font:750 12px/1.2 system-ui,sans-serif;text-decoration:none;background:#171e29;border:1px solid #ffffff25;border-radius:8px;overflow-wrap:anywhere}
+.profile-shortcuts a:hover,.profile-shortcuts a:focus-visible{border-color:#e5b86b;color:#f5d6a1}
+.profile-shortcuts a:focus-visible{outline:2px solid #e5b86b;outline-offset:2px}
+#signed-view>.profile-section{scroll-margin-top:85px}
+@media(max-width:700px){.profile-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.profile-shortcuts a{font-size:12px}#signed-view>.profile-section{scroll-margin-top:65px}}
