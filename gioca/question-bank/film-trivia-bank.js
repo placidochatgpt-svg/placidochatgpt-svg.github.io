@@ -850,5 +850,855 @@ export const FILM_TRIVIA_QUESTIONS = [
     "why": "Quando la nave di Thanos apre il fuoco sul complesso, Ant-Man evita il primo colpo rimpicciolendosi.",
     "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
     "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_051",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "In Endgame, come entra Wasp nella scena dei portali?",
+    "a": [
+      "Un portale enorme già aperto",
+      "Un piccolo portale che si allarga mentre lei torna alla sua dimensione normale.",
+      "Una navetta asgardiana",
+      "Una fenditura creata da Strange"
+    ],
+    "correct": 1,
+    "why": "Hope attraversa un portale minuscolo che cresce insieme a lei fino alla sua dimensione normale.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_052",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale errore di continuità si nota nello scudo di Captain America nella scena dei portali di Endgame?",
+    "a": [
+      "In un'inquadratura lo scudo appare integro, nonostante fosse stato spezzato da Thanos.",
+      "Lo scudo cambia colore",
+      "Steve usa uno scudo di vibranio nuovo",
+      "Lo scudo scompare prima del portale"
+    ],
+    "correct": 0,
+    "why": "Lo scudo era stato spezzato da Thanos poco prima, ma in una ripresa della scena dei portali appare integro.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_053",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale fotografia guarda Tony poco prima di risolvere il viaggio nel tempo in Endgame?",
+    "a": [
+      "Una foto di Tony con Steve Rogers",
+      "Una foto di Tony con Morgan",
+      "Una foto di Tony con Howard Stark",
+      "Una foto di Tony con Peter Parker."
+    ],
+    "correct": 3,
+    "why": "Tony osserva una fotografia che lo ritrae insieme a Peter Parker prima di intuire la soluzione basata sul modello di Möbius.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_054",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quali eroi compaiono nel logo Marvel all'inizio di Endgame?",
+    "a": [
+      "Solo i sei Avengers originali",
+      "Tutti i personaggi del MCU",
+      "Solo gli eroi che non erano stati polverizzati dallo schiocco.",
+      "Solo i Guardiani della Galassia"
+    ],
+    "correct": 2,
+    "why": "Il logo iniziale mostra i personaggi che non erano stati eliminati dallo schiocco di Thanos.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_055",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Che cosa fa Stan Lee nel cameo ambientato a Camp Lehigh nel 1970 in Endgame?",
+    "a": [
+      "Guida un autobus e dice «Excelsior»",
+      "Guida un'auto, ascolta Hey Lawdy Mama e grida «Make love, not war!»",
+      "Legge un giornale e grida «Avengers Assemble»",
+      "Vende un fumetto e saluta Steve"
+    ],
+    "correct": 1,
+    "why": "Stan Lee passa in auto ascoltando Hey Lawdy Mama e urla lo slogan pacifista «Make love, not war!».",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_056",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Perché Clint Barton porta un braccialetto elettronico all'inizio di Endgame?",
+    "a": [
+      "Per gli arresti domiciliari dopo gli eventi di Civil War.",
+      "Per essere controllato dallo S.H.I.E.L.D.",
+      "Per la missione a Tokyo",
+      "Per evitare la fuga dal Wakanda"
+    ],
+    "correct": 0,
+    "why": "Clint è agli arresti domiciliari in seguito alle conseguenze di Civil War, come Scott Lang.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_057",
+    "category": "film",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale codice è riportato sul pianeta-giardino di Thanos in Endgame?",
+    "a": [
+      "616",
+      "838",
+      "199999",
+      "0259-S"
+    ],
+    "correct": 3,
+    "why": "Il pianeta di Thanos è identificato dall'etichetta 0259-S, possibile richiamo al numero di un albo degli Avengers.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_058",
+    "category": "film",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quali due ospiti riconoscibili compaiono nel gruppo di supporto di Steve in Endgame?",
+    "a": [
+      "Stan Lee e Jack Kirby",
+      "Kevin Feige e Joss Whedon",
+      "Il regista Joe Russo e il fumettista Jim Starlin.",
+      "Taika Waititi e James Gunn"
+    ],
+    "correct": 2,
+    "why": "Nel gruppo di supporto si riconoscono il co-regista Joe Russo e Jim Starlin, creatore di Thanos.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_059",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale numero è riportato sul deposito in cui Scott Lang ritrova il furgone in Endgame?",
+    "a": [
+      "6160",
+      "616",
+      "838",
+      "199999"
+    ],
+    "correct": 1,
+    "why": "Il deposito è il numero 616, riferimento all'universo principale dei fumetti Marvel, Terra-616.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_060",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale libro sta leggendo la guardia interpretata da Ken Jeong nella struttura di deposito in Endgame?",
+    "a": [
+      "The Terminal Beach di J. G. Ballard.",
+      "Dune di Frank Herbert",
+      "Cronache marziane di Ray Bradbury",
+      "Il mondo sommerso di J. G. Ballard"
+    ],
+    "correct": 0,
+    "why": "La guardia legge The Terminal Beach di J. G. Ballard, che contiene un racconto intitolato End-Game.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_061",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "A chi appartengono alcuni nomi sulla parete commemorativa dei Vanished in Endgame?",
+    "a": [
+      "Ai supereroi scomparsi",
+      "Agli abitanti di New York",
+      "Ai membri dello S.H.I.E.L.D.",
+      "A persone che hanno lavorato ai film Marvel."
+    ],
+    "correct": 3,
+    "why": "Tra i nomi della parete commemorativa figurano anche persone che hanno lavorato alle produzioni Marvel.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_062",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "A quale indumento di Taika Waititi fa riferimento la maglietta di Korg in Endgame?",
+    "a": [
+      "Alla tuta di Thor",
+      "Alla maglia di Hulk",
+      "A una tutina indossata da Taika al Comic-Con del 2017.",
+      "Al costume da gladiatore di Valkyrie"
+    ],
+    "correct": 2,
+    "why": "La maglietta di Korg riprende una tutina indossata da Taika Waititi al Comic-Con 2017.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_063",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale gusto di Ben & Jerry's sta mangiando Hulk in Endgame?",
+    "a": [
+      "Chunky Monkey",
+      "Hulk-A-Hulk-A-Burning-Fudge",
+      "Phish Food",
+      "Half Baked"
+    ],
+    "correct": 1,
+    "why": "Durante la pianificazione del colpo nel tempo, Hulk mangia il gusto Hulk-A-Hulk-A-Burning-Fudge.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_064",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "A quale progetto di Tony Stark richiama la piattaforma della macchina del tempo in Endgame?",
+    "a": [
+      "Al design del primo reattore Arc di Tony.",
+      "All'armatura Mark I",
+      "Al reattore del Tesseract",
+      "Alla maschera di Ant-Man"
+    ],
+    "correct": 0,
+    "why": "La disposizione delle mani e il pavimento della piattaforma riprendono il design del reattore Arc originale di Tony.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_065",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Perché Steve dice «Hail Hydra» nell'ascensore del 2012 in Endgame?",
+    "a": [
+      "Per liberare Bucky",
+      "Per fermare Rumlow",
+      "Per accedere al database dello S.H.I.E.L.D.",
+      "Per ottenere lo scettro di Loki."
+    ],
+    "correct": 3,
+    "why": "Steve usa la frase per convincere gli agenti dell'HYDRA a consegnargli lo scettro di Loki.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_066",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Come chiamano Rocket gli Asgardiani in Endgame?",
+    "a": [
+      "Procione",
+      "Scoiattolo",
+      "Coniglio",
+      "Furetto"
+    ],
+    "correct": 2,
+    "why": "Gli Asgardiani chiamano Rocket «coniglio», soprannome che Thor aveva già usato in precedenza.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_067",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Che cosa si trova sulla scrivania di Hank Pym nel 1970 in Endgame?",
+    "a": [
+      "Il casco di Iron Man",
+      "L'elmetto originale di Ant-Man in stile fumetto.",
+      "La maschera di Yellowjacket",
+      "Il casco di Wasp"
+    ],
+    "correct": 1,
+    "why": "Sulla scrivania di Hank Pym a Camp Lehigh è visibile l'elmetto originale di Ant-Man, dal design classico dei fumetti.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_068",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale personaggio di Agent Carter appare come autista di Howard Stark in Endgame?",
+    "a": [
+      "Edwin Jarvis, interpretato da James D'Arcy.",
+      "Howard Stark",
+      "Dum Dum Dugan",
+      "Arnim Zola"
+    ],
+    "correct": 0,
+    "why": "Compare Edwin Jarvis, l'autista di Howard Stark interpretato da James D'Arcy nella serie Agent Carter.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_069",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale personaggio extraterrestre si intravede dietro Hope durante la battaglia finale di Endgame?",
+    "a": [
+      "Cosmo il cane",
+      "Korg",
+      "Miek",
+      "Howard il Papero"
+    ],
+    "correct": 3,
+    "why": "Howard the Duck compare brevemente sullo sfondo dietro Hope durante la battaglia finale.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_070",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Chi è il ragazzo presente al funerale di Tony Stark in Endgame?",
+    "a": [
+      "Peter Parker",
+      "Morgan Stark",
+      "Harley Keener, il ragazzo incontrato da Tony in Iron Man 3.",
+      "Ego"
+    ],
+    "correct": 2,
+    "why": "Il giovane al funerale è Harley Keener, che Tony aveva conosciuto in Iron Man 3.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_071",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale frase si scambiano Steve e Bucky prima che Steve parta per restituire le Gemme in Endgame?",
+    "a": [
+      "«Non tornare senza di me»",
+      "«Non fare niente di stupido».",
+      "«Non perdere lo scudo»",
+      "«Ricordati di casa»"
+    ],
+    "correct": 1,
+    "why": "I due si scambiano la battuta «non fare niente di stupido», riprendendo il dialogo di Captain America: Il primo Vendicatore.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_072",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale suono si sente dopo i titoli di coda di Endgame, senza una scena aggiuntiva?",
+    "a": [
+      "Il rumore di un martello che batte sul metallo.",
+      "Il suono del reattore Arc",
+      "Una sirena di allarme",
+      "La voce di Tony Stark"
+    ],
+    "correct": 0,
+    "why": "Dopo i titoli non c'è una scena, ma si sente un martello che batte sul metallo: richiama Tony mentre costruisce la prima armatura.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_073",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Come chiama Tony Doctor Strange durante la pianificazione della rapina in Endgame?",
+    "a": [
+      "«Il chirurgo di Greenwich»",
+      "«Il mago di Kamar-Taj»",
+      "«Il maestro delle arti mistiche»",
+      "«Il mago di Bleecker Street»."
+    ],
+    "correct": 3,
+    "why": "Tony chiama Strange «Bleecker Street magician», riferimento all'indirizzo del Sanctum di New York.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_074",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "A chi è destinato il messaggio registrato da Tony nel casco a bordo della Benatar in Endgame?",
+    "a": [
+      "A Steve Rogers",
+      "A Morgan Stark",
+      "A Pepper Potts.",
+      "A Happy Hogan"
+    ],
+    "correct": 2,
+    "why": "Tony registra un messaggio di addio per Pepper e le chiede di non pubblicarlo sui social.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_075",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale nave di Thor: Ragnarok si riconosce tra i rottami all'inizio di Infinity War?",
+    "a": [
+      "La Statesman",
+      "La nave da diporto del Gran Maestro.",
+      "La Sanctuary II",
+      "La Milano"
+    ],
+    "correct": 1,
+    "why": "Tra i rottami della nave asgardiana compare il vascello da diporto del Gran Maestro visto in Thor: Ragnarok.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_076",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale frase di Loki viene richiamata da Heimdall quando invia Hulk sulla Terra in Infinity War?",
+    "a": [
+      "«Lascia che la magia oscura scorra attraverso di me un'ultima volta».",
+      "«Apri il Bifrost ancora una volta»",
+      "«Per Asgard, fino alla fine»",
+      "«Che gli dei mi guidino»"
+    ],
+    "correct": 0,
+    "why": "Heimdall riprende la formulazione usata da Loki con Thor in The Avengers quando invoca la magia oscura.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_077",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "A cosa corrispondono i colori delle lampade nella stanza di Wanda e Visione in Infinity War?",
+    "a": [
+      "Ai colori delle Gemme dell'Infinito",
+      "Ai colori del Wakanda",
+      "Ai colori dei loro costumi",
+      "Ai colori dei poteri di Wanda e Visione."
+    ],
+    "correct": 3,
+    "why": "Le lampade nella stanza richiamano i colori associati ai poteri di Wanda e Visione.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_078",
+    "category": "film",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Da chi riceve Tony il telefono pieghevole che porta in Infinity War?",
+    "a": [
+      "Da Nick Fury in The Avengers",
+      "Da Natasha in Age of Ultron",
+      "Da Steve Rogers, alla fine di Civil War.",
+      "Da Pepper in Iron Man 3"
+    ],
+    "correct": 2,
+    "why": "Il telefono è quello che Steve aveva inviato a Tony alla fine di Captain America: Civil War.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_079",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Che cosa succede agli occhiali da sole di Tony quando attiva l'armatura nanotecnologica in Infinity War?",
+    "a": [
+      "Si rompono per l'energia",
+      "L'armatura li ingloba mentre si forma.",
+      "Vengono teletrasportati",
+      "Tony li toglie prima di attivarla"
+    ],
+    "correct": 1,
+    "why": "Quando l'armatura nanotecnologica si forma, ingloba anche gli occhiali da sole di Tony.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_080",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "A quale videogioco arcade sta giocando Groot sulla nave dei Guardiani in Infinity War?",
+    "a": [
+      "Defender",
+      "Asteroids",
+      "Space Invaders",
+      "Pac-Man"
+    ],
+    "correct": 0,
+    "why": "Il giovane Groot sta giocando a Defender, classico videogioco arcade degli anni Ottanta.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_081",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale film di fantascienza cita Peter quando parla con Tony su Titano in Infinity War?",
+    "a": [
+      "Predator",
+      "Blade Runner",
+      "La cosa",
+      "Aliens"
+    ],
+    "correct": 3,
+    "why": "Peter chiede a Tony se abbia visto Aliens; la scena contiene anche un richiamo visivo al film.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_082",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale personaggio di Arrested Development è richiamato dall'uomo dipinto di blu nel museo del Collezionista?",
+    "a": [
+      "Gob Bluth",
+      "Michael Bluth",
+      "Tobias Funke",
+      "Buster Bluth"
+    ],
+    "correct": 2,
+    "why": "L'uomo dipinto di blu nella collezione del Collezionista è un riferimento a Tobias Funke.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_083",
+    "category": "film",
+    "difficulty": "expert",
+    "project": null,
+    "q": "In quale parte dell'HUD di Iron Man compare l'arma che Tony sta per selezionare in Infinity War?",
+    "a": [
+      "Al centro del reattore",
+      "Nell'angolo sinistro del display del casco.",
+      "Sul polso sinistro",
+      "Nel visore di Peter Parker"
+    ],
+    "correct": 1,
+    "why": "L'arma selezionata compare nell'angolo sinistro dell'interfaccia del casco subito prima che Tony la utilizzi.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_084",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Perché Cull Obsidian ha una mano artificiale quando arriva in Wakanda in Infinity War?",
+    "a": [
+      "Il portale gli ha reciso la mano a New York.",
+      "L'ha persa combattendo Hulk",
+      "È stata tagliata da Thor",
+      "È stata distrutta dalla Gemma della Mente"
+    ],
+    "correct": 0,
+    "why": "Il portale di chiusura gli aveva tagliato la mano durante lo scontro a New York; in Wakanda usa una protesi.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_085",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale segno mostra che le mani di Doctor Strange non sono guarite in Infinity War?",
+    "a": [
+      "Sono coperte da ustioni",
+      "Sono state ferite da Thanos",
+      "Sono completamente guarite",
+      "Sono ancora sfregiate e tremano per l'incidente d'auto."
+    ],
+    "correct": 3,
+    "why": "Le mani di Strange sono ancora visibilmente segnate e tremanti dopo l'incidente che ha causato la sua carriera da chirurgo.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_086",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale Gemma cura la ferita al petto di Thanos causata da Stormbreaker in Infinity War?",
+    "a": [
+      "La Gemma della Realtà",
+      "La Gemma dello Spazio",
+      "La Gemma del Tempo.",
+      "La Gemma della Mente"
+    ],
+    "correct": 2,
+    "why": "Un bagliore verde della Gemma del Tempo guarisce la ferita provocata da Stormbreaker.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_087",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Come viene sistemata l'armatura di Thanos nella scena finale di Infinity War?",
+    "a": [
+      "È riposta in una teca",
+      "È appesa a una struttura come uno spaventapasseri.",
+      "È montata su un'altra armatura",
+      "È fusa in una statua"
+    ],
+    "correct": 1,
+    "why": "L'armatura è appesa a una struttura con l'aspetto di uno spaventapasseri, immagine ripresa dai fumetti.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_088",
+    "category": "film",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale modello di auto guida Nick Fury nella scena post-credit di Infinity War?",
+    "a": [
+      "Infiniti QX50",
+      "Audi R8",
+      "BMW i8",
+      "Mercedes-Benz Classe S"
+    ],
+    "correct": 0,
+    "why": "Nella scena dopo i titoli di coda Nick Fury si trova a bordo di una Infiniti QX50.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_089",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Chi presta la voce alla chiamata di soccorso asgardiana all'inizio di Infinity War?",
+    "a": [
+      "Joss Whedon",
+      "Taika Waititi",
+      "Jon Favreau",
+      "Kenneth Branagh"
+    ],
+    "correct": 3,
+    "why": "La voce della chiamata di soccorso è quella di Kenneth Branagh, regista di Thor.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_090",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Come tiene le mani Mantis in Infinity War, richiamando il suo nome?",
+    "a": [
+      "Come un ragno",
+      "A pugno chiuso",
+      "Come una mantide religiosa.",
+      "Incrociate dietro la schiena"
+    ],
+    "correct": 2,
+    "why": "Mantis tiene le mani in una posizione che ricorda quella di una mantide religiosa.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_091",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Dove si svolge lo scontro finale di Black Panther?",
+    "a": [
+      "Su un ponte sospeso",
+      "Su una ferrovia sotterranea.",
+      "In un laboratorio",
+      "Nel museo del Wakanda"
+    ],
+    "correct": 1,
+    "why": "Lo scontro finale avviene lungo una ferrovia sotterranea: un richiamo letterale all'espressione underground railroad.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_092",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "A quale film fanno riferimento le scarpe auto-allaccianti create da Shuri in Black Panther?",
+    "a": [
+      "Ritorno al futuro - Parte II.",
+      "Blade Runner",
+      "Tron",
+      "RoboCop"
+    ],
+    "correct": 0,
+    "why": "Le scarpe auto-allaccianti di Shuri richiamano quelle viste in Back to the Future Part II.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_093",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale marchio di sandali T'Challa indossa e Shuri prende in giro in Black Panther?",
+    "a": [
+      "Gucci",
+      "Prada",
+      "Balenciaga",
+      "Alexander McQueen"
+    ],
+    "correct": 3,
+    "why": "I sandali presi in giro da Shuri sono di Alexander McQueen, secondo la costumista Ruth E. Carter.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_094",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale soprannome danno i bambini wakandiani a Bucky Barnes in Black Panther?",
+    "a": [
+      "Winter Soldier",
+      "White Panther",
+      "White Wolf",
+      "Ghost"
+    ],
+    "correct": 2,
+    "why": "I bambini del Wakanda chiamano Bucky White Wolf, nome del fratello adottivo di T'Challa nei fumetti.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_095",
+    "category": "film",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Chi interpreta il giovane T'Chaka nel flashback del 1992 in Black Panther?",
+    "a": [
+      "John Kani",
+      "Atandwa Kani",
+      "Daniel Kaluuya",
+      "Sterling K. Brown"
+    ],
+    "correct": 1,
+    "why": "Il giovane T'Chaka è interpretato da Atandwa Kani, figlio di John Kani che interpreta la versione adulta.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_096",
+    "category": "film",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Con quale ruolo viene accreditato Stan Lee in Black Panther?",
+    "a": [
+      "Thirsty Gambler",
+      "Busan Dealer",
+      "Casino Guard",
+      "Wakandan Spy"
+    ],
+    "correct": 0,
+    "why": "Il cameo di Stan Lee nel casinò di Busan è accreditato come Thirsty Gambler.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_097",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quali tre città ospitano i contatti di Killmonger in Black Panther, tutte sedi dei Sanctum di Doctor Strange?",
+    "a": [
+      "Parigi, Londra e Tokyo",
+      "New York, Madripoor e Sokovia",
+      "Wakanda, Asgard e Kamar-Taj",
+      "Londra, New York e Hong Kong."
+    ],
+    "correct": 3,
+    "why": "I contatti di Killmonger si trovano a Londra, New York e Hong Kong, le tre città in cui si trovano i Sanctum.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_098",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quali colori richiamano gli abiti di T'Challa, Okoye e Nakia al casinò di Busan?",
+    "a": [
+      "Blu, oro e bianco",
+      "Rosso, blu e giallo",
+      "Nero, rosso e verde.",
+      "Verde, viola e argento"
+    ],
+    "correct": 2,
+    "why": "Gli abiti richiamano il nero, il rosso e il verde della bandiera panafricana.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_099",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale rapper compare brevemente in Black Panther?",
+    "a": [
+      "Kendrick Lamar",
+      "Wale",
+      "Childish Gambino",
+      "Drake"
+    ],
+    "correct": 1,
+    "why": "Il rapper Wale fa una breve apparizione nel film.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
+  },
+  {
+    "id": "q_mif_mcu_100",
+    "category": "film",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "A quale eroe assomiglia l'uomo barbuto visibile su uno schermo durante l'interrogatorio di Klaue in Black Panther?",
+    "a": [
+      "Captain America",
+      "Bucky Barnes",
+      "Ulysses Klaue",
+      "T'Challa"
+    ],
+    "correct": 0,
+    "why": "La figura sullo schermo ricorda Captain America; la curiosità segnala una somiglianza visiva, non un cameo confermato.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "sourcePool": "marvel-details-trivia"
   }
 ];
