@@ -5,9 +5,10 @@ import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=4';
 import {verificationMessage} from './verification-message.js?v=1';
 import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSync,downloadSyncRecovery,clearSyncRecovery} from './progress-sync.js?v=1';
-import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=4';
+import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=5';
 import {readArenaStats,arenaSummary,arenaStatsKey} from '../gioca/profile-progress.js?v=1';
 import {bonusHref} from '../gioca/rewards.js?v=2';
+import {startSocial,stopSocial} from './social.js?v=1';
 const $=id=>document.getElementById(id);
 let client=null,mode='login',busy=false,session=null,recovering=false,googleEnabled=false,authReady=false,authInitializing=false;
 let entryMode=new URLSearchParams(location.search).get('mode')==='signup'?'signup':'login';
@@ -103,7 +104,7 @@ function usernameMessage(code){return ({INVALID_USERNAME:'Usa da 5 a 24 caratter
 async function usernameCheck(name){if(!validName(name))return 'INVALID_USERNAME';const {data,error}=await client.rpc('mif_username_status',{p_name:name});if(error||!['OK','INVALID_USERNAME','USERNAME_TAKEN','USERNAME_MODERATION'].includes(data))throw Error('Username verification unavailable');return data;}
 function profileStatus(s){$('profile-message').textContent=s}
 function backupStatus(s){$('backup-message').textContent=s}
-function hideAccountData(){stopSiteActivity();stopProgressNotices();$('arena-profile').hidden=true;resetSitePass();resetUnlockNotice();tiktokBusy=false;resetNameEditor();stopProgressSync();resetSyncUI();$('cloud-state').textContent='Controllo copia online…';profileEpoch++;profileReady=false;baseTheme='tva';tiktokState(null);$('tiktok-reward-panel').hidden=true;$('tiktok-locked-choice').setAttribute('aria-expanded','false');$('tiktok-handle').value='';$('tiktok-message').textContent='';$('profile-editor').hidden=true;$('profile-editor').open=false;$('backup-panel').open=false;$('profile-name').value='';setTheme('tva');$('avatar-picker').disabled=true;profileDisplay('');$('verified-status').textContent=session?.user?.email_confirmed_at?'✓ Email verificata':'';$('profile-save').disabled=true;profileStatus('');$('backup-panel').hidden=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;backupStatus('')}
+function hideAccountData(){stopSocial();stopSiteActivity();stopProgressNotices();$('arena-profile').hidden=true;resetSitePass();resetUnlockNotice();tiktokBusy=false;resetNameEditor();stopProgressSync();resetSyncUI();$('cloud-state').textContent='Controllo copia online…';profileEpoch++;profileReady=false;baseTheme='tva';tiktokState(null);$('tiktok-reward-panel').hidden=true;$('tiktok-locked-choice').setAttribute('aria-expanded','false');$('tiktok-handle').value='';$('tiktok-message').textContent='';$('profile-editor').hidden=true;$('profile-editor').open=false;$('backup-panel').open=false;$('profile-name').value='';setTheme('tva');$('avatar-picker').disabled=true;profileDisplay('');$('verified-status').textContent=session?.user?.email_confirmed_at?'✓ Email verificata':'';$('profile-save').disabled=true;profileStatus('');$('backup-panel').hidden=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;backupStatus('')}
 async function loadAccountData(id,epoch){try{
  const {data:auth,error:authError}=await client.auth.getUser();if(authError||auth?.user?.id!==id||epoch!==profileEpoch||userId()!==id)return;
  startProgressSync(client,auth.user);startSiteActivity(client,auth.user);startProgressNotices(client,auth.user);
@@ -117,6 +118,7 @@ async function loadAccountData(id,epoch){try{
  }
  if(epoch!==profileEpoch||userId()!==id)return;
  if(error){profileStatus('Profilo non disponibile. Riprova dopo aver aggiornato la pagina.');return}
+ if(data)startSocial(client,auth.user);
  savedName=data?.username||'';profileExists=!!data;nameHistory=data?.username_change_history??[];$('profile-name').value=savedName;profileReady=true;refreshNameEditor();baseTheme=Object.hasOwn(avatarThemes,data?.avatar_theme)&&data.avatar_theme!=='tiktok'?data.avatar_theme:'tva';let request=null;try{request=await readTikTok(id)}catch{$('tiktok-message').textContent='Verifica TikTok momentaneamente non disponibile.';}if(epoch!==profileEpoch||id!==userId())return;tiktokState(request);const theme=tiktokClaimed&&auth.user.user_metadata?.[tiktokActiveKey]===true?'tiktok':baseTheme;setTheme(theme);try{equipped=await readEquipped(client,id)}catch{equipped={};}if(epoch!==profileEpoch||id!==userId())return;confirmAvatar(theme);$('avatar-picker').disabled=false;$('profile-save').disabled=false;void checkUnlockNotices();void refreshSitePass();
  if(backupEnabled){$('backup-panel').hidden=false;refreshLocalStats();$('backup-save').disabled=backupBusy;$('backup-download').disabled=backupBusy;$('backup-merge').disabled=backupBusy;await refreshCloudStatus(id,epoch);}
  }catch{if(epoch===profileEpoch)profileStatus('Impossibile caricare il profilo.')}

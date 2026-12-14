@@ -16,6 +16,8 @@ export function notificationView(row,rewards=[],medals=[]){
   return {title:'Nuova medaglia',detail:medal.name+' · '+medal.bonusXP+' XP bonus',href:pass,action:'Apri il Pass',mark:'◇',category:'Traguardi'};
  }
  if(row?.kind==='tiktok')return {title:'Verifica TikTok approvata',detail:'L’avatar Ambasciatore TikTok è disponibile nel tuo armadio.',href:'/account/#profile-editor',action:'Apri il profilo',mark:'♪',category:'Account'};
+ if(row?.kind==='friend_request')return {title:'Nuova richiesta di amicizia',detail:'Un fan Marvel vuole aggiungerti agli amici.',href:'/account/#social',action:'Vedi richieste',mark:'＋',category:'Community'};
+ if(row?.kind==='friend_accepted')return {title:'Richiesta accettata',detail:'Una tua richiesta di amicizia è stata accettata.',href:'/account/#social',action:'Vedi amici',mark:'✓',category:'Community'};
  if(row?.kind==='reply'){
   const safe=typeof row.article_id==='string'&&/^[a-zA-Z0-9-]{1,200}$/.test(row.article_id);
   return {title:'Nuova risposta a un commento',detail:'Qualcuno ha risposto a un tuo commento nelle News.',href:'/marvel-news/'+(safe?'#notizia/'+row.article_id:''),action:'Apri la notizia',mark:'↳',category:'News'};
