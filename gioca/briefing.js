@@ -1,4 +1,4 @@
-import {getTier,quizRules} from './balance.js';
+import {getTier,quizRules} from './balance.js?v=2';
 import {requiredGameLevel} from './rewards.js';
 export const GAME_BRIEFINGS=Object.freeze({
  mystery:{title:'Marvel Mystery',genre:'Deduzione',tagline:'Un’identità segreta. Le domande giuste fanno la differenza.',rules:['Scegli domande a cui si può rispondere sì o no.','Usa gli indizi per restringere il campo.','Indovina il personaggio prima di esaurire i tentativi.']},
