@@ -11,7 +11,7 @@ import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,upda
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
 const STATS_KEY='mif-gioca-stats-v1',SPOILER_KEY='mif-gioca-spoiler-v1';
-let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passAuthClient=null,portalClient=null,activeFilter='all';
+let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
 
 const BOSS_QUESTION_BANK={
  "Doctor Doom":{id:"boss-doom",category:"comics",project:null,q:"Quale nazione governa Doctor Doom?",a:["Latveria","Wakanda","Genosha","Atlantide"],correct:0,why:"Victor von Doom è il sovrano di Latveria."},
@@ -633,16 +633,17 @@ function renderPassRewards(){
  });
 }
 function clearPass(){
- passEpoch++;passLevel=null;passInfo=null;renderPassRewards();
+ passEpoch++;passLevel=null;passInfo=null;passUserId=null;renderPassRewards();
  if(state?.variant&&requiredGameLevel(state.id,state.variant)>0)closeDialog();
 }
 function bindPassAuth(client){
  if(passAuthClient===client)return;
  passAuthClient=client;
- client.auth.onAuthStateChange(event=>{
+ client.auth.onAuthStateChange((event,session)=>{
   if(event==='SIGNED_OUT'){clearPass();return;}
   if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='USER_UPDATED'){
-   clearPass();setTimeout(refreshPass,0);
+   if(passUserId!==null&&passUserId!==session?.user?.id)clearPass();
+   setTimeout(refreshPass,0);
   }
  });
 }
@@ -656,7 +657,7 @@ async function refreshPass(){
   if(error||!data?.user||!data.user.email_confirmed_at){clearPass();return;}
   const pass=await readSiteXP(client,data.user.id);
   if(epoch!==passEpoch)return;
-  passLevel=Math.max(1,Math.min(100,Math.floor(Number(pass.level)||1)));passInfo=pass;renderPassRewards();
+  passUserId=data.user.id;passLevel=Math.max(1,Math.min(100,Math.floor(Number(pass.level)||1)));passInfo=pass;renderPassRewards();
  }catch{if(epoch===passEpoch)clearPass();}
 }
 function waitForAccount(){
