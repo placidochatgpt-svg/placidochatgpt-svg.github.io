@@ -34,5 +34,7 @@ test('a daily loss counts completion but cannot grant a victory',()=>{
 });
 test('malformed storage and duplicate game identifiers are sanitized',()=>{
  const s=normalizeMissions({daily:{key:'2026-12-14',played:-9,wins:'7',wonGames:['quiz','quiz','local']}},monday);
- assert.equal(s.daily.played,0);assert.equal(s.daily.wins,0);assert.deepEqual(s.daily.wonGames,['quiz']);
+ assert.equal(s.daily.played,0);assert.equal(s.daily.wins,0);assert.deepEqual(s.daily.wonGames,[]);
+ const valid=normalizeMissions({daily:{key:'2026-12-14',played:2,wins:2,wonGames:['quiz','quiz','local']}},monday);
+ assert.deepEqual(valid.daily.wonGames,['quiz']);
 });
