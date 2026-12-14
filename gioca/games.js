@@ -1,6 +1,6 @@
 import {
  CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
- findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool
+ findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS} from '../account/site-progression.js?v=8';
 import {normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
@@ -397,7 +397,7 @@ function submitRadarGuess(){
  if(!guess){view.querySelector('.g-footnote').textContent='Personaggio non riconosciuto nel catalogo disponibile.';return;}
  if(state.history.some(x=>x.id===guess.id)){view.querySelector('.g-footnote').textContent='Hai già provato questo personaggio.';return;}
  const distance=getDistance(state.target,guess);state.history.push({id:guess.id,name:guess.name,distance});state.answered++;state.attempts--;
- if(distance===1){finishGame('radar',Math.max(100,1000-state.history.length*80),true,state.answered,'Bersaglio trovato!',guess.name+' era il personaggio nascosto.');return;}
+ if(state.target.id===guess.id){finishGame('radar',Math.max(100,1000-state.history.length*80),true,state.answered,'Bersaglio trovato!',guess.name+' era il personaggio nascosto.');return;}
  if(state.attempts<=0){finishGame('radar',Math.max(0,500-Math.min(...state.history.map(x=>x.distance))*3),false,state.answered,'Tentativi terminati.','Il bersaglio era '+state.target.name+'.');return;}
  renderRadar(guess.name+': distanza '+distance+'. '+(distance<=30?'Sei molto vicino!':distance<=75?'Sei nella zona intermedia.':'Sei ancora lontano.'));
 }
@@ -447,7 +447,7 @@ function moveTimeline(index,delta){
  [state.order[index],state.order[target]]=[state.order[target],state.order[index]];renderTimeline();
 }
 function submitTimeline(){
- let correct=0;state.correctOrder.forEach((p,i)=>{if(state.order[i].id===p.id)correct++;});
+ const correct=timelineCorrectCount(state.order);
  state.answered=state.order.length;
  finishGame('timeline',Math.round(correct/state.order.length*1000),correct===state.order.length,state.answered,correct===state.order.length?'Ordine perfetto!':'Timeline verificata.',correct+' posizioni corrette su '+state.order.length+'.');
 }
@@ -507,7 +507,9 @@ function submitSecret(){
 }
 
 function startConnections(){
- const sets=getConnectionSets(),all=shuffle(sets.flatMap(g=>g.items));
+ const sets=getConnectionSets(getSeen(),filterOn());
+ if(sets.length<4){showMessage('Catalogo non sufficiente','Per questa sfida servono quattro gruppi di personaggi compatibili con il filtro spoiler.');return;}
+ const all=shuffle(sets.flatMap(g=>g.items));
  state={id:'connections',variant:'',sets:sets,remaining:all,selected:[],solved:[],mistakes:0,maxMistakes:({easy:5,normal:4,hard:3,expert:2,legendary:1}[difficulty.value]||4),answered:0};
  renderConnections();
 }
