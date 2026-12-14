@@ -44,7 +44,7 @@ try{
  await page.locator('#daily-start').click();await wait(v.locator('.g-briefing'));assert.ok(new URL(page.url()).searchParams.get('daily'));assert.equal(await v.locator('#briefing-difficulty').isDisabled(),true);await close();
  const summary=page.locator('#singleplayer > summary');await summary.click();assert.equal(await page.locator('#game-grid').isVisible(),false);await summary.click();await wait(page.locator('#game-grid'));
  const multi=page.locator('#multiplayer > summary');await multi.click();assert.equal(await page.locator('#local').isVisible(),false);await multi.click();await wait(page.locator('#local'));
- await open('mystery',false);await page.goBack();await dialog.waitFor({state:'hidden'});await page.goForward();await wait(v.locator('.g-briefing'));await close();
+ const initialHistory=await page.evaluate(()=>history.length);await open('mystery',false);await page.goBack();await dialog.waitFor({state:'hidden'});await page.goForward();await wait(v.locator('.g-briefing'));await close();assert.equal(await page.evaluate(()=>history.length),initialHistory+1);
  await open('quiz',false);await v.locator('#briefing-difficulty').selectOption('expert');await v.locator('#briefing-category').selectOption('comics');assert.match(await v.locator('#briefing-metrics').innerText(),/10/);await checkNoOverflow();await close();
  assert.equal((await stats()).played||0,0,'opening a briefing must not record a game');
  await checkNoOverflow();
@@ -54,8 +54,8 @@ try{
  await page.evaluate(()=>localStorage.removeItem('marvel-italia-fans-visti-v1'));
  await page.locator('#spoiler-filter').uncheck();
  await page.locator('#difficulty').selectOption('easy');
- await open('mystery');await v.locator('.g-option').first().click();assert.equal(await v.locator('.g-list-item').count(),1);
- await v.locator('#mystery-guess').fill(CHARACTERS[0].name);await button('Indovina').click();await result();await close();
+ await open('mystery');assert.ok(await v.locator('.g-match-hud').isVisible());await v.locator('.g-option').first().click();assert.equal(await v.locator('.g-list-item').count(),1);
+ await v.locator('#mystery-guess').fill(CHARACTERS[0].name);await v.locator('#mystery-guess').press('Enter');await result();await close();
  await guess('radar','#radar-guess','Confronta');
  await guess('who','#who-guess','Conferma');
  await open('secret');await button('Mostra indizio').click();await v.locator('#secret-guess').fill(CHARACTERS[0].name);await button('Indovina').click();await result();await close();
@@ -76,7 +76,7 @@ try{
    await open(id);await wait(v.locator('.g-panel'));await close();
   }
  }
- assert.equal((await stats()).played,12,'aborted games must not count');
+ assert.equal((await stats()).played,12,'aborted games must not count');assert.ok(await page.evaluate(()=>history.length)<=initialHistory+2,'repeated games must not accumulate history entries');
  await page.reload({waitUntil:'domcontentloaded'});await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#stat-played').innerText(),'12');assert.equal(await page.locator('#difficulty').inputValue(),'legendary');
  await page.evaluate(()=>localStorage.setItem('sb-guxonnjrnavumagsgbcr-auth-token',JSON.stringify({user:{id:'00000000-0000-4000-8000-000000000001'}})));
  await page.reload({waitUntil:'domcontentloaded'});

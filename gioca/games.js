@@ -11,7 +11,8 @@ import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange}
 import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=3';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
-import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=1';
+import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
+import {matchHud,timerRatio} from './match-hud.js?v=1';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
@@ -70,6 +71,21 @@ function panel(title,description){
 function setView(){
  clearTimer();view.replaceChildren(...arguments);
 }
+function syncMatchHud(host=view.querySelector('.g-match-hud')){
+ if(!host)return;host.replaceChildren();
+ for(const m of matchHud(state)){const cell=el('div','g-hud-cell');cell.append(el('span','g-hud-label',m.label),el('strong','',m.max===null?String(m.value):m.value+' / '+m.max));if(m.max!==null){const bar=el('progress','g-hud-progress');bar.max=m.max;bar.value=Math.min(m.value,m.max);bar.setAttribute('aria-label',m.label);cell.append(bar);}host.append(cell);}
+}
+function playView(p){
+ p.classList.add('g-play-panel');p.dataset.game=state.id;
+ const hud=el('div','g-match-hud');hud.setAttribute('aria-label','Statistiche della partita');p.prepend(hud);syncMatchHud(hud);
+ for(const feedback of p.querySelectorAll('.g-feedback'))feedback.setAttribute('role','status');
+ setView(p);
+}
+function bindGuess(input,submit){
+ input.setAttribute('aria-label','Nome del personaggio');input.enterKeyHint='done';input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&input.isConnected){e.preventDefault();submit();}});
+}
+function updateTimerBar(remaining,total){const bar=$('question-timer-bar');if(bar){bar.style.setProperty('--remaining',String(timerRatio(remaining,total)));bar.dataset.urgent=String(remaining<=3);}}
+
 function getDifficulty(){return getTier(!dialog.hidden?matchTier:difficulty.value);}
 function getSeen(){return scopedSeen(key=>localStorage.getItem(key),window.MIFProgress,'marvel-italia-fans-visti-v1',productionIds);}
 function filterOn(){return spoiler.checked===true;}
@@ -229,14 +245,16 @@ function openGameScreen(id,variant,title,dailyKey=''){
  $('dialog-title').textContent=title;
  document.title=title+' · Arena Marvel Italia Fans';
  $('game-page-art').src='/gioca/art/'+id+'.svg?v=2';
- if(dialog.hidden){returnFocus=document.activeElement;lobbyScroll=window.scrollY;if(!routing)lobbyUrl=location.pathname+location.search+location.hash;}
+ const fromLobby=dialog.hidden;
+ if(fromLobby){returnFocus=document.activeElement;lobbyScroll=window.scrollY;if(!routing)lobbyUrl=location.pathname+location.search+location.hash;}
  const url=new URL('/gioca/',location.origin);url.searchParams.set('game',id);if(variant)url.searchParams.set('variant',variant);if(dailyKey)url.searchParams.set('daily',dailyKey);
  activeRoute=id+'|'+variant+(dailyKey?'|'+dailyKey:'');
- if(!routing&&location.pathname+location.search!==url.pathname+url.search)history.pushState({arena:true},'',url.pathname+url.search);
+ if(!routing&&location.pathname+location.search!==url.pathname+url.search){if(fromLobby)history.pushState({arena:true},'',url.pathname+url.search);else history.replaceState(history.state,'',url.pathname+url.search);}
  lobby.hidden=true;dialog.hidden=false;window.scrollTo(0,0);$('dialog-title').focus({preventScroll:true});view.scrollTop=0;
 }
 function closeDialog(restoreUrl=true){
  if(dialog.hidden)return;
+ if(restoreUrl&&history.state?.arena===true){clearTimer();state=null;briefing=null;dailyRun=null;view.replaceChildren();history.back();return;}
  clearTimer();state=null;briefing=null;dailyRun=null;activeRoute='';view.replaceChildren();dialog.hidden=true;$('arena-lobby').hidden=false;document.title='Giochi e quiz Marvel gratuiti · Marvel Italia Fans';
  if(restoreUrl)history.replaceState(null,'',lobbyUrl);
  const target=returnFocus;returnFocus=null;
@@ -327,10 +345,10 @@ function renderQuizQuestion(){
  if(state.localPlayers&&!state.localReady){
   const current=state,player=state.localPlayers[state.index%state.localPlayers.length];
   const handoff=panel('Turno di '+player.name,'Passa il dispositivo al giocatore indicato. La domanda e il timer si avviano soltanto quando è pronto.');
-  handoff.append(btn('Sono pronto',()=>{if(state!==current||state.localReady)return;state.localReady=true;renderQuizQuestion();}));setView(handoff);view.scrollTop=0;dialog.scrollTop=0;return;
+  handoff.classList.add('g-handoff');handoff.append(btn('Sono pronto',()=>{if(state!==current||state.localReady)return;state.localReady=true;renderQuizQuestion();}));playView(handoff);view.scrollTop=0;dialog.scrollTop=0;return;
  }
  state.remaining=state.timePerQuestion;
- const q=state.questions[state.index],p=panel();
+ const q=state.questions[state.index],p=panel();p.classList.add('g-quiz-play');
  const top=el('div','g-metric-row');
  top.append(el('span','g-metric','Domanda '+(state.index+1)+' / '+state.questions.length));
  if(state.localPlayers){
@@ -348,20 +366,20 @@ function renderQuizQuestion(){
  p.append(top);
  const progress=el('div','g-progress'),bar=el('span');bar.style.width=(state.index/state.questions.length*100)+'%';progress.append(bar);p.append(progress);
  if(state.timePerQuestion){
-  const timerRow=el('div','g-metric-row');const time=el('span','g-metric','Tempo: '+state.remaining+' s');time.id='question-timer';time.dataset.urgent='false';timerRow.append(time);p.append(timerRow);
+  const timerRow=el('div','g-metric-row');const time=el('span','g-metric','Tempo: '+state.remaining+' s');time.id='question-timer';time.dataset.urgent='false';time.setAttribute('role','timer');timerRow.append(time);const timerBar=el('div','g-timer-track');timerBar.id='question-timer-bar';timerBar.setAttribute('aria-hidden','true');timerBar.append(el('span'));timerRow.append(timerBar);timerRow.classList.add('g-timer-row');p.append(timerRow);
  }
  p.append(el('div','g-question',q.q));
  const options=el('div','g-options');
- q.options.forEach((text,index)=>options.append(btn(text,()=>answerQuestion(index), 'g-option')));
+ q.options.forEach((text,index)=>{const option=btn(text,()=>answerQuestion(index),'g-option');option.dataset.choice=String.fromCharCode(65+index);options.append(option);});
  p.append(options);
- const feedback=el('div','g-feedback','Seleziona una risposta.');feedback.id='question-feedback';p.append(feedback);
- setView(p);view.scrollTop=0;dialog.scrollTop=0;
+ const feedback=el('div','g-feedback g-answer-feedback','Seleziona una risposta.');feedback.id='question-feedback';p.append(feedback);
+ playView(p);updateTimerBar(state.remaining,state.timePerQuestion);view.scrollTop=0;dialog.scrollTop=0;
  if(state.timePerQuestion){
   const current=state;current.deadline=performance.now()+current.timePerQuestion*1000;
   const updateClock=()=>{
    if(state!==current||current.locked||dialog.hidden)return;
    const now=performance.now(),next=remainingSeconds(current.deadline,now);
-   if(next!==current.remaining){current.remaining=next;const node=$('question-timer');if(node){node.textContent='Tempo: '+next+' s';node.dataset.urgent=String(current.remaining<=3);}}
+   if(next!==current.remaining){current.remaining=next;const node=$('question-timer');if(node){node.textContent='Tempo: '+next+' s';node.dataset.urgent=String(current.remaining<=3);}updateTimerBar(next,current.timePerQuestion);}
    if(next<=0){timer=null;answerQuestion(-1,true);return;}
    timer=setTimeout(updateClock,secondsUntilChange(current.deadline,now));
   };
@@ -390,9 +408,10 @@ function answerQuestion(index,timedOut=false){
   state.lives--;
   if(feedback)feedback.textContent=(timedOut?'Tempo scaduto. ':'Risposta errata. ')+(q.why||'La risposta giusta era: '+q.options[q.correct]+'.');
  }
+ syncMatchHud();updateTimerBar(state.remaining,state.timePerQuestion);if(feedback){feedback.dataset.correct=String(correct);}
  const current=state,answeredIndex=state.index;
  const advance=()=>{if(state!==current||current.index!==answeredIndex||!current.locked||current.finished)return;current.index++;current.locked=false;current.localReady=false;renderQuizQuestion();};
- if(current.localPlayers){view.append(btn('Continua',advance));}else setTimeout(advance,850);
+ if(current.localPlayers){view.append(btn('Continua',advance));}else timer=setTimeout(advance,850);
 }
 
 function verifiedPassLevel(){return passUserId!==null&&scopeCurrent()&&passUserId===arenaScope?passLevel:null;}
@@ -481,13 +500,13 @@ function renderMystery(){
   state.questions.forEach(q=>{if(!state.history.some(h=>h.q===q.label))row.append(btn(q.label,()=>answerMystery(q),'g-option'));});p.append(row);
  }else p.append(el('p','','Hai esaurito le domande. Puoi ancora usare i tentativi rimasti.'));
  const guess=el('div','g-row'),input=el('input','g-input');input.id='mystery-guess';input.placeholder='Scrivi il nome del personaggio';input.autocomplete='off';
- guess.append(input,btn('Indovina',submitMysteryGuess));p.append(guess);
+ bindGuess(input,submitMysteryGuess);guess.append(input,btn('Indovina',submitMysteryGuess));p.append(guess);
  const history=el('div','g-list');
  state.history.forEach(h=>{const row=el('div','g-list-item');row.append(el('strong','',h.q),el('span','g-metric',h.answer?'Sì':'No'));history.append(row);});
  if(state.history.length)p.append(el('h4','','Risposte precedenti'),history);
  const hint=el('div','g-feedback','Le risposte non consumano tentativi: i tentativi sono riservati alle ipotesi sul personaggio.');p.append(hint);
- setView(p);
- input.focus();
+ playView(p);
+ if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
 }
 function answerMystery(q){
  if(!state||state.finished||state.qIndex>=state.questions.length||!state.questions.includes(q)||state.history.some(h=>h.q===q.label))return;
@@ -519,13 +538,13 @@ function renderRadar(message){
  const p=panel('Trova il bersaglio','Scrivi un altro personaggio Marvel: il numero da 1 a 150 indica quanto è vicino al bersaglio. Più è basso, meglio è.');
  p.append(el('div','g-metric-row', 'Tentativi rimasti: '+state.attempts+' · Difficoltà: '+getDifficulty().label));
  const row=el('div','g-row'),input=el('input','g-input');input.id='radar-guess';input.placeholder='Nome del personaggio';input.autocomplete='off';
- row.append(input,btn('Confronta',submitRadarGuess));p.append(row);
+ bindGuess(input,submitRadarGuess);row.append(input,btn('Confronta',submitRadarGuess));p.append(row);
  if(message)p.append(el('div','g-feedback',message));
  const history=el('div','g-list');
  state.history.forEach(h=>{const item=el('div','g-list-item');item.append(el('strong','',h.name));const d=el('span','g-distance',String(h.distance));d.style.color=h.distance<=30?'#72e0b0':h.distance<=75?'#f3d28b':'#f29a9a';item.append(d);history.append(item);});
  if(state.history.length)p.append(el('h4','','Le tue distanze'),history);
  p.append(el('p','g-footnote','Distanza calcolata in base a somiglianze di specie, ruolo, poteri, origine ed epoca. Il bersaglio resta nascosto.'));
- setView(p);input.focus();
+ playView(p);if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
 }
 function submitRadarGuess(){
  const input=$('radar-guess'),guess=findCharacter(input?.value||'',state.pool);
@@ -549,12 +568,12 @@ function renderChrono(){
  p.append(el('div','g-question',prod.title));
  const options=yearOptions(prod.year,PRODUCTIONS.map(x=>x.year),matchTier);
  const grid=el('div','g-options');
- options.forEach(y=>grid.append(btn(String(y),()=>{if(state.locked||state.finished)return;state.locked=true;state.answered++;if(y===prod.year){state.correct++;state.score+=Math.round(100*getDifficulty().mult);showChronoFeedback('Corretto: '+prod.year+'.');}else showChronoFeedback('Non esatto. L’anno corretto è '+prod.year+'.');},'g-option')));
- p.append(grid);setView(p);
+ options.forEach(y=>grid.append(btn(String(y),()=>{if(state.locked||state.finished)return;state.locked=true;state.answered++;if(y===prod.year){state.correct++;state.score+=Math.round(100*getDifficulty().mult);showChronoFeedback('Corretto: '+prod.year+'.',prod.year,y);}else showChronoFeedback('Non esatto. L’anno corretto è '+prod.year+'.',prod.year,y);},'g-option')));
+ p.append(grid);playView(p);
 }
-function showChronoFeedback(message){
- const buttons=[...view.querySelectorAll('.g-option')];buttons.forEach(b=>b.disabled=true);
- const feedback=el('div','g-feedback',message);view.append(feedback);
+function showChronoFeedback(message,correctYear,chosenYear){
+ const buttons=[...view.querySelectorAll('.g-option')];buttons.forEach(b=>{b.disabled=true;if(b.textContent===String(correctYear))b.classList.add('correct');else if(b.textContent===String(chosenYear))b.classList.add('wrong');});syncMatchHud();
+ const feedback=el('div','g-feedback g-answer-feedback',message);feedback.dataset.correct=String(correctYear===chosenYear);feedback.setAttribute('role','status');view.append(feedback);
  const next=btn(state.index===state.questions.length-1?'Risultato':'Prossima produzione',()=>{if(!state.locked||state.finished)return;state.index++;state.locked=false;renderChrono();});view.append(next);
 }
 
@@ -569,13 +588,13 @@ function renderTimeline(){
  const list=el('div','g-list');
  state.order.forEach((prod,index)=>{
   const row=el('div','g-list-item');row.append(el('strong','',String(index+1)+'. '+prod.title));
-  const up=el('button','g-mini','↑');up.disabled=index===0;up.addEventListener('click',()=>moveTimeline(index,-1));
-  const down=el('button','g-mini','↓');down.disabled=index===state.order.length-1;down.addEventListener('click',()=>moveTimeline(index,1));
+  const up=el('button','g-mini','↑');up.type='button';up.title='Sposta '+prod.title+' in alto';up.disabled=index===0;up.addEventListener('click',()=>moveTimeline(index,-1));
+  const down=el('button','g-mini','↓');down.type='button';down.title='Sposta '+prod.title+' in basso';down.disabled=index===state.order.length-1;down.addEventListener('click',()=>moveTimeline(index,1));
   row.append(up,down);list.append(row);
  });
  p.append(list,el('p','g-footnote','Il controllo usa l’ordine di uscita, non la cronologia interna degli eventi.'));
  p.append(btn('Conferma ordine',submitTimeline));
- setView(p);
+ playView(p);
 }
 function moveTimeline(index,delta){
  const target=index+delta;if(target<0||target>=state.order.length)return;
@@ -596,9 +615,9 @@ function renderWho(message){
  const p=panel('Chi è il personaggio?','Leggi l’indizio e inserisci il nome. Gli indizi sono descrizioni originali, non citazioni testuali.');
  p.append(el('div','g-question',state.target.clue));
  const row=el('div','g-row'),input=el('input','g-input');input.id='who-guess';input.placeholder='Nome del personaggio';input.autocomplete='off';
- row.append(input,btn('Conferma',submitWho));p.append(row,el('div','g-metric-row','Tentativi rimasti: '+state.attempts+'/'+state.initialAttempts));
+ bindGuess(input,submitWho);row.append(input,btn('Conferma',submitWho));p.append(row,el('div','g-metric-row','Tentativi rimasti: '+state.attempts+'/'+state.initialAttempts));
  if(message)p.append(el('div','g-feedback',message));
- setView(p);input.focus();
+ playView(p);if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
 }
 function submitWho(){
  const guess=findCharacter($('who-guess')?.value||'',state.pool);
@@ -628,11 +647,11 @@ function renderSecret(message){
  p.append(silhouette,el('div','g-metric-row','Indizi rivelati: '+state.revealed+'/3 · Tentativi: '+state.attempts+'/'+state.initialAttempts),el('p','g-footnote','Quando disponibile, il ritratto viene caricato da Marvel Database/Fandom. Se la fonte non risponde, il gioco passa automaticamente alla sagoma.'));
  for(let i=0;i<state.revealed;i++)p.append(el('div','g-list-item',String(i+1)+'. '+state.clues[i]));
  const row=el('div','g-row'),input=el('input','g-input');input.id='secret-guess';input.placeholder='Chi si nasconde dietro la sagoma?';input.autocomplete='off';
- row.append(input,btn('Indovina',submitSecret));
+ bindGuess(input,submitSecret);row.append(input,btn('Indovina',submitSecret));
  if(state.revealed<3)row.append(btn('Mostra indizio',()=>{state.revealed++;renderSecret();},'secondary'));
  p.append(row);
  if(message)p.append(el('div','g-feedback',message));
- setView(p);input.focus();
+ playView(p);if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
 }
 function submitSecret(){
  const guess=findCharacter($('secret-guess')?.value||'',state.pool);
@@ -662,8 +681,8 @@ function renderConnections(message){
  if(state.solved.length){
   const done=el('div','g-list');state.solved.forEach(s=>done.append(el('div','g-list-item','✓ '+s.label)));p.append(done);
  }
- p.append(btn('Conferma gruppo',submitConnection),el('div','g-feedback',message||'Seleziona esattamente quattro carte.'));
- setView(p);
+ const confirmGroup=btn('Conferma gruppo',submitConnection);confirmGroup.disabled=state.selected.length!==4;p.append(confirmGroup,el('div','g-feedback',message||'Seleziona esattamente quattro carte.'));
+ playView(p);
 }
 function toggleConnection(name){
  if(state.selected.includes(name))state.selected=state.selected.filter(x=>x!==name);

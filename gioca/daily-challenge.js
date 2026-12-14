@@ -17,9 +17,9 @@ export function dailySecondsLeft(now=new Date()){
  return Math.max(0,Math.ceil((hi-start)/1000));
 }
 export function normalizeDaily(raw,now=new Date()){
- const today=dateKey(now),items=Array.isArray(raw?.medals)?raw.medals:[],medals=[];
+ const today=dateKey(now),cutoff=new Date(Date.parse(today+'T00:00:00Z')-364*DAY).toISOString().slice(0,10),items=Array.isArray(raw?.medals)?raw.medals:[],medals=[];
  for(const item of items.slice(-800)){
-  if(!item||!validKey(item.key)||item.key>today||medals.some(x=>x.key===item.key))continue;
+  if(!item||!validKey(item.key)||item.key>today||item.key<cutoff||medals.some(x=>x.key===item.key))continue;
   const c=challengeForDay(item.key);
   if(item.id!==c.id||item.tier!==c.tier||!Number.isSafeInteger(item.score)||item.score<0||item.score>100000)continue;
   medals.push({key:c.key,id:c.id,tier:c.tier,score:item.score});
