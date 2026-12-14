@@ -28,5 +28,5 @@ export function briefingMetrics(id,tier,variant=''){
  if(id==='boss')return [metric('Boss disponibili','Fino a '+d.bossCount),metric('Vite',variant==='legendary'?1:d.lives),metric('Secondi per domanda',variant==='legendary'?Math.min(7,d.time):d.time)];
  if(id==='local')return [metric('Giocatori','2–4'),metric('Modalità','Classica / a tempo')];
  const q=quizRules(id,tier,variant);
- return [metric('Domande',q.count),metric('Vite',q.lives),metric('Secondi per domanda',q.time)];
+ return [metric('Domande',q.count),metric('Vite',q.lives),metric('Secondi per domanda',q.time),metric('Moltiplicatore punti','×'+Number(q.mult.toFixed(2)))];
 }
