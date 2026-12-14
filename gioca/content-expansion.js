@@ -549,6 +549,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf1",
   "category": "film",
+  "difficulty": "easy",
   "project": "im",
   "q": "Quale fonte energetica Tony Stark miniaturizza durante la sua prigionia?",
   "a": [
@@ -566,6 +567,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf2",
   "category": "film",
+  "difficulty": "normal",
   "project": "im",
   "q": "Chi aiuta Tony Stark a costruire la prima armatura?",
   "a": [
@@ -583,6 +585,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf3",
   "category": "film",
+  "difficulty": "normal",
   "project": "im2",
   "q": "Qual è il nome civile del principale avversario armato di fruste energetiche?",
   "a": [
@@ -600,6 +603,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf4",
   "category": "film",
+  "difficulty": "normal",
   "project": "hulk",
   "q": "Quale militare si trasforma nell'Abominio?",
   "a": [
@@ -617,6 +621,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf5",
   "category": "film",
+  "difficulty": "easy",
   "project": "cap",
   "q": "Quale organizzazione è guidata da Johann Schmidt?",
   "a": [
@@ -634,6 +639,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf6",
   "category": "film",
+  "difficulty": "easy",
   "project": "cap",
   "q": "Come si chiama l'agente britannica che collabora con Steve Rogers?",
   "a": [
@@ -651,6 +657,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf7",
   "category": "film",
+  "difficulty": "normal",
   "project": "thor",
   "q": "Chi custodisce il ponte Bifrost?",
   "a": [
@@ -668,6 +675,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf8",
   "category": "film",
+  "difficulty": "easy",
   "project": "thor",
   "q": "Quale arma Thor cerca di recuperare sulla Terra?",
   "a": [
@@ -685,6 +693,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf9",
   "category": "film",
+  "difficulty": "easy",
   "project": "av",
   "q": "Dove si svolge la battaglia conclusiva del primo Avengers?",
   "a": [
@@ -702,6 +711,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf10",
   "category": "film",
+  "difficulty": "normal",
   "project": "av",
   "q": "Quale agente dello S.H.I.E.L.D. è legato alla formazione degli Avengers?",
   "a": [
@@ -719,6 +729,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf11",
   "category": "film",
+  "difficulty": "normal",
   "project": "im3",
   "q": "Come si chiama il ragazzo che aiuta Tony in Tennessee?",
   "a": [
@@ -736,6 +747,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf12",
   "category": "film",
+  "difficulty": "easy",
   "project": "ws",
   "q": "Quale elemento del costume distingue il Soldato d'Inverno?",
   "a": [
@@ -753,6 +765,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf13",
   "category": "film",
+  "difficulty": "normal",
   "project": "gotg",
   "q": "Chi colleziona oggetti e creature su Knowhere?",
   "a": [
@@ -770,6 +783,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf14",
   "category": "film",
+  "difficulty": "normal",
   "project": "gotg",
   "q": "Come si chiama il corpo di polizia e difesa di Xandar?",
   "a": [
@@ -787,6 +801,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf15",
   "category": "film",
+  "difficulty": "normal",
   "project": "ultron",
   "q": "In quale paese immaginario si svolge lo scontro finale?",
   "a": [
@@ -804,6 +819,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf16",
   "category": "film",
+  "difficulty": "easy",
   "project": "ant",
   "q": "Come si chiama la figlia di Scott Lang?",
   "a": [
@@ -821,6 +837,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf17",
   "category": "film",
+  "difficulty": "normal",
   "project": "cw",
   "q": "Quali accordi dividono gli Avengers?",
   "a": [
@@ -838,6 +855,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf18",
   "category": "film",
+  "difficulty": "normal",
   "project": "ds",
   "q": "Quale dimensione è governata da Dormammu?",
   "a": [
@@ -855,6 +873,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf19",
   "category": "film",
+  "difficulty": "normal",
   "project": "gotg2",
   "q": "Chi è il padre biologico di Peter Quill nel film?",
   "a": [
@@ -872,6 +891,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf20",
   "category": "film",
+  "difficulty": "easy",
   "project": "home",
   "q": "Come si chiama l'amico di Peter che scopre il suo segreto?",
   "a": [
@@ -889,6 +909,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf21",
   "category": "film",
+  "difficulty": "normal",
   "project": "rag",
   "q": "Chi governa l'arena di Sakaar?",
   "a": [
@@ -906,6 +927,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf22",
   "category": "film",
+  "difficulty": "normal",
   "project": "bp",
   "q": "Quale tribù è guidata da M'Baku?",
   "a": [
@@ -923,6 +945,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf23",
   "category": "film",
+  "difficulty": "normal",
   "project": "aw",
   "q": "Come si chiama la madre di Hope van Dyne?",
   "a": [
@@ -940,6 +963,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf24",
   "category": "film",
+  "difficulty": "normal",
   "project": "iw",
   "q": "Quale personaggio custodisce la Gemma dell'Anima su Vormir?",
   "a": [
@@ -957,6 +981,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf25",
   "category": "film",
+  "difficulty": "normal",
   "project": "end",
   "q": "Quale regno sfruttano gli Avengers per il loro viaggio nel tempo?",
   "a": [
@@ -974,6 +999,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf26",
   "category": "film",
+  "difficulty": "normal",
   "project": "cm",
   "q": "Qual è il nome dell'amica pilota di Carol Danvers?",
   "a": [
@@ -991,6 +1017,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf27",
   "category": "film",
+  "difficulty": "normal",
   "project": "far",
   "q": "Quale città europea ospita l'ultima grande battaglia?",
   "a": [
@@ -1008,6 +1035,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf28",
   "category": "film",
+  "difficulty": "hard",
   "project": "bw",
   "q": "Qual è il nome civile di Red Guardian?",
   "a": [
@@ -1025,6 +1053,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf29",
   "category": "film",
+  "difficulty": "easy",
   "project": "shang",
   "q": "Come si chiama l'amica di Shang-Chi che lo accompagna?",
   "a": [
@@ -1042,6 +1071,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf30",
   "category": "film",
+  "difficulty": "normal",
   "project": "wv",
   "q": "In quale cittadina è ambientata la vicenda principale di WandaVision?",
   "a": [
@@ -1059,6 +1089,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf31",
   "category": "film",
+  "difficulty": "normal",
   "project": "loki",
   "q": "Qual è il nome dell'analista TVA che interroga Loki?",
   "a": [
@@ -1076,6 +1107,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf32",
   "category": "film",
+  "difficulty": "easy",
   "project": "hawk",
   "q": "Quale giovane arciera affianca Clint Barton?",
   "a": [
@@ -1093,6 +1125,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf33",
   "category": "film",
+  "difficulty": "normal",
   "project": "moon",
   "q": "Quale divinità egizia è legata a Moon Knight?",
   "a": [
@@ -1110,6 +1143,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf34",
   "category": "film",
+  "difficulty": "normal",
   "project": "ms",
   "q": "In quale città del New Jersey vive Kamala Khan?",
   "a": [
@@ -1127,6 +1161,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf35",
   "category": "film",
+  "difficulty": "easy",
   "project": "she",
   "q": "Qual è la professione di Jennifer Walters?",
   "a": [
@@ -1144,6 +1179,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf36",
   "category": "film",
+  "difficulty": "easy",
   "project": "d1",
   "q": "Quale quartiere di New York protegge Matt Murdock?",
   "a": [
@@ -1161,6 +1197,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf37",
   "category": "film",
+  "difficulty": "normal",
   "project": "j1",
   "q": "Quale attività svolge Jessica Jones?",
   "a": [
@@ -1178,6 +1215,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf38",
   "category": "film",
+  "difficulty": "normal",
   "project": "lc1",
   "q": "Quale quartiere è centrale nella storia di Luke Cage?",
   "a": [
@@ -1195,6 +1233,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf39",
   "category": "film",
+  "difficulty": "normal",
   "project": "if1",
   "q": "In quale luogo mistico Danny Rand si addestra?",
   "a": [
@@ -1212,6 +1251,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf40",
   "category": "film",
+  "difficulty": "easy",
   "project": "sm1",
   "q": "Quale identità assume Norman Osborn nel film del 2002?",
   "a": [
@@ -1229,6 +1269,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf41",
   "category": "film",
+  "difficulty": "easy",
   "project": "sm2",
   "q": "Quale scienziato diventa l'antagonista principale del film del 2004?",
   "a": [
@@ -1246,6 +1287,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf42",
   "category": "film",
+  "difficulty": "normal",
   "project": "asm",
   "q": "Quale personaggio si trasforma in Lizard?",
   "a": [
@@ -1263,6 +1305,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exf43",
   "category": "film",
+  "difficulty": "easy",
   "project": "spv",
   "q": "Quale personaggio è il protagonista di Un nuovo universo?",
   "a": [
@@ -1280,6 +1323,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc1",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale alter ego usa il criminale Otto Octavius?",
   "a": [
@@ -1294,6 +1338,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc2",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale nome è associato a Richard Rider?",
   "a": [
@@ -1308,6 +1353,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc3",
   "category": "comics",
+  "difficulty": "hard",
   "project": null,
   "q": "Quale araldo di Galactus proviene da Zenn-La?",
   "a": [
@@ -1322,6 +1368,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc4",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale Osservatore è tradizionalmente associato alla Terra?",
   "a": [
@@ -1336,6 +1383,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc5",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale mutante è noto per il teletrasporto e la coda?",
   "a": [
@@ -1350,6 +1398,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc6",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale X-Man ha il nome civile Hank McCoy?",
   "a": [
@@ -1364,6 +1413,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc7",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale mutante assorbe poteri attraverso il contatto fisico?",
   "a": [
@@ -1378,6 +1428,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc8",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale criminale usa soprattutto illusioni ed effetti speciali?",
   "a": [
@@ -1392,6 +1443,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc9",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale nemico di Spider-Man controlla l'elettricità?",
   "a": [
@@ -1406,6 +1458,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc10",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale avversario di Spider-Man è noto come il Cacciatore?",
   "a": [
@@ -1420,6 +1473,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc11",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale personaggio è conosciuto come Wilson Fisk?",
   "a": [
@@ -1434,6 +1488,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc12",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale eroe Marvel ha il nome civile Danny Rand?",
   "a": [
@@ -1448,6 +1503,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc13",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale personaggio è l'alter ego di Jennifer Walters?",
   "a": [
@@ -1462,6 +1518,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc14",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale eroe è legato a Khonshu?",
   "a": [
@@ -1476,6 +1533,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc15",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale eroe Marvel è noto come Carl Lucas?",
   "a": [
@@ -1490,6 +1548,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc16",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale personaggio è un araldo di Galactus e usa una tavola cosmica?",
   "a": [
@@ -1504,6 +1563,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc17",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale personaggio è la sorella di Johnny Storm?",
   "a": [
@@ -1518,6 +1578,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc18",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale personaggio è uno degli alter ego di Spider-Man nella linea Ultimate?",
   "a": [
@@ -1532,6 +1593,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc19",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale mutante è noto per l'uso di carte da gioco caricate di energia?",
   "a": [
@@ -1546,6 +1608,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc20",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale X-Man può rivestire il corpo di metallo organico?",
   "a": [
@@ -1560,6 +1623,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc21",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale mutante è conosciuto come Bobby Drake?",
   "a": [
@@ -1574,6 +1638,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc22",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale eroe è noto per attraversare oggetti solidi?",
   "a": [
@@ -1588,6 +1653,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc23",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale personaggio è associato al simbionte Carnage?",
   "a": [
@@ -1602,6 +1668,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc24",
   "category": "comics",
+  "difficulty": "easy",
   "project": null,
   "q": "Quale eroe è il protettore mistico associato al Sanctum Sanctorum di New York?",
   "a": [
@@ -1616,6 +1683,7 @@ export const EXTRA_QUESTIONS=[
  {
   "id": "exc25",
   "category": "comics",
+  "difficulty": "normal",
   "project": null,
   "q": "Quale gruppo di criminali fu originariamente organizzato da Doctor Octopus contro Spider-Man?",
   "a": [
