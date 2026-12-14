@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {FILM_EXPANSION_QUESTIONS} from '../question-bank/film-expansion.js';
 import {
   CHARACTERS,QUESTIONS,PRODUCTIONS,CONNECTIONS,BOSS_ROSTER,
   normalise,findCharacter,getCharacterPool,getDistance,getQuestionPool,getMixedQuestionPool,
@@ -57,7 +58,7 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il database Quiz integra 3.546 domande importate e mantiene i cinque livelli',()=>{
+test('il database Quiz integra 3.546 domande importate e 32 nuove domande Film, mantenendo i cinque livelli',()=>{
   assert.equal(QUESTIONS.length,3696);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
