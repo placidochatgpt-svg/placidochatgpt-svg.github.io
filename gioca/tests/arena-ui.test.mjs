@@ -15,6 +15,9 @@ test('Arena styling respects reduced motion and includes mobile and low-time sta
  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));
  assert.ok(css.includes('@media(prefers-reduced-motion:no-preference)'));
  assert.ok(css.includes('arena-correct')&&css.includes('arena-wrong')&&css.includes('arena-win-pop'));
+ assert.match(css,/\.g-filter,\.g-quick-tab,\.g-quick-open,\.g-audio-toggle,\.g-arena-event-game button\{min-height:44px\}/);
+ assert.match(css,/\.g-favorite-toggle\{[^}]*width:44px;height:44px/);
+ assert.doesNotMatch(css,/backdrop-filter:blur\(8px\)/);
  assert.ok(css.includes('@media(max-width:600px)'));
  assert.ok(css.includes('data-urgent=true'));
  assert.ok(js.includes('current.remaining<=3'));

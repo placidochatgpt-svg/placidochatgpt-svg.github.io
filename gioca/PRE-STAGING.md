@@ -23,3 +23,13 @@ Scope: offline Arena, Community Pass integration, account profile, notification 
 The public UI shows IN ARRIVO with selectable game, base/Pass variant, difficulty and applicable quiz category. It performs no score uploads or ranking RPCs. Existing personal records remain local. Shared-device multiplayer is not a global competitive mode.
 
 Before enabling: server-issued run identifiers, authoritative question selection and scoring, verified account ownership, replay/idempotency and abuse controls, explicit public ranking visibility with username/avatar only, no email or private profile fields. Partition rankings by game, variant, difficulty, category, spoiler eligibility/question-set rules and scoring version; exclude daily/special-event runs from ordinary boards or give them dedicated partitions. Keep one verified personal best per partition, deterministic tie handling, bounded top-ten results and own rank. Validate authorization and concurrent submissions in staging before production. Never import client-supplied historical scores as verified results.
+
+
+## Arena experience polish — phases 9–10
+
+- Audio cues are synthesized locally through Web Audio; no external audio files or third-party audio services are required.
+- The sound preference is persisted locally and synchronized between the Arena lobby and game screen. Sound can be disabled at either location.
+- New motion cues run only under `prefers-reduced-motion: no-preference`; the existing reduced-motion stylesheet disables animations and transitions.
+- Main touch controls (filters, quick tabs, favorites, quick-open buttons, audio controls and event actions) have a 44px minimum target.
+- Browser smoke checks cover desktop, 390px mobile, 320px narrow mobile and mobile landscape, including horizontal-overflow assertions.
+- Audio and visual feedback remain local-only; they do not award XP or modify game scoring.
