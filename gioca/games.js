@@ -246,13 +246,13 @@ function gameTitle(id){
 function startMystery(variant){
  const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Con la protezione spoiler attiva sono disponibili pochi personaggi. Segna altre produzioni come viste o disattiva il filtro.');return;}
  const target=pool[Math.floor(Math.random()*pool.length)];
- state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,10),qIndex:0,guesses:variant==='expert'?1:2,answered:0,history:[],score:0};
+ state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,10),qIndex:0,guesses:variant==='expert'?1:2,initialGuesses:variant==='expert'?1:2,answered:0,history:[],score:0};
  renderMystery();
 }
 function renderMystery(){
  const p=panel('Indovina il personaggio','Hai 10 domande sì/no e 2 tentativi per trovare il personaggio nascosto.');
  const metrics=el('div','g-metric-row');
- metrics.append(el('span','g-metric','Domande: '+state.qIndex+'/10'),el('span','g-metric','Tentativi: '+state.guesses+'/2'));
+ metrics.append(el('span','g-metric','Domande: '+state.qIndex+'/10'),el('span','g-metric','Tentativi: '+state.guesses+'/'+state.initialGuesses));
  p.append(metrics);
  if(state.qIndex<10){
   const q=state.questions[state.qIndex];
@@ -266,7 +266,7 @@ function renderMystery(){
  const history=el('div','g-list');
  state.history.forEach(h=>{const row=el('div','g-list-item');row.append(el('strong','',h.q),el('span','g-metric',h.answer?'Sì':'No'));history.append(row);});
  if(state.history.length)p.append(el('h4','','Risposte precedenti'),history);
- const hint=el('div','g-feedback','Le risposte non consumano tentativi: i due tentativi sono riservati alle ipotesi sul personaggio.');p.append(hint);
+ const hint=el('div','g-feedback','Le risposte non consumano tentativi: i tentativi sono riservati alle ipotesi sul personaggio.');p.append(hint);
  setView(p);
  input.focus();
 }
