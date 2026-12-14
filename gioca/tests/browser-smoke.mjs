@@ -21,7 +21,26 @@ const stats=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mif-gioca-sta
 const close=async()=>{await page.locator('#dialog-close').click();await dialog.waitFor({state:'hidden'});assert.equal(await page.locator('#arena-lobby').isVisible(),true);assert.equal(new URL(page.url()).searchParams.has('game'),false);};
 async function resetPage(){await page.close();page=await context.newPage();page.on('pageerror',err=>errors.push(err.message));v=page.locator('#game-view');dialog=page.locator('#game-dialog');await page.goto(origin+'/gioca/',{waitUntil:'domcontentloaded'});}
 async function open(id,launch=true){await page.locator('[data-game="'+id+'"]').click();await wait(dialog);assert.equal(new URL(page.url()).searchParams.get('game'),id);assert.equal(await page.locator('#arena-lobby').isVisible(),false);assert.equal(await dialog.evaluate(n=>n.tagName),'MAIN');await wait(v.locator('.g-briefing'));assert.equal(await v.locator('#question-timer').count(),0);if(launch)await button('Inizia partita').click();}
-async function result(outcome='win'){await wait(v.locator('.g-result'));assert.equal(await v.locator('.g-result').getAttribute('data-outcome'),outcome);assert.equal(await v.locator('.g-result-score .big').count(),1);assert.equal(await v.locator('.g-result-record').count(),1);await wait(v.locator('.g-result-metrics'));assert.equal(await button('Gioca ancora').count(),1);assert.equal(await button('Impostazioni').count(),1);}
+async function result(outcome='win'){
+ await wait(v.locator('.g-result'));
+ assert.equal(await v.locator('.g-result').getAttribute('data-outcome'),outcome);
+ assert.equal(await v.locator('.g-result-score .big').count(),1);
+ assert.equal(await v.locator('.g-result-record').count(),1);
+ await wait(v.locator('.g-result-metrics'));
+ const review=v.locator('.g-answer-review');
+ if(await review.count()){
+  assert.equal(await review.evaluate(node=>node.tagName),'DETAILS');
+  assert.equal(await review.evaluate(node=>node.open),false,'answer review must be collapsed by default');
+  const toggle=review.locator('summary');
+  await toggle.click();
+  assert.equal(await review.evaluate(node=>node.open),true,'answer review must open only after click');
+  assert.equal(await review.locator('.g-answer-review-list').isVisible(),true);
+  await toggle.click();
+  assert.equal(await review.evaluate(node=>node.open),false,'answer review must close on second click');
+ }
+ assert.equal(await button('Gioca ancora').count(),1);
+ assert.equal(await button('Impostazioni').count(),1);
+}
 async function checkNoOverflow(){
  const report=await page.evaluate(()=>{
   const root=document.documentElement,width=window.innerWidth;

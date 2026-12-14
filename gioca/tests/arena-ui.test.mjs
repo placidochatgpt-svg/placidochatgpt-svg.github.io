@@ -9,7 +9,7 @@ test('twelve playable cards each have original decorative cover and one launch b
  const ids=cards.map(card=>{assert.match(card,/<img src="\/gioca\/art\/[a-z]+\.svg\?v=2" width="640" height="360" alt="" loading="lazy"/);const buttons=[...card.matchAll(/data-game="([^"]+)"/g)];assert.equal(buttons.length,1);return buttons[0][1]});
  assert.equal(new Set(ids).size,12);
 });
-test('updated timed-quiz modules use fresh cache versions',()=>{assert.ok(html.includes('src="/gioca/games.js?v=31"'));assert.ok(html.includes('href="/gioca/arena.css?v=20"'));assert.ok(js.includes("from './balance.js?v=2'"));assert.ok(js.includes("from './briefing.js?v=2'"));});
+test('updated timed-quiz modules use fresh cache versions',()=>{assert.ok(html.includes('src="/gioca/games.js?v=32"'));assert.ok(html.includes('href="/gioca/arena.css?v=21"'));assert.ok(js.includes("from './balance.js?v=2'"));assert.ok(js.includes("from './briefing.js?v=2'"));});
 test('timed quiz gives a brief verdict and moves explanations to the final review',()=>{
  assert.ok(js.includes('const ANSWER_REVEAL_MS=1500;'));
  assert.ok(js.includes('localReady:false,review:[]'));
@@ -22,7 +22,11 @@ test('timed quiz gives a brief verdict and moves explanations to the final revie
  assert.ok(answer.includes("explanation:q.why||''"));
  assert.ok(answer.includes("feedback.textContent='Corretto! +'+points+' punti.'"));
  assert.ok(!/feedback\.textContent=[^;]*(?:q\.why|La risposta corretta)/.test(answer));
- assert.ok(js.includes('Revisione delle risposte'));
+ assert.ok(js.includes('Mostra revisione delle risposte'));
+ assert.ok(js.includes("el('details','g-result-performance g-answer-review')"));
+ assert.ok(js.includes("el('summary','g-answer-review-toggle')"));
+ assert.ok(js.includes("section.addEventListener('toggle'"));
+ assert.ok(css.includes('.g-answer-review-toggle::-webkit-details-marker'));
  assert.ok(js.includes('La tua risposta: '));
  assert.ok(js.includes('Risposta corretta: '));
  assert.ok(js.includes('g-answer-review-explanation'));

@@ -276,6 +276,13 @@
 
 /* End-of-quiz answer review: keep explanations out of the timed question flow. */
 .g-answer-review{display:grid;gap:12px}
+.g-answer-review-toggle{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;min-height:54px;padding:13px 15px;border:1px solid #ffffff24;border-radius:13px;background:linear-gradient(135deg,#17263b,#101b2c);color:#f3f7ff;cursor:pointer;user-select:none}
+.g-answer-review-toggle::-webkit-details-marker{display:none}
+.g-answer-review-toggle::after{content:'+';display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#243a55;color:#d9ecff;font-size:22px;font-weight:700;line-height:1}
+.g-answer-review[open]>.g-answer-review-toggle::after{content:'−'}
+.g-answer-review-toggle:focus-visible{outline:3px solid #83c8ff;outline-offset:3px}
+.g-answer-review-heading{font-size:15px;font-weight:850}
+.g-answer-review-hint{flex:1 1 160px;color:#aebfd3;font-size:12px;line-height:1.4;text-align:right}
 .g-answer-review-intro{margin:0 0 4px;color:#b9c9dc;font-size:13px;line-height:1.55}
 .g-answer-review-list{display:grid;gap:10px}
 .g-answer-review-item{min-width:0;padding:14px;border:1px solid #ffffff20;border-radius:12px;background:#0e1929}
@@ -289,4 +296,4 @@
 .g-answer-review-answer{margin:5px 0;color:#c7d4e5;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .g-answer-review-correct{color:#bff4d7}
 .g-answer-review-explanation{margin:10px 0 0;padding:10px 12px;border-left:3px solid #83c8ff;border-radius:0 8px 8px 0;background:#17283e;color:#dce9f8;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-@media(max-width:600px){.g-answer-review-item{padding:11px}.g-answer-review-question{font-size:14px}.g-answer-review-explanation{padding:9px 10px}}
+@media(max-width:600px){.g-answer-review-toggle{align-items:flex-start}.g-answer-review-hint{flex-basis:100%;text-align:left}.g-answer-review-item{padding:11px}.g-answer-review-question{font-size:14px}.g-answer-review-explanation{padding:9px 10px}}

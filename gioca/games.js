@@ -459,8 +459,13 @@ function finishGame(id,score,won,answered,headline,detail){
  if(metrics.length){const performance=el('section','g-result-performance');performance.append(el('h3','','Prestazioni'));const grid=el('div','g-result-metrics');for(const m of metrics){const cell=el('div','g-result-metric');cell.append(el('span','',m.label),el('strong','',m.value));grid.append(cell);}performance.append(grid);box.append(performance);}
  const review=Array.isArray(finished.review)?finished.review:[];
  if(review.length){
-  const section=el('section','g-result-performance g-answer-review');
-  section.append(el('h3','','Revisione delle risposte'),el('p','g-answer-review-intro','Rivedi le domande affrontate, le tue risposte e le spiegazioni.'));
+  const section=el('details','g-result-performance g-answer-review');
+  const toggle=el('summary','g-answer-review-toggle');
+  const heading=el('strong','g-answer-review-heading','Mostra revisione delle risposte');
+  const hint=el('span','g-answer-review-hint','Domande, risposte e spiegazioni');
+  toggle.append(heading,hint);
+  section.append(toggle,el('p','g-answer-review-intro','Rivedi le domande affrontate, le tue risposte e le spiegazioni.'));
+  section.addEventListener('toggle',()=>{heading.textContent=section.open?'Nascondi revisione delle risposte':'Mostra revisione delle risposte';hint.textContent=section.open?'Clicca per richiudere':'Domande, risposte e spiegazioni';});
   const list=el('div','g-answer-review-list');
   review.forEach((entry,index)=>{
    const item=el('article','g-answer-review-item'),isCorrect=entry.selected===entry.correct;
