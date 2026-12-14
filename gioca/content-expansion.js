@@ -160,7 +160,7 @@ export const EXTRA_CHARACTERS=[
   "species": "alieno",
   "role": "antieroe",
   "power": "tecnologia",
-  "origin": "Centauri-IV",
+  "origin": "spazio",
   "era": "cosmico",
   "clue": "Un Ravager dalla pelle blu che controlla una freccia con un fischio."
  },
@@ -592,7 +592,7 @@ export const EXTRA_QUESTIONS=[
   "id": "exf4",
   "category": "film",
   "project": "hulk",
-  "q": "Quale scienziato si trasforma nell'Abominio?",
+  "q": "Quale militare si trasforma nell'Abominio?",
   "a": [
    "Emil Blonsky",
    "Samuel Sterns",
@@ -802,7 +802,7 @@ export const EXTRA_QUESTIONS=[
   "id": "exf19",
   "category": "film",
   "project": "gotg2",
-  "q": "Chi interpreta il ruolo di padre biologico di Peter Quill nella storia?",
+  "q": "Chi è il padre biologico di Peter Quill nel film?",
   "a": [
    "Ego",
    "Yondu",
@@ -886,7 +886,7 @@ export const EXTRA_QUESTIONS=[
   "id": "exf25",
   "category": "film",
   "project": "end",
-  "q": "Quale tecnologia permette agli Avengers di viaggiare nel tempo?",
+  "q": "Quale regno sfruttano gli Avengers per il loro viaggio nel tempo?",
   "a": [
    "Regno Quantico",
    "Bifrost",
