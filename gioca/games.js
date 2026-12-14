@@ -2,7 +2,8 @@ import {
  CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
  findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
 } from './engine.js';
-import {readSiteXP,GAME_REWARDS} from '../account/site-progression.js?v=8';
+import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=8';
+import {BONUS_MODES,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js';
 import {normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
@@ -10,7 +11,7 @@ import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,upda
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
 const STATS_KEY='mif-gioca-stats-v1',SPOILER_KEY='mif-gioca-spoiler-v1';
-let state=null,timer=null,passLevel=null,portalClient=null,activeFilter='all';
+let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passAuthClient=null,portalClient=null,activeFilter='all';
 
 const BOSS_QUESTION_BANK={
  "Doctor Doom":{id:"boss-doom",category:"comics",project:null,q:"Quale nazione governa Doctor Doom?",a:["Latveria","Wakanda","Genosha","Atlantide"],correct:0,why:"Victor von Doom è il sovrano di Latveria."},
@@ -81,8 +82,8 @@ function loadStats(){
   const s=JSON.parse(localStorage.getItem(STATS_KEY)||'{}');
   const best=s.best&&typeof s.best==='object'&&!Array.isArray(s.best)?s.best:{};
   const byGame=s.byGame&&typeof s.byGame==='object'&&!Array.isArray(s.byGame)?s.byGame:{};
-  return {played:statNumber(s.played),wins:statNumber(s.wins),questions:statNumber(s.questions),best,byGame,local:s.local||null,missions:normalizeMissions(s.missions),last:s.last||null};
- }catch{return {played:0,wins:0,questions:0,best:{},byGame:{},local:null,missions:normalizeMissions(null),last:null};}
+  return {played:statNumber(s.played),wins:statNumber(s.wins),questions:statNumber(s.questions),best,byGame,local:s.local||null,missions:normalizeMissions(s.missions),missionCompletions:s.missionCompletions||{},last:s.last||null};
+ }catch{return {played:0,wins:0,questions:0,best:{},byGame:{},local:null,missions:normalizeMissions(null),missionCompletions:{},last:null};}
 }
 let stats=loadStats();
 function saveStats(){try{localStorage.setItem(STATS_KEY,JSON.stringify(stats));}catch{}}
@@ -139,12 +140,30 @@ function renderMissions(){
   grid.append(card);
  }
 }
+function renderAchievements(){
+ let section=$('g-achievements');
+ if(!section){
+  section=el('details','g-panel');section.id='g-achievements';
+  const heading=el('summary','','Traguardi dell’Arena');heading.style.cursor='pointer';heading.style.fontWeight='800';
+  section.append(heading,el('p','g-footnote','Medaglie locali su questo dispositivo, separate dai premi e dagli XP del Community Pass.'));
+  const grid=el('div','g-pass-grid');grid.id='g-achievement-grid';section.append(grid);
+  $('g-missions').after(section);
+ }
+ const grid=$('g-achievement-grid');grid.replaceChildren();
+ const all=achievementStatus(stats);
+ section.querySelector('summary').textContent='Traguardi dell’Arena · '+all.filter(x=>x.complete).length+'/'+all.length;
+ for(const a of all){
+  const card=el('article','g-pass-card'+(a.complete?'':' is-locked'));
+  card.append(el('span','g-pass-level',(a.complete?a.mark:'🔒')+' '+(a.complete?'SBLOCCATO':'DA CONQUISTARE')),el('strong','',a.name),el('small','',a.description+' · '+a.progress+'/'+a.goal));
+  const progress=el('div','g-progress'),bar=el('span');bar.style.width=(100*a.progress/a.goal)+'%';progress.append(bar);card.append(progress);grid.append(card);
+ }
+}
 function renderStats(){
  $('stat-played').textContent=String(stats.played);
  $('stat-wins').textContent=String(stats.wins);
  $('stat-questions').textContent=String(stats.questions);
  $('stat-best').textContent=String(Math.max(0,...Object.values(stats.best).map(statNumber)));
- renderGameStats();renderMissions();
+ renderGameStats();renderMissions();renderAchievements();
 }
 function recordResult(id,score,won,answered){
  const value=statNumber(Math.round(Number(score)||0)),g=gameStats(id);
@@ -156,7 +175,9 @@ function recordResult(id,score,won,answered){
   g.difficulty[tier]=Math.max(statNumber(g.difficulty[tier]),value);
  }
  stats.byGame[id]=g;
- stats.missions=applyMissionResult(stats.missions,id,!!won);
+ const now=new Date(),before=missionStatus(stats.missions,now);
+ stats.missions=applyMissionResult(stats.missions,id,!!won,now);
+ stats.missionCompletions=countMissionTransitions(stats.missionCompletions,before,missionStatus(stats.missions,now));
  stats.last={id:id,score:value,won:!!won,at:new Date().toISOString()};
  saveStats();renderStats();
 }
@@ -176,14 +197,17 @@ function showMessage(title,message,actionLabel,action){
 function finishGame(id,score,won,answered,headline,detail){
  if(!state||state.finished)return;
  state.finished=true;
+ const previous={played:stats.played,wins:stats.wins,byGame:{...stats.byGame},local:stats.local,missionCompletions:stats.missionCompletions};
  clearTimer();
- if(id==='local'&&state.localPlayers){stats.local=updateLocalStats(stats.local,state.localPlayers,state.localMode);saveStats();renderLocalStats();}
+ if(id==='local'&&state.localPlayers){stats.local=updateLocalStats(stats.local,state.localPlayers,state.localMode);saveStats();renderLocalStats();renderAchievements();}
  else recordResult(id,score,won,answered);
  const box=el('section','g-result');
  box.append(el('div','big',String(Math.round(score||0))));
  box.append(el('h3','',headline|| (won?'Ottimo lavoro!':'Partita terminata')));
  box.append(el('p','',detail||('Hai risposto a '+answered+' domande.')));
  if(id==='local'&&state.localPlayers){const list=el('div','g-list');for(const player of localRanking(state.localPlayers).ranking){const row=el('div','g-list-item');row.append(el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));list.append(row);}box.append(list);}
+ const earned=newAchievements(previous,stats);
+ if(earned.length){const notice=el('p','g-feedback','Traguardi sbloccati: '+earned.map(a=>a.name).join(' · '));notice.setAttribute('role','status');box.append(notice);}
  const actions=el('div','g-dialog-actions');
  actions.append(btn('Gioca ancora',()=>startGame(id,state?.variant||'')));
  actions.append(btn('Torna a Gioca',closeDialog,'secondary'));
@@ -300,9 +324,9 @@ function answerQuestion(index,timedOut=false){
 
 function startGame(id,variant){
  variant=variant||'';
- const requiredPassLevel=variant==='marathon'?80:variant==='legendary'?100:0;
- if(id==='prestige'&&requiredPassLevel>0&&passLevel<requiredPassLevel){showMessage('Prestigio bloccato','Questa variante si sblocca al livello '+requiredPassLevel+' del Pass. La modalità base resta disponibile senza registrazione.', 'Apri il Pass',()=>location.href='/account/');return;}
+ const requiredPassLevel=requiredGameLevel(id,variant);
  openDialog(gameTitle(id));
+ if(!canPlay(id,variant,passLevel)){showMessage('Modalità bonus bloccata',Number.isFinite(requiredPassLevel)?'Questa variante si sblocca al livello '+requiredPassLevel+' del Pass. Le modalità base sono gratuite.':'Variante non disponibile.', 'Apri il Pass',()=>location.href='/account/');return;}
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
  else if(id==='radar')startRadar(variant);
@@ -590,30 +614,50 @@ function startLocalSetup(){
 }
 
 function bonusMode(level){
- const map={5:()=>startGame('quiz','blitz'),15:()=>startGame('radar','master'),25:()=>startGame('mystery','expert'),40:()=>startGame('timeline','pro'),60:()=>startGame('boss','legendary'),80:()=>startGame('prestige','marathon'),100:()=>startGame('prestige','legendary')};
- if(map[level])map[level]();
+ const bonus=BONUS_MODES[level];if(bonus)startGame(bonus.id,bonus.variant);
 }
 function renderPassRewards(){
  const grid=$('pass-bonus-grid');grid.replaceChildren();
+ let info=$('g-pass-info');
+ if(!info){info=el('p','g-footnote');info.id='g-pass-info';grid.before(info);}
+ info.textContent=passInfo?'Livello '+passLevel+' · '+(passInfo.admin?'Accesso amministratore · ':'')+'XP di attività oggi: '+statNumber(passInfo.today)+'/'+DAILY_XP_CAP+'. '+XP_PER_CREDIT+' XP ogni '+ACTIVE_SECONDS+' secondi di attività qualificata.':'Accedi per ottenere XP di attività. I giochi base, i record e i traguardi locali sono utilizzabili senza account.';
  GAME_REWARDS.forEach(reward=>{
-  const unlocked=passLevel!==null&&passLevel>=reward.level;
+  const bonus=BONUS_MODES[reward.level];if(!bonus)return;
+  const unlocked=canPlay(bonus.id,bonus.variant,passLevel);
   const card=el('article','g-pass-card'+(unlocked?'':' is-locked'));
-  card.append(el('span','g-pass-level','LIVELLO '+reward.level),el('strong','',reward.name));
-  card.append(el('small','',unlocked?'Ricompensa sbloccata · variante bonus disponibile.':passLevel===null?'Accedi per verificare il livello del Pass.':'Si sblocca al livello '+reward.level+'.'));
+  card.append(el('span','g-pass-level','LIVELLO '+reward.level),el('strong','',reward.name),el('small','',bonus.description));
+  card.append(el('small','',unlocked?'Ricompensa sbloccata':passLevel===null?'Accedi per verificare il livello del Pass.':'Si sblocca al livello '+reward.level+'.'));
   if(unlocked)card.append(btn('Apri modalità',()=>bonusMode(reward.level)));
   else if(passLevel===null)card.append(btn('Apri account',()=>location.href='/account/','secondary'));
   grid.append(card);
  });
 }
+function clearPass(){
+ passEpoch++;passLevel=null;passInfo=null;renderPassRewards();
+ if(state?.variant&&requiredGameLevel(state.id,state.variant)>0)closeDialog();
+}
+function bindPassAuth(client){
+ if(passAuthClient===client)return;
+ passAuthClient=client;
+ client.auth.onAuthStateChange(event=>{
+  if(event==='SIGNED_OUT'){clearPass();return;}
+  if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='USER_UPDATED'){
+   clearPass();setTimeout(refreshPass,0);
+  }
+ });
+}
 async function refreshPass(){
- const client=window.MIFPortalAccountClient;
- if(!client){renderPassRewards();return;}
+ const client=window.MIFPortalAccountClient,epoch=++passEpoch;
+ if(!client){passLevel=null;passInfo=null;renderPassRewards();return;}
  try{
+  bindPassAuth(client);
   const {data,error}=await client.auth.getUser();
-  if(error||!data?.user||!data.user.email_confirmed_at){passLevel=null;renderPassRewards();return;}
+  if(epoch!==passEpoch)return;
+  if(error||!data?.user||!data.user.email_confirmed_at){clearPass();return;}
   const pass=await readSiteXP(client,data.user.id);
-  passLevel=Number(pass.level)||1;renderPassRewards();
- }catch{passLevel=null;renderPassRewards();}
+  if(epoch!==passEpoch)return;
+  passLevel=Math.max(1,Math.min(100,Math.floor(Number(pass.level)||1)));passInfo=pass;renderPassRewards();
+ }catch{if(epoch===passEpoch)clearPass();}
 }
 function waitForAccount(){
  if(window.MIFPortalAccountClient){portalClient=window.MIFPortalAccountClient;void refreshPass();return;}
