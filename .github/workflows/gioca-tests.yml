@@ -27,6 +27,7 @@ jobs:
           cd gioca
           node --check engine.js
           node --check games.js
+          node --check rewards.js
       - name: Run offline game engine tests
         run: |
           cd gioca
@@ -42,6 +43,9 @@ jobs:
           assert html.count('class="g-coming"') == 10
           assert 'href="/gioca/" aria-current="page"' in html
           assert "GAME_REWARDS=REWARDS.filter(r=>r.type==='game')" in progression
-          assert "const requiredPassLevel=variant==='marathon'?80:variant==='legendary'?100:0;" in js
+          assert 'requiredGameLevel(id,variant)' in js
+          assert 'canPlay(id,variant,passLevel)' in js
+          assert 'mif_site_xp_sessions' not in js
+          assert 'mif_claim_extra_rewards' not in js
           print('Gioca static contract: PASS')
           PY
