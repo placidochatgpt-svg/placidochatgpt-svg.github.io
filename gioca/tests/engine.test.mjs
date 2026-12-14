@@ -48,7 +48,7 @@ test('il quiz usa il catalogo completo mantenendo separate le categorie',()=>{
 test('il database Quiz integra 3.546 domande importate e mantiene i cinque livelli',()=>{
   assert.equal(QUESTIONS.length,3664);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
-  const normalize=value=>value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
   assert.deepEqual(counts,{easy:561,normal:739,hard:1182,expert:658,legendary:524});
