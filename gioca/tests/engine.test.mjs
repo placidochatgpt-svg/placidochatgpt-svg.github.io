@@ -63,16 +63,16 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 4.964 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,4964);
+test('il catalogo Quiz contiene 5.024 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,5024);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:937,normal:959,hard:1185,expert:975,legendary:908});
+  assert.deepEqual(counts,{easy:957,normal:974,hard:1185,expert:980,legendary:928});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[437,459,594,475,408]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[457,474,594,480,428]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
 
@@ -128,9 +128,9 @@ test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
 });
 
 test('espansione dettagli Film contiene 300 domande italiane con fonti puntuali',()=>{
- assert.equal(FILM_DETAILS_QUESTIONS.length,300);
+ assert.equal(FILM_DETAILS_QUESTIONS.length,360);
  const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,FILM_DETAILS_QUESTIONS.filter(q=>q.difficulty===t).length]));
- assert.deepEqual(distribution,{easy:100,normal:75,expert:25,legendary:100});
+ assert.deepEqual(distribution,{easy:120,normal:90,expert:30,legendary:120});
  assert.ok(FILM_DETAILS_QUESTIONS.every(q=>q.category==='film'&&q.sourcePool==='marvel-details-trivia-adaptation'&&q.source?.startsWith('https://')&&q.wikiSource?.startsWith('https://marvelcinematicuniverse.fandom.com/wiki/')));
  assert.ok(FILM_DETAILS_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.why));
 });
