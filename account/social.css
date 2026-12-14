@@ -33,3 +33,20 @@
 #social .mif-social-gear-item strong{font-size:12px}
 #social #social-status{color:#e5c998;font-size:12px;min-height:1em}
 @media(max-width:560px){#social .mif-social-row{align-items:flex-start;flex-direction:column}#social .mif-social-actions{justify-content:flex-start}#social .mif-social-search{gap:5px}#social .mif-social-group{padding:9px}#social .mif-social-gear{grid-template-columns:1fr}}
+
+/* Community polish: compact cards, clear interaction hierarchy and larger touch targets. */
+#social{scroll-margin-top:75px}
+#social .mif-social-visibility{background:linear-gradient(120deg,#d9ba7510,#7188a009);border-color:#e5b86b33}
+#social .mif-social-group{background:linear-gradient(145deg,#222b38,#171e29);border-color:#ffffff20}
+#social .mif-social-row:last-child{border-bottom:0}
+#social .mif-social-name strong{font-size:14px;line-height:1.3}
+#social .mif-social-name small{line-height:1.4}
+#social .mif-social-actions{min-width:0}
+#social .mif-social-primary{background:#e5b86b24;border-color:#e5b86b77}
+#social .mif-social-secondary{background:#ffffff09}
+#social .mif-social-primary:not(:disabled):hover,#social .mif-social-secondary:not(:disabled):hover{border-color:#e5b86b;color:#fff4db}
+#social .mif-social-profile-head{padding-bottom:10px;border-bottom:1px solid #ffffff19}
+#social .mif-social-gear-item{background:#ffffff06}
+#social #social-status:empty{min-height:0;margin:0}
+@media(pointer:coarse){#social .mif-social-primary,#social .mif-social-secondary{min-height:44px}}
+@media(max-width:560px){#social .mif-social-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#social .mif-social-actions button{width:100%;padding-inline:6px}#social .mif-social-search input{font-size:16px}#social .mif-social-profile-head{align-items:flex-start}}

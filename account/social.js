@@ -75,6 +75,7 @@ async function search(c){
  if(!valid(c)||c.mutating)return;
  const q=$('social-query').value.trim(),request=++c.searchEpoch;
  if(!validSearch(q)){c.results=[];c.searched=false;render(c);status(c,'Inserisci almeno 3 caratteri del nome utente.');return;}
+ c.results=[];c.searched=false;render(c);
  status(c,'Ricerca…');
  try{const data=await rpc(c,'search',{p_query:q});if(!valid(c)||request!==c.searchEpoch)return;c.results=(Array.isArray(data)?data:[]).map(socialCard).filter(Boolean);c.searched=true;render(c);status(c,'');}
  catch(e){if(valid(c)&&request===c.searchEpoch)status(c,socialError(e));}
@@ -82,6 +83,7 @@ async function search(c){
 async function openProfile(c,id){
  if(!valid(c)||!validSocialId(id))return;
  const request=++c.profileEpoch;
+ const previous=$('social-profile-card');previous.hidden=true;previous.replaceChildren();
  status(c,'Apertura profilo…');
  try{
   const card=socialCard(await rpc(c,'profile',{p_target:id}));
@@ -118,6 +120,7 @@ export function stopSocial(){
  $('social-query').value='';$('social-status').textContent='';$('social-summary-count').textContent='Amici e richieste';$('social-visible').checked=false;$('social-visible').disabled=true;
  for(const id of ['social-friends','social-incoming','social-outgoing','social-results','social-blocked','social-profile-card'])$(id).replaceChildren();
  $('social-profile-card').hidden=true;
+ for(const id of ['social-friends-count','social-incoming-count','social-outgoing-count'])$(id).textContent='0';
 }
 export function startSocial(client,user){
  if(!client||!user?.email_confirmed_at||!validSocialId(user.id)||browserUserId()!==user.id||!$('social')){stopSocial();return;}

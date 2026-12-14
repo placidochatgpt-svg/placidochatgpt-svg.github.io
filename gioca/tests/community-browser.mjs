@@ -19,7 +19,7 @@ try{
   const key='sb-guxonnjrnavumagsgbcr-auth-token';
   localStorage.setItem(key,JSON.stringify({user:{id:uid}}));
   const user={id:uid,email_confirmed_at:'2026-01-01'};
-  const social=await import('/account/social.js?v=2');
+  const social=await import('/account/social.js?v=3');
   const missions=await import('/account/community-missions.js?v=1');
   const {missionStatus}=await import('/account/mission-model.js');
   const card=(id,username,relation)=>({id,username,relation,level:5,avatar:'arc',equipped:{title:3},email:'private-fixture@example.invalid'});

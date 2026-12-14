@@ -22,3 +22,14 @@
 #community-missions .mif-mission-bottom small,#community-missions .mif-mission-date{font-size:10px;color:#aab8ca}
 #community-missions .mif-mission-date{display:block;margin-top:8px}
 @media(max-width:560px){#community-missions-list{grid-template-columns:1fr}#community-missions .mif-mission-intro p{max-width:100%}#community-missions .mif-mission-card p{min-height:0}}
+
+/* Keep progress, status and XP readable even on the smallest profile layout. */
+#community-missions .mif-mission-card{position:relative;box-shadow:0 3px 12px #0002}
+#community-missions .mif-mission-card.event{border-color:#e5b86b45;border-left-color:var(--mission-accent)}
+#community-missions .mif-mission-kind{letter-spacing:.06em}
+#community-missions .mif-mission-xp{background:#ffffff0b;border:1px solid #ffffff14;padding:3px 7px;border-radius:6px;white-space:nowrap}
+#community-missions .mif-mission-card.is-complete{background:linear-gradient(140deg,#1d342c,#17232b);border-left-color:#83d5a5}
+#community-missions .mif-mission-card.is-complete .mif-mission-bottom small{color:#a7e9bc;font-weight:700}
+#community-missions .mif-mission-progress{height:9px}
+#community-missions .mif-mission-date{font-size:11px}
+@media(max-width:560px){#community-missions .mif-mission-total{width:100%;display:flex;align-items:center;justify-content:space-between}#community-missions .mif-mission-card h3{font-size:15px}#community-missions .mif-mission-card p{font-size:13px}}
