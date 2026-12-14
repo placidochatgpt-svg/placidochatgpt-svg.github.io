@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {FILM_EXPANSION_QUESTIONS} from '../question-bank/film-expansion.js';
+import {FILM_TRIVIA_QUESTIONS} from '../question-bank/film-trivia-bank.js';
 import {COMICS_EXPANSION_QUESTIONS} from '../question-bank/comics-expansion.js';
 import {COMICS_CORE_QUESTIONS} from '../question-bank/comics-core.js';
 import {COMICS_CHARACTER_QUESTIONS} from '../question-bank/comics-character-data.js';
@@ -61,16 +62,16 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 4.564 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,4564);
+test('il catalogo Quiz contiene 4.614 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,4614);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:802,normal:859,hard:1185,expert:941,legendary:777});
+  assert.deepEqual(counts,{easy:821,normal:873,hard:1185,expert:945,legendary:790});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[302,359,594,441,277]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[321,373,594,445,290]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
 
@@ -116,6 +117,13 @@ test('catalogo storico Comics aggiunge 566 domande con quattro opzioni e fonti',
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool==='fivethirtyeight-marvel-wikia-2014'&&q.source?.startsWith('https://marvel.fandom.com/wiki/')));
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
+});
+test('catalogo MCU aggiunge 50 domande Film con fonti puntuali',()=>{
+ assert.equal(FILM_TRIVIA_QUESTIONS.length,50);
+ const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,FILM_TRIVIA_QUESTIONS.filter(q=>q.difficulty===t).length]));
+ assert.deepEqual(distribution,{easy:19,normal:14,expert:4,legendary:13});
+ assert.ok(FILM_TRIVIA_QUESTIONS.every(q=>q.category==='film'&&q.sourcePool==='marvel-details-trivia'&&q.source?.startsWith('https://marvelcinematicuniverse.fandom.com/wiki/')));
+ assert.ok(FILM_TRIVIA_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
 });
 test('il catalogo non contiene ID di domanda duplicati',()=>{
   const ids=QUESTIONS.map(q=>q.id);
