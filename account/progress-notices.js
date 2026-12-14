@@ -1,5 +1,6 @@
 import {readSiteXP,REWARDS,BONUS_REWARDS,OBJECTIVE_MEDALS} from './site-progression.js?v=8';
 import {bonusHref} from '../gioca/rewards.js?v=2';
+import {startNotificationCenter,stopNotificationCenter} from './notification-center.js?v=1';
 const STORE='mif-progress-notices-v1::';
 let active=null,timer=null,toast=null,toastTimer=null,toastItems=[];
 const memory=new Map();
@@ -72,11 +73,11 @@ window.addEventListener('mif-progress-local-changed',trigger);
 window.addEventListener('pageshow',trigger);
 document.addEventListener('close',trigger,true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)trigger();});
-export function stopProgressNotices(){active=null;if(timer){clearInterval(timer);timer=null;}hideToast();}
+export function stopProgressNotices(){stopNotificationCenter();active=null;if(timer){clearInterval(timer);timer=null;}hideToast();}
 export function startProgressNotices(client,user){
  if(!client||!user?.id||!user.email_confirmed_at){stopProgressNotices();return;}
- if(active?.id===user.id&&active.client===client){trigger();return;}
+ if(active?.id===user.id&&active.client===client){startNotificationCenter(client,user);trigger();return;}
  stopProgressNotices();
  const current={client,id:user.id,user,checking:false};active=current;
- void check(current);timer=setInterval(()=>check(current),30000);
+ startNotificationCenter(client,user);void check(current);timer=setInterval(()=>check(current),30000);
 }

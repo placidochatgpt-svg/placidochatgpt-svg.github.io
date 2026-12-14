@@ -5,7 +5,7 @@ import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=4';
 import {verificationMessage} from './verification-message.js?v=1';
 import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSync,downloadSyncRecovery,clearSyncRecovery} from './progress-sync.js?v=1';
-import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=2';
+import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=3';
 import {readArenaStats,arenaSummary,arenaStatsKey} from '../gioca/profile-progress.js?v=1';
 import {bonusHref} from '../gioca/rewards.js?v=2';
 const $=id=>document.getElementById(id);
