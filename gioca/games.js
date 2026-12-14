@@ -240,6 +240,7 @@ function renderQuizQuestion(){
   const handoff=panel('Turno di '+player.name,'Passa il dispositivo al giocatore indicato. La domanda e il timer si avviano soltanto quando è pronto.');
   handoff.append(btn('Sono pronto',()=>{if(state!==current||state.localReady)return;state.localReady=true;renderQuizQuestion();}));setView(handoff);return;
  }
+ state.remaining=state.timePerQuestion;
  const q=state.questions[state.index],p=panel();
  const top=el('div','g-metric-row');
  top.append(el('span','g-metric','Domanda '+(state.index+1)+' / '+state.questions.length));
@@ -297,8 +298,8 @@ function answerQuestion(index,timedOut=false){
   state.lives--;
   if(feedback)feedback.textContent=(timedOut?'Tempo scaduto. ':'Risposta errata. ')+(q.why||'La risposta giusta era: '+q.options[q.correct]+'.');
  }
- const current=state;
- const advance=()=>{if(state!==current||!current.locked||current.finished)return;current.index++;current.locked=false;current.localReady=false;renderQuizQuestion();};
+ const current=state,answeredIndex=state.index;
+ const advance=()=>{if(state!==current||current.index!==answeredIndex||!current.locked||current.finished)return;current.index++;current.locked=false;current.localReady=false;renderQuizQuestion();};
  if(current.localPlayers){view.append(btn('Continua',advance));}else setTimeout(advance,850);
 }
 
