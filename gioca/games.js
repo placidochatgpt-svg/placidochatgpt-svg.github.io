@@ -405,7 +405,12 @@ function startSecret(){
 function renderSecret(message){
  const p=panel('Secret Identity','La sagoma nasconde il personaggio. Puoi rivelare tre indizi e hai due tentativi.');
  const silhouette=el('div','g-silhouette');
- silhouette.innerHTML='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="25" r="15" fill="#9cc8f3"/><path d="M12 75c1-18 12-29 28-29s27 11 28 29" fill="#9cc8f3"/></svg>';
+ if(state.target.portrait){
+  const img=el('img','g-secret-image');img.src=state.target.portrait;img.alt='Ritratto sfocato del personaggio nascosto';img.referrerPolicy='no-referrer';img.loading='eager';
+  img.style.filter='blur('+(state.revealed===1?14:state.revealed===2?8:2)+'px)';
+  img.addEventListener('error',()=>{silhouette.replaceChildren();silhouette.innerHTML='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="25" r="15" fill="#9cc8f3"/><path d="M12 75c1-18 12-29 28-29s27 11 28 29" fill="#9cc8f3"/></svg>';},{once:true});
+  silhouette.append(img);
+ }else silhouette.innerHTML='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="25" r="15" fill="#9cc8f3"/><path d="M12 75c1-18 12-29 28-29s27 11 28 29" fill="#9cc8f3"/></svg>';
  p.append(silhouette,el('div','g-metric-row','Indizi rivelati: '+state.revealed+'/3 · Tentativi: '+state.attempts+'/2'));
  for(let i=0;i<state.revealed;i++)p.append(el('div','g-list-item',String(i+1)+'. '+state.clues[i]));
  const row=el('div','g-row'),input=el('input','g-input');input.id='secret-guess';input.placeholder='Chi si nasconde dietro la sagoma?';input.autocomplete='off';
