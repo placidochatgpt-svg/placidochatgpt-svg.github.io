@@ -1111,16 +1111,16 @@ export const FILM_TRIVIA_QUESTIONS = [
     "category": "film",
     "difficulty": "easy",
     "project": null,
-    "q": "Come chiamano Rocket gli Asgardiani in Endgame?",
+    "q": "Quale logo compare sulle auto che inseguono la famiglia all'inizio di Black Widow?",
     "a": [
-      "Procione",
-      "Scoiattolo",
-      "Coniglio",
-      "Furetto"
+      "Il logo S.H.I.E.L.D. degli anni Novanta",
+      "Il logo dell'HYDRA",
+      "Il logo dell'A.I.M.",
+      "Il simbolo dei Dieci Anelli"
     ],
-    "correct": 2,
-    "why": "Gli Asgardiani chiamano Rocket «coniglio», soprannome che Thor aveva già usato in precedenza.",
-    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Endgame/Trivia",
+    "correct": 0,
+    "why": "Le auto che inseguono la famiglia in Ohio portano il logo S.H.I.E.L.D. utilizzato negli anni Novanta.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Widow_%28film%29/Trivia",
     "sourcePool": "marvel-details-trivia"
   },
   {
@@ -1519,16 +1519,16 @@ export const FILM_TRIVIA_QUESTIONS = [
     "category": "film",
     "difficulty": "easy",
     "project": null,
-    "q": "Come tiene le mani Mantis in Infinity War, richiamando il suo nome?",
+    "q": "Quale film di James Bond guarda Natasha mentre si nasconde in Norvegia in Black Widow?",
     "a": [
-      "Come un ragno",
-      "A pugno chiuso",
-      "Come una mantide religiosa.",
-      "Incrociate dietro la schiena"
+      "Moonraker",
+      "Goldfinger",
+      "GoldenEye",
+      "Casino Royale"
     ],
-    "correct": 2,
-    "why": "Mantis tiene le mani in una posizione che ricorda quella di una mantide religiosa.",
-    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers%3A_Infinity_War/Trivia",
+    "correct": 0,
+    "why": "Natasha guarda Moonraker, il film di James Bond del 1979, e recita alcune battute insieme alla pellicola.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Widow_%28film%29/Trivia",
     "sourcePool": "marvel-details-trivia"
   },
   {
@@ -1536,16 +1536,16 @@ export const FILM_TRIVIA_QUESTIONS = [
     "category": "film",
     "difficulty": "legendary",
     "project": null,
-    "q": "Dove si svolge lo scontro finale di Black Panther?",
+    "q": "Che cosa significa il nome Namor letto al contrario in Wakanda Forever?",
     "a": [
-      "Su un ponte sospeso",
-      "Su una ferrovia sotterranea.",
-      "In un laboratorio",
-      "Nel museo del Wakanda"
+      "Roman",
+      "Namor",
+      "Maron",
+      "Talokan"
     ],
-    "correct": 1,
-    "why": "Lo scontro finale avviene lungo una ferrovia sotterranea: un richiamo letterale all'espressione underground railroad.",
-    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "correct": 0,
+    "why": "Il nome Namor è Roman scritto al contrario.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther%3A_Wakanda_Forever/Trivia",
     "sourcePool": "marvel-details-trivia"
   },
   {
@@ -1672,16 +1672,16 @@ export const FILM_TRIVIA_QUESTIONS = [
     "category": "film",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quale rapper compare brevemente in Black Panther?",
+    "q": "Quale parola usa Shuri per salutare Everett Ross in Wakanda Forever?",
     "a": [
-      "Kendrick Lamar",
-      "Wale",
-      "Childish Gambino",
-      "Drake"
+      "Colonizer",
+      "Outsider",
+      "Foreigner",
+      "Visitor"
     ],
-    "correct": 1,
-    "why": "Il rapper Wale fa una breve apparizione nel film.",
-    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_%28film%29/Trivia",
+    "correct": 0,
+    "why": "Shuri saluta Ross chiamandolo «colonizer», lo stesso soprannome usato al loro primo incontro.",
+    "source": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther%3A_Wakanda_Forever/Trivia",
     "sourcePool": "marvel-details-trivia"
   },
   {
