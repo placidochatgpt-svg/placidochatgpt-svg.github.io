@@ -202,7 +202,9 @@ function finishGame(id,score,won,answered,headline,detail){
  if(id==='local'&&state.localPlayers){stats.local=updateLocalStats(stats.local,state.localPlayers,state.localMode);saveStats();renderLocalStats();renderAchievements();}
  else recordResult(id,score,won,answered);
  const box=el('section','g-result');
+ box.dataset.outcome=id==='local'&&state.localPlayers&&localRanking(state.localPlayers).tie?'tie':won?'win':'loss';
  box.append(el('div','big',String(Math.round(score||0))));
+ box.append(el('p','g-result-label',id==='local'?'Punteggio migliore':'Punti conquistati'));
  box.append(el('h3','',headline|| (won?'Ottimo lavoro!':'Partita terminata')));
  box.append(el('p','',detail||('Hai risposto a '+answered+' domande.')));
  if(id==='local'&&state.localPlayers){const list=el('div','g-list');for(const player of localRanking(state.localPlayers).ranking){const row=el('div','g-list-item');row.append(el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));list.append(row);}box.append(list);}
@@ -277,7 +279,7 @@ function renderQuizQuestion(){
  p.append(top);
  const progress=el('div','g-progress'),bar=el('span');bar.style.width=(state.index/state.questions.length*100)+'%';progress.append(bar);p.append(progress);
  if(state.timePerQuestion){
-  const timerRow=el('div','g-metric-row');const time=el('span','g-metric','Tempo: '+state.remaining+' s');time.id='question-timer';timerRow.append(time);p.append(timerRow);
+  const timerRow=el('div','g-metric-row');const time=el('span','g-metric','Tempo: '+state.remaining+' s');time.id='question-timer';time.dataset.urgent='false';timerRow.append(time);p.append(timerRow);
  }
  p.append(el('div','g-question',q.q));
  const options=el('div','g-options');
@@ -290,7 +292,7 @@ function renderQuizQuestion(){
   timer=setInterval(()=>{
    if(state!==current||current.locked)return;
    current.remaining=remainingSeconds(current.deadline,performance.now());
-   const node=$('question-timer');if(node)node.textContent='Tempo: '+current.remaining+' s';
+   const node=$('question-timer');if(node){node.textContent='Tempo: '+current.remaining+' s';node.dataset.urgent=String(current.remaining<=3);}
    if(current.remaining<=0)answerQuestion(-1,true);
   },100);
  }
