@@ -50,3 +50,12 @@ Before enabling: server-issued run identifiers, authoritative question selection
 - Design weekly events dedicated to recently released Marvel productions.
 - Give each event its own question set, fixed rules, seven-day window, spoiler warning before entry, separate score and collectible medal.
 - Keep this feature out of the current implementation; revisit only after all 12 singleplayer games and their shared/local modes are finalized and tested.
+
+
+## Quiz a tempo — question bank checkpoint
+
+- Imported 3,546 questions from the Stark Tech Arcade OS source and retained the 118 questions already present in Gioca: 3,664 total, with no duplicate IDs or normalized question texts across the combined bank.
+- Mapped the source ranks to the five Gioca difficulties: Civile → Facile, Recluta → Normale, Vendicatore → Difficile, Stregone Supremo → Esperto, Osservatore → Leggendaria.
+- Mapped MCU and Multiverse pools to Film/Serie and Comics to Fumetti; preserved original universe and TVA-entry metadata.
+- Corrected one ambiguous answer option. Flagged 106 generic explanations for a later editorial improvement pass.
+- The selected difficulty now determines the question pool; category and difficulty partitions are shared by all players.

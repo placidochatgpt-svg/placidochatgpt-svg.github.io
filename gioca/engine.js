@@ -1,6 +1,8 @@
 // Marvel Italia Fans · Gioca offline engine R24
 // Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
 import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expansion.js';
+import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js';
+import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js';
 export const CHARACTERS = [
 {id:"tony",name:"Iron Man",aliases:["Tony Stark","Iron Man"],first:"im",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/3/3e/Anthony_Stark_%28Earth-199999%29_from_Iron_Man_%28film%29_013.jpg/revision/latest/scale-to-width-down/450",clue:"Un inventore geniale che combatte con un'armatura tecnologica."},
 {id:"steve",name:"Captain America",aliases:["Steve Rogers","Capitan America"],first:"cap",team:"Avengers",species:"umano",role:"eroe",power:"forza",origin:"Terra",era:"classico",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/f/fd/Steven_Rogers_%28Earth-199999%29_from_Captain_America_The_First_Avenger_0003.jpg/revision/latest/scale-to-width-down/450",clue:"Un soldato simbolo di coraggio, disciplina e senso del dovere."},
@@ -62,7 +64,7 @@ export const CHARACTERS = [
 ...EXTRA_CHARACTERS
 ];
 
-export const QUESTIONS = [
+const BASE_QUESTIONS = [
 {id:"f1",category:"film",project:"im",q:"Chi dirige il primo film di Iron Man del 2008?",a:["Jon Favreau","Joss Whedon","Shane Black","Louis Leterrier"],correct:0,why:"Iron Man (2008) è diretto da Jon Favreau."},
 {id:"f2",category:"film",project:"im",q:"Qual è il nome dell'intelligenza artificiale che assiste Tony Stark nei primi film?",a:["J.A.R.V.I.S.","F.R.I.D.A.Y.","E.D.I.T.H.","H.E.L.E.N."],correct:0,why:"J.A.R.V.I.S. è l'assistente digitale di Tony Stark."},
 {id:"f3",category:"film",project:"cap",q:"Di quale materiale è composto lo scudo di Captain America nel MCU?",a:["Vibranio","Adamantio","Uru","Carbonadio"],correct:0,why:"Lo scudo è realizzato in vibranio."},
@@ -115,6 +117,7 @@ export const QUESTIONS = [
 {id:"f28",category:"film",project:"ws",q:"Quale organizzazione si rivela infiltrata nello S.H.I.E.L.D. in The Winter Soldier?",a:["HYDRA","A.I.M.","Ten Rings","Hand"],correct:0,why:"HYDRA si è infiltrata nello S.H.I.E.L.D."},
 ...EXTRA_QUESTIONS
 ];
+export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS].map(q => ({...q,difficulty:q.difficulty||'normal'}));
 
 export const PRODUCTIONS = [
 {id:"im",title:"Iron Man",year:2008},
@@ -189,8 +192,8 @@ export function getDistance(a,b){
  for(const [field,weight] of fields)if(a[field]===b[field])similarity+=weight;
  return Math.max(2,Math.min(150,1+Math.round((1-similarity/100)*149)));
 }
-export function getQuestionPool(category="all",seen=new Set(),filter=true){
- return QUESTIONS.filter(q=>(category==="all"||q.category===category)&&(!filter||!q.project||seen.has(q.project)));
+export function getQuestionPool(category="all",difficulty="all"){
+ return QUESTIONS.filter(q=>(category==="all"||q.category===category)&&(difficulty==="all"||q.difficulty===difficulty));
 }
 export function getProductionPool(seen=new Set(),filter=true){
  return PRODUCTIONS.filter(p=>!filter||seen.has(p.id));

@@ -1,7 +1,7 @@
 import {
  CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
  findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
-} from './engine.js';
+} from './engine.js?v=2';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
 import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=5';
@@ -118,7 +118,7 @@ function updateTimerBar(remaining,total){const bar=$('question-timer-bar');if(ba
 
 function getDifficulty(){return getTier(!dialog.hidden?matchTier:preferredTier);}
 function chars(){return getCharacterPool(new Set(),false);}
-function questions(category){return getQuestionPool(category,new Set(),false);}
+function questions(category){return getQuestionPool(category,matchTier);}
 function productions(){return getProductionPool(new Set(),false);}
 function statNumber(v){return safeCount(v);}
 function readSavedStats(){return scopeCurrent()?readArenaStats(key=>localStorage.getItem(key),arenaScope):null;}

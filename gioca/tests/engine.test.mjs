@@ -40,10 +40,21 @@ test('Radar restituisce distanze simmetriche da 1 a 150 e identità esatta ugual
   assert.equal(getDistance(CHARACTERS[0],CHARACTERS[0]),1);
 });
 test('il quiz usa il catalogo completo mantenendo separate le categorie',()=>{
-  const all=getQuestionPool('all',new Set(),false);
+  const all=getQuestionPool('all','all');
   assert.equal(all.length,QUESTIONS.length);
-  assert.equal(getQuestionPool('film',new Set(),false).length,QUESTIONS.filter(q=>q.category==='film').length);
-  assert.equal(getQuestionPool('comics',new Set(),false).length,QUESTIONS.filter(q=>q.category==='comics').length);
+  assert.equal(getQuestionPool('film','all').length,QUESTIONS.filter(q=>q.category==='film').length);
+  assert.equal(getQuestionPool('comics','all').length,QUESTIONS.filter(q=>q.category==='comics').length);
+});
+test('il database Quiz integra 3.546 domande importate e mantiene i cinque livelli',()=>{
+  assert.equal(QUESTIONS.length,3664);
+  assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
+  const normalize=value=>value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+  assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
+  const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
+  assert.deepEqual(counts,{easy:561,normal:739,hard:1182,expert:658,legendary:524});
+  assert.equal(getQuestionPool('film','easy').length,272);
+  assert.equal(getQuestionPool('comics','legendary').length,302);
+  assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
 });
 test('Chrono Scanner usa tutte le produzioni indipendentemente dallo storico visualizzazioni',()=>{
   assert.equal(getProductionPool(new Set(),false).length,PRODUCTIONS.length);
