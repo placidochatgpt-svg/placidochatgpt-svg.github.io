@@ -21,3 +21,9 @@ Il file `comics-character-data.js` contiene 566 domande derivate dal dataset [Fi
 - Licenza del repository: **Creative Commons Attribution 4.0 International (CC BY 4.0)** — https://creativecommons.org/licenses/by/4.0/
 - Le domande sono adattamenti in italiano; i link alle schede Marvel Wikia/Fandom sono conservati nel campo `source`.
 - I conteggi delle apparizioni sono esplicitamente presentati come fotografia storica del 2014 e non come statistiche correnti.
+## Quiz Film — dettagli e riferimenti MCU
+
+Il file `film-trivia-bank.js` aggiunge domande originali in italiano costruite a partire da dettagli di scena, citazioni e collegamenti del Marvel Cinematic Universe. Ogni voce conserva nel campo `source` il collegamento alla relativa pagina Trivia del Marvel Cinematic Universe Wiki su Fandom. Le domande e le spiegazioni sono state formulate come parafrasi originali; i riferimenti con attribuzioni discordanti o non sufficientemente determinate sono stati esclusi.
+
+- Indice di ricerca: https://github.com/dugwdn/marvel-details
+- Le fonti puntuali sono riportate direttamente nei singoli record della banca.
