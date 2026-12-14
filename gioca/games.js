@@ -468,7 +468,7 @@ function startBoss(variant){
  const bosses=available.filter(b=>BOSS_QUESTION_BANK[b.name]&&(!BOSS_QUESTION_BANK[b.name].project||!filterOn()||seen.has(BOSS_QUESTION_BANK[b.name].project))).slice(0,5);
  if(bosses.length<3){showMessage('Boss non disponibili','Per proteggere gli spoiler servono almeno tre boss provenienti da produzioni già viste. Segna altre produzioni oppure disattiva il filtro.');return;}
  const bossQuestions=bosses.map(b=>BOSS_QUESTION_BANK[b.name]);
- const lives=variant==='legendary'?1:3;
+ const lives=variant==='legendary'?1:getDifficulty().lives;
  startQuizFlow('boss',bossQuestions.length,lives,'all',variant==='legendary'?7:getDifficulty().time,variant==='legendary'?2:getDifficulty().mult,variant,{bosses:bosses,questions:bossQuestions});
 }
 
