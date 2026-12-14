@@ -63,7 +63,7 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 4.664 domande con difficoltà esplicita e senza duplicati',()=>{
+test('il catalogo Quiz contiene 4.724 domande con difficoltà esplicita e senza duplicati',()=>{
   assert.equal(QUESTIONS.length,4724);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
