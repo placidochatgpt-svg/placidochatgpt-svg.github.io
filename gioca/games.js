@@ -61,7 +61,7 @@ function panel(title,description){
  return p;
 }
 function setView(){
- clearTimer();view.replaceChildren(...arguments);
+ clearTimer();view.replaceChildren(...arguments);view.scrollTop=0;dialog.scrollTop=0;
 }
 function getDifficulty(){return getTier(difficulty.value);}
 function getSeen(){
@@ -188,10 +188,10 @@ function recordResult(id,score,won,answered){
  stats.last={id:id,score:value,won:!!won,at:new Date().toISOString()};
  saveStats();renderStats();
 }
-function clearTimer(){if(timer!==null){clearInterval(timer);timer=null;}}
+function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
 function openDialog(title){
  $('dialog-title').textContent=title;
- if(!dialog.open)dialog.showModal();
+ if(!dialog.open){returnFocus=document.activeElement;dialog.showModal();}
 }
 function closeDialog(){clearTimer();if(dialog.open)dialog.close();state=null;}
 function showMessage(title,message,actionLabel,action){
@@ -296,12 +296,14 @@ function renderQuizQuestion(){
  setView(p);
  if(state.timePerQuestion){
   const current=state;current.deadline=performance.now()+current.timePerQuestion*1000;
-  timer=setInterval(()=>{
-   if(state!==current||current.locked)return;
-   current.remaining=remainingSeconds(current.deadline,performance.now());
-   const node=$('question-timer');if(node){node.textContent='Tempo: '+current.remaining+' s';node.dataset.urgent=String(current.remaining<=3);}
-   if(current.remaining<=0)answerQuestion(-1,true);
-  },100);
+  const updateClock=()=>{
+   if(state!==current||current.locked||!dialog.open)return;
+   const now=performance.now(),next=remainingSeconds(current.deadline,now);
+   if(next!==current.remaining){current.remaining=next;const node=$('question-timer');if(node){node.textContent='Tempo: '+next+' s';node.dataset.urgent=String(current.remaining<=3);}}
+   if(next<=0){timer=null;answerQuestion(-1,true);return;}
+   timer=setTimeout(updateClock,secondsUntilChange(current.deadline,now));
+  };
+  timer=setTimeout(updateClock,secondsUntilChange(current.deadline,performance.now()));
  }
 }
 function answerQuestion(index,timedOut=false){
@@ -686,7 +688,7 @@ document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
 $('dialog-close').addEventListener('click',closeDialog);
 dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
-dialog.addEventListener('close',()=>{clearTimer();state=null;});
+dialog.addEventListener('close',()=>{if(dialog.open)return;clearTimer();state=null;view.replaceChildren();const target=returnFocus;returnFocus=null;if(target?.isConnected&&!target.hidden)target.focus({preventScroll:true});});
 try{spoiler.checked=localStorage.getItem(SPOILER_KEY)!=='off';}catch{spoiler.checked=true;}
 spoiler.addEventListener('change',()=>{try{localStorage.setItem(SPOILER_KEY,spoiler.checked?'on':'off');}catch{}});
 try{difficulty.value=validPreference(localStorage.getItem(DIFFICULTY_KEY),Object.keys(DIFFICULTY),'normal');}catch{}
