@@ -19,22 +19,20 @@ const DIFFICULTY={
 const MYSTERY_QUESTIONS=[
  {label:'È un essere umano?',test:c=>c.species.includes('umano')},
  {label:'È un mutante?',test:c=>c.species==='mutante'},
- {label:'È legato agli Avengers?',test:c=>c.team==='Avengers'},
  {label:'È un villain?',test:c=>c.role==='villain'},
  {label:'È un eroe?',test:c=>c.role==='eroe'},
  {label:'Proviene da un luogo diverso dalla Terra?',test:c=>c.origin!=='Terra'},
  {label:'Usa principalmente tecnologia?',test:c=>c.power==='tecnologia'},
  {label:'È associato alla magia?',test:c=>c.power==='magia'},
- {label:'È legato agli X-Men?',test:c=>c.team==='X-Men'},
- {label:'È uno dei Guardiani della Galassia?',test:c=>c.team==='Guardiani'},
- {label:'È legato al Wakanda?',test:c=>c.team==='Wakanda'},
- {label:'Fa parte della Spider-family?',test:c=>c.team==='Spider-family'},
  {label:'È un androide o un cyborg?',test:c=>c.species==='androide'||c.species==='cyborg'},
- {label:'È associato ai Fantastici Quattro?',test:c=>c.team==='Fantastic Four'},
  {label:'Ha poteri legati all’energia?',test:c=>c.power==='energia'},
  {label:'È un antieroe?',test:c=>c.role==='antieroe'},
- {label:'È legato ai Defenders?',test:c=>c.team==='Defenders'},
- {label:'È un personaggio di origine cosmica?',test:c=>c.era==='cosmico'}
+ {label:'È di origine asgardiana?',test:c=>c.species.includes('asgard')},
+ {label:'È un personaggio di origine cosmica?',test:c=>c.era==='cosmico'},
+ {label:'Possiede un fattore rigenerante?',test:c=>c.power==='rigenerazione'},
+ {label:'È noto soprattutto per la forza fisica?',test:c=>c.power==='forza'},
+ {label:'È un essere non umano?',test:c=>!c.species.includes('umano')&&c.species!=='mutante'},
+ {label:'La sua origine è legata alla Terra?',test:c=>c.origin==='Terra'}
 ];
 
 function el(tag,cls,text){
@@ -387,7 +385,7 @@ function submitWho(){
  else{state.attempts--;if(state.attempts<=0)finishGame('who',0,false,state.answered,'Non questa volta.','Il personaggio era '+state.target.name+'.');else renderWho('Non è '+guess.name+'. Ti resta un tentativo.');}
 }
 function secretClues(c){
- return ['Il personaggio è associato a '+c.team+'.','La sua origine o provenienza è '+c.origin+'.',c.clue];
+ return ['La sua specie è: '+c.species+'.','Il tratto o potere principale è: '+c.power+'.',c.clue];
 }
 function startSecret(){
  const pool=chars().filter(c=>c.clue);if(pool.length<5){showMessage('Personaggi insufficienti','Segna altre produzioni come viste oppure disattiva il filtro spoiler.');return;}
