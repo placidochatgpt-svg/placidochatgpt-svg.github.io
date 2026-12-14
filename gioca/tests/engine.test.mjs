@@ -57,6 +57,14 @@ test('il database Quiz integra 3.546 domande importate e mantiene i cinque livel
   assert.equal(getQuestionPool('comics','legendary').length,302);
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
 });
+
+test('Quiz film e fumetti offrono tutti i cinque livelli e il misto resta bilanciato',()=>{
+ const tiers=['easy','normal','hard','expert','legendary'];
+ for(const category of ['film','comics'])for(const tier of tiers)assert.ok(getQuestionPool(category,tier).length>0,category+' '+tier);
+ const film=getQuestionPool('film','all').length,comics=getQuestionPool('comics','all').length;
+ assert.ok(Math.abs(film-comics)/Math.max(film,comics)<0.1,'Il misto deve restare bilanciato tra Film e Fumetti');
+});
+
 test('Chrono Scanner usa tutte le produzioni indipendentemente dallo storico visualizzazioni',()=>{
   assert.equal(getProductionPool(new Set(),false).length,PRODUCTIONS.length);
   assert.equal(getProductionPool(new Set(['im']),false).length,PRODUCTIONS.length);
