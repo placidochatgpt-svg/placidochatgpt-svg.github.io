@@ -8,6 +8,8 @@ on:
       - 'account/account.js'
       - 'account/notification-*.js'
       - 'account/social*'
+      - 'account/mission*'
+      - 'account/community-missions*'
       - 'account/progress-notices.js'
       - '.github/workflows/gioca-tests.yml'
   pull_request:
@@ -28,7 +30,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           cd gioca
-          for file in *.js tests/*.mjs ../account/notification-*.js ../account/social*.js ../account/progress-notices.js; do node --check "$file"; done
+          for file in *.js tests/*.mjs ../account/notification-*.js ../account/social*.js ../account/mission*.js ../account/community-missions.js ../account/site-progression.js ../account/progress-notices.js; do node --check "$file"; done
       - name: Run offline game engine tests
         run: |
           cd gioca

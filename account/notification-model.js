@@ -16,6 +16,11 @@ export function notificationView(row,rewards=[],medals=[]){
   return {title:'Nuova medaglia',detail:medal.name+' · '+medal.bonusXP+' XP bonus',href:pass,action:'Apri il Pass',mark:'◇',category:'Traguardi'};
  }
  if(row?.kind==='tiktok')return {title:'Verifica TikTok approvata',detail:'L’avatar Ambasciatore TikTok è disponibile nel tuo armadio.',href:'/account/#profile-editor',action:'Apri il profilo',mark:'♪',category:'Account'};
+ if(row?.kind==='mission'){
+  const xp=Number(row.value);
+  if(!Number.isInteger(xp)||xp<10||xp>100||xp%10!==0)return null;
+  return {title:'Missione completata',detail:'+'+xp+' XP accreditati nel Community Pass.',href:'/account/#community-missions',action:'Vedi missioni',mark:'✧',category:'Missioni'};
+ }
  if(row?.kind==='friend_request')return {title:'Nuova richiesta di amicizia',detail:'Un fan Marvel vuole aggiungerti agli amici.',href:'/account/#social',action:'Vedi richieste',mark:'＋',category:'Community'};
  if(row?.kind==='friend_accepted')return {title:'Richiesta accettata',detail:'Una tua richiesta di amicizia è stata accettata.',href:'/account/#social',action:'Vedi amici',mark:'✓',category:'Community'};
  if(row?.kind==='reply'){

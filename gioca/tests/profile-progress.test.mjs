@@ -44,5 +44,5 @@ test('every real game reward links to the matching Arena card; account and notif
  assert.match(read('../../account/account.js'),/link\.href=bonusHref\(100\)/);
  assert.match(read('../games.js'),/card\.id=bonusAnchor\(reward\.level\)/);
  assert.match(read('../../account/progress-notices.js'),/bonusHref\(game\.level\)/);
- assert.match(read('../../account/progress-notices.js'),/site-progression\.js\?v=8/);
+ assert.match(read('../../account/progress-notices.js'),/site-progression\.js\?v=9/);
 });

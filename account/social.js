@@ -1,5 +1,5 @@
 import {browserUserId,avatarUrl} from './avatar-preview.js?v=4';
-import {COSMETIC_REWARDS,OBJECTIVE_MEDALS,REWARDS} from './site-progression.js?v=8';
+import {COSMETIC_REWARDS,OBJECTIVE_MEDALS,REWARDS} from './site-progression.js?v=9';
 import {validSocialId,validSearch,socialCard,socialActions,socialError} from './social-model.js?v=1';
 let active=null,timer=null;
 const $=id=>document.getElementById(id);

@@ -74,7 +74,7 @@ try{
  await page.evaluate(()=>{
   const id='00000000-0000-4000-8000-000000000001';let callback;
   const user={id,email_confirmed_at:'2026-01-01'};
-  window.MIFPortalAccountClient={auth:{getUser:async()=>({data:{user},error:null}),onAuthStateChange:fn=>{callback=fn;return {data:{subscription:{unsubscribe(){}}}};}},from:table=>{const query={select:()=>query,eq:()=>query,maybeSingle:async()=>({data:{user_id:id},error:null}),then:(resolve,reject)=>Promise.resolve({count:0,data:[],error:null}).then(resolve,reject)};return query;}};
+  window.MIFPortalAccountClient={rpc:async name=>({data:name==='mif_community_missions'?{total_xp:0,awarded:0,missions:[]}:null,error:null}),auth:{getUser:async()=>({data:{user},error:null}),onAuthStateChange:fn=>{callback=fn;return {data:{subscription:{unsubscribe(){}}}};}},from:table=>{const query={select:()=>query,eq:()=>query,maybeSingle:async()=>({data:{user_id:id},error:null}),then:(resolve,reject)=>Promise.resolve({count:0,data:[],error:null}).then(resolve,reject)};return query;}};
   window.__arenaSignOut=()=>callback('SIGNED_OUT',null);
   window.dispatchEvent(new Event('mif-portal-account-ready'));
  });

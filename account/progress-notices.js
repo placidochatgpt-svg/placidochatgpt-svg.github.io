@@ -1,6 +1,6 @@
-import {readSiteXP,REWARDS,BONUS_REWARDS,OBJECTIVE_MEDALS} from './site-progression.js?v=8';
+import {readSiteXP,REWARDS,BONUS_REWARDS,OBJECTIVE_MEDALS} from './site-progression.js?v=9';
 import {bonusHref} from '../gioca/rewards.js?v=2';
-import {startNotificationCenter,stopNotificationCenter} from './notification-center.js?v=3';
+import {startNotificationCenter,stopNotificationCenter} from './notification-center.js?v=4';
 const STORE='mif-progress-notices-v1::';
 let active=null,timer=null,toast=null,toastTimer=null,toastItems=[];
 const memory=new Map();

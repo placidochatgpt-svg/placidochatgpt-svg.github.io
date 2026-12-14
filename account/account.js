@@ -1,14 +1,15 @@
 import {effectMarkup,effectDescription,paintProfileEffect} from './pass-effects.js?v=5';
 import {insigniaArt,illustratedIconLevels,atlasIconLevels} from './pass-insignia.js?v=4';
-import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity,OBJECTIVE_MEDALS,claimExtraRewards} from './site-progression.js?v=8';
+import {CHAPTERS,REWARDS,COSMETIC_REWARDS,BONUS_REWARDS,THRESHOLDS,DAILY_XP_CAP,readSiteXP,startSiteActivity,stopSiteActivity,OBJECTIVE_MEDALS,claimExtraRewards} from './site-progression.js?v=9';
 import {readEquipped,writeEquipped} from './pass-cosmetics.js?v=1';
 import {browserUserId,readAvatar,rememberAvatar,paintAvatar,paintNav} from './avatar-preview.js?v=4';
 import {verificationMessage} from './verification-message.js?v=1';
 import {startProgressSync,stopProgressSync,progressSyncAction,refreshProgressSync,downloadSyncRecovery,clearSyncRecovery} from './progress-sync.js?v=1';
-import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=5';
+import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=6';
 import {readArenaStats,arenaSummary,arenaStatsKey} from '../gioca/profile-progress.js?v=1';
 import {bonusHref} from '../gioca/rewards.js?v=2';
-import {startSocial,stopSocial} from './social.js?v=1';
+import {startSocial,stopSocial} from './social.js?v=2';
+import {renderCommunityMissions,resetCommunityMissions} from './community-missions.js?v=1';
 const $=id=>document.getElementById(id);
 let client=null,mode='login',busy=false,session=null,recovering=false,googleEnabled=false,authReady=false,authInitializing=false;
 let entryMode=new URLSearchParams(location.search).get('mode')==='signup'?'signup':'login';
@@ -104,7 +105,7 @@ function usernameMessage(code){return ({INVALID_USERNAME:'Usa da 5 a 24 caratter
 async function usernameCheck(name){if(!validName(name))return 'INVALID_USERNAME';const {data,error}=await client.rpc('mif_username_status',{p_name:name});if(error||!['OK','INVALID_USERNAME','USERNAME_TAKEN','USERNAME_MODERATION'].includes(data))throw Error('Username verification unavailable');return data;}
 function profileStatus(s){$('profile-message').textContent=s}
 function backupStatus(s){$('backup-message').textContent=s}
-function hideAccountData(){stopSocial();stopSiteActivity();stopProgressNotices();$('arena-profile').hidden=true;resetSitePass();resetUnlockNotice();tiktokBusy=false;resetNameEditor();stopProgressSync();resetSyncUI();$('cloud-state').textContent='Controllo copia online…';profileEpoch++;profileReady=false;baseTheme='tva';tiktokState(null);$('tiktok-reward-panel').hidden=true;$('tiktok-locked-choice').setAttribute('aria-expanded','false');$('tiktok-handle').value='';$('tiktok-message').textContent='';$('profile-editor').hidden=true;$('profile-editor').open=false;$('backup-panel').open=false;$('profile-name').value='';setTheme('tva');$('avatar-picker').disabled=true;profileDisplay('');$('verified-status').textContent=session?.user?.email_confirmed_at?'✓ Email verificata':'';$('profile-save').disabled=true;profileStatus('');$('backup-panel').hidden=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;backupStatus('')}
+function hideAccountData(){resetCommunityMissions();stopSocial();stopSiteActivity();stopProgressNotices();$('arena-profile').hidden=true;resetSitePass();resetUnlockNotice();tiktokBusy=false;resetNameEditor();stopProgressSync();resetSyncUI();$('cloud-state').textContent='Controllo copia online…';profileEpoch++;profileReady=false;baseTheme='tva';tiktokState(null);$('tiktok-reward-panel').hidden=true;$('tiktok-locked-choice').setAttribute('aria-expanded','false');$('tiktok-handle').value='';$('tiktok-message').textContent='';$('profile-editor').hidden=true;$('profile-editor').open=false;$('backup-panel').open=false;$('profile-name').value='';setTheme('tva');$('avatar-picker').disabled=true;profileDisplay('');$('verified-status').textContent=session?.user?.email_confirmed_at?'✓ Email verificata':'';$('profile-save').disabled=true;profileStatus('');$('backup-panel').hidden=true;$('backup-save').disabled=true;$('backup-download').disabled=true;$('backup-merge').disabled=true;backupStatus('')}
 async function loadAccountData(id,epoch){try{
  const {data:auth,error:authError}=await client.auth.getUser();if(authError||auth?.user?.id!==id||epoch!==profileEpoch||userId()!==id)return;
  startProgressSync(client,auth.user);startSiteActivity(client,auth.user);startProgressNotices(client,auth.user);
@@ -452,7 +453,7 @@ function refreshArenaProfile(state=passStateView){
 }
 function renderSitePass(state){
  const previous=passStateView,selected=Number($('pass-grid').querySelector('.pass-card-pick[aria-pressed="true"]')?.dataset.level),scroll=$('pass-grid').scrollLeft;
- passStateView=state;refreshArenaProfile(state);
+ passStateView=state;refreshArenaProfile(state);renderCommunityMissions(state.missions);
  $('personal-rank').textContent=state.title;
  $('personal-level').textContent=String(state.level).padStart(2,'0');
  $('personal-level').setAttribute('aria-label','Livello '+state.level+' su 100');

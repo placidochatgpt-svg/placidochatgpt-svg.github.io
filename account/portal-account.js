@@ -1,8 +1,8 @@
-import {startSiteActivity,stopSiteActivity} from './site-progression.js?v=8';
+import {startSiteActivity,stopSiteActivity} from './site-progression.js?v=9';
 import {browserUserId,readAvatar,rememberAvatar,paintNav} from './avatar-preview.js?v=4';
 import {readEquipped} from './pass-cosmetics.js?v=1';
 import {startProgressSync,stopProgressSync} from './progress-sync.js?v=1';
-import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=5';
+import {startProgressNotices,stopProgressNotices} from './progress-notices.js?v=6';
 const entries=[...document.querySelectorAll('[data-account-entry]')];
 const origin='https://marvelitaliafans.it';
 const themes=new Set(['tva','arc','web','cosmic','gamma','mystic']);

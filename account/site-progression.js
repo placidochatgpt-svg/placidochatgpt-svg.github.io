@@ -1,5 +1,6 @@
 // MIF community progression. No watchlist or episode inputs.
 import {browserUserId} from './avatar-preview.js?v=1';
+import {missionStatus} from './mission-model.js?v=1';
 export const XP_PER_CREDIT=10,DAILY_XP_CAP=100,ACTIVE_SECONDS=120,MAX_LEVEL=100;
 const definitions=[["Le origini","#a7adb7",50,"Recluta TVA:t|Prima missione:m|Esploratore:t|Bronzo:f|Quiz Blitz:g|Scudo energetico:i|Agente recluta:t|Stile tecnologico:b|Scintilla cosmica:e|Archivista temporale:a"],["L'ascesa dell'eroe","#70c9ff",75,"Sentinella:t|Argento:f|Occhio dell'eroe:i|Fulmine:i|Radar Master:g|Eroe emergente:t|Energia blu:e|Seconda opportunità:m|Maschera tecnologica:i|Vendicatore:a"],["I poteri nascosti","#79dd9d",100,"Potenziale risvegliato:t|Gamma:f|Eco gamma:i|Cristallo verde:i|Mystery Esperto:g|Potenza incontrollata:t|Aura gamma:e|Laboratorio segreto:b|Simbolo mutante:i|Mutante Omega:a"],["Le arti mistiche","#ffad72",125,"Apprendista mistico:t|Oro mistico:f|Sigillo arcano:i|Portale dimensionale:i|Santuario mistico:b|Maestro delle arti:t|Scintille mistiche:e|Enigma risolto:m|Reliquia temporale:i|Timeline Pro:g"],["L'era cosmica","#bca0ff",150,"Viaggiatore stellare:t|Nebulosa:f|Costellazione:i|Stella cosmica:i|Galassia remota:b|Guardiano cosmico:t|Polvere stellare:e|Esplorazione stellare:m|Emblema galattico:i|Guardiano dell'Universo:a"],["La Saga dell'Infinito","#e8bf57",175,"Erede dell'Infinito:t|Energia dello spazio:i|Custode dell'Infinito:a|Energia della mente:i|Energia della realtà:i|Energia del potere:i|Energia del tempo:i|Energia dell'anima:i|Infinito:f|Boss Rush Leggendario:g"],["Il Multiverso","#62e6dc",200,"Variante:t|Frattura dimensionale:f|Bussola multiversale:i|Variante temporale:i|Realtà alternative:b|Esploratore multiversale:t|Glitch dimensionale:e|Incrocio delle realtà:m|Nodo temporale:i|Custode del Multiverso:a"],["La guerra delle realtà","#ef6977",225,"Difensore delle realtà:t|Incursione:f|Emblema della resistenza:i|Frammento di realtà:i|Universi in collisione:b|Stratega multiversale:t|Energia dell'incursione:e|Sovrano delle realtà:a|Emblema della guerra:i|Maratona Multiversale:g"],["Oltre il tempo","#d4e4ff",250,"Viaggiatore eterno:t|Platino temporale:f|Orologio cosmico:i|Clessidra eterna:i|La fine del tempo:b|Maestro del tempo:t|Distorsione temporale:e|Oltre il tempo:m|Sigillo dell'eternità:i|Guardiano dell'Eternità:a"],["La leggenda","#ffd36b",300,"Eroe leggendario:t|Oro eterno:f|Stella leggendaria:i|Corona cosmica:i|Trono del Multiverso:b|Essere supremo:t|Aura dell'Infinito:e|Emblema del livello 100:i|Oltre ogni realtà:t|Pacchetto Gioca Leggendario:g"]];
 const types={t:'title',f:'frame',b:'background',e:'effect',i:'icon',m:'medal',a:'avatar',g:'game'};
@@ -56,11 +57,19 @@ async function tick(){
   if(document.hidden||!document.hasFocus()||!c.lastInput||Date.now()-c.lastInput>45000)return;
   const {error}=await c.client.from('mif_site_xp_sessions').insert({user_id:c.id,claim_no:next});
   if(!current(c)||day!==c.day||day!==romeDay())return;
-  if(!error){c.seconds=0;c.interactions=0;c.done=(count+1)*XP_PER_CREDIT>=DAILY_XP_CAP;persist(c);window.dispatchEvent(new CustomEvent('mif-xp-earned'));}
+  if(!error){c.seconds=0;c.interactions=0;c.done=(count+1)*XP_PER_CREDIT>=DAILY_XP_CAP;persist(c);window.dispatchEvent(new CustomEvent('mif-xp-earned'));void checkExtras(c);}
   else c.retry=Date.now()+(error.code==='23505'?15000:60000);
  }catch{if(current(c))c.retry=Date.now()+60000;}finally{c.busy=false;}
 }
-async function checkExtras(c){if(!current(c)||c.extraBusy)return;c.extraBusy=true;c.extraCheck=Date.now();try{const xp=await claimExtraRewards(c.client,c.id);if(current(c)&&xp>0)window.dispatchEvent(new CustomEvent('mif-xp-earned',{detail:{bonusXP:xp}}));}catch{}finally{c.extraBusy=false;}}
+async function checkExtras(c){
+ if(!current(c)||c.extraBusy)return;c.extraBusy=true;c.extraCheck=Date.now();let bonus=0;
+ try{
+  try{bonus+=await claimExtraRewards(c.client,c.id);}catch{}
+  if(!current(c))return;
+  try{const r=await c.client.rpc('mif_community_missions',{p_claim:true});if(!r.error){const status=missionStatus(r.data);bonus+=status.awarded;}}catch{}
+  if(current(c)&&bonus>0)window.dispatchEvent(new CustomEvent('mif-xp-earned',{detail:{bonusXP:bonus}}));
+ }finally{c.extraBusy=false;}
+}
 window.addEventListener('mif-progress-local-changed',()=>{if(active)void checkExtras(active);});
 export function stopSiteActivity(){if(active)persist(active);active=null;if(timer!==null)clearInterval(timer);timer=null;}
 export function startSiteActivity(client,user){
@@ -85,9 +94,9 @@ export async function claimExtraRewards(client,id){
 }
 export async function readSiteXP(client,id){
  const day=romeDay(),count=(table,column,today=false)=>{let q=client.from(table).select(column,{count:'exact',head:true}).eq('user_id',id);return today?q.eq('activity_day',day):q};
- const [results,access,extras]=await Promise.all([Promise.all([count('mif_site_xp_activity','area'),count('mif_site_xp_sessions','claim_no'),count('mif_site_xp_activity','area',true),count('mif_site_xp_sessions','claim_no',true)]),client.from('mif_pass_admin_access').select('user_id').eq('user_id',id).maybeSingle(),client.from('mif_extra_rewards').select('reward_id,xp').eq('user_id',id)]);
+ const [results,access,extras,missionResult]=await Promise.all([Promise.all([count('mif_site_xp_activity','area'),count('mif_site_xp_sessions','claim_no'),count('mif_site_xp_activity','area',true),count('mif_site_xp_sessions','claim_no',true)]),client.from('mif_pass_admin_access').select('user_id').eq('user_id',id).maybeSingle(),client.from('mif_extra_rewards').select('reward_id,xp').eq('user_id',id),client.rpc('mif_community_missions',{p_claim:false})]);
  if(results.some(r=>r.error||!Number.isInteger(r.count)))throw Error('XP non disponibili');
- if(extras.error||!Array.isArray(extras.data))throw Error('Bonus XP non disponibili');const bonusXP=extras.data.reduce((sum,r)=>sum+Number(r.xp||0),0);const earned=results[0].count+results[1].count+bonusXP/XP_PER_CREDIT,admin=!access.error&&access.data?.user_id===id;
+ if(extras.error||!Array.isArray(extras.data)||missionResult.error)throw Error('Bonus XP non disponibili');const missions=missionStatus(missionResult.data);const bonusXP=extras.data.reduce((sum,r)=>sum+Number(r.xp||0),0)+missions.totalXP;const earned=results[0].count+results[1].count+bonusXP/XP_PER_CREDIT,admin=!access.error&&access.data?.user_id===id;
  const state=passState(admin?Math.max(earned,Math.ceil(THRESHOLDS[MAX_LEVEL-1]/XP_PER_CREDIT)):earned);
- return {...state,xp:earned*XP_PER_CREDIT,bonusXP,extraRewardIds:extras.data.map(r=>Number(r.reward_id)),admin,today:(results[2].count+results[3].count)*XP_PER_CREDIT};
+ return {...state,xp:earned*XP_PER_CREDIT,bonusXP,missionXP:missions.totalXP,missions,extraRewardIds:extras.data.map(r=>Number(r.reward_id)),admin,today:(results[2].count+results[3].count)*XP_PER_CREDIT};
 }
