@@ -4,6 +4,7 @@ import {
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS} from '../account/site-progression.js?v=8';
 import {normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
+import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 
 const $=id=>document.getElementById(id);
@@ -11,13 +12,6 @@ const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spo
 const STATS_KEY='mif-gioca-stats-v1',SPOILER_KEY='mif-gioca-spoiler-v1';
 let state=null,timer=null,passLevel=null,portalClient=null,activeFilter='all';
 
-const DIFFICULTY={
- easy:{label:'Facile',time:22,mult:1,lives:4,radar:10},
- normal:{label:'Normale',time:17,mult:1.2,lives:3,radar:8},
- hard:{label:'Difficile',time:13,mult:1.5,lives:3,radar:6},
- expert:{label:'Esperto',time:10,mult:1.8,lives:2,radar:5},
- legendary:{label:'Leggendario',time:8,mult:2.2,lives:1,radar:4}
-};
 const BOSS_QUESTION_BANK={
  "Doctor Doom":{id:"boss-doom",category:"comics",project:null,q:"Quale nazione governa Doctor Doom?",a:["Latveria","Wakanda","Genosha","Atlantide"],correct:0,why:"Victor von Doom è il sovrano di Latveria."},
  "Green Goblin":{id:"boss-goblin",category:"comics",project:null,q:"Qual è l'identità civile del Green Goblin classico?",a:["Norman Osborn","Adrian Toomes","Otto Octavius","Mac Gargan"],correct:0,why:"Norman Osborn è il Green Goblin classico."},
@@ -65,7 +59,7 @@ function panel(title,description){
 function setView(){
  clearTimer();view.replaceChildren(...arguments);
 }
-function getDifficulty(){return DIFFICULTY[difficulty.value]||DIFFICULTY.normal;}
+function getDifficulty(){return getTier(difficulty.value);}
 function getSeen(){
  const base='marvel-italia-fans-visti-v1';
  try{
@@ -214,9 +208,9 @@ function prepareQuestion(q){
  return {q:q.q,options:options.map(x=>x.text),correct:options.findIndex(x=>x.correct),why:q.why||''};
 }
 function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
- const pool=questionPoolOrWarn(category,Math.min(5,count));if(!pool)return;
- const chosen=extra?.questions?extra.questions.slice(0,count):pool.slice(0,Math.min(count,pool.length));
- if(chosen.length<count&&extra?.requireFull){showMessage('Catalogo non sufficiente','Con il filtro spoiler attivo sono disponibili '+chosen.length+' domande. Disattiva il filtro o segna altre produzioni come viste.');return;}
+ const pool=extra?.questions||shuffle(questions(category));
+ const chosen=pool.slice(0,count);
+ if(chosen.length<count){showMessage('Catalogo non sufficiente','Con il filtro spoiler attivo sono disponibili '+chosen.length+' domande. Disattiva il filtro o segna altre produzioni come viste.');return;}
  state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false};
  renderQuizQuestion();
 }
@@ -268,17 +262,18 @@ function renderQuizQuestion(){
  const feedback=el('div','g-feedback','Seleziona una risposta.');feedback.id='question-feedback';p.append(feedback);
  setView(p);
  if(state.timePerQuestion){
-  state.remaining=state.timePerQuestion;
+  const current=state;current.deadline=performance.now()+current.timePerQuestion*1000;
   timer=setInterval(()=>{
-   if(!state||state.locked)return;
-   state.remaining--;
-   const node=$('question-timer');if(node)node.textContent='Tempo: '+state.remaining+' s';
-   if(state.remaining<=0)answerQuestion(-1,true);
-  },1000);
+   if(state!==current||current.locked)return;
+   current.remaining=remainingSeconds(current.deadline,performance.now());
+   const node=$('question-timer');if(node)node.textContent='Tempo: '+current.remaining+' s';
+   if(current.remaining<=0)answerQuestion(-1,true);
+  },100);
  }
 }
 function answerQuestion(index,timedOut=false){
  if(!state||state.locked||state.finished)return;
+ if(state.timePerQuestion){state.remaining=remainingSeconds(state.deadline,performance.now());if(state.remaining===0){index=-1;timedOut=true;}}
  state.locked=true;clearTimer();
  const q=state.questions[state.index],correct=index===q.correct;
  state.answered++;
@@ -291,7 +286,7 @@ function answerQuestion(index,timedOut=false){
   if(correct){const points=localPoints(true,state.localMode,state.multiplier,state.remaining);player.score+=points;player.correct++;state.score+=points;state.correct++;}
   if(feedback)feedback.textContent=correct?'Risposta corretta · '+player.name+' guadagna punti.':(timedOut?'Tempo scaduto.':'Risposta errata.')+' La risposta giusta era: '+q.options[q.correct]+'.';
  }else if(correct){
-  const points=Math.round(100*state.multiplier+Math.max(0,state.remaining)*4);
+  const points=questionPoints(state.multiplier,state.remaining,state.timePerQuestion);
   state.score+=points;state.correct++;
   if(feedback)feedback.textContent='Corretto! '+(q.why||'Punto conquistato.')+' +'+points+' punti.';
  }else{
@@ -311,19 +306,17 @@ function startGame(id,variant){
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
  else if(id==='radar')startRadar(variant);
- else if(id==='quiz'){
-  if(variant==='blitz')startQuizFlow('quiz',15,3,'all',10,1.5,'blitz');
-  else chooseCategory('Quiz a tempo','Scegli il tipo di domande per la partita.',category=>startQuizFlow('quiz',10,3,category,getDifficulty().time,getDifficulty().mult,variant));
+ else if(['quiz','survival','hardcore','prestige'].includes(id)){
+  const rules=quizRules(id,difficulty.value,variant);
+  const launch=category=>startQuizFlow(id,rules.count,rules.lives,category,rules.time,rules.mult,variant);
+  if(id==='quiz'&&variant!=='blitz')chooseCategory('Quiz a tempo','Scegli il tipo di domande per la partita.',launch);else launch('all');
  }
  else if(id==='chrono')startChrono();
- else if(id==='timeline'){const base={easy:4,normal:5,hard:6,expert:7,legendary:8}[difficulty.value]||5;startTimeline(variant==='pro'?Math.min(10,base+2):base,variant);}
- else if(id==='survival')startQuizFlow('survival',15,3,'all',getDifficulty().time,getDifficulty().mult,variant);
+ else if(id==='timeline'){const base=getDifficulty().timelineCount;startTimeline(variant==='pro'?Math.min(10,base+2):base,variant);}
  else if(id==='who')startWho();
  else if(id==='secret')startSecret();
  else if(id==='connections')startConnections();
  else if(id==='boss')startBoss(variant);
- else if(id==='hardcore')startQuizFlow('hardcore',20,1,'all',Math.min(8,getDifficulty().time),getDifficulty().mult,variant);
- else if(id==='prestige'){if(variant==='legendary')startQuizFlow('prestige',40,1,'all',7,2.5,variant);else if(variant==='marathon')startQuizFlow('prestige',30,3,'all',10,2.2,variant);else startQuizFlow('prestige',20,3,'all',getDifficulty().time,getDifficulty().mult,variant);}
  else if(id==='local')startLocalSetup();
 }
 function gameTitle(id){
@@ -332,21 +325,18 @@ function gameTitle(id){
 function startMystery(variant){
  const pool=chars();if(pool.length<8){showMessage('Catalogo personaggi insufficiente','Con la protezione spoiler attiva sono disponibili pochi personaggi. Segna altre produzioni come viste o disattiva il filtro.');return;}
  const target=pool[Math.floor(Math.random()*pool.length)];
- state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,10),qIndex:0,guesses:variant==='expert'?1:2,initialGuesses:variant==='expert'?1:2,answered:0,history:[],score:0};
+ state={id:'mystery',variant:variant,target:target,pool:pool,questions:shuffle(MYSTERY_QUESTIONS).slice(0,getDifficulty().mysteryQuestions),qIndex:0,guesses:variant==='expert'?1:getDifficulty().mysteryGuesses,initialGuesses:variant==='expert'?1:getDifficulty().mysteryGuesses,answered:0,history:[],tried:[],score:0};
  renderMystery();
 }
 function renderMystery(){
- const p=panel('Indovina il personaggio','Hai 10 domande sì/no e 2 tentativi per trovare il personaggio nascosto.');
+ const p=panel('Indovina il personaggio','Scegli una domanda: il sistema risponde sì o no in base al personaggio nascosto.');
  const metrics=el('div','g-metric-row');
- metrics.append(el('span','g-metric','Domande: '+state.qIndex+'/10'),el('span','g-metric','Tentativi: '+state.guesses+'/'+state.initialGuesses));
+ metrics.append(el('span','g-metric','Domande: '+state.qIndex+'/'+state.questions.length),el('span','g-metric','Tentativi: '+state.guesses+'/'+state.initialGuesses));
  p.append(metrics);
- if(state.qIndex<10){
-  const q=state.questions[state.qIndex];
-  p.append(el('div','g-question',q.label));
-  const row=el('div','g-row');
-  row.append(btn('Sì',()=>answerMystery(true)),btn('No',()=>answerMystery(false),'secondary'));
-  p.append(row);
- }else p.append(el('p','','Hai esaurito le 10 domande. Puoi ancora usare i tentativi rimasti.'));
+ if(state.qIndex<state.questions.length){
+  const row=el('div','g-options');
+  state.questions.forEach(q=>{if(!state.history.some(h=>h.q===q.label))row.append(btn(q.label,()=>answerMystery(q),'g-option'));});p.append(row);
+ }else p.append(el('p','','Hai esaurito le domande. Puoi ancora usare i tentativi rimasti.'));
  const guess=el('div','g-row'),input=el('input','g-input');input.id='mystery-guess';input.placeholder='Scrivi il nome del personaggio';input.autocomplete='off';
  guess.append(input,btn('Indovina',submitMysteryGuess));p.append(guess);
  const history=el('div','g-list');
@@ -356,20 +346,22 @@ function renderMystery(){
  setView(p);
  input.focus();
 }
-function answerMystery(answer){
- if(!state||state.qIndex>=10)return;
- const q=state.questions[state.qIndex];state.history.push({q:q.label,answer:answer});state.answered++;state.qIndex++;
+function answerMystery(q){
+ if(!state||state.finished||state.qIndex>=state.questions.length||!state.questions.includes(q)||state.history.some(h=>h.q===q.label))return;
+ state.history.push({q:q.label,answer:deductionAnswer(q,state.target)});state.answered++;state.qIndex++;
  renderMystery();
 }
 function submitMysteryGuess(){
  const input=$('mystery-guess'),value=input?.value||'',guess=findCharacter(value,state.pool);
  if(!guess){$('game-view').querySelector('.g-feedback').textContent='Personaggio non riconosciuto. Controlla il nome e riprova.';return;}
+ if(state.tried.includes(guess.id)){view.querySelector('.g-feedback').textContent='Hai già provato questo personaggio.';return;}
+ state.tried.push(guess.id);state.answered++;
  if(guess.id===state.target.id){
-  finishGame('mystery',700+Math.max(0,10-state.qIndex)*20+state.guesses*50,true,state.answered,'Identità scoperta!',state.target.name+' era il personaggio nascosto.');
+  finishGame('mystery',scaledPoints(700+Math.round(200*(1-state.qIndex/state.questions.length))+Math.round(100*state.guesses/state.initialGuesses),difficulty.value),true,state.answered,'Identità scoperta!',state.target.name+' era il personaggio nascosto.');
  }else{
   state.guesses--;
-  if(state.guesses<=0)finishGame('mystery',Math.max(0,100-state.qIndex*5),false,state.answered,'Tentativi esauriti.','Il personaggio era '+state.target.name+'.');
-  else{renderMystery();const f=view.querySelector('.g-feedback');if(f)f.textContent='Non è '+guess.name+'. Ti resta un altro tentativo.';}
+  if(state.guesses<=0)finishGame('mystery',scaledPoints(Math.max(0,100-state.qIndex*5),difficulty.value),false,state.answered,'Tentativi esauriti.','Il personaggio era '+state.target.name+'.');
+  else{renderMystery();const f=view.querySelector('.g-feedback');if(f)f.textContent='Non è '+guess.name+'. Tentativi rimasti: '+state.guesses+'.';}
  }
 }
 
