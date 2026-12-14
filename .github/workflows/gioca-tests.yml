@@ -25,9 +25,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           cd gioca
-          node --check engine.js
-          node --check games.js
-          node --check rewards.js
+          for file in *.js tests/*.mjs; do node --check "$file"; done
       - name: Run offline game engine tests
         run: |
           cd gioca
@@ -49,3 +47,42 @@ jobs:
           assert 'mif_claim_extra_rewards' not in js
           print('Gioca static contract: PASS')
           PY
+
+  browser:
+    name: Arena browser (${{ matrix.browser }} ${{ matrix.layout }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            layout: desktop
+            mobile: '0'
+          - browser: chromium
+            layout: mobile
+            mobile: '1'
+          - browser: webkit
+            layout: mobile
+            mobile: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned browser test runner
+        run: |
+          cd gioca
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run isolated browser games
+        env:
+          ARENA_BROWSER: ${{ matrix.browser }}
+          ARENA_MOBILE: ${{ matrix.mobile }}
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/arena-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/gioca/ >/dev/null && break; sleep 1; done
+          cd gioca
+          node tests/browser-smoke.mjs
