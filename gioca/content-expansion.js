@@ -558,7 +558,10 @@ export const EXTRA_QUESTIONS=[
    "Tesseract"
   ],
   "correct": 0,
-  "why": "Risposta: Reattore Arc."
+  "why": "Tony miniaturizza il Reattore Arc per alimentare l'armatura costruita durante la prigionia e mantenere lontane le schegge dal cuore.",
+  "tvaEntryIds": [
+   "im"
+  ]
  },
  {
   "id": "exf2",
@@ -572,7 +575,10 @@ export const EXTRA_QUESTIONS=[
    "Aldrich Killian"
   ],
   "correct": 0,
-  "why": "Risposta: Ho Yinsen."
+  "why": "Ho Yinsen è il medico che aiuta Tony nella prigionia. Collabora alla costruzione della prima armatura e si sacrifica per permettergli di fuggire.",
+  "tvaEntryIds": [
+   "im"
+  ]
  },
  {
   "id": "exf3",
@@ -586,7 +592,10 @@ export const EXTRA_QUESTIONS=[
    "Darren Cross"
   ],
   "correct": 0,
-  "why": "Risposta: Ivan Vanko."
+  "why": "Ivan Vanko è il figlio di Anton Vanko e diventa Whiplash. Usa fruste energetiche alimentate da reattori Arc.",
+  "tvaEntryIds": [
+   "im2"
+  ]
  },
  {
   "id": "exf4",
@@ -600,7 +609,10 @@ export const EXTRA_QUESTIONS=[
    "Hank Pym"
   ],
   "correct": 0,
-  "why": "Risposta: Emil Blonsky."
+  "why": "Emil Blonsky riceve un siero sperimentale e viene esposto ai raggi gamma. La trasformazione lo rende Abominio.",
+  "tvaEntryIds": [
+   "hulk"
+  ]
  },
  {
   "id": "exf5",
@@ -614,7 +626,10 @@ export const EXTRA_QUESTIONS=[
    "S.W.O.R.D."
   ],
   "correct": 0,
-  "why": "Risposta: HYDRA."
+  "why": "Johann Schmidt è il Teschio Rosso e guida l'HYDRA durante la Seconda guerra mondiale.",
+  "tvaEntryIds": [
+   "cap"
+  ]
  },
  {
   "id": "exf6",
@@ -628,7 +643,10 @@ export const EXTRA_QUESTIONS=[
    "Sharon Carter"
   ],
   "correct": 0,
-  "why": "Risposta: Peggy Carter."
+  "why": "Peggy Carter è un'agente britannica che collabora con Steve Rogers e con la Strategic Scientific Reserve.",
+  "tvaEntryIds": [
+   "cap"
+  ]
  },
  {
   "id": "exf7",
@@ -642,7 +660,10 @@ export const EXTRA_QUESTIONS=[
    "Fandral"
   ],
   "correct": 0,
-  "why": "Risposta: Heimdall."
+  "why": "Heimdall sorveglia il Bifrost, il ponte che collega Asgard agli altri regni, e può osservare eventi a grande distanza.",
+  "tvaEntryIds": [
+   "thor"
+  ]
  },
  {
   "id": "exf8",
@@ -656,7 +677,10 @@ export const EXTRA_QUESTIONS=[
    "La freccia Yaka"
   ],
   "correct": 0,
-  "why": "Risposta: Mjolnir."
+  "why": "Mjolnir è il martello incantato di Thor. Dopo essere stato esiliato sulla Terra, Thor deve dimostrare di essere nuovamente degno di impugnarlo.",
+  "tvaEntryIds": [
+   "thor"
+  ]
  },
  {
   "id": "exf9",
@@ -670,7 +694,10 @@ export const EXTRA_QUESTIONS=[
    "Wakanda"
   ],
   "correct": 0,
-  "why": "Risposta: New York."
+  "why": "La battaglia conclusiva del primo Avengers si svolge a New York, dove i Chitauri entrano attraverso il portale aperto sopra la Stark Tower.",
+  "tvaEntryIds": [
+   "av"
+  ]
  },
  {
   "id": "exf10",
@@ -684,7 +711,10 @@ export const EXTRA_QUESTIONS=[
    "Jimmy Woo"
   ],
   "correct": 0,
-  "why": "Risposta: Phil Coulson."
+  "why": "Phil Coulson lavora per lo S.H.I.E.L.D. e contribuisce a riunire gli eroi. La sua morte diventa una motivazione decisiva per gli Avengers.",
+  "tvaEntryIds": [
+   "av"
+  ]
  },
  {
   "id": "exf11",
@@ -698,7 +728,10 @@ export const EXTRA_QUESTIONS=[
    "Cassie Lang"
   ],
   "correct": 0,
-  "why": "Risposta: Harley Keener."
+  "why": "Harley Keener è il ragazzo del Tennessee che aiuta Tony quando l'armatura è danneggiata. Tra i due nasce un rapporto di fiducia.",
+  "tvaEntryIds": [
+   "im3"
+  ]
  },
  {
   "id": "exf12",
@@ -712,7 +745,10 @@ export const EXTRA_QUESTIONS=[
    "Una corona dorata"
   ],
   "correct": 0,
-  "why": "Risposta: Il braccio artificiale."
+  "why": "Il braccio artificiale metallico è il tratto più riconoscibile del Soldato d'Inverno e deriva dalle modifiche subite da Bucky sotto l'HYDRA.",
+  "tvaEntryIds": [
+   "ws"
+  ]
  },
  {
   "id": "exf13",
@@ -726,7 +762,10 @@ export const EXTRA_QUESTIONS=[
    "Yondu"
   ],
   "correct": 0,
-  "why": "Risposta: Il Collezionista."
+  "why": "Taneleer Tivan, il Collezionista, raccoglie oggetti e creature rare. La sua collezione è custodita in una struttura su Knowhere.",
+  "tvaEntryIds": [
+   "gotg"
+  ]
  },
  {
   "id": "exf14",
@@ -740,7 +779,10 @@ export const EXTRA_QUESTIONS=[
    "HYDRA"
   ],
   "correct": 0,
-  "why": "Risposta: Nova Corps."
+  "why": "I Nova Corps sono la forza di polizia e difesa intergalattica di Xandar. Proteggono il pianeta e intervengono contro le minacce nello spazio.",
+  "tvaEntryIds": [
+   "gotg"
+  ]
  },
  {
   "id": "exf15",
@@ -754,7 +796,10 @@ export const EXTRA_QUESTIONS=[
    "Genosha"
   ],
   "correct": 0,
-  "why": "Risposta: Sokovia."
+  "why": "Lo scontro finale di Age of Ultron avviene a Sokovia. Ultron solleva la città di Novi Grad per farla precipitare e provocare un'estinzione di massa.",
+  "tvaEntryIds": [
+   "ultron"
+  ]
  },
  {
   "id": "exf16",
@@ -768,7 +813,10 @@ export const EXTRA_QUESTIONS=[
    "Kate"
   ],
   "correct": 0,
-  "why": "Risposta: Cassie."
+  "why": "Cassie è la figlia di Scott Lang. Crescendo, segue le orme del padre e diventa una giovane eroina con un'identità da supereroina.",
+  "tvaEntryIds": [
+   "ant"
+  ]
  },
  {
   "id": "exf17",
@@ -782,7 +830,10 @@ export const EXTRA_QUESTIONS=[
    "Accordi di Xandar"
   ],
   "correct": 0,
-  "why": "Risposta: Accordi di Sokovia."
+  "why": "Gli Accordi di Sokovia impongono un controllo internazionale sulle attività degli individui potenziati. La loro firma divide profondamente gli Avengers.",
+  "tvaEntryIds": [
+   "cw"
+  ]
  },
  {
   "id": "exf18",
@@ -796,7 +847,10 @@ export const EXTRA_QUESTIONS=[
    "Il Vuoto"
   ],
   "correct": 0,
-  "why": "Risposta: Dimensione Oscura."
+  "why": "Dormammu domina la Dimensione Oscura e cerca di assorbire la Terra nel proprio regno, estendendo così il suo dominio.",
+  "tvaEntryIds": [
+   "ds"
+  ]
  },
  {
   "id": "exf19",
@@ -810,7 +864,10 @@ export const EXTRA_QUESTIONS=[
    "Stakar Ogord"
   ],
   "correct": 0,
-  "why": "Risposta: Ego."
+  "why": "Ego si rivela il padre biologico di Peter Quill. È un Celestiale che vuole usare il potere del figlio per realizzare il proprio piano di espansione.",
+  "tvaEntryIds": [
+   "gotg2"
+  ]
  },
  {
   "id": "exf20",
@@ -824,7 +881,10 @@ export const EXTRA_QUESTIONS=[
    "Brad Davis"
   ],
   "correct": 0,
-  "why": "Risposta: Ned Leeds."
+  "why": "Ned Leeds è il migliore amico di Peter Parker. Scopre la sua identità segreta e diventa un suo alleato.",
+  "tvaEntryIds": [
+   "home"
+  ]
  },
  {
   "id": "exf21",
@@ -838,7 +898,10 @@ export const EXTRA_QUESTIONS=[
    "Surtur"
   ],
   "correct": 0,
-  "why": "Risposta: Il Gran Maestro."
+  "why": "Il Gran Maestro governa Sakaar e organizza combattimenti tra gladiatori. Thor e Hulk finiscono coinvolti nella sua arena.",
+  "tvaEntryIds": [
+   "rag"
+  ]
  },
  {
   "id": "exf22",
@@ -852,7 +915,10 @@ export const EXTRA_QUESTIONS=[
    "Minatori"
   ],
   "correct": 0,
-  "why": "Risposta: Jabari."
+  "why": "M'Baku è il capo della tribù Jabari, una comunità wakandiana che vive nelle montagne e mantiene tradizioni distinte dalla famiglia reale.",
+  "tvaEntryIds": [
+   "bp"
+  ]
  },
  {
   "id": "exf23",
@@ -866,7 +932,10 @@ export const EXTRA_QUESTIONS=[
    "May Parker"
   ],
   "correct": 0,
-  "why": "Risposta: Janet van Dyne."
+  "why": "Janet van Dyne è la madre di Hope e la prima Wasp. Rimane intrappolata nel Regno Quantico per molti anni.",
+  "tvaEntryIds": [
+   "aw"
+  ]
  },
  {
   "id": "exf24",
@@ -880,7 +949,10 @@ export const EXTRA_QUESTIONS=[
    "Ronan"
   ],
   "correct": 0,
-  "why": "Risposta: Teschio Rosso."
+  "why": "Il Teschio Rosso viene condannato a custodire la Gemma dell'Anima su Vormir. Rivela a chi arriva sull'altopiano il prezzo necessario per ottenerla.",
+  "tvaEntryIds": [
+   "iw"
+  ]
  },
  {
   "id": "exf25",
@@ -894,7 +966,10 @@ export const EXTRA_QUESTIONS=[
    "Portali di Sling Ring"
   ],
   "correct": 0,
-  "why": "Risposta: Regno Quantico."
+  "why": "Il Regno Quantico permette agli Avengers di raggiungere diverse epoche sfruttando le Particelle Pym e il viaggio nel tempo.",
+  "tvaEntryIds": [
+   "end"
+  ]
  },
  {
   "id": "exf26",
@@ -908,7 +983,10 @@ export const EXTRA_QUESTIONS=[
    "Helen Cho"
   ],
   "correct": 0,
-  "why": "Risposta: Maria Rambeau."
+  "why": "Maria Rambeau è l'amica e collega pilota di Carol Danvers. È anche la madre di Monica Rambeau.",
+  "tvaEntryIds": [
+   "cm"
+  ]
  },
  {
   "id": "exf27",
@@ -922,7 +1000,10 @@ export const EXTRA_QUESTIONS=[
    "Berlino"
   ],
   "correct": 0,
-  "why": "Risposta: Londra."
+  "why": "La battaglia conclusiva di Far From Home si svolge a Londra, dove Peter affronta Mysterio e i droni sul Tower Bridge.",
+  "tvaEntryIds": [
+   "far"
+  ]
  },
  {
   "id": "exf28",
@@ -936,7 +1017,10 @@ export const EXTRA_QUESTIONS=[
    "John Walker"
   ],
   "correct": 0,
-  "why": "Risposta: Alexei Shostakov."
+  "why": "Alexei Shostakov è il super-soldato russo conosciuto come Red Guardian. È la figura paterna assegnata a Natasha e Yelena durante la loro copertura.",
+  "tvaEntryIds": [
+   "bw"
+  ]
  },
  {
   "id": "exf29",
@@ -950,7 +1034,10 @@ export const EXTRA_QUESTIONS=[
    "Maya"
   ],
   "correct": 0,
-  "why": "Risposta: Katy."
+  "why": "Katy Chen è l'amica di lunga data di Shang-Chi. Lo accompagna nelle sue avventure e si ritrova coinvolta negli eventi di Ta Lo.",
+  "tvaEntryIds": [
+   "shang"
+  ]
  },
  {
   "id": "exf30",
@@ -964,7 +1051,10 @@ export const EXTRA_QUESTIONS=[
    "Hell's Kitchen"
   ],
   "correct": 0,
-  "why": "Risposta: Westview."
+  "why": "Westview è la cittadina del New Jersey in cui Wanda crea l'Hex. Gli abitanti vengono coinvolti in una realtà che riproduce diverse epoche televisive.",
+  "tvaEntryIds": [
+   "wv"
+  ]
  },
  {
   "id": "exf31",
@@ -978,7 +1068,10 @@ export const EXTRA_QUESTIONS=[
    "Ravonna"
   ],
   "correct": 0,
-  "why": "Risposta: Mobius."
+  "why": "Mobius M. Mobius è un analista della TVA. Interroga Loki e indaga sulle varianti che minacciano la Sacra Linea Temporale.",
+  "tvaEntryIds": [
+   "loki"
+  ]
  },
  {
   "id": "exf32",
@@ -992,7 +1085,10 @@ export const EXTRA_QUESTIONS=[
    "Cassie Lang"
   ],
   "correct": 0,
-  "why": "Risposta: Kate Bishop."
+  "why": "Kate Bishop è una giovane arciera che incontra Clint Barton e finisce per affiancarlo nella lotta contro i criminali legati al suo passato.",
+  "tvaEntryIds": [
+   "hawk"
+  ]
  },
  {
   "id": "exf33",
@@ -1006,7 +1102,10 @@ export const EXTRA_QUESTIONS=[
    "Anubi"
   ],
   "correct": 0,
-  "why": "Risposta: Khonshu."
+  "why": "Khonshu è la divinità lunare egizia che sceglie Marc Spector come avatar e gli concede i poteri associati a Moon Knight.",
+  "tvaEntryIds": [
+   "moon"
+  ]
  },
  {
   "id": "exf34",
@@ -1020,7 +1119,10 @@ export const EXTRA_QUESTIONS=[
    "Hoboken"
   ],
   "correct": 0,
-  "why": "Risposta: Jersey City."
+  "why": "Kamala Khan vive a Jersey City, nel New Jersey. La città è il centro della sua vita familiare e scolastica nella serie Ms. Marvel.",
+  "tvaEntryIds": [
+   "ms"
+  ]
  },
  {
   "id": "exf35",
@@ -1034,7 +1136,10 @@ export const EXTRA_QUESTIONS=[
    "Ingegnera"
   ],
   "correct": 0,
-  "why": "Risposta: Avvocata."
+  "why": "Jennifer Walters è un'avvocata specializzata in diritto. Dopo aver acquisito i poteri di She-Hulk continua a lavorare nel settore legale.",
+  "tvaEntryIds": [
+   "she"
+  ]
  },
  {
   "id": "exf36",
@@ -1048,7 +1153,10 @@ export const EXTRA_QUESTIONS=[
    "Bronx"
   ],
   "correct": 0,
-  "why": "Risposta: Hell's Kitchen."
+  "why": "Hell's Kitchen è il quartiere di Manhattan in cui Matt Murdock vive e opera come Daredevil, proteggendo i residenti dalla criminalità.",
+  "tvaEntryIds": [
+   "d1"
+  ]
  },
  {
   "id": "exf37",
@@ -1062,7 +1170,10 @@ export const EXTRA_QUESTIONS=[
    "Agente TVA"
   ],
   "correct": 0,
-  "why": "Risposta: Investigatrice privata."
+  "why": "Jessica Jones gestisce Alias Investigations e lavora come investigatrice privata, occupandosi spesso di casi che coinvolgono persone dotate di poteri.",
+  "tvaEntryIds": [
+   "j1"
+  ]
  },
  {
   "id": "exf38",
@@ -1076,7 +1187,10 @@ export const EXTRA_QUESTIONS=[
    "Brooklyn"
   ],
   "correct": 0,
-  "why": "Risposta: Harlem."
+  "why": "Harlem è il quartiere di New York al centro della storia di Luke Cage, dove l'eroe cerca di proteggere la comunità locale.",
+  "tvaEntryIds": [
+   "lc1"
+  ]
  },
  {
   "id": "exf39",
@@ -1090,7 +1204,10 @@ export const EXTRA_QUESTIONS=[
    "New Asgard"
   ],
   "correct": 0,
-  "why": "Risposta: K'un-Lun."
+  "why": "Danny Rand viene addestrato a K'un-Lun, una città mistica accessibile soltanto in determinate circostanze. Qui impara a padroneggiare il potere dell'Iron Fist.",
+  "tvaEntryIds": [
+   "if1"
+  ]
  },
  {
   "id": "exf40",
@@ -1104,7 +1221,10 @@ export const EXTRA_QUESTIONS=[
    "Sandman"
   ],
   "correct": 0,
-  "why": "Risposta: Green Goblin."
+  "why": "Norman Osborn diventa il Green Goblin dopo aver sperimentato su sé stesso una formula della Oscorp che altera il corpo e la mente.",
+  "tvaEntryIds": [
+   "sm1"
+  ]
  },
  {
   "id": "exf41",
@@ -1118,7 +1238,10 @@ export const EXTRA_QUESTIONS=[
    "Max Dillon"
   ],
   "correct": 0,
-  "why": "Risposta: Otto Octavius."
+  "why": "Otto Octavius diventa Doctor Octopus quando un esperimento fonde il suo sistema nervoso con quattro bracci meccanici.",
+  "tvaEntryIds": [
+   "sm2"
+  ]
  },
  {
   "id": "exf42",
@@ -1132,7 +1255,10 @@ export const EXTRA_QUESTIONS=[
    "Eddie Brock"
   ],
   "correct": 0,
-  "why": "Risposta: Curt Connors."
+  "why": "Curt Connors sperimenta su sé stesso un siero basato sul DNA dei rettili per rigenerare il braccio perduto. Il trattamento lo trasforma nel Lizard.",
+  "tvaEntryIds": [
+   "asm"
+  ]
  },
  {
   "id": "exf43",
@@ -1146,7 +1272,10 @@ export const EXTRA_QUESTIONS=[
    "Ben Reilly"
   ],
   "correct": 0,
-  "why": "Risposta: Miles Morales."
+  "why": "Miles Morales è il protagonista di Un nuovo universo. Dopo essere stato morso da un ragno modificato, diventa lo Spider-Man della propria realtà.",
+  "tvaEntryIds": [
+   "spv"
+  ]
  },
  {
   "id": "exc1",
@@ -1160,7 +1289,7 @@ export const EXTRA_QUESTIONS=[
    "Scorpion"
   ],
   "correct": 0,
-  "why": "Risposta: Doctor Octopus."
+  "why": "Otto Octavius è uno scienziato che combatte Spider-Man usando quattro tentacoli meccanici collegati al proprio corpo. È conosciuto come Doctor Octopus."
  },
  {
   "id": "exc2",
@@ -1174,7 +1303,7 @@ export const EXTRA_QUESTIONS=[
    "Adam Warlock"
   ],
   "correct": 0,
-  "why": "Risposta: Nova."
+  "why": "Richard Rider è il Nova più noto della Terra. Riceve i poteri e il ruolo di membro del Nova Corps dal morente Rhomann Dey."
  },
  {
   "id": "exc3",
@@ -1188,7 +1317,7 @@ export const EXTRA_QUESTIONS=[
    "Beta Ray Bill"
   ],
   "correct": 0,
-  "why": "Risposta: Silver Surfer."
+  "why": "Norrin Radd proviene dal pianeta Zenn-La e diventa Silver Surfer dopo aver accettato di servire Galactus come suo araldo."
  },
  {
   "id": "exc4",
@@ -1202,7 +1331,7 @@ export const EXTRA_QUESTIONS=[
    "Mephisto"
   ],
   "correct": 0,
-  "why": "Risposta: Uatu."
+  "why": "Uatu è l'Osservatore tradizionalmente assegnato alla Terra. Il suo compito è osservare gli eventi senza interferire direttamente."
  },
  {
   "id": "exc5",
@@ -1216,7 +1345,7 @@ export const EXTRA_QUESTIONS=[
    "Bestia"
   ],
   "correct": 0,
-  "why": "Risposta: Nightcrawler."
+  "why": "Kurt Wagner, Nightcrawler, è un mutante capace di teletrasportarsi. Il suo aspetto è caratterizzato da pelle blu, coda e tratti demoniaci."
  },
  {
   "id": "exc6",
@@ -1230,7 +1359,7 @@ export const EXTRA_QUESTIONS=[
    "Gambit"
   ],
   "correct": 0,
-  "why": "Risposta: Bestia."
+  "why": "Hank McCoy è Bestia, un mutante dotato di grande forza, agilità e intelligenza scientifica. È uno dei membri storici degli X-Men."
  },
  {
   "id": "exc7",
@@ -1244,7 +1373,7 @@ export const EXTRA_QUESTIONS=[
    "Dazzler"
   ],
   "correct": 0,
-  "why": "Risposta: Rogue."
+  "why": "Rogue assorbe temporaneamente poteri, ricordi e talvolta personalità delle persone che tocca. La capacità rende il contatto fisico potenzialmente pericoloso."
  },
  {
   "id": "exc8",
@@ -1258,7 +1387,7 @@ export const EXTRA_QUESTIONS=[
    "Rhino"
   ],
   "correct": 0,
-  "why": "Risposta: Mysterio."
+  "why": "Mysterio usa illusioni, effetti speciali e tecnologia per ingannare gli avversari e costruire minacce apparentemente soprannaturali."
  },
  {
   "id": "exc9",
@@ -1272,7 +1401,7 @@ export const EXTRA_QUESTIONS=[
    "Kraven"
   ],
   "correct": 0,
-  "why": "Risposta: Electro."
+  "why": "Electro è un avversario di Spider-Man che controlla e manipola l'elettricità. La sua energia può alimentare attacchi ad alta intensità."
  },
  {
   "id": "exc10",
@@ -1286,7 +1415,7 @@ export const EXTRA_QUESTIONS=[
    "Shocker"
   ],
   "correct": 0,
-  "why": "Risposta: Kraven."
+  "why": "Kraven è Sergei Kravinoff, il Cacciatore. È un esperto di tracciamento e caccia che considera Spider-Man una delle sue prede più importanti."
  },
  {
   "id": "exc11",
@@ -1300,7 +1429,7 @@ export const EXTRA_QUESTIONS=[
    "Tombstone"
   ],
   "correct": 0,
-  "why": "Risposta: Kingpin."
+  "why": "Wilson Fisk è il vero nome di Kingpin, potente boss criminale che controlla una parte della malavita di New York."
  },
  {
   "id": "exc12",
@@ -1314,7 +1443,7 @@ export const EXTRA_QUESTIONS=[
    "Blade"
   ],
   "correct": 0,
-  "why": "Risposta: Iron Fist."
+  "why": "Danny Rand è Iron Fist, addestrato a K'un-Lun e capace di concentrare il proprio chi in un pugno sovrumano."
  },
  {
   "id": "exc13",
@@ -1328,7 +1457,7 @@ export const EXTRA_QUESTIONS=[
    "Wasp"
   ],
   "correct": 0,
-  "why": "Risposta: She-Hulk."
+  "why": "Jennifer Walters è She-Hulk. È la cugina di Bruce Banner e acquisisce capacità simili a quelle di Hulk dopo una trasfusione di sangue."
  },
  {
   "id": "exc14",
@@ -1342,7 +1471,7 @@ export const EXTRA_QUESTIONS=[
    "Sentry"
   ],
   "correct": 0,
-  "why": "Risposta: Moon Knight."
+  "why": "Moon Knight è Marc Spector, un vigilante legato al dio egizio Khonshu. Le sue diverse identità sono una parte importante del personaggio."
  },
  {
   "id": "exc15",
@@ -1356,7 +1485,7 @@ export const EXTRA_QUESTIONS=[
    "Daredevil"
   ],
   "correct": 0,
-  "why": "Risposta: Luke Cage."
+  "why": "Carl Lucas è il nome di nascita di Luke Cage. Dopo un esperimento che gli conferisce pelle indistruttibile e forza sovrumana, assume questo nome eroico."
  },
  {
   "id": "exc16",
@@ -1370,7 +1499,7 @@ export const EXTRA_QUESTIONS=[
    "Ronan"
   ],
   "correct": 0,
-  "why": "Risposta: Silver Surfer."
+  "why": "Silver Surfer è l'araldo di Galactus e viaggia su una tavola cosmica. Il suo corpo è rivestito da una sostanza argentata e possiede poteri cosmici."
  },
  {
   "id": "exc17",
@@ -1384,7 +1513,7 @@ export const EXTRA_QUESTIONS=[
    "Janet van Dyne"
   ],
   "correct": 0,
-  "why": "Risposta: Sue Storm."
+  "why": "Sue Storm, la Donna Invisibile, è la sorella maggiore di Johnny Storm, la Torcia Umana. Entrambi fanno parte dei Fantastici Quattro."
  },
  {
   "id": "exc18",
@@ -1398,7 +1527,7 @@ export const EXTRA_QUESTIONS=[
    "Reed Richards"
   ],
   "correct": 0,
-  "why": "Risposta: Miles Morales."
+  "why": "Miles Morales è una delle versioni di Spider-Man della linea Ultimate. Dopo la morte di Peter Parker di quella realtà, raccoglie la sua eredità."
  },
  {
   "id": "exc19",
@@ -1412,7 +1541,7 @@ export const EXTRA_QUESTIONS=[
    "Iceman"
   ],
   "correct": 0,
-  "why": "Risposta: Gambit."
+  "why": "Gambit, Remy LeBeau, carica oggetti con energia cinetica. Le sue carte da gioco diventano così proiettili esplosivi."
  },
  {
   "id": "exc20",
@@ -1426,7 +1555,7 @@ export const EXTRA_QUESTIONS=[
    "Iceman"
   ],
   "correct": 0,
-  "why": "Risposta: Colosso."
+  "why": "Colosso, Piotr Rasputin, può trasformare il proprio corpo in acciaio organico, ottenendo grande resistenza e forza fisica."
  },
  {
   "id": "exc21",
@@ -1440,7 +1569,7 @@ export const EXTRA_QUESTIONS=[
    "Wolverine"
   ],
   "correct": 0,
-  "why": "Risposta: Iceman."
+  "why": "Bobby Drake è Iceman, uno dei membri fondatori degli X-Men. Può generare e manipolare il ghiaccio e abbassare drasticamente la temperatura."
  },
  {
   "id": "exc22",
@@ -1454,7 +1583,7 @@ export const EXTRA_QUESTIONS=[
    "Dazzler"
   ],
   "correct": 0,
-  "why": "Risposta: Kitty Pryde."
+  "why": "Kitty Pryde possiede il potere di attraversare la materia solida rendendo il proprio corpo intangibile. È conosciuta anche come Shadowcat."
  },
  {
   "id": "exc23",
@@ -1468,7 +1597,7 @@ export const EXTRA_QUESTIONS=[
    "Max Dillon"
   ],
   "correct": 0,
-  "why": "Risposta: Cletus Kasady."
+  "why": "Cletus Kasady è il serial killer che si lega al simbionte Carnage. Il loro legame crea uno dei nemici più violenti di Spider-Man e Venom."
  },
  {
   "id": "exc24",
@@ -1482,7 +1611,7 @@ export const EXTRA_QUESTIONS=[
    "Nova"
   ],
   "correct": 0,
-  "why": "Risposta: Doctor Strange."
+  "why": "Doctor Strange è lo Stregone Supremo e protegge il Sanctum Sanctorum di New York, uno dei luoghi che difendono la Terra dalle minacce magiche."
  },
  {
   "id": "exc25",
@@ -1496,9 +1625,10 @@ export const EXTRA_QUESTIONS=[
    "Hellfire Club"
   ],
   "correct": 0,
-  "why": "Risposta: Sinistri Sei."
+  "why": "Doctor Octopus organizza la prima formazione dei Sinistri Sei per sconfiggere Spider-Man. Il gruppo riunisce diversi nemici dell'eroe."
  }
 ];
+
 export const EXTRA_PRODUCTIONS=[
  {
   "id": "cm",
