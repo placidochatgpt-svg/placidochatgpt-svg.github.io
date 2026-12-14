@@ -12,10 +12,11 @@ function fixture(){
 }
 test('logout invalidates pending staff authorization and clears private rows',async()=>{
  const {f,node}=fixture(),user={id:'staff-a',email_confirmed_at:'yes'};
- let resolveMember;
- f.install({auth:{getUser:async()=>({data:{user}})},from:()=>({select(){return this},eq(){return this},maybeSingle:()=>new Promise(r=>resolveMember=r)})});
+ let resolveMember,memberStarted;
+ const started=new Promise(resolve=>{memberStarted=resolve});
+ f.install({auth:{getUser:async()=>({data:{user}})},from:()=>({select(){return this},eq(){return this},maybeSingle:()=>new Promise(r=>{resolveMember=r;memberStarted();})})});
  f.scheduleAuthorization(user.id);
- const pending=f.authorize(f.version(),user.id);await Promise.resolve();
+ const pending=f.authorize(f.version(),user.id);await started;
  assert.equal(typeof resolveMember,'function');
  f.authChanged('SIGNED_OUT',null);
  resolveMember({data:{user_id:user.id}});await pending;
