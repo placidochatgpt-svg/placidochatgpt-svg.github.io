@@ -50,3 +50,8 @@ export function scopedSeen(read,scope,base,allowed){
   return new Set(values.filter(x=>typeof x==='string'&&known.has(x)));
  }catch{return new Set();}
 }
+
+// A verified Pass belongs to the identity that opened this Arena instance.
+export function arenaPassIdentity(scope,current,user){
+ return typeof scope==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(scope)&&scope===current&&scope===user?.id&&!!user.email_confirmed_at;
+}

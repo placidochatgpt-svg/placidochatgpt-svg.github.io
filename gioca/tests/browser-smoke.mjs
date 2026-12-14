@@ -71,6 +71,9 @@ try{
  }
  assert.equal((await stats()).played,12,'aborted games must not count');
  await page.reload({waitUntil:'domcontentloaded'});await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#stat-played').innerText(),'12');assert.equal(await page.locator('#difficulty').inputValue(),'legendary');
+ await page.evaluate(()=>localStorage.setItem('sb-guxonnjrnavumagsgbcr-auth-token',JSON.stringify({user:{id:'00000000-0000-4000-8000-000000000001'}})));
+ await page.reload({waitUntil:'domcontentloaded'});
+ assert.equal(await page.locator('#stat-played').innerText(),'0','signed-in fixture must not inherit guest records');
  await page.evaluate(()=>{
   const id='00000000-0000-4000-8000-000000000001';let callback;
   const user={id,email_confirmed_at:'2026-01-01'};
@@ -84,7 +87,11 @@ try{
   await page.locator('#pass-bonus-grid').getByRole('button',{name:'Apri modalità'}).nth(index).click();
   await wait(dialog);await wait(v.locator('.g-panel'));assert.equal(await v.getByText('Modalità bonus bloccata',{exact:true}).count(),0);await close();
  }
- await page.evaluate(()=>window.__arenaSignOut());assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
+ await page.locator('#pass-bonus-grid').getByRole('button',{name:'Apri modalità'}).first().click();await wait(dialog);
+ await page.evaluate(()=>window.__arenaSignOut());await dialog.waitFor({state:'hidden'});assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
+ await page.evaluate(()=>localStorage.removeItem('sb-guxonnjrnavumagsgbcr-auth-token'));
+ await page.reload({waitUntil:'domcontentloaded'});await wait(page.locator('#g-achievements'));
+ assert.equal(await page.locator('#stat-played').innerText(),'12','guest records survive authenticated fixture');
  await open('hardcore');await wait(v.locator('#question-timer'));await v.locator('.g-result').waitFor({state:'visible',timeout:12000});await result('loss');await close();
  saved=await stats();assert.equal(saved.played,13);assert.equal(saved.wins,12);
  await checkNoOverflow();

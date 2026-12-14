@@ -8,7 +8,7 @@ import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progr
 import {normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
-import {safeCount,normalizeStats,validResult,scopedSeen} from './integrity.js';
+import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=2';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 
 const $=id=>document.getElementById(id);
@@ -346,7 +346,8 @@ function startGame(id,variant){
  const requiredPassLevel=requiredGameLevel(id,variant);
  matchTier=validPreference(difficulty.value,Object.keys(DIFFICULTY),'normal');
  openDialog(gameTitle(id));
- if(!canPlay(id,variant,passLevel)){showMessage('Modalità bonus bloccata',Number.isFinite(requiredPassLevel)?'Questa variante si sblocca al livello '+requiredPassLevel+' del Pass. Le modalità base sono gratuite.':'Variante non disponibile.', 'Apri il Pass',()=>location.href='/account/');return;}
+ const verifiedLevel=passUserId!==null&&scopeCurrent()&&passUserId===arenaScope?passLevel:null;
+ if(!canPlay(id,variant,verifiedLevel)){showMessage('Modalità bonus bloccata',Number.isFinite(requiredPassLevel)?'Questa variante si sblocca al livello '+requiredPassLevel+' del Pass. Le modalità base sono gratuite.':'Variante non disponibile.', 'Apri il Pass',()=>location.href='/account/?test=1#hero-pass');return;}
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
  else if(id==='radar')startRadar(variant);
@@ -658,7 +659,7 @@ function renderPassRewards(){
   card.append(el('span','g-pass-level','LIVELLO '+reward.level),el('strong','',reward.name),el('small','',bonus.description));
   card.append(el('small','',unlocked?'Ricompensa sbloccata':passLevel===null?'Accedi per verificare il livello del Pass.':'Si sblocca al livello '+reward.level+'.'));
   if(unlocked)card.append(btn('Apri modalità',()=>bonusMode(reward.level)));
-  else if(passLevel===null)card.append(btn('Apri account',()=>location.href='/account/','secondary'));
+  else if(passLevel===null)card.append(btn('Apri account',()=>location.href='/account/?test=1','secondary'));
   grid.append(card);
  });
  focusBonusAnchor();
@@ -680,14 +681,15 @@ function bindPassAuth(client){
 }
 async function refreshPassNow(){
  const client=window.MIFPortalAccountClient,epoch=++passEpoch;
- if(!client){passLevel=null;passInfo=null;renderPassRewards();return;}
+ if(!client||!scopeCurrent()||arenaScope===null){clearPass();return;}
  try{
   bindPassAuth(client);
   const {data,error}=await client.auth.getUser();
   if(epoch!==passEpoch)return;
-  if(error||!data?.user||!data.user.email_confirmed_at){clearPass();return;}
+  if(error||!arenaPassIdentity(arenaScope,window.MIFProgress?.current(),data?.user)){clearPass();return;}
   const pass=await readSiteXP(client,data.user.id);
   if(epoch!==passEpoch)return;
+  if(!arenaPassIdentity(arenaScope,window.MIFProgress?.current(),data.user)){clearPass();return;}
   passUserId=data.user.id;passLevel=Math.max(1,Math.min(100,Math.floor(Number(pass.level)||1)));passInfo=pass;renderPassRewards();
  }catch{if(epoch===passEpoch)clearPass();}
 }

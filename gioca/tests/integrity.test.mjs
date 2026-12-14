@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeStats,parseStats,validResult,scopedSeen,safeCount} from '../integrity.js';
+import {normalizeStats,parseStats,validResult,scopedSeen,safeCount,arenaPassIdentity} from '../integrity.js';
 const now=new Date('2026-12-14T12:00:00Z');
 test('invalid and oversized JSON cannot crash or enter the stats store',()=>{
  for(const raw of [null,'null','[]','{broken','"string"',' '.repeat(65537)])assert.equal(parseStats(raw,now),null);
@@ -36,4 +36,10 @@ test('spoiler reads fail closed and never fall back to another profile',()=>{
 test('numeric bounds reject strings and unsafe values',()=>{
  for(const x of ['4',NaN,Infinity,-1,2.2,Number.MAX_SAFE_INTEGER+1])assert.equal(safeCount(x),0);
  assert.equal(safeCount(100,10),10);
+});
+
+test('Pass identity must match both the loaded Arena and current verified browser account',()=>{
+ const a='00000000-0000-4000-8000-000000000001',b='00000000-0000-4000-8000-000000000002',user={id:a,email_confirmed_at:'2026-01-01'};
+ assert.equal(arenaPassIdentity(a,a,user),true);
+ for(const [scope,current,u] of [[null,null,user],[a,b,user],[b,b,user],[a,a,{id:a}],[a,a,null],['unavailable','unavailable',user]])assert.equal(arenaPassIdentity(scope,current,u),false);
 });
