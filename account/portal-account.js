@@ -1,4 +1,4 @@
-import {startSiteActivity,stopSiteActivity} from './site-progression.js?v=7';
+import {startSiteActivity,stopSiteActivity} from './site-progression.js?v=8';
 import {browserUserId,readAvatar,rememberAvatar,paintNav} from './avatar-preview.js?v=4';
 import {readEquipped} from './pass-cosmetics.js?v=1';
 import {startProgressSync,stopProgressSync} from './progress-sync.js?v=1';
