@@ -4,6 +4,7 @@ import {
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS} from '../account/site-progression.js?v=8';
 import {normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
+import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
@@ -86,8 +87,8 @@ function loadStats(){
   const s=JSON.parse(localStorage.getItem(STATS_KEY)||'{}');
   const best=s.best&&typeof s.best==='object'&&!Array.isArray(s.best)?s.best:{};
   const byGame=s.byGame&&typeof s.byGame==='object'&&!Array.isArray(s.byGame)?s.byGame:{};
-  return {played:statNumber(s.played),wins:statNumber(s.wins),questions:statNumber(s.questions),best,byGame,missions:normalizeMissions(s.missions),last:s.last||null};
- }catch{return {played:0,wins:0,questions:0,best:{},byGame:{},missions:normalizeMissions(null),last:null};}
+  return {played:statNumber(s.played),wins:statNumber(s.wins),questions:statNumber(s.questions),best,byGame,local:s.local||null,missions:normalizeMissions(s.missions),last:s.last||null};
+ }catch{return {played:0,wins:0,questions:0,best:{},byGame:{},local:null,missions:normalizeMissions(null),last:null};}
 }
 let stats=loadStats();
 function saveStats(){try{localStorage.setItem(STATS_KEY,JSON.stringify(stats));}catch{}}
@@ -182,11 +183,13 @@ function finishGame(id,score,won,answered,headline,detail){
  if(!state||state.finished)return;
  state.finished=true;
  clearTimer();
- recordResult(id,score,won,answered);
+ if(id==='local'&&state.localPlayers){stats.local=updateLocalStats(stats.local,state.localPlayers,state.localMode);saveStats();renderLocalStats();}
+ else recordResult(id,score,won,answered);
  const box=el('section','g-result');
  box.append(el('div','big',String(Math.round(score||0))));
  box.append(el('h3','',headline|| (won?'Ottimo lavoro!':'Partita terminata')));
  box.append(el('p','',detail||('Hai risposto a '+answered+' domande.')));
+ if(id==='local'&&state.localPlayers){const list=el('div','g-list');for(const player of localRanking(state.localPlayers).ranking){const row=el('div','g-list-item');row.append(el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));list.append(row);}box.append(list);}
  const actions=el('div','g-dialog-actions');
  actions.append(btn('Gioca ancora',()=>startGame(id,state?.variant||'')));
  actions.append(btn('Torna a Gioca',closeDialog,'secondary'));
@@ -214,7 +217,7 @@ function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
  const pool=questionPoolOrWarn(category,Math.min(5,count));if(!pool)return;
  const chosen=extra?.questions?extra.questions.slice(0,count):pool.slice(0,Math.min(count,pool.length));
  if(chosen.length<count&&extra?.requireFull){showMessage('Catalogo non sufficiente','Con il filtro spoiler attivo sono disponibili '+chosen.length+' domande. Disattiva il filtro o segna altre produzioni come viste.');return;}
- state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localCategory:category};
+ state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false};
  renderQuizQuestion();
 }
 function renderQuizQuestion(){
@@ -223,22 +226,27 @@ function renderQuizQuestion(){
  if(state.index>=state.questions.length||state.lives<=0){
   const local=!!state.localPlayers;
   if(local){
-   const a=state.localPlayers[0],b=state.localPlayers[1];
-   const winner=a.score===b.score?'Pareggio':(a.score>b.score?a.name:b.name)+' vince!';
-   finishGame('local',a.score+b.score,a.score!==b.score,state.answered,winner,a.name+': '+a.score+' punti · '+b.name+': '+b.score+' punti.');
+   const result=localRanking(state.localPlayers);
+   const winner=result.tie?'Pareggio: '+result.winners.map(p=>p.name).join(', '):result.winners[0].name+' vince!';
+   finishGame('local',result.ranking[0].score,!result.tie,state.answered,winner,'Classifica finale della partita locale.');
   }else{
    const won=state.index>=state.questions.length&&state.lives>0;
    finishGame(state.id,state.score,won,state.answered,won?'Sfida completata!':'Le vite sono terminate.',state.correct+' risposte corrette su '+state.answered+'.');
   }
   return;
  }
+ if(state.localPlayers&&!state.localReady){
+  const current=state,player=state.localPlayers[state.index%state.localPlayers.length];
+  const handoff=panel('Turno di '+player.name,'Passa il dispositivo al giocatore indicato. La domanda e il timer si avviano soltanto quando è pronto.');
+  handoff.append(btn('Sono pronto',()=>{if(state!==current||state.localReady)return;state.localReady=true;renderQuizQuestion();}));setView(handoff);return;
+ }
  const q=state.questions[state.index],p=panel();
  const top=el('div','g-metric-row');
  top.append(el('span','g-metric','Domanda '+(state.index+1)+' / '+state.questions.length));
  if(state.localPlayers){
-  const player=state.localPlayers[state.index%2];
+  const player=state.localPlayers[state.index%state.localPlayers.length];
   top.append(el('span','g-metric','Turno: '+player.name));
-  top.append(el('span','g-metric',state.localPlayers[0].name+' '+state.localPlayers[0].score+' · '+state.localPlayers[1].name+' '+state.localPlayers[1].score));
+  top.append(el('span','g-metric',state.localPlayers.map(p=>p.name+' '+p.score).join(' · ')));
  }else{
   top.append(el('span','g-metric','Vite: '+ '♥'.repeat(Math.max(0,state.lives))));
   top.append(el('span','g-metric','Punti: '+state.score));
@@ -269,7 +277,7 @@ function renderQuizQuestion(){
  }
 }
 function answerQuestion(index,timedOut=false){
- if(!state||state.locked)return;
+ if(!state||state.locked||state.finished)return;
  state.locked=true;clearTimer();
  const q=state.questions[state.index],correct=index===q.correct;
  state.answered++;
@@ -277,8 +285,9 @@ function answerQuestion(index,timedOut=false){
  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});
  const feedback=$('question-feedback');
  if(state.localPlayers){
-  const player=state.localPlayers[state.index%2];
-  if(correct){const points=Math.round(100*state.multiplier+Math.max(0,state.remaining)*4);player.score+=points;state.score+=points;state.correct++;}
+  const player=state.localPlayers[state.index%state.localPlayers.length];
+  player.answered++;
+  if(correct){const points=localPoints(true,state.localMode,state.multiplier,state.remaining);player.score+=points;player.correct++;state.score+=points;state.correct++;}
   if(feedback)feedback.textContent=correct?'Risposta corretta · '+player.name+' guadagna punti.':(timedOut?'Tempo scaduto.':'Risposta errata.')+' La risposta giusta era: '+q.options[q.correct]+'.';
  }else if(correct){
   const points=Math.round(100*state.multiplier+Math.max(0,state.remaining)*4);
@@ -288,10 +297,9 @@ function answerQuestion(index,timedOut=false){
   state.lives--;
   if(feedback)feedback.textContent=(timedOut?'Tempo scaduto. ':'Risposta errata. ')+(q.why||'La risposta giusta era: '+q.options[q.correct]+'.');
  }
- setTimeout(()=>{
-  if(!state)return;
-  state.index++;state.locked=false;renderQuizQuestion();
- },850);
+ const current=state;
+ const advance=()=>{if(state!==current||!current.locked||current.finished)return;current.index++;current.locked=false;current.localReady=false;renderQuizQuestion();};
+ if(current.localPlayers){view.append(btn('Continua',advance));}else setTimeout(advance,850);
 }
 
 function startGame(id,variant){
@@ -546,21 +554,42 @@ function startBoss(variant){
  startQuizFlow('boss',bossQuestions.length,lives,'all',variant==='legendary'?7:getDifficulty().time,variant==='legendary'?2:getDifficulty().mult,variant,{bosses:bosses,questions:bossQuestions});
 }
 
+function renderLocalStats(){
+ const host=$('local');
+ if(!host)return;
+ let node=$('g-local-stats');
+ if(!node){node=el('p','g-footnote');node.id='g-local-stats';host.append(node);}
+ const l=stats.local||{};
+ node.textContent='Statistiche locali dal nuovo aggiornamento · Partite: '+statNumber(l.played)+' · Pareggi: '+statNumber(l.ties)+' · Record individuale: '+statNumber(l.best)+' · Classiche: '+statNumber(l.classic)+' · A tempo: '+statNumber(l.timed);
+}
 function startLocalSetup(){
- const p=panel('Sfida locale 1 contro 1','Inserite i nomi e scegliete il tipo di domande. Il dispositivo passa da un giocatore all’altro.');
- const row=el('div','g-row'),a=el('input','g-input'),b=el('input','g-input');
- a.id='local-player-a';b.id='local-player-b';a.placeholder='Nome giocatore 1';b.placeholder='Nome giocatore 2';a.maxLength=18;b.maxLength=18;
- const category=el('select','g-input');category.id='local-category';
- [['Misto','all'],['Film','film'],['Fumetti','comics']].forEach(x=>{const o=el('option','',x[0]);o.value=x[1];category.append(o);});
- p.append(row);row.append(a,b,category);
- p.append(el('p','g-footnote','Dieci domande, cinque turni per ciascun giocatore. Il punteggio viene salvato solo su questo browser.'));
+ const p=panel('Sfida sullo stesso dispositivo','Scegli da 2 a 4 giocatori, il numero di turni e la modalità.');
+ const row=el('div','g-row');
+ function select(label,choices,selected){
+  const wrap=el('label','');wrap.append(el('div','g-footnote',label));
+  const select=el('select','g-input');
+  for(const [text,value] of choices){const option=el('option','',text);option.value=value;select.append(option);}
+  select.value=selected;wrap.append(select);row.append(wrap);return select;
+ }
+ const count=select('Giocatori',[['2 giocatori','2'],['3 giocatori','3'],['4 giocatori','4']],'2');
+ const rounds=select('Turni a testa',LOCAL_ROUNDS.map(n=>[n+' turni',String(n)]),'5');
+ const category=select('Categoria',[['Misto','all'],['Film','film'],['Fumetti','comics']],'all');
+ const mode=select('Modalità',[['Classica · senza timer','classic'],['A tempo · bonus velocità','timed']],'timed');
+ const names=el('div','g-row'),inputs=Array.from({length:4},(_,i)=>{const a=el('input','g-input');a.placeholder='Nome giocatore '+(i+1);a.setAttribute('aria-label',a.placeholder);a.maxLength=18;names.append(a);return a;});
+ const feedback=el('p','g-feedback');
+ function sync(){inputs.forEach((a,i)=>{a.hidden=i>=Number(count.value);a.disabled=a.hidden;a.style.display=a.hidden?'none':'';});feedback.textContent='Totale: '+Number(count.value)*Number(rounds.value)+' domande, con lo stesso numero di turni per tutti.';}
+ count.addEventListener('change',sync);rounds.addEventListener('change',sync);
+ p.append(row,names,feedback,el('p','g-footnote','Ogni giocatore conferma di essere pronto prima che appaia la domanda. Le statistiche sono separate dalle sfide singleplayer.'));
  p.append(btn('Inizia sfida',()=>{
-  const n1=(a.value||'Giocatore 1').trim().slice(0,18),n2=(b.value||'Giocatore 2').trim().slice(0,18);
-  const pool=questionPoolOrWarn(category.value,5);if(!pool)return;
-  const selected=pool.slice(0,Math.min(10,pool.length));
-  startQuizFlow('local',selected.length,999,category.value,getDifficulty().time,getDifficulty().mult,'',{localPlayers:[{name:n1,score:0},{name:n2,score:0}]});
+  const configuration=localSetup(inputs.slice(0,Number(count.value)).map(a=>a.value),Number(rounds.value),mode.value);
+  if(!configuration){feedback.textContent='Scegli nomi differenti per tutti i giocatori.';return;}
+  const pool=shuffle(questions(category.value));
+  const total=localQuestionCount(pool.length,configuration.players.length,configuration.rounds);
+  if(!total){feedback.textContent='Domande disponibili: '+pool.length+'. Riduci giocatori o turni, cambia categoria oppure aggiorna le produzioni viste nell’Archivio TVA.';return;}
+  const players=shuffle(configuration.players);
+  startQuizFlow('local',total,999,category.value,mode.value==='timed'?getDifficulty().time:0,getDifficulty().mult,'',{questions:pool.slice(0,total),requireFull:true,localPlayers:players,localMode:mode.value});
  }));
- setView(p);
+ sync();setView(p);
 }
 
 function bonusMode(level){
@@ -611,6 +640,6 @@ difficulty.addEventListener('change',()=>{});
 window.addEventListener('mif-portal-account-ready',refreshPass);
 window.addEventListener('mif-xp-earned',refreshPass);
 window.addEventListener('storage',e=>{if(e.key===SPOILER_KEY)spoiler.checked=e.newValue!=='off';});
-renderStats();renderPassRewards();waitForAccount();
+renderStats();renderLocalStats();renderPassRewards();waitForAccount();
 window.addEventListener('focus',renderMissions);
 setInterval(()=>{if(!document.hidden)renderMissions();},60000);
