@@ -238,7 +238,7 @@ function startGame(id,variant){
   else chooseCategory('Quiz a tempo','Scegli il tipo di domande per la partita.',category=>startQuizFlow('quiz',10,3,category,getDifficulty().time,getDifficulty().mult,variant));
  }
  else if(id==='chrono')startChrono();
- else if(id==='timeline')startTimeline(variant==='pro'?7:5,variant);
+ else if(id==='timeline'){const base={easy:4,normal:5,hard:6,expert:7,legendary:8}[difficulty.value]||5;startTimeline(variant==='pro'?Math.min(10,base+2):base,variant);}
  else if(id==='survival')startQuizFlow('survival',15,3,'all',getDifficulty().time,getDifficulty().mult,variant);
  else if(id==='who')startWho();
  else if(id==='secret')startSecret();
@@ -326,7 +326,7 @@ function submitRadarGuess(){
 
 function startChrono(){
  const pool=productions();if(pool.length<4){showMessage('Archivio non sufficiente','Chrono Scanner usa soltanto produzioni che hai già segnato come viste. Segna almeno quattro produzioni oppure disattiva il filtro spoiler.','Apri Archivio TVA',()=>location.href='/archivio-tva/');return;}
- state={id:'chrono',variant:'',pool:pool,questions:shuffle(pool).slice(0,Math.min(8,pool.length)),index:0,score:0,answered:0,correct:0};
+ state={id:'chrono',variant:'',pool:pool,questions:shuffle(pool).slice(0,Math.min(({easy:5,normal:8,hard:10,expert:12,legendary:15}[difficulty.value]||8),pool.length)),index:0,score:0,answered:0,correct:0};
  renderChrono();
 }
 function renderChrono(){
@@ -425,12 +425,12 @@ function submitSecret(){
 
 function startConnections(){
  const sets=getConnectionSets(),all=shuffle(sets.flatMap(g=>g.items));
- state={id:'connections',variant:'',sets:sets,remaining:all,selected:[],solved:[],mistakes:0,answered:0};
+ state={id:'connections',variant:'',sets:sets,remaining:all,selected:[],solved:[],mistakes:0,maxMistakes:({easy:5,normal:4,hard:3,expert:2,legendary:1}[difficulty.value]||4),answered:0};
  renderConnections();
 }
 function renderConnections(message){
  const p=panel('Trova i collegamenti','Seleziona quattro personaggi che condividono una caratteristica. Trova tutti e quattro i gruppi.');
- p.append(el('div','g-metric-row','Gruppi trovati: '+state.solved.length+'/4 · Errori: '+state.mistakes+'/4'));
+ p.append(el('div','g-metric-row','Gruppi trovati: '+state.solved.length+'/4 · Errori: '+state.mistakes+'/'+state.maxMistakes));
  const grid=el('div','g-connections');
  state.remaining.forEach(name=>{
   const b=btn(name,()=>toggleConnection(name),'g-connection');
@@ -458,7 +458,7 @@ function submitConnection(){
   else renderConnections('Gruppo corretto: '+group.label+'.');
  }else{
   state.mistakes++;state.selected=[];
-  if(state.mistakes>=4)finishGame('connections',state.solved.length*200,false,state.answered,'Tentativi terminati.',state.solved.length+' gruppi trovati. Restavano '+(4-state.solved.length)+'.');
+  if(state.mistakes>=state.maxMistakes)finishGame('connections',state.solved.length*200,false,state.answered,'Tentativi terminati.',state.solved.length+' gruppi trovati. Restavano '+(4-state.solved.length)+'.');
   else renderConnections('Questi quattro personaggi non formano un gruppo. Riprova.');
  }
 }
