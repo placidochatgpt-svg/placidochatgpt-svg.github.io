@@ -1,6 +1,7 @@
 // Defensive local-storage normalization. Not a cryptographic anti-cheat boundary.
 import {SINGLEPLAYER_IDS,normalizeMissions} from './missions.js';
 import {DIFFICULTY} from './balance.js';
+import {normalizeDaily} from './daily-challenge.js?v=1';
 const ids=[...SINGLEPLAYER_IDS,'local'];
 const MAX_COUNT=100000000,MAX_SCORE=100000;
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)?value:{};
@@ -29,7 +30,7 @@ export function normalizeStats(input,now=new Date()){
  const local={played:localPlayed,ties:Math.min(localPlayed,safeCount(own(localRaw,'ties'))),best:safeCount(own(localRaw,'best'),MAX_SCORE),classic,timed:Math.min(localPlayed-classic,safeCount(own(localRaw,'timed')))};
  const m=object(own(raw,'missionCompletions')),lastRaw=object(own(raw,'last'));
  const last=ids.includes(own(lastRaw,'id'))&&typeof own(lastRaw,'at')==='string'&&lastRaw.at.length<=40&&Number.isFinite(Date.parse(lastRaw.at))?{id:lastRaw.id,at:lastRaw.at,score:safeCount(own(lastRaw,'score'),MAX_SCORE),won:lastRaw.won===true}:null;
- return {played,wins:Math.min(played,safeCount(own(raw,'wins'))),questions:safeCount(own(raw,'questions')),best,byGame,local,missions:normalizeMissions(own(raw,'missions'),now),missionCompletions:{daily:Math.min(played,safeCount(own(m,'daily'))),weekly:Math.min(played,safeCount(own(m,'weekly')))},last};
+ return {played,wins:Math.min(played,safeCount(own(raw,'wins'))),questions:safeCount(own(raw,'questions')),best,byGame,local,missions:normalizeMissions(own(raw,'missions'),now),missionCompletions:{daily:Math.min(played,safeCount(own(m,'daily'))),weekly:Math.min(played,safeCount(own(m,'weekly')))},last,dailyChallenge:normalizeDaily(own(raw,'dailyChallenge'),now)};
 }
 export function parseStats(raw,now=new Date()){
  if(typeof raw!=='string'||raw.length>65536)return null;

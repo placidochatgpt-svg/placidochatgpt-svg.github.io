@@ -40,7 +40,8 @@ try{
  await page.goto(origin+'/gioca/',{waitUntil:'domcontentloaded'});
  await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#game-grid [data-game]').count(),12);
  assert.equal(await page.locator('.g-coming').count(),10);assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
- assert.ok(await page.locator('#daily-date').getAttribute('datetime'));assert.equal(await page.locator('#daily-goals progress').count(),2);
+ assert.ok(await page.locator('#daily-date').getAttribute('datetime'));assert.equal(await page.locator('#daily-goals .g-daily-goal').count(),2);assert.match(await page.locator('#daily-countdown').innerText(),/^\d{2}:\d{2}:\d{2}$/);
+ await page.locator('#daily-start').click();await wait(v.locator('.g-briefing'));assert.ok(new URL(page.url()).searchParams.get('daily'));assert.equal(await v.locator('#briefing-difficulty').isDisabled(),true);await close();
  const summary=page.locator('#singleplayer > summary');await summary.click();assert.equal(await page.locator('#game-grid').isVisible(),false);await summary.click();await wait(page.locator('#game-grid'));
  const multi=page.locator('#multiplayer > summary');await multi.click();assert.equal(await page.locator('#local').isVisible(),false);await multi.click();await wait(page.locator('#local'));
  await open('mystery',false);await page.goBack();await dialog.waitFor({state:'hidden'});await page.goForward();await wait(v.locator('.g-briefing'));await close();

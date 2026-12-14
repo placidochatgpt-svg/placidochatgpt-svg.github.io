@@ -4,13 +4,14 @@ import {
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
-import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=1';
+import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=2';
 import {SINGLEPLAYER_IDS,normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
-import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=2';
+import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=3';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
+import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=1';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
@@ -18,7 +19,7 @@ const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
 const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard();
-let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null;
+let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0;
 const productionIds=PRODUCTIONS.map(p=>p.id);
 let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
 
@@ -123,15 +124,27 @@ function renderGameStats(){
   row.append(body,el('span','g-metric',mastery(g.wins)));list.append(row);
  });
 }
-function renderDaily(mission){
+function renderDaily(){
  const date=$('daily-date'),host=$('daily-goals');if(!date||!host)return;
- const key=JSON.stringify(mission);if(host.dataset.key===key)return;host.dataset.key=key;
- date.dateTime=mission.key;date.textContent=new Intl.DateTimeFormat('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(mission.key+'T12:00:00Z'));
- $('daily-description').textContent=mission.complete?'Hai completato la sfida di oggi. Continua a giocare oppure torna domani.':'Completa '+mission.goals[0].target+' partite singleplayer e vincine almeno una. La sfida si rinnova ogni giorno.';
+ const challenge=dailyChallenge(),medals=stats.dailyChallenge?.medals||[],done=medals.some(m=>m.key===challenge.key);
+ const key=JSON.stringify([challenge,done,medals.length]);if(host.dataset.key===key)return;host.dataset.key=key;
+ date.dateTime=challenge.key;date.textContent=new Intl.DateTimeFormat('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(challenge.key+'T12:00:00Z'));
+ $('daily-game-title').textContent=gameTitle(challenge.id);
+ $('daily-description').textContent=done?'Hai conquistato la medaglia di oggi. Puoi rigiocare senza ottenere un secondo premio.':'Vinci una partita di '+gameTitle(challenge.id)+' alla difficoltà indicata.';
+ $('daily-art').src='/gioca/art/'+challenge.id+'.svg?v=2';
  host.replaceChildren();
- for(const goal of mission.goals){const row=el('div','g-daily-goal'),value=Math.min(goal.value,goal.target),p=el('progress');p.max=goal.target;p.value=value;p.setAttribute('aria-label',goal.label);row.append(el('span','',goal.label),el('strong','',value+' / '+goal.target),p);host.append(row);}
- $('daily-state').textContent=mission.complete?'✓ Sfida completata':'Progressi locali · nessun XP extra';
- $('daily-start').textContent=mission.complete?'Continua a giocare →':'Inizia la sfida →';
+ for(const [label,value] of [['Difficoltà',getTier(challenge.tier).label],['Obiettivo',done?'1 / 1 vittorie':'0 / 1 vittorie']]){const row=el('div','g-daily-goal');row.append(el('span','',label),el('strong','',value));host.append(row);}
+ const reward=el('div','g-daily-reward');reward.append(el('span','','✦ Medaglia giornaliera'),el('strong','',medals.length+' conquistate negli ultimi 365 giorni'));host.append(reward);
+ $('daily-state').textContent=done?'✓ Sfida completata':'Premio locale · nessun XP extra';
+ $('daily-start').textContent=done?'Rigioca la sfida →':'Inizia la sfida →';
+}
+function tickDaily(){
+ if(document.hidden)return;
+ const now=new Date(),key=dailyChallenge(now).key;
+ if(key!==dailyClockKey||now.getTime()>=dailyDeadline){dailyClockKey=key;dailyDeadline=now.getTime()+dailySecondsLeft(now)*1000;renderDaily();}
+ const seconds=Math.max(0,Math.ceil((dailyDeadline-now.getTime())/1000)),pad=n=>String(n).padStart(2,'0');
+ const clock=$('daily-countdown'),label=pad(Math.floor(seconds/3600))+':'+pad(Math.floor(seconds%3600/60))+':'+pad(seconds%60);
+ if(clock.textContent!==label)clock.textContent=label;
 }
 function renderEvents(){
  const section=$('arena-events'),list=$('arena-event-list');if(!section||!list)return;
@@ -150,7 +163,7 @@ function renderMissions(){
   $('g-personal-records').after(section);
  }
  const missions=missionStatus(stats.missions);
- renderDaily(missions[0]);
+ renderDaily();
  if(!missionRenderChanged(missions))return;
  const grid=$('g-missions-grid');grid.replaceChildren();
  for(const mission of missions){
@@ -207,34 +220,37 @@ function recordResult(id,score,won,answered){
  stats.missions=applyMissionResult(stats.missions,id,!!won,now);
  stats.missionCompletions=countMissionTransitions(stats.missionCompletions,before,missionStatus(stats.missions,now));
  stats.last={id:id,score:value,won:!!won,at:new Date().toISOString()};
- saveStats();renderStats();
+ const daily=awardDaily(stats.dailyChallenge,dailyRun,{id,tier:matchTier,won:!!won,score:value},now);stats.dailyChallenge=daily.data;
+ saveStats();renderStats();return daily.awarded;
 }
 function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
-function openGameScreen(id,variant,title){
+function openGameScreen(id,variant,title,dailyKey=''){
  const lobby=$('arena-lobby');
  $('dialog-title').textContent=title;
  document.title=title+' · Arena Marvel Italia Fans';
  $('game-page-art').src='/gioca/art/'+id+'.svg?v=2';
  if(dialog.hidden){returnFocus=document.activeElement;lobbyScroll=window.scrollY;if(!routing)lobbyUrl=location.pathname+location.search+location.hash;}
- const url=new URL('/gioca/',location.origin);url.searchParams.set('game',id);if(variant)url.searchParams.set('variant',variant);
- activeRoute=id+'|'+variant;
+ const url=new URL('/gioca/',location.origin);url.searchParams.set('game',id);if(variant)url.searchParams.set('variant',variant);if(dailyKey)url.searchParams.set('daily',dailyKey);
+ activeRoute=id+'|'+variant+(dailyKey?'|'+dailyKey:'');
  if(!routing&&location.pathname+location.search!==url.pathname+url.search)history.pushState({arena:true},'',url.pathname+url.search);
  lobby.hidden=true;dialog.hidden=false;window.scrollTo(0,0);$('dialog-title').focus({preventScroll:true});view.scrollTop=0;
 }
 function closeDialog(restoreUrl=true){
  if(dialog.hidden)return;
- clearTimer();state=null;briefing=null;activeRoute='';view.replaceChildren();dialog.hidden=true;$('arena-lobby').hidden=false;document.title='Giochi e quiz Marvel gratuiti · Marvel Italia Fans';
+ clearTimer();state=null;briefing=null;dailyRun=null;activeRoute='';view.replaceChildren();dialog.hidden=true;$('arena-lobby').hidden=false;document.title='Giochi e quiz Marvel gratuiti · Marvel Italia Fans';
  if(restoreUrl)history.replaceState(null,'',lobbyUrl);
  const target=returnFocus;returnFocus=null;
  if(target?.isConnected&&!target.hidden)target.focus({preventScroll:true});
  window.scrollTo(0,lobbyScroll);
 }
 function routeGame(){
- const params=new URLSearchParams(location.search),id=params.get('game'),variant=params.get('variant')||'';
+ const params=new URLSearchParams(location.search),id=params.get('game'),variant=params.get('variant')||'',dailyKey=params.get('daily')||'';
  if(!id){if(!dialog.hidden)closeDialog(false);return;}
  if(![...SINGLEPLAYER_IDS,'local'].includes(id)||variant&&!Number.isFinite(requiredGameLevel(id,variant))){history.replaceState(null,'','/gioca/');if(!dialog.hidden)closeDialog(false);return;}
- if(activeRoute===id+'|'+variant&&!dialog.hidden)return;
- routing=true;try{startGame(id,variant)}finally{routing=false;}
+ const c=dailyChallenge();
+ if(dailyKey&&(dailyKey!==c.key||id!==c.id||variant)){history.replaceState(null,'','/gioca/');if(!dialog.hidden)closeDialog(false);return;}
+ if(activeRoute===id+'|'+variant+(dailyKey?'|'+dailyKey:'')&&!dialog.hidden)return;
+ routing=true;try{startGame(id,variant,dailyKey)}finally{routing=false;}
 }
 function showMessage(title,message,actionLabel,action){
  const p=panel(title,message);
@@ -251,7 +267,7 @@ function finishGame(id,score,won,answered,headline,detail){
  const previous={played:stats.played,wins:stats.wins,byGame:{...stats.byGame},local:stats.local,missionCompletions:stats.missionCompletions};
  clearTimer();
  if(id==='local'&&state.localPlayers){stats.local=updateLocalStats(stats.local,state.localPlayers,state.localMode);saveStats();renderLocalStats();renderAchievements();}
- else recordResult(id,score,won,answered);
+ let dailyAwarded=false;if(id!=='local')dailyAwarded=recordResult(id,score,won,answered);
  const box=el('section','g-result');
  box.dataset.outcome=id==='local'&&state.localPlayers&&localRanking(state.localPlayers).tie?'tie':won?'win':'loss';
  box.append(el('div','big',String(Math.round(score||0))));
@@ -260,10 +276,11 @@ function finishGame(id,score,won,answered,headline,detail){
  box.append(el('p','',detail||('Hai risposto a '+answered+' domande.')));
  if(id==='local'&&state.localPlayers){const list=el('div','g-list');for(const player of localRanking(state.localPlayers).ranking){const row=el('div','g-list-item');row.append(el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));list.append(row);}box.append(list);}
  if(!storageWritable)box.append(el('p','g-feedback','Salvataggio non disponibile: i progressi restano in memoria fino alla chiusura della pagina.'));
+ if(dailyAwarded){const reward=el('p','g-daily-medal','✦ Medaglia della sfida giornaliera conquistata!');reward.setAttribute('role','status');box.append(reward);}
  const earned=newAchievements(previous,stats);
  if(earned.length){const notice=el('p','g-feedback','Traguardi sbloccati: '+earned.map(a=>a.name).join(' · '));notice.setAttribute('role','status');box.append(notice);}
  const actions=el('div','g-dialog-actions');
- actions.append(btn('Gioca ancora',()=>startGame(id,state?.variant||'')));
+ actions.append(btn('Gioca ancora',()=>startGame(id,state?.variant||'',dailyRun?.key===dailyChallenge().key?dailyRun.key:'')));
  actions.append(btn('Torna a Gioca',()=>closeDialog(),'secondary'));
  box.append(actions);setView(box);view.scrollTop=0;dialog.scrollTop=0;
 }
@@ -379,12 +396,13 @@ function answerQuestion(index,timedOut=false){
 }
 
 function verifiedPassLevel(){return passUserId!==null&&scopeCurrent()&&passUserId===arenaScope?passLevel:null;}
-function startGame(id,variant=''){
+function startGame(id,variant='',dailyKey=''){
  if(STATS_KEY&&!scopeCurrent()){window.MIFProgress?.checkScope();return;}
  if(!GAME_BRIEFINGS[id]||!Number.isFinite(requiredGameLevel(id,variant)))return;
- clearTimer();state=null;
- briefing={id,variant,tier:validPreference(difficulty.value,Object.keys(DIFFICULTY),'normal'),category:'all'};
- openGameScreen(id,variant,gameTitle(id));renderBriefing();
+ const c=dailyChallenge();if(dailyKey&&(dailyKey!==c.key||id!==c.id||variant)){closeDialog();return;}
+ clearTimer();state=null;dailyRun=null;
+ briefing={id,variant,tier:dailyKey?c.tier:validPreference(difficulty.value,Object.keys(DIFFICULTY),'normal'),category:'all',dailyKey};
+ openGameScreen(id,variant,gameTitle(id),dailyKey);renderBriefing();
 }
 function renderBriefing(){
  const current=briefing;if(!current||dialog.hidden)return;
@@ -393,6 +411,7 @@ function renderBriefing(){
  const shell=el('section','g-briefing');shell.dataset.game=id;
  const hero=el('div','g-briefing-hero'),art=el('img');art.src='/gioca/art/'+id+'.svg?v=2';art.width=640;art.height=360;art.alt='';art.decoding='async';
  const intro=el('div','g-briefing-copy');intro.append(el('span','g-briefing-label',info.genre+(required?' · Bonus Pass':' · Gioca gratis')),el('h2','',info.title),el('p','',info.tagline));
+ if(current.dailyKey)intro.append(el('p','g-briefing-variant','✦ Sfida del giorno · difficoltà fissa · medaglia locale'));
  if(required){const reward=GAME_REWARDS.find(r=>r.level===required);intro.append(el('p','g-briefing-variant',(reward?.name||'Modalità bonus')+' · Livello '+required),el('p','',BONUS_MODES[required]?.description||''));}
  hero.append(art,intro);shell.append(hero);
  const content=el('div','g-briefing-grid');
@@ -405,26 +424,27 @@ function renderBriefing(){
  const settings=el('section','g-panel g-briefing-panel g-briefing-settings');settings.append(el('h3','','Imposta la partita'));
  const controls=el('div','g-briefing-controls');
  const select=el('select','g-input');select.id='briefing-difficulty';const diffLabel=el('label','');diffLabel.append(el('span','','Difficoltà'),select);
- for(const [key,tier] of Object.entries(DIFFICULTY)){const option=el('option','',tier.label);option.value=key;select.append(option);}select.value=current.tier;
+ for(const [key,tier] of Object.entries(DIFFICULTY)){const option=el('option','',tier.label);option.value=key;select.append(option);}select.value=current.tier;select.disabled=!!current.dailyKey;
  controls.append(diffLabel);
- if(id==='quiz'&&!variant){const cat=el('select','g-input');cat.id='briefing-category';const label=el('label','');label.append(el('span','','Categoria'),cat);for(const [value,title] of [['all','Misto'],['film','Film'],['comics','Fumetti']]){const o=el('option','',title);o.value=value;cat.append(o);}cat.value=current.category;cat.addEventListener('change',()=>{current.category=cat.value;});controls.append(label);}
+ if(id==='quiz'&&!variant){const cat=el('select','g-input');cat.id='briefing-category';const label=el('label','');label.append(el('span','','Categoria'),cat);for(const [value,title] of [['all','Misto'],['film','Film'],['comics','Fumetti']]){const o=el('option','',title);o.value=value;cat.append(o);}cat.value=current.category;cat.disabled=!!current.dailyKey;cat.addEventListener('change',()=>{current.category=cat.value;});controls.append(label);}
  const spoilerLabel=el('label','g-briefing-spoiler'),check=el('input');check.type='checkbox';check.id='briefing-spoiler';check.checked=spoiler.checked;check.addEventListener('change',()=>{spoiler.checked=check.checked;spoiler.dispatchEvent(new Event('change'));});spoilerLabel.append(check,el('span','','Protezione spoiler'));controls.append(spoilerLabel);
  settings.append(controls);const metrics=el('div','g-briefing-metrics');metrics.id='briefing-metrics';
  function syncMetrics(){metrics.replaceChildren();for(const m of briefingMetrics(id,current.tier,variant)){const n=el('div','g-briefing-metric');n.append(el('strong','',m.value),el('small','',m.label));metrics.append(n);}const best=saved.difficulty?.[current.tier];if(best!==undefined)metrics.append(el('span','g-footnote','Record in '+getTier(current.tier).label+': '+statNumber(best)));}
  select.addEventListener('change',()=>{current.tier=validPreference(select.value,Object.keys(DIFFICULTY),'normal');difficulty.value=current.tier;difficulty.dispatchEvent(new Event('change'));syncMetrics();});
  syncMetrics();settings.append(metrics);
  const actions=el('div','g-briefing-actions');
- if(allowed){actions.append(btn('Inizia partita',()=>{if(briefing!==current)return;launchGame(id,variant,current.tier,current.category);},'g-briefing-play'));}
+ if(allowed){actions.append(btn('Inizia partita',()=>{if(briefing!==current)return;launchGame(id,variant,current.tier,current.category,current.dailyKey);},'g-briefing-play'));}
  else{actions.append(el('p','g-briefing-locked','Modalità bonus bloccata · livello '+required+' richiesto'),btn('Apri il Pass',()=>location.href='/account/?test=1#hero-pass','secondary'));}
  settings.append(actions);shell.append(settings);
  setView(shell);shell.dataset.allowed=String(allowed);
 }
-function launchGame(id,variant='',tier=difficulty.value,category='all'){
+function launchGame(id,variant='',tier=difficulty.value,category='all',dailyKey=''){
  if(STATS_KEY&&!scopeCurrent()){closeDialog();window.MIFProgress?.checkScope();return;}
- if(activeRoute!==id+'|'+variant||dialog.hidden)return;
+ if(activeRoute!==id+'|'+variant+(dailyKey?'|'+dailyKey:'')||dialog.hidden)return;
+ const c=dailyChallenge();if(dailyKey&&(c.key!==dailyKey||c.id!==id||variant||tier!==c.tier||category!=='all')){closeDialog();return;}
  const verifiedLevel=verifiedPassLevel();
  if(!canPlay(id,variant,verifiedLevel)){if(briefing)renderBriefing();return;}
- matchTier=validPreference(tier,Object.keys(DIFFICULTY),'normal');briefing=null;
+ matchTier=validPreference(tier,Object.keys(DIFFICULTY),'normal');dailyRun=dailyKey?c:null;briefing=null;
  window.scrollTo(0,0);
  state={id:id,variant:variant};
  if(id==='mystery')startMystery(variant);
@@ -788,7 +808,7 @@ function applyFilter(category){
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.game)));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
 $('dialog-close').addEventListener('click',()=>closeDialog());
-$('daily-start').addEventListener('click',()=>startGame('quiz'));
+$('daily-start').addEventListener('click',()=>{const c=dailyChallenge();startGame(c.id,'',c.key);});
 window.addEventListener('popstate',routeGame);
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);const target=document.getElementById(id);if(target){if(target.tagName==='DETAILS')target.open=true;const parent=target.closest('details.g-catalog');if(parent)parent.open=true;}});
 try{spoiler.checked=localStorage.getItem(SPOILER_KEY)!=='off';}catch{spoiler.checked=true;}
@@ -803,7 +823,8 @@ window.addEventListener('storage',e=>{
  if(e.key===SPOILER_KEY)spoiler.checked=e.newValue!=='off';
  if(e.key===STATS_KEY||e.key===null){if(storageWritable&&scopeCurrent()){stats=readSavedStats()||normalizeStats(null);renderStats();renderLocalStats();}}
 });
-renderStats();renderLocalStats();renderPassRewards();waitForAccount();routeGame();
+renderStats();renderLocalStats();renderPassRewards();waitForAccount();routeGame();tickDaily();
+setInterval(tickDaily,1000);
 window.addEventListener('focus',renderMissions);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderMissions();void refreshPass();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderMissions();dailyClockKey='';tickDaily();void refreshPass();}});
 setInterval(()=>{if(!document.hidden)renderMissions();},60000);

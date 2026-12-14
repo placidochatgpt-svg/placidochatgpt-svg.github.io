@@ -137,7 +137,7 @@ a{color:inherit}
 @media(max-width:600px){.g-wrap{width:calc(100% - 22px);padding-top:14px}.g-controls{grid-template-columns:1fr}.g-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-stat{padding:12px}.g-stat b{font-size:21px}.g-grid{grid-template-columns:1fr}.g-card{min-height:175px}.g-local{grid-template-columns:1fr}.g-pass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.g-options{grid-template-columns:1fr}.g-connections{grid-template-columns:repeat(2,minmax(0,1fr))}.g-section-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.g-card{transition:none}.g-card:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="/gioca/arena.css?v=6">
+<link rel="stylesheet" href="/gioca/arena.css?v=7">
 </head>
 <body class="mif-unified-portal">
 <nav id="site-nav" class="mif-unified-nav" aria-label="Sezioni Marvel Italia Fans">
@@ -151,9 +151,9 @@ a{color:inherit}
 <main class="g-wrap" id="arena-lobby">
  <section class="g-daily" aria-labelledby="daily-title">
   <div class="g-daily-copy"><div class="g-daily-kicker"><span>ARENA · SFIDA DEL GIORNO</span><time id="daily-date"></time></div>
-  <h1 id="daily-title">Sfida del giorno</h1><p id="daily-description">Completa le sfide e conquista il tuo traguardo quotidiano.</p>
+  <h1 id="daily-title">Sfida del giorno</h1><h2 id="daily-game-title">Sfida in caricamento</h2><div class="g-daily-clock"><span>Prossima sfida tra</span><strong id="daily-countdown" role="timer" aria-label="Tempo rimanente">--:--:--</strong></div><p id="daily-description">Completa le sfide e conquista il tuo traguardo quotidiano.</p>
   <div id="daily-goals" class="g-daily-goals" aria-live="polite"></div><div class="g-daily-actions"><button type="button" class="g-play" id="daily-start">Gioca ora <span aria-hidden="true">→</span></button><span id="daily-state"></span></div></div>
-  <img class="g-daily-art" src="/gioca/art/daily.svg?v=2" width="640" height="360" alt="" decoding="async">
+  <img id="daily-art" class="g-daily-art" src="/gioca/art/daily.svg?v=2" width="640" height="360" alt="" decoding="async">
  </section>
  <section class="g-event-banner" id="arena-events" aria-labelledby="arena-events-title" hidden><div><h2 id="arena-events-title">Eventi in corso</h2><p id="arena-event-list"></p></div><a class="g-login-link" href="/account/?test=1#community-missions">Scopri gli eventi →</a></section>
  <nav class="g-quick-nav" aria-label="Sezioni dell’Arena"><a href="#singleplayer">Singleplayer</a><a href="#multiplayer">Multiplayer</a><a href="#arena-progress">Progressi</a><a href="#pass-bonus">Pass</a></nav>
@@ -227,6 +227,6 @@ a{color:inherit}
  <div class="g-view" id="game-view"></div>
 </main>
 <script type="module" src="/account/portal-account.js?v=19"></script>
-<script type="module" src="/gioca/games.js?v=14"></script>
+<script type="module" src="/gioca/games.js?v=15"></script>
 </body>
 </html>
