@@ -1,0 +1,165 @@
+// Marvel Italia Fans · Gioca offline engine R24
+// Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
+export const CHARACTERS = [
+{id:"tony",name:"Iron Man",aliases:["Tony Stark","Iron Man"],first:"im",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Un inventore geniale che combatte con un'armatura tecnologica."},
+{id:"steve",name:"Captain America",aliases:["Steve Rogers","Capitan America"],first:"cap",team:"Avengers",species:"umano",role:"eroe",power:"forza",origin:"Terra",era:"classico",clue:"Un soldato simbolo di coraggio, disciplina e senso del dovere."},
+{id:"thor",name:"Thor",aliases:["Thor Odinson"],first:"thor",team:"Avengers",species:"asgardiano",role:"eroe",power:"energia",origin:"Asgard",era:"cosmico",clue:"Un principe di Asgard legato ai fulmini e al tuono."},
+{id:"hulk",name:"Hulk",aliases:["Bruce Banner","Bruce"],first:"hulk",team:"Avengers",species:"umano",role:"eroe",power:"forza",origin:"Terra",era:"moderno",clue:"Uno scienziato che si trasforma in una creatura dalla forza enorme."},
+{id:"natasha",name:"Black Widow",aliases:["Natasha Romanoff","Vedova Nera"],first:"im2",team:"Avengers",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Una spia e combattente addestrata, senza superpoteri."},
+{id:"clint",name:"Hawkeye",aliases:["Clint Barton","Occhio di Falco"],first:"thor",team:"Avengers",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un arciere dalla mira eccezionale."},
+{id:"wanda",name:"Scarlet Witch",aliases:["Wanda Maximoff","Scarlet Witch","Wanda"],first:"ultron",team:"Avengers",species:"umana",role:"eroe",power:"magia",origin:"Terra",era:"moderno",clue:"Una potente utilizzatrice di energia e magia del caos."},
+{id:"vision",name:"Visione",aliases:["Vision"],first:"ultron",team:"Avengers",species:"androide",role:"eroe",power:"energia",origin:"Terra",era:"moderno",clue:"Un essere artificiale con una gemma sulla fronte."},
+{id:"loki",name:"Loki",aliases:["Loki Laufeyson"],first:"thor",team:"nessuna",species:"gigante di ghiaccio",role:"antieroe",power:"magia",origin:"Asgard",era:"cosmico",clue:"Un maestro degli inganni legato ad Asgard."},
+{id:"peter",name:"Spider-Man",aliases:["Peter Parker","Uomo Ragno"],first:"cw",team:"Spider-family",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un giovane eroe che si muove tra i palazzi usando ragnatele."},
+{id:"bucky",name:"Winter Soldier",aliases:["Bucky Barnes","Soldato d'Inverno"],first:"ws",team:"Avengers",species:"umano",role:"antieroe",power:"forza",origin:"Terra",era:"classico",clue:"Un soldato con un braccio artificiale e un passato complicato."},
+{id:"sam",name:"Falcon",aliases:["Sam Wilson","Captain America"],first:"ws",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Un ex soccorritore che vola grazie a un equipaggiamento alare."},
+{id:"tchalla",name:"Black Panther",aliases:["T'Challa","TChalla"],first:"cw",team:"Wakanda",species:"umano",role:"eroe",power:"abilità",origin:"Wakanda",era:"moderno",clue:"Un sovrano e guerriero che indossa un costume di vibranio."},
+{id:"shuri",name:"Shuri",aliases:["Principessa Shuri"],first:"bp",team:"Wakanda",species:"umana",role:"eroe",power:"tecnologia",origin:"Wakanda",era:"moderno",clue:"Una brillante inventrice del Wakanda."},
+{id:"okoye",name:"Okoye",aliases:[],first:"bp",team:"Wakanda",species:"umana",role:"eroe",power:"abilità",origin:"Wakanda",era:"moderno",clue:"Una guerriera d'élite e leader delle Dora Milaje."},
+{id:"mbaku",name:"M'Baku",aliases:["MBaku"],first:"bp",team:"Wakanda",species:"umano",role:"eroe",power:"forza",origin:"Wakanda",era:"moderno",clue:"Un fiero leader wakandiano legato alla tribù Jabari."},
+{id:"quill",name:"Star-Lord",aliases:["Peter Quill"],first:"gotg",team:"Guardiani",species:"ibrido",role:"eroe",power:"abilità",origin:"Terra",era:"cosmico",clue:"Un avventuriero spaziale che ama la musica degli anni Ottanta."},
+{id:"gamora",name:"Gamora",aliases:[],first:"gotg",team:"Guardiani",species:"alieno",role:"eroe",power:"abilità",origin:"Zen-Whoberi",era:"cosmico",clue:"Una combattente aliena considerata tra le più pericolose della galassia."},
+{id:"drax",name:"Drax",aliases:["Drax il Distruttore"],first:"gotg",team:"Guardiani",species:"alieno",role:"eroe",power:"forza",origin:"Kylos",era:"cosmico",clue:"Un guerriero dalla forza enorme e dall'ironia involontaria."},
+{id:"rocket",name:"Rocket",aliases:["Rocket Raccoon"],first:"gotg",team:"Guardiani",species:"animale modificato",role:"eroe",power:"tecnologia",origin:"spazio",era:"cosmico",clue:"Un esperto di armi e tecnologia dall'aspetto di un piccolo mammifero."},
+{id:"groot",name:"Groot",aliases:[],first:"gotg",team:"Guardiani",species:"flora senziente",role:"eroe",power:"forza",origin:"X",era:"cosmico",clue:"Un essere vegetale capace di rigenerare il proprio corpo."},
+{id:"mantis",name:"Mantis",aliases:[],first:"gotg2",team:"Guardiani",species:"alieno",role:"eroe",power:"empatia",origin:"Ego",era:"cosmico",clue:"Una creatura empatica capace di percepire le emozioni."},
+{id:"nebula",name:"Nebula",aliases:[],first:"gotg",team:"Guardiani",species:"cyborg",role:"antieroe",power:"tecnologia",origin:"Luphom",era:"cosmico",clue:"Una guerriera in parte cibernetica, legata a Gamora."},
+{id:"scott",name:"Ant-Man",aliases:["Scott Lang"],first:"ant",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Un ex ladro che può rimpicciolirsi grazie a una tuta speciale."},
+{id:"hope",name:"Wasp",aliases:["Hope van Dyne"],first:"ant",team:"Avengers",species:"umana",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Una combattente che vola e cambia dimensioni con una tuta."},
+{id:"hank",name:"Hank Pym",aliases:["Ant-Man originale"],first:"ant",team:"nessuna",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"classico",clue:"Uno scienziato legato alla tecnologia di riduzione delle dimensioni."},
+{id:"strange",name:"Doctor Strange",aliases:["Stephen Strange","Dottor Strange"],first:"ds",team:"Avengers",species:"umano",role:"eroe",power:"magia",origin:"Terra",era:"moderno",clue:"Un ex chirurgo diventato maestro delle arti mistiche."},
+{id:"wong",name:"Wong",aliases:[],first:"ds",team:"nessuna",species:"umano",role:"eroe",power:"magia",origin:"Terra",era:"moderno",clue:"Un custode delle arti mistiche e della biblioteca di Kamar-Taj."},
+{id:"carol",name:"Captain Marvel",aliases:["Carol Danvers"],first:"cm",team:"Avengers",species:"umana",role:"eroe",power:"energia",origin:"Terra",era:"cosmico",clue:"Un'eroina capace di assorbire e sprigionare enormi quantità di energia."},
+{id:"fury",name:"Nick Fury",aliases:[],first:"im",team:"S.H.I.E.L.D.",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"classico",clue:"Un direttore dello S.H.I.E.L.D. famoso per il suo occhio coperto."},
+{id:"yelena",name:"Yelena Belova",aliases:["Yelena"],first:"bw",team:"Thunderbolts",species:"umana",role:"antieroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Una spia addestrata nella Stanza Rossa."},
+{id:"kate",name:"Kate Bishop",aliases:[],first:"hawk",team:"Young Avengers",species:"umana",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Una giovane arciera che ammira Hawkeye."},
+{id:"shang",name:"Shang-Chi",aliases:["Shang Chi"],first:"shang",team:"nessuna",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un artista marziale legato ai Dieci Anelli."},
+{id:"wenwu",name:"Wenwu",aliases:["Mandarino"],first:"shang",team:"Dieci Anelli",species:"umano",role:"antieroe",power:"energia",origin:"Terra",era:"classico",clue:"Il capo di un'organizzazione antica che utilizza dieci anelli."},
+{id:"matt",name:"Daredevil",aliases:["Matt Murdock"],first:"d1",team:"Defenders",species:"umano",role:"eroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un avvocato cieco che protegge Hell's Kitchen."},
+{id:"frank",name:"Punisher",aliases:["Frank Castle"],first:"ps1",team:"nessuna",species:"umano",role:"antieroe",power:"abilità",origin:"Terra",era:"moderno",clue:"Un ex marine che conduce una guerra personale contro il crimine."},
+{id:"jessica",name:"Jessica Jones",aliases:[],first:"j1",team:"Defenders",species:"umana",role:"antieroe",power:"forza",origin:"Terra",era:"moderno",clue:"Un'investigatrice privata dotata di forza sovrumana."},
+{id:"miles",name:"Miles Morales",aliases:[],first:"comics",team:"Spider-family",species:"umano",role:"eroe",power:"energia",origin:"Terra-1610",era:"moderno",clue:"Un giovane Spider-Man con capacità bio-elettriche."},
+{id:"gwen",name:"Spider-Gwen",aliases:["Gwen Stacy","Ghost-Spider"],first:"comics",team:"Spider-family",species:"umana",role:"eroe",power:"abilità",origin:"Terra-65",era:"multiversale",clue:"Una variante di Spider-eroe proveniente da una realtà alternativa."},
+{id:"wolverine",name:"Wolverine",aliases:["Logan","James Howlett"],first:"comics",team:"X-Men",species:"mutante",role:"antieroe",power:"rigenerazione",origin:"Terra",era:"classico",clue:"Un mutante con artigli retrattili e un potente fattore rigenerante."},
+{id:"deadpool",name:"Deadpool",aliases:["Wade Wilson"],first:"comics",team:"nessuna",species:"mutante",role:"antieroe",power:"rigenerazione",origin:"Terra",era:"moderno",clue:"Un mercenario dalla parlantina incessante e dal fattore rigenerante."},
+{id:"magneto",name:"Magneto",aliases:["Erik Lehnsherr"],first:"comics",team:"X-Men",species:"mutante",role:"antieroe",power:"energia",origin:"Terra",era:"classico",clue:"Un mutante capace di controllare i campi magnetici."},
+{id:"xavier",name:"Professor X",aliases:["Charles Xavier","Professor Xavier"],first:"comics",team:"X-Men",species:"mutante",role:"eroe",power:"telepatia",origin:"Terra",era:"classico",clue:"Il fondatore di una scuola per giovani mutanti, dotato di telepatia."},
+{id:"storm",name:"Tempesta",aliases:["Storm","Ororo Munroe"],first:"comics",team:"X-Men",species:"mutante",role:"eroe",power:"energia",origin:"Terra",era:"classico",clue:"Una mutante capace di controllare il clima."},
+{id:"cyclops",name:"Ciclope",aliases:["Cyclops","Scott Summers"],first:"comics",team:"X-Men",species:"mutante",role:"eroe",power:"energia",origin:"Terra",era:"classico",clue:"Un leader degli X-Men che sprigiona raggi ottici."},
+{id:"jean",name:"Jean Grey",aliases:["Fenice","Phoenix"],first:"comics",team:"X-Men",species:"mutante",role:"eroe",power:"telepatia",origin:"Terra",era:"classico",clue:"Una mutante legata a straordinarie capacità telepatiche e telecinetiche."},
+{id:"venom",name:"Venom",aliases:["Eddie Brock"],first:"comics",team:"nessuna",species:"simbionte",role:"antieroe",power:"forza",origin:"Klyntar",era:"moderno",clue:"Un simbionte alieno che forma un legame con un ospite umano."},
+{id:"goblin",name:"Green Goblin",aliases:["Goblin","Norman Osborn"],first:"comics",team:"nessuna",species:"umano",role:"villain",power:"tecnologia",origin:"Terra",era:"classico",clue:"Un avversario di Spider-Man che usa un aliante e gadget."},
+{id:"thanos",name:"Thanos",aliases:[],first:"gotg",team:"nessuna",species:"eterno deviato",role:"villain",power:"cosmico",origin:"Titano",era:"cosmico",clue:"Un potente antagonista ossessionato dall'equilibrio dell'universo."},
+{id:"ultron",name:"Ultron",aliases:[],first:"ultron",team:"nessuna",species:"androide",role:"villain",power:"tecnologia",origin:"Terra",era:"moderno",clue:"Un'intelligenza artificiale che considera l'umanità una minaccia."},
+{id:"hela",name:"Hela",aliases:[],first:"rag",team:"nessuna",species:"asgardiana",role:"villain",power:"magia",origin:"Asgard",era:"cosmico",clue:"Una potente antagonista legata al trono di Asgard."},
+{id:"killmonger",name:"Killmonger",aliases:["Erik Stevens"],first:"bp",team:"nessuna",species:"umano",role:"villain",power:"abilità",origin:"Terra",era:"moderno",clue:"Un avversario di T'Challa con un passato legato al Wakanda."},
+{id:"doom",name:"Doctor Doom",aliases:["Victor von Doom","Dottor Destino"],first:"comics",team:"Fantastic Four",species:"umano",role:"villain",power:"tecnologia",origin:"Latveria",era:"classico",clue:"Un sovrano e scienziato avversario dei Fantastici Quattro."},
+{id:"reed",name:"Mister Fantastic",aliases:["Reed Richards"],first:"comics",team:"Fantastic Four",species:"umano",role:"eroe",power:"elasticità",origin:"Terra",era:"classico",clue:"Uno scienziato geniale capace di allungare il proprio corpo."},
+{id:"sue",name:"Donna Invisibile",aliases:["Sue Storm","Invisible Woman"],first:"comics",team:"Fantastic Four",species:"umana",role:"eroe",power:"energia",origin:"Terra",era:"classico",clue:"Una componente dei Fantastici Quattro che crea campi di forza e diventa invisibile."},
+{id:"johnny",name:"Torcia Umana",aliases:["Johnny Storm","Human Torch"],first:"comics",team:"Fantastic Four",species:"umano",role:"eroe",power:"energia",origin:"Terra",era:"classico",clue:"Un membro dei Fantastici Quattro capace di incendiarsi e volare."},
+{id:"ben",name:"La Cosa",aliases:["Ben Grimm","The Thing"],first:"comics",team:"Fantastic Four",species:"umano trasformato",role:"eroe",power:"forza",origin:"Terra",era:"classico",clue:"Un membro dei Fantastici Quattro con un corpo roccioso e una forza enorme."}
+];
+
+export const QUESTIONS = [
+{id:"f1",category:"film",project:"im",q:"Chi dirige il primo film di Iron Man del 2008?",a:["Jon Favreau","Joss Whedon","Shane Black","Louis Leterrier"],correct:0,why:"Iron Man (2008) è diretto da Jon Favreau."},
+{id:"f2",category:"film",project:"im",q:"Qual è il nome dell'intelligenza artificiale che assiste Tony Stark nei primi film?",a:["J.A.R.V.I.S.","F.R.I.D.A.Y.","E.D.I.T.H.","H.E.L.E.N."],correct:0,why:"J.A.R.V.I.S. è l'assistente digitale di Tony Stark."},
+{id:"f3",category:"film",project:"cap",q:"Di quale materiale è composto lo scudo di Captain America nel MCU?",a:["Vibranio","Adamantio","Uru","Carbonadio"],correct:0,why:"Lo scudo è realizzato in vibranio."},
+{id:"f4",category:"film",project:"thor",q:"Qual è il regno d'origine di Thor?",a:["Asgard","Jotunheim","Xandar","Sakaar"],correct:0,why:"Thor è il principe di Asgard."},
+{id:"f5",category:"film",project:"gotg",q:"Come si chiama la nave usata da Peter Quill nel primo Guardiani della Galassia?",a:["Milano","Benatar","Dark Aster","Sanctuary II"],correct:0,why:"La nave di Peter Quill nel primo film è la Milano."},
+{id:"f6",category:"film",project:"ultron",q:"Quale coppia contribuisce alla creazione di Ultron nel film del 2015?",a:["Tony Stark e Bruce Banner","Steve Rogers e Clint Barton","Thor e Loki","Natasha Romanoff e Bruce Banner"],correct:0,why:"Nel film Tony Stark e Bruce Banner lavorano al programma Ultron."},
+{id:"f7",category:"film",project:"cw",q:"In quale film del MCU compare per la prima volta T'Challa?",a:["Captain America: Civil War","Black Panther","Avengers: Age of Ultron","Doctor Strange"],correct:0,why:"T'Challa debutta nel MCU in Civil War."},
+{id:"f8",category:"film",project:"ant",q:"Chi ha sviluppato la tecnologia delle particelle Pym?",a:["Hank Pym","Tony Stark","Shuri","Reed Richards"],correct:0,why:"La tecnologia prende il nome dal suo inventore, Hank Pym."},
+{id:"f9",category:"film",project:"ds",q:"Qual è la professione di Stephen Strange prima di diventare uno stregone?",a:["Chirurgo","Archeologo","Fisico","Avvocato"],correct:0,why:"Stephen Strange è un neurochirurgo."},
+{id:"f10",category:"film",project:"bp",q:"Quale metallo immaginario è centrale nella tecnologia del Wakanda?",a:["Vibranio","Uru","Adamantio","Promezio"],correct:0,why:"Il Wakanda è noto per i suoi giacimenti di vibranio."},
+{id:"f11",category:"film",project:"rag",q:"Come si chiama il pianeta su cui Thor incontra Hulk in Ragnarok?",a:["Sakaar","Knowhere","Morag","Vormir"],correct:0,why:"Thor arriva su Sakaar."},
+{id:"f12",category:"film",project:"shang",q:"Quale artefatto dà il nome al gruppo di Wenwu?",a:["I Dieci Anelli","Le Gemme dell'Infinito","La Corona di Serpente","Il Bastone dello Scettro"],correct:0,why:"Wenwu guida l'organizzazione dei Dieci Anelli."},
+{id:"f13",category:"film",project:"cm",q:"Qual è il nome umano di Captain Marvel?",a:["Carol Danvers","Monica Rambeau","Maria Hill","Jane Foster"],correct:0,why:"Captain Marvel è Carol Danvers."},
+{id:"f14",category:"film",project:"home",q:"Qual è l'identità segreta di Spider-Man nel MCU?",a:["Peter Parker","Miles Morales","Harry Osborn","Eddie Brock"],correct:0,why:"La versione del MCU è Peter Parker."},
+{id:"f15",category:"film",project:"bw",q:"Dove è stata addestrata Yelena Belova?",a:["Nella Stanza Rossa","A Kamar-Taj","A Xandar","A Madripoor"],correct:0,why:"Yelena è stata addestrata nella Stanza Rossa."},
+{id:"f16",category:"film",project:"loki",q:"Quale organizzazione si occupa delle ramificazioni temporali nella serie Loki?",a:["TVA","S.H.I.E.L.D.","S.W.O.R.D.","A.I.M."],correct:0,why:"La TVA sorveglia le linee temporali."},
+{id:"c1",category:"comics",project:null,q:"Chi ha co-creato Spider-Man insieme a Steve Ditko?",a:["Stan Lee","Jack Kirby","Jim Shooter","John Romita Sr."],correct:0,why:"Spider-Man è stato creato da Stan Lee e Steve Ditko."},
+{id:"c2",category:"comics",project:null,q:"Quale città è più strettamente associata a Daredevil?",a:["New York","Chicago","Los Angeles","Londra"],correct:0,why:"Daredevil protegge soprattutto Hell's Kitchen a New York."},
+{id:"c3",category:"comics",project:null,q:"Qual è il vero nome di Deadpool?",a:["Wade Wilson","Victor Creed","Frank Castle","Eddie Brock"],correct:0,why:"Deadpool è Wade Wilson."},
+{id:"c4",category:"comics",project:null,q:"Quale metallo è legato allo scheletro e agli artigli di Wolverine?",a:["Adamantio","Vibranio","Uru","Carbonadio"],correct:0,why:"L'adamantio è il metallo associato allo scheletro di Wolverine."},
+{id:"c5",category:"comics",project:null,q:"A quale gruppo appartengono Ciclope, Tempesta e Jean Grey?",a:["X-Men","Guardiani della Galassia","Inumani","Eterni"],correct:0,why:"Sono membri degli X-Men."},
+{id:"c6",category:"comics",project:null,q:"Quale sovrano è il principale avversario dei Fantastici Quattro?",a:["Doctor Doom","Kingpin","Red Skull","M.O.D.O.K."],correct:0,why:"Doctor Doom è uno dei principali avversari dei Fantastici Quattro."},
+{id:"c7",category:"comics",project:null,q:"Come si chiama la Terra alternativa associata a Miles Morales nella sua origine fumettistica?",a:["Terra-1610","Terra-616","Terra-928","Terra-65"],correct:0,why:"Miles Morales nasce nell'universo Ultimate, comunemente identificato come Terra-1610."},
+{id:"c8",category:"comics",project:null,q:"Quale potere caratterizza Magneto?",a:["Manipolazione magnetica","Controllo del tempo","Teletrasporto","Invisibilità"],correct:0,why:"Magneto manipola i campi magnetici."},
+{id:"c9",category:"comics",project:null,q:"Quale entità cosmica è nota per divorare i mondi?",a:["Galactus","Uatu","Eternità","Il Tribunale Vivente"],correct:0,why:"Galactus è il divoratore di mondi."},
+{id:"c10",category:"comics",project:null,q:"Qual è il nome della sorella di Sue Storm?",a:["Nessuna delle risposte: Sue non ha una sorella canonica in questa formazione","Peggy Carter","Sharon Carter","Misty Knight"],correct:0,why:"La domanda evita di attribuire a Sue una parentela non corretta."},
+{id:"c11",category:"comics",project:null,q:"Quale mutante è il fondatore della scuola per giovani dotati?",a:["Professor X","Magneto","Apocalisse","Mister Sinister"],correct:0,why:"Charles Xavier fonda la scuola e gli X-Men."},
+{id:"c12",category:"comics",project:null,q:"Quale personaggio è noto come Ghost-Spider?",a:["Gwen Stacy","Mary Jane Watson","Felicia Hardy","Mayday Parker"],correct:0,why:"Gwen Stacy è una delle identità note come Ghost-Spider."}
+];
+
+export const PRODUCTIONS = [
+{id:"im",title:"Iron Man",year:2008},
+{id:"hulk",title:"L'incredibile Hulk",year:2008},
+{id:"im2",title:"Iron Man 2",year:2010},
+{id:"cap",title:"Captain America: Il primo Vendicatore",year:2011},
+{id:"thor",title:"Thor",year:2011},
+{id:"av",title:"The Avengers",year:2012},
+{id:"im3",title:"Iron Man 3",year:2013},
+{id:"td",title:"Thor: The Dark World",year:2013},
+{id:"ws",title:"Captain America: The Winter Soldier",year:2014},
+{id:"gotg",title:"Guardiani della Galassia",year:2014},
+{id:"ultron",title:"Avengers: Age of Ultron",year:2015},
+{id:"ant",title:"Ant-Man",year:2015},
+{id:"cw",title:"Captain America: Civil War",year:2016},
+{id:"ds",title:"Doctor Strange",year:2016},
+{id:"gotg2",title:"Guardiani della Galassia Vol. 2",year:2017},
+{id:"home",title:"Spider-Man: Homecoming",year:2017},
+{id:"rag",title:"Thor: Ragnarok",year:2017},
+{id:"bp",title:"Black Panther",year:2018},
+{id:"iw",title:"Avengers: Infinity War",year:2018},
+{id:"end",title:"Avengers: Endgame",year:2019}
+];
+
+export const CONNECTIONS = [
+{label:"Gli Avengers fondatori",items:["Iron Man","Captain America","Thor","Hulk"]},
+{label:"I Guardiani della Galassia",items:["Star-Lord","Gamora","Drax","Rocket"]},
+{label:"Gli eroi del Wakanda",items:["Black Panther","Shuri","Okoye","M'Baku"]},
+{label:"La Spider-family",items:["Spider-Man","Miles Morales","Spider-Gwen","Venom"]}
+];
+
+export const BOSS_ROSTER = [
+{name:"Loki",first:"thor",tag:"L'ingannatore di Asgard"},
+{name:"Ultron",first:"ultron",tag:"L'intelligenza artificiale"},
+{name:"Hela",first:"rag",tag:"La dea della morte"},
+{name:"Killmonger",first:"bp",tag:"Il rivale del Wakanda"},
+{name:"Thanos",first:"gotg",tag:"Il titano pazzo"}
+];
+
+export function normalise(value){
+ return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+export function shuffle(items,random=Math.random){
+ const out=items.slice();
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+ return out;
+}
+export function getCharacterPool(seen=new Set(),filter=true){
+ return CHARACTERS.filter(c=>!filter||c.first==="comics"||seen.has(c.first));
+}
+export function findCharacter(value,pool=CHARACTERS){
+ const needle=normalise(value);
+ if(!needle)return null;
+ return pool.find(c=>[c.name,...c.aliases].some(n=>normalise(n)===needle))||null;
+}
+export function getDistance(a,b){
+ if(!a||!b)return 150;
+ if(a.id===b.id)return 1;
+ const fields=[["team",26],["species",20],["role",12],["power",18],["origin",14],["era",10]];
+ let similarity=0;
+ for(const [field,weight] of fields)if(a[field]===b[field])similarity+=weight;
+ return Math.max(1,Math.min(150,1+Math.round((1-similarity/100)*149)));
+}
+export function getQuestionPool(category="all",seen=new Set(),filter=true){
+ return QUESTIONS.filter(q=>(category==="all"||q.category===category)&&(!filter||!q.project||seen.has(q.project)));
+}
+export function getProductionPool(seen=new Set(),filter=true){
+ return PRODUCTIONS.filter(p=>!filter||seen.has(p.id));
+}
+export function getConnectionSets(){return CONNECTIONS.map(g=>({label:g.label,items:g.items.slice()}));}
+export function getBossPool(seen=new Set(),filter=true){
+ return BOSS_ROSTER.filter(b=>!filter||seen.has(b.first));
+}
