@@ -13,6 +13,7 @@ import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,upda
 import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
 import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
 import {matchHud,timerRatio,heartSlots} from './match-hud.js?v=2';
+import {resultRecord,resultMetrics} from './result-model.js?v=1';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view');
@@ -295,25 +296,42 @@ function finishGame(id,score,won,answered,headline,detail){
  if(!scopeCurrent()&&STATS_KEY){closeDialog();window.MIFProgress?.checkScope();return;}
  state.finished=true;
  reloadStats();
- const previous={played:stats.played,wins:stats.wins,byGame:{...stats.byGame},local:stats.local,missionCompletions:stats.missionCompletions};
+ const previous={played:stats.played,wins:stats.wins,byGame:{...stats.byGame},local:{...stats.local},missionCompletions:{...stats.missionCompletions}};
+ const prior=id==='local'?{played:statNumber(stats.local?.played),best:statNumber(stats.local?.best)}:gameStats(id);
+ const record=resultRecord(Math.round(score),prior.best,prior.played);
+ const finished=state,variant=state.variant||'',tier=matchTier,category=state.localCategory||'all',dailyKey=dailyRun?.key||'';
+ const local=id==='local'&&state.localPlayers?localRanking(state.localPlayers):null;
+ const metrics=resultMetrics(state,answered,id==='timeline'?timelineCorrectCount(state.order):0);
  clearTimer();
- if(id==='local'&&state.localPlayers){stats.local=updateLocalStats(stats.local,state.localPlayers,state.localMode);saveStats();renderLocalStats();renderAchievements();}
+ if(local){stats.local=updateLocalStats(stats.local,state.localPlayers,state.localMode);saveStats();renderLocalStats();renderAchievements();}
  let dailyAwarded=false;if(id!=='local')dailyAwarded=recordResult(id,score,won,answered);
- const box=el('section','g-result');
- box.dataset.outcome=id==='local'&&state.localPlayers&&localRanking(state.localPlayers).tie?'tie':won?'win':'loss';
- box.append(el('div','big',String(Math.round(score||0))));
- box.append(el('p','g-result-label',id==='local'?'Punteggio migliore':'Punti conquistati'));
- box.append(el('h3','',headline|| (won?'Ottimo lavoro!':'Partita terminata')));
- box.append(el('p','',detail||('Hai risposto a '+answered+' domande.')));
- if(id==='local'&&state.localPlayers){const list=el('div','g-list');for(const player of localRanking(state.localPlayers).ranking){const row=el('div','g-list-item');row.append(el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));list.append(row);}box.append(list);}
- if(!storageWritable)box.append(el('p','g-feedback','Salvataggio non disponibile: i progressi restano in memoria fino alla chiusura della pagina.'));
- if(dailyAwarded){const reward=el('p','g-daily-medal','✦ Medaglia della sfida giornaliera conquistata!');reward.setAttribute('role','status');box.append(reward);}
+ const box=el('section','g-result g-result-v2');
+ box.dataset.outcome=local?.tie?'tie':won?'win':'loss';box.dataset.record=record.status;
+ const outcome=box.dataset.outcome;
+ const hero=el('header','g-result-hero'),symbol=el('div','g-result-symbol',outcome==='win'?'✦':outcome==='tie'?'＝':'↻');symbol.setAttribute('aria-hidden','true');
+ const status=el('div','g-result-kicker',outcome==='win'?'VITTORIA':outcome==='tie'?'PAREGGIO':'SCONFITTA');
+ const title=el('h2','g-result-title',headline||(won?'Ottimo lavoro!':'Partita terminata'));title.tabIndex=-1;
+ const art=el('img','g-result-art');art.src='/gioca/art/'+id+'.svg?v=2';art.width=640;art.height=360;art.alt='';art.decoding='async';
+ const intro=el('div','g-result-intro');intro.append(symbol,status,title,el('p','g-result-mode',gameTitle(id)+' · '+getTier(tier).label+(dailyKey?' · Sfida del giorno':'')),el('p','g-result-detail',detail||('Partita conclusa.')));
+ hero.append(intro,art);box.append(hero);
+ const summary=el('div','g-result-scoreboard'),scorePanel=el('div','g-result-score');
+ scorePanel.append(el('span','g-result-label',local?'Punteggio migliore':'Punti conquistati'),el('strong','big',record.score.toLocaleString('it-IT')));
+ const recordPanel=el('div','g-result-record');recordPanel.append(el('span','g-result-label',record.status==='new'?'Nuovo record!':record.status==='first'?'Primo risultato':record.status==='equal'?'Record eguagliato':'Record personale'),el('strong','',record.best.toLocaleString('it-IT')));
+ if(record.previous!==null)recordPanel.append(el('small','',record.status==='new'?'+'+record.delta.toLocaleString('it-IT')+' punti rispetto al precedente':record.status==='below'?(Math.abs(record.delta)).toLocaleString('it-IT')+' punti dal record':'Hai eguagliato il tuo miglior punteggio'));
+ else recordPanel.append(el('small','','Il tuo primo punteggio registrato'));
+ summary.append(scorePanel,recordPanel);box.append(summary);
+ if(metrics.length){const performance=el('section','g-result-performance');performance.append(el('h3','','Prestazioni'));const grid=el('div','g-result-metrics');for(const m of metrics){const cell=el('div','g-result-metric');cell.append(el('span','',m.label),el('strong','',m.value));grid.append(cell);}performance.append(grid);box.append(performance);}
+ if(local){const podium=el('section','g-result-performance');podium.append(el('h3','','Classifica finale'));const list=el('div','g-list g-result-ranking');for(const [i,player] of local.ranking.entries()){const row=el('div','g-list-item');const rank=local.ranking.findIndex(p=>p.score===player.score)+1;row.append(el('span','g-result-rank',String(rank)),el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));if(rank===1)row.classList.add('is-winner');list.append(row);}podium.append(list);box.append(podium);}
  const earned=newAchievements(previous,stats);
- if(earned.length){const notice=el('p','g-feedback','Traguardi sbloccati: '+earned.map(a=>a.name).join(' · '));notice.setAttribute('role','status');box.append(notice);}
- const actions=el('div','g-dialog-actions');
- actions.append(btn('Gioca ancora',()=>startGame(id,state?.variant||'',dailyRun?.key===dailyChallenge().key?dailyRun.key:'')));
+ if(dailyAwarded||earned.length){const rewards=el('section','g-result-rewards');rewards.setAttribute('role','status');rewards.append(el('h3','','Ricompense ottenute'));
+ if(dailyAwarded){const reward=el('div','g-result-reward g-daily-medal');reward.append(el('span','g-result-reward-mark','✦'),el('strong','','Medaglia della sfida giornaliera conquistata!'));rewards.append(reward);}
+ for(const achievement of earned){const reward=el('div','g-result-reward');const copy=el('div');copy.append(el('strong','',achievement.name),el('small','',achievement.description));reward.append(el('span','g-result-reward-mark',achievement.mark),copy);rewards.append(reward);}rewards.append(el('p','g-footnote','Traguardi locali · nessun XP extra del Community Pass.'));box.append(rewards);}
+ if(!storageWritable)box.append(el('p','g-feedback','Salvataggio non disponibile: i progressi restano in memoria fino alla chiusura della pagina.'));
+ const actions=el('div','g-dialog-actions g-result-actions');
+ actions.append(btn('Gioca ancora',()=>{if(state!==finished)return;const today=dailyChallenge().key;const key=dailyKey===today?dailyKey:'';startGame(id,variant,key);if(id!=='local'&&(!dailyKey||key)&&briefing)launchGame(id,variant,tier,category,key);}));
+ actions.append(btn('Impostazioni',()=>startGame(id,variant,dailyKey===dailyChallenge().key?dailyKey:''),'secondary'));
  actions.append(btn('Torna a Gioca',()=>closeDialog(),'secondary'));
- box.append(actions);setView(box);view.scrollTop=0;dialog.scrollTop=0;
+ box.append(actions);setView(box);window.scrollTo(0,0);title.focus({preventScroll:true});view.scrollTop=0;dialog.scrollTop=0;
 }
 function chooseCategory(title,description,onChoose){
  const p=panel(title,description),row=el('div','g-row');
