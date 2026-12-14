@@ -63,3 +63,5 @@ Before enabling: server-issued run identifiers, authoritative question selection
 - Final difficulty totals across all 3,664 questions: 621 Facili, 676 Normali, 1,185 Difficili, 658 Esperte and 524 Leggendarie.
 - Removed the silent fallback that previously assigned missing difficulty to Normale: every question must now declare one of the five valid difficulty keys or the engine fails validation at load.
 - The selected difficulty now determines the question pool; category and difficulty partitions are shared by all players.
+- In Quiz a tempo the difficulty is unified: it selects both the matching question pool and the gameplay pressure (timer, lives and score multiplier); the pre-game briefing explains this before launch.
+- Both Film and Comics contain all five difficulty tiers, and the mixed pool is kept balanced between the two categories.
