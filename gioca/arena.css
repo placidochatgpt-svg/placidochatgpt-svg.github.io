@@ -265,5 +265,5 @@
 @media(max-width:600px){.g-audio-settings{align-items:flex-start;padding:11px 12px}.g-audio-settings-copy small{max-width:230px}.g-game-preferences{padding:8px 10px}}
 
 /* Phase 10: consistent 44px touch targets and less GPU work on mobile. */
-.g-filter,.g-quick-tab,.g-quick-open,.g-audio-toggle,.g-arena-event-game button{min-height:44px}
+.g-filters .g-filter,.g-quick-tab,.g-quick-open,.g-audio-toggle,.g-arena-event-game button{min-height:44px}
 .g-audio-toggle{padding:4px 0}.g-favorite-toggle{backdrop-filter:none}
