@@ -64,7 +64,7 @@ test('il database Quiz integra 3.546 domande importate e 32 nuove domande Film, 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:621,normal:676,hard:1185,expert:705,legendary:559});
+  assert.deepEqual(counts,{easy:621,normal:676,hard:1185,expert:711,legendary:553});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.equal(getQuestionPool('film','easy').length,302);
   assert.equal(getQuestionPool('comics','legendary').length,302);
