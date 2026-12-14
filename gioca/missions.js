@@ -12,7 +12,8 @@ export function periods(now=new Date()){
 }
 function cleanPeriod(value,key){
  const old=value&&value.key===key?value:{};
- return {key,played:count(old.played),wins:count(old.wins),wonGames:SINGLEPLAYER_IDS.filter(id=>Array.isArray(old.wonGames)&&old.wonGames.includes(id))};
+ const played=count(old.played),wins=Math.min(played,count(old.wins));
+ return {key,played,wins,wonGames:SINGLEPLAYER_IDS.filter(id=>Array.isArray(old.wonGames)&&old.wonGames.includes(id)).slice(0,wins)};
 }
 export function normalizeMissions(saved,now=new Date()){
  const p=periods(now);
