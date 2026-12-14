@@ -1,0 +1,47 @@
+name: Gioca offline regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gioca/**'
+      - 'account/site-progression.js'
+      - 'account/account.js'
+      - '.github/workflows/gioca-tests.yml'
+  pull_request:
+    paths:
+      - 'gioca/**'
+      - 'account/site-progression.js'
+      - 'account/account.js'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          cd gioca
+          node --check engine.js
+          node --check games.js
+      - name: Run offline game engine tests
+        run: |
+          cd gioca
+          npm test
+      - name: Verify static portal contract
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path('gioca/index.html').read_text(encoding='utf-8')
+          js = Path('gioca/games.js').read_text(encoding='utf-8')
+          progression = Path('account/site-progression.js').read_text(encoding='utf-8')
+          assert html.count('data-game=') == 13
+          assert html.count('class="g-coming"') == 10
+          assert 'href="/gioca/" aria-current="page"' in html
+          assert "GAME_REWARDS=REWARDS.filter(r=>r.type==='game')" in progression
+          assert "if(id==='prestige'&&passLevel<(variant==='marathon'?80:100))" in js
+          print('Gioca static contract: PASS')
+          PY
