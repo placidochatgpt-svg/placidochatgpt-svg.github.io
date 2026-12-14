@@ -137,7 +137,7 @@ a{color:inherit}
 @media(max-width:600px){.g-wrap{width:calc(100% - 22px);padding-top:14px}.g-controls{grid-template-columns:1fr}.g-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-stat{padding:12px}.g-stat b{font-size:21px}.g-grid{grid-template-columns:1fr}.g-card{min-height:175px}.g-local{grid-template-columns:1fr}.g-pass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.g-options{grid-template-columns:1fr}.g-connections{grid-template-columns:repeat(2,minmax(0,1fr))}.g-section-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.g-card{transition:none}.g-card:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="/gioca/arena.css?v=15">
+<link rel="stylesheet" href="/gioca/arena.css?v=16">
 </head>
 <body class="mif-unified-portal">
 <nav id="site-nav" class="mif-unified-nav" aria-label="Sezioni Marvel Italia Fans">
@@ -159,6 +159,11 @@ a{color:inherit}
   <div class="g-section-head"><div><h2 id="arena-events-title">Eventi speciali</h2><p>Sfide a tempo limitato e medaglie da collezionare.</p></div></div>
   <div id="arena-event-list"></div>
   <div class="g-event-banner" id="arena-community-events" hidden><div><h2>Eventi della community</h2><p id="arena-community-event-list"></p></div><a class="g-login-link" href="/account/?test=1#community-missions">Scopri gli eventi →</a></div>
+ </section>
+ <section class="g-section g-quick-access" id="g-quick-access" aria-labelledby="g-quick-title">
+  <div class="g-section-head"><div><h2 id="g-quick-title">La tua Arena</h2><p>I tuoi giochi preferiti, le ultime partite e le modalità che usi di più.</p></div></div>
+  <div class="g-quick-tabs" role="group" aria-label="Accesso rapido"><button type="button" class="g-quick-tab" data-quick-tab="favorites" aria-pressed="true">★ Preferiti</button><button type="button" class="g-quick-tab" data-quick-tab="recent" aria-pressed="false">◷ Recenti</button><button type="button" class="g-quick-tab" data-quick-tab="popular" aria-pressed="false">↗ Più giocati</button></div>
+  <div class="g-quick-content" id="g-quick-content" aria-live="polite"></div>
  </section>
  <details class="g-section g-catalog" id="singleplayer" open>
   <summary class="g-catalog-summary"><span><strong>Singleplayer</strong><small>12 giochi gratuiti · nessun account necessario</small></span><span class="g-catalog-chevron" aria-hidden="true"></span></summary>
@@ -229,6 +234,6 @@ a{color:inherit}
  </div>
 </main>
 <script type="module" src="/account/portal-account.js?v=19"></script>
-<script type="module" src="/gioca/games.js?v=23"></script>
+<script type="module" src="/gioca/games.js?v=24"></script>
 </body>
 </html>

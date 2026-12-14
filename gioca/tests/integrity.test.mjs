@@ -43,3 +43,12 @@ test('Pass identity must match both the loaded Arena and current verified browse
  assert.equal(arenaPassIdentity(a,a,user),true);
  for(const [scope,current,u] of [[null,null,user],[a,b,user],[b,b,user],[a,a,{id:a}],[a,a,null],['unavailable','unavailable',user]])assert.equal(arenaPassIdentity(scope,current,u),false);
 });
+
+test('favorites and recent activity are normalized without losing legacy game progress',()=>{
+ const s=normalizeStats({played:4,wins:2,best:{quiz:900},byGame:{quiz:{played:4,wins:2}},favorites:['quiz','quiz','fake','mystery'],recent:[{id:'quiz',variant:'blitz',at:'2026-12-14T11:00:00.000Z'},{id:'quiz',variant:'blitz',at:'2026-12-14T10:00:00.000Z'},{id:'radar',variant:'fake',at:'2026-12-14T09:00:00.000Z'},{id:'local',variant:'',at:'2026-12-14T08:00:00.000Z'},{id:'mystery',variant:'',at:'2026-12-14T07:00:00.000Z'}]},now);
+ assert.deepEqual(s.favorites,['quiz','mystery']);assert.deepEqual(s.recent,[{id:'quiz',variant:'blitz',at:'2026-12-14T11:00:00.000Z'},{id:'mystery',variant:'',at:'2026-12-14T07:00:00.000Z'}]);assert.equal(s.played,4);assert.equal(s.byGame.quiz.wins,2);assert.equal(normalizeStats(s,now).favorites.length,2);
+});
+test('favorite and recent collections reject malformed and future entries',()=>{
+ const s=normalizeStats({favorites:[null,'local','unknown',42],recent:[{id:'quiz',variant:'marathon',at:'2026-12-14T12:01:00.000Z'},{id:'quiz',variant:'',at:'invalid'},{id:'boss',variant:'legendary',at:'2026-12-14T12:00:00.000Z'}]},now);
+ assert.deepEqual(s.favorites,[]);assert.deepEqual(s.recent,[{id:'boss',variant:'legendary',at:'2026-12-14T12:00:00.000Z'}]);
+});

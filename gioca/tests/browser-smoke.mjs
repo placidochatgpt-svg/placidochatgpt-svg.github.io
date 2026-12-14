@@ -8,17 +8,18 @@ const browserName=process.env.ARENA_BROWSER||'chromium';
 const mobile=process.env.ARENA_MOBILE==='1';
 const browser=await (browserName==='webkit'?webkit:chromium).launch({headless:true});
 const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile});
-const page=await context.newPage();
+let page=await context.newPage();
 const errors=[];
 page.on('pageerror',err=>errors.push(err.message));
 const origin='http://127.0.0.1:8765';
 await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
-await page.addInitScript(()=>{Math.random=()=>0;});
-const v=page.locator('#game-view'),dialog=page.locator('#game-dialog');
+await context.addInitScript(()=>{Math.random=()=>0;});
+let v=page.locator('#game-view'),dialog=page.locator('#game-dialog');
 const button=name=>v.getByRole('button',{name,exact:true});
 const wait=async loc=>loc.waitFor({state:'visible',timeout:8000});
 const stats=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mif-gioca-stats-v1')||'{}'));
 const close=async()=>{await page.locator('#dialog-close').click();await dialog.waitFor({state:'hidden'});assert.equal(await page.locator('#arena-lobby').isVisible(),true);assert.equal(new URL(page.url()).searchParams.has('game'),false);};
+async function resetPage(){await page.close();page=await context.newPage();page.on('pageerror',err=>errors.push(err.message));v=page.locator('#game-view');dialog=page.locator('#game-dialog');await page.goto(origin+'/gioca/',{waitUntil:'domcontentloaded'});}
 async function open(id,launch=true){await page.locator('[data-game="'+id+'"]').click();await wait(dialog);assert.equal(new URL(page.url()).searchParams.get('game'),id);assert.equal(await page.locator('#arena-lobby').isVisible(),false);assert.equal(await dialog.evaluate(n=>n.tagName),'MAIN');await wait(v.locator('.g-briefing'));assert.equal(await v.locator('#question-timer').count(),0);if(launch)await button('Inizia partita').click();}
 async function result(outcome='win'){await wait(v.locator('.g-result'));assert.equal(await v.locator('.g-result').getAttribute('data-outcome'),outcome);assert.equal(await v.locator('.g-result-score .big').count(),1);assert.equal(await v.locator('.g-result-record').count(),1);await wait(v.locator('.g-result-metrics'));assert.equal(await button('Gioca ancora').count(),1);assert.equal(await button('Impostazioni').count(),1);}
 async function checkNoOverflow(){
@@ -38,7 +39,7 @@ async function quizFinish(count){for(let i=0;i<count;i++){await v.locator('.g-ma
 async function guess(id,input,action){await open(id);await v.locator(input).fill(CHARACTERS[0].name);await button(action).click();await result();await close();}
 try{
  await page.goto(origin+'/gioca/',{waitUntil:'domcontentloaded'});
- await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#game-grid [data-game]').count(),12);assert.equal(await page.locator('#game-grid .g-card-mastery').count(),12);assert.equal(await page.locator('#game-grid .g-mastery[data-rank="unranked"]').count(),12);
+ await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#game-grid [data-game]').count(),12);assert.equal(await page.locator('#game-grid .g-card-mastery').count(),12);assert.equal(await page.locator('#game-grid .g-mastery[data-rank="unranked"]').count(),12);assert.equal(await page.locator('#game-grid [data-favorite-game]').count(),12);await page.locator('[data-favorite-game="quiz"]').click();assert.equal(await page.locator('[data-favorite-game="quiz"]').getAttribute('aria-pressed'),'true');assert.deepEqual((await stats()).favorites,['quiz']);await page.locator('[data-quick-tab="favorites"]').click();assert.equal(await page.locator('#g-quick-content [data-quick-id="quiz"]').count(),1);await page.locator('[data-quick-tab="recent"]').click();assert.match(await page.locator('#g-quick-content').innerText(),/Nessuna attività recente/);
  assert.equal(await page.locator('.g-coming').count(),10);assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
  assert.ok(await page.locator('#daily-date').getAttribute('datetime'));if(await page.locator('.g-arena-event-card').count()){assert.equal(await page.locator('.g-arena-event-game').count(),3);assert.ok(await page.locator('#arena-event-countdown').innerText());await checkNoOverflow();}assert.equal(await page.locator('#daily-goals .g-daily-goal').count(),2);assert.match(await page.locator('#daily-countdown').innerText(),/^\d{2}:\d{2}:\d{2}$/);
  await page.locator('#daily-start').click();await wait(v.locator('.g-briefing'));assert.ok(new URL(page.url()).searchParams.get('daily'));assert.equal(await v.locator('#briefing-difficulty').isDisabled(),true);await close();
@@ -54,7 +55,7 @@ try{
  await page.evaluate(()=>localStorage.removeItem('marvel-italia-fans-visti-v1'));
  await open('quiz',false);await v.locator('#briefing-spoiler').uncheck();await v.locator('#briefing-difficulty').selectOption('normal');await button('Inizia partita').click();await wait(v.locator('.g-question'));assert.equal(await v.locator('.g-life-heart.is-full').count(),3);assert.equal(await v.locator('.g-match-hud').count(),1);assert.equal(await v.locator('.g-metric-row:not(.g-timer-row)').count(),0);const qText=await v.locator('.g-question').innerText();await v.locator('.g-option').filter({hasNotText:answers.get(qText)}).first().click();await v.locator('.g-life-heart.is-empty').waitFor({state:'visible'});assert.equal(await v.locator('.g-life-heart.is-full').count(),2);await close();await open('quiz',false);await v.locator('#briefing-difficulty').selectOption('easy');await close();
  await open('mystery');assert.ok(await v.locator('.g-match-hud').isVisible());await v.locator('.g-option').first().click();assert.equal(await v.locator('.g-list-item').count(),1);
- await v.locator('#mystery-guess').fill(CHARACTERS[0].name);await v.locator('#mystery-guess').press('Enter');await result();assert.equal(await v.locator('.g-result').getAttribute('data-record'),'first');assert.match(await v.locator('.g-result-mastery').innerText(),/2 vittorie al grado Bronzo/);await wait(v.locator('.g-result-rewards'));await button('Gioca ancora').click();await wait(v.locator('.g-play-panel'));assert.equal(await v.locator('.g-result').count(),0);await close();
+ await v.locator('#mystery-guess').fill(CHARACTERS[0].name);await v.locator('#mystery-guess').press('Enter');await result();assert.equal((await stats()).recent[0].id,'mystery');await page.locator('[data-quick-tab="recent"]').click();assert.equal(await page.locator('#g-quick-content [data-quick-id="mystery"]').count(),1);assert.equal(await v.locator('.g-result').getAttribute('data-record'),'first');assert.match(await v.locator('.g-result-mastery').innerText(),/2 vittorie al grado Bronzo/);await wait(v.locator('.g-result-rewards'));await button('Gioca ancora').click();await wait(v.locator('.g-play-panel'));assert.equal(await v.locator('.g-result').count(),0);await close();
  await guess('radar','#radar-guess','Confronta');
  await guess('who','#who-guess','Conferma');
  await open('secret');await button('Mostra indizio').click();await v.locator('#secret-guess').fill(CHARACTERS[0].name);await button('Indovina').click();await result();await close();
@@ -76,9 +77,9 @@ try{
   }
  }
  assert.equal((await stats()).played,12,'aborted games must not count');assert.ok(await page.evaluate(()=>history.length)<=initialHistory+2,'repeated games must not accumulate history entries');
- await page.reload({waitUntil:'domcontentloaded'});await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#stat-played').innerText(),'12');await open('quiz',false);assert.equal(await v.locator('#briefing-difficulty').inputValue(),'legendary');await close();
+ await resetPage();await wait(page.locator('#g-achievements'));assert.equal(await page.locator('#stat-played').innerText(),'12');assert.equal(await page.locator('[data-favorite-game="quiz"]').getAttribute('aria-pressed'),'true');await open('quiz',false);assert.equal(await v.locator('#briefing-difficulty').inputValue(),'legendary');await close();
  await page.evaluate(()=>localStorage.setItem('sb-guxonnjrnavumagsgbcr-auth-token',JSON.stringify({user:{id:'00000000-0000-4000-8000-000000000001'}})));
- await page.reload({waitUntil:'domcontentloaded'});
+ await resetPage();
  assert.equal(await page.locator('#stat-played').innerText(),'0','signed-in fixture must not inherit guest records');
  await page.evaluate(()=>{
   const id='00000000-0000-4000-8000-000000000001';let callback;
@@ -96,8 +97,8 @@ try{
  await page.locator('#pass-bonus-grid').getByRole('button',{name:'Apri modalità'}).first().click();await wait(dialog);
  await page.evaluate(()=>window.__arenaSignOut());await dialog.waitFor({state:'hidden'});assert.equal(await page.locator('#pass-bonus-grid .is-locked').count(),7);
  await page.evaluate(()=>localStorage.removeItem('sb-guxonnjrnavumagsgbcr-auth-token'));
- await page.reload({waitUntil:'domcontentloaded'});await wait(page.locator('#g-achievements'));
- assert.equal(await page.locator('#stat-played').innerText(),'12','guest records survive authenticated fixture');
+ await resetPage();await wait(page.locator('#g-achievements'));
+ assert.equal(await page.locator('#stat-played').innerText(),'12','guest records survive authenticated fixture');assert.equal(await page.locator('[data-favorite-game="quiz"]').getAttribute('aria-pressed'),'true');
  await open('hardcore');await wait(v.locator('#question-timer'));await v.locator('.g-result').waitFor({state:'visible',timeout:12000});await result('loss');await close();
  saved=await stats();assert.equal(saved.played,13);assert.equal(saved.wins,12);
  await checkNoOverflow();

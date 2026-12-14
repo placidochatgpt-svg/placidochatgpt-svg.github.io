@@ -4,11 +4,11 @@ import {
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
-import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=4';
+import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=5';
 import {SINGLEPLAYER_IDS,normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
-import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=5';
+import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=6';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
 import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
@@ -24,10 +24,10 @@ let preferredTier='normal',spoilerEnabled=true;
 const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
-const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard(),eventRenderChanged=createRenderGuard();
+const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard(),eventRenderChanged=createRenderGuard(),quickAccessRenderChanged=createRenderGuard();
 let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0,closingRoute=false,eventRunKey='',eventDeadline=0;
 const productionIds=PRODUCTIONS.map(p=>p.id);
-let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
+let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all',activeQuickTab='favorites';
 
 const BOSS_QUESTION_BANK={
  "Doctor Doom":{id:"boss-doom",category:"comics",project:null,q:"Quale nazione governa Doctor Doom?",a:["Latveria","Wakanda","Genosha","Atlantide"],correct:0,why:"Victor von Doom è il sovrano di Latveria."},
@@ -281,12 +281,62 @@ function renderAchievements(){
   const progress=el('div','g-progress'),bar=el('span');bar.style.width=(100*a.progress/a.goal)+'%';progress.append(bar);card.append(progress);grid.append(card);
  }
 }
+function ensureFavoriteButtons(){
+ document.querySelectorAll('#game-grid .g-card').forEach(card=>{
+  const id=card.querySelector('[data-game]')?.dataset.game,top=card.querySelector('.g-card-top');
+  if(!id||!top)return;
+  let button=top.querySelector('[data-favorite-game]');
+  if(!button){button=el('button','g-favorite-toggle','☆');button.type='button';button.dataset.favoriteGame=id;button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();toggleFavorite(id);});top.append(button);}
+  const favorite=stats.favorites.includes(id);button.textContent=favorite?'★':'☆';button.setAttribute('aria-pressed',String(favorite));button.setAttribute('aria-label',(favorite?'Rimuovi dai preferiti ':'Aggiungi ai preferiti ')+gameTitle(id));button.title=favorite?'Rimuovi dai preferiti':'Aggiungi ai preferiti';
+ });
+}
+function toggleFavorite(id){
+ if(!SINGLEPLAYER_IDS.includes(id)||!scopeCurrent())return;
+ const favorites=new Set(stats.favorites);if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+ stats.favorites=SINGLEPLAYER_IDS.filter(game=>favorites.has(game));saveStats();renderQuickAccess();
+}
+function trackRecent(id,variant=''){
+ if(!SINGLEPLAYER_IDS.includes(id)||!scopeCurrent())return;
+ const entry={id,variant:variant||'',at:new Date().toISOString()};
+ stats.recent=[entry,...stats.recent.filter(item=>item.id!==id||item.variant!==entry.variant)].slice(0,8);
+ saveStats();renderQuickAccess();
+}
+function quickVariantLabel(id,variant){
+ if(!variant)return 'Modalità base';
+ const match=Object.entries(BONUS_MODES).find(([,mode])=>mode.id===id&&mode.variant===variant);
+ return match?'Bonus · livello '+match[0]:variant;
+}
+function renderQuickAccess(){
+ const host=$('g-quick-content');if(!host)return;
+ ensureFavoriteButtons();
+ const popular=SINGLEPLAYER_IDS.map((id,index)=>({id,variant:'',played:gameStats(id).played,index})).filter(item=>item.played>0).sort((a,b)=>b.played-a.played||a.index-b.index).slice(0,4);
+ const key=JSON.stringify([activeQuickTab,stats.favorites,stats.recent,popular.map(x=>[x.id,x.played])]);
+ document.querySelectorAll('[data-quick-tab]').forEach(button=>{const selected=button.dataset.quickTab===activeQuickTab;button.setAttribute('aria-pressed',String(selected));});
+ if(!quickAccessRenderChanged(key))return;
+ host.replaceChildren();
+ let entries=[],empty='';
+ if(activeQuickTab==='favorites'){entries=stats.favorites.map(id=>({id,variant:'',label:'Preferito'}));empty='Non hai ancora aggiunto giochi ai preferiti. Tocca la stella ☆ sulle copertine dei giochi.';}
+ else if(activeQuickTab==='recent'){entries=stats.recent.map(item=>({...item,label:quickVariantLabel(item.id,item.variant)}));empty='Le partite che avvii compariranno qui, con la modalità utilizzata.';}
+ else{entries=popular.map(item=>({...item,label:item.played+' partite'}));empty='Gioca qualche partita: qui troverai le modalità che utilizzi più spesso.';}
+ if(!entries.length){const panel=el('div','g-quick-empty');panel.append(el('span','g-quick-empty-mark',activeQuickTab==='favorites'?'☆':activeQuickTab==='recent'?'◷':'↗'),el('strong','',activeQuickTab==='favorites'?'Nessun preferito':activeQuickTab==='recent'?'Nessuna attività recente':'Nessun gioco frequente'),el('p','',empty));host.append(panel);return;}
+ const grid=el('div','g-quick-grid');
+ for(const item of entries){
+  const card=el('article','g-quick-card');card.dataset.quickId=item.id;card.dataset.variant=item.variant||'';
+  const art=el('img');art.src='/gioca/art/'+item.id+'.svg?v=2';art.width=640;art.height=360;art.alt='';art.loading='lazy';art.decoding='async';
+  const copy=el('div','g-quick-copy'),meta=el('small','g-quick-meta',item.label);
+  copy.append(meta,el('strong','',gameTitle(item.id)),el('p','',GAME_BRIEFINGS[item.id]?.tagline||'Una sfida Marvel ti aspetta.'));
+  if(activeQuickTab==='recent'&&item.at&&Number.isFinite(Date.parse(item.at))){const when=new Intl.DateTimeFormat('it-IT',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(item.at));copy.append(el('small','g-quick-date','Ultima partita · '+when));}
+  const action=btn('Apri',()=>startGame(item.id,item.variant||''),'secondary');action.classList.add('g-quick-open');
+  card.append(art,copy,action);grid.append(card);
+ }
+ host.append(grid);
+}
 function renderStats(){
  $('stat-played').textContent=String(stats.played);
  $('stat-wins').textContent=String(stats.wins);
  $('stat-questions').textContent=String(stats.questions);
  $('stat-best').textContent=String(Math.max(0,...Object.values(stats.best).map(statNumber)));
- renderGameStats();renderMissions();renderAchievements();renderArenaScope();
+ renderGameStats();renderMissions();renderAchievements();renderArenaScope();renderQuickAccess();
 }
 function recordResult(id,score,won,answered){
  const value=statNumber(Math.round(Number(score)||0)),g=gameStats(id);
@@ -600,6 +650,7 @@ function launchGame(id,variant='',tier=preferredTier,category='all',dailyKey='')
  else if(id==='connections')startConnections();
  else if(id==='boss')startBoss(variant);
  else if(id==='local')startLocalSetup();
+ if(SINGLEPLAYER_IDS.includes(id)&&state?.id===id&&Object.keys(state).length>2)trackRecent(id,variant);
 }
 function gameTitle(id){
  return ({mystery:'Marvel Mystery',radar:'Marvel Radar',quiz:'Quiz a tempo',chrono:'Chrono Scanner',timeline:'Timeline Chaos',survival:'Marvel Survival',who:'Who Said It?',secret:'Secret Identity',connections:'Marvel Connections',boss:'Boss Rush',hardcore:'Hardcore Challenge',prestige:'Prestigio Multiversale',local:'Modalità Locale'})[id]||'Partita';
@@ -941,6 +992,7 @@ function applyFilter(category){
 
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.game)));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
+document.querySelectorAll('[data-quick-tab]').forEach(b=>b.addEventListener('click',()=>{activeQuickTab=b.dataset.quickTab;renderQuickAccess();}));
 $('dialog-close').addEventListener('click',()=>closeDialog());
 $('daily-start').addEventListener('click',()=>{const c=dailyChallenge();startGame(c.id,'',c.key);});
 window.addEventListener('popstate',routeGame);
