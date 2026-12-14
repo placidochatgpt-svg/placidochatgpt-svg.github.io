@@ -7,13 +7,15 @@ export const DIFFICULTY=Object.freeze(Object.fromEntries([
  ['legendary','Leggendario',8,2.2,1,4,5,1,15,8,1,1,1,5]
 ].map(([key,label,time,mult,lives,radar,mysteryQuestions,mysteryGuesses,chronoCount,timelineCount,whoAttempts,secretAttempts,connectionMistakes,bossCount])=>[key,Object.freeze({label,time,mult,lives,radar,mysteryQuestions,mysteryGuesses,chronoCount,timelineCount,whoAttempts,secretAttempts,connectionMistakes,bossCount})])));
 export const getTier=key=>DIFFICULTY[key]||DIFFICULTY.normal;
-export function quizRules(id,tier,variant=''){
- const d=getTier(tier),base={time:d.time,mult:d.mult,lives:d.lives,count:10};
- if(id==='quiz'&&variant==='blitz')return {...base,count:15,time:Math.min(10,d.time),mult:d.mult*1.15};
+export function quizRules(id,_tier,variant=''){
+ // Timed quiz difficulty selects the question bank only. Keep the standard
+ // timer, lives and score multiplier identical across all five question tiers.
+ const standard=getTier('normal'),base={time:standard.time,mult:standard.mult,lives:standard.lives,count:10};
+ if(id==='quiz'&&variant==='blitz')return {...base,count:15,time:10,mult:base.mult*1.15};
  if(id==='survival')return {...base,count:15};
- if(id==='hardcore')return {...base,count:20,lives:1,time:Math.min(8,d.time)};
- if(id==='prestige'&&variant==='legendary')return {...base,count:40,lives:1,time:Math.min(7,d.time),mult:d.mult*1.25};
- if(id==='prestige'&&variant==='marathon')return {...base,count:30,time:Math.min(10,d.time),mult:d.mult*1.15};
+ if(id==='hardcore')return {...base,count:20,lives:1,time:8};
+ if(id==='prestige'&&variant==='legendary')return {...base,count:40,lives:1,time:7,mult:base.mult*1.25};
+ if(id==='prestige'&&variant==='marathon')return {...base,count:30,time:10,mult:base.mult*1.15};
  if(id==='prestige')return {...base,count:20};
  return base;
 }

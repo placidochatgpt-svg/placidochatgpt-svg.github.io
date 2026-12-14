@@ -2,13 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from '../balance.js';
 const tiers=Object.keys(DIFFICULTY);
-test('all five tiers reduce timer and increase multiplier, with non-increasing aid',()=>{
+test('other minigames retain their tiered challenge settings',()=>{
  assert.equal(tiers.length,5);
  for(let i=1;i<tiers.length;i++){
   const a=getTier(tiers[i-1]),b=getTier(tiers[i]);
   assert.ok(b.time<a.time&&b.mult>a.mult);
   for(const key of ['lives','radar','mysteryQuestions','mysteryGuesses','whoAttempts','secretAttempts','connectionMistakes'])assert.ok(b[key]<=a[key],key);
   for(const key of ['chronoCount','timelineCount','bossCount'])assert.ok(b[key]>=a[key],key);
+ }
+});
+test('timed quiz difficulty changes question tier only, never time, lives or score multiplier',()=>{
+ const modes=[
+  ['quiz','',[10,17,3,1.2]],
+  ['quiz','blitz',[15,10,3,1.38]],
+  ['survival','',[15,17,3,1.2]],
+  ['hardcore','',[20,8,1,1.2]],
+  ['prestige','',[20,17,3,1.2]],
+  ['prestige','marathon',[30,10,3,1.38]],
+  ['prestige','legendary',[40,7,1,1.5]]
+ ];
+ for(const tier of tiers)for(const [id,variant,expected] of modes){
+  const rules=quizRules(id,tier,variant);
+  assert.deepEqual([rules.count,rules.time,rules.lives,Number(rules.mult.toFixed(2))],expected,id+' '+variant+' '+tier);
  }
 });
 test('quiz modes preserve their full length and hardcore one-life rule',()=>{
