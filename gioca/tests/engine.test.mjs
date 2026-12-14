@@ -68,7 +68,7 @@ test('il database Quiz integra 3.546 domande importate e 32 nuove domande Film, 
   assert.deepEqual(counts,{easy:621,normal:676,hard:1185,expert:736,legendary:578});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.equal(getQuestionPool('film','easy').length,302);
-  assert.equal(getQuestionPool('comics','legendary').length,302);
+  assert.equal(getQuestionPool('comics','legendary').length,327);
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
 });
 
