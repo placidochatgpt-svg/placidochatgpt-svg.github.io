@@ -1,7 +1,7 @@
 import {
  CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
- findCharacter,getDistance,getQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
-} from './engine.js?v=2';
+ findCharacter,getDistance,getQuestionPool,getMixedQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
+} from './engine.js?v=3';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
 import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=5';
@@ -521,7 +521,7 @@ function prepareQuestion(q){
  return {q:q.q,options:options.map(x=>x.text),correct:options.findIndex(x=>x.correct),why:q.why||''};
 }
 function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
- const pool=extra?.questions||shuffle(questions(category));
+ const pool=extra?.questions||(category==='all'?getMixedQuestionPool(matchTier,count):shuffle(questions(category)));
  const chosen=pool.slice(0,count);
  if(chosen.length<count){showMessage('Catalogo non sufficiente','Sono disponibili '+chosen.length+' domande, ma questa modalità ne richiede '+count+'.');return;}
  state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false,review:[]};

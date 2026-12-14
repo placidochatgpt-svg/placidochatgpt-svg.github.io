@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CHARACTERS,QUESTIONS,PRODUCTIONS,CONNECTIONS,BOSS_ROSTER,
-  normalise,findCharacter,getCharacterPool,getDistance,getQuestionPool,
+  normalise,findCharacter,getCharacterPool,getDistance,getQuestionPool,getMixedQuestionPool,
   getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
 } from '../engine.js';
 
@@ -44,6 +44,18 @@ test('il quiz usa il catalogo completo mantenendo separate le categorie',()=>{
   assert.equal(all.length,QUESTIONS.length);
   assert.equal(getQuestionPool('film','all').length,QUESTIONS.filter(q=>q.category==='film').length);
   assert.equal(getQuestionPool('comics','all').length,QUESTIONS.filter(q=>q.category==='comics').length);
+});
+test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',()=>{
+ const even=getMixedQuestionPool('easy',10,()=>0.5);
+ assert.equal(even.length,10);
+ assert.equal(even.filter(q=>q.category==='film').length,5);
+ assert.equal(even.filter(q=>q.category==='comics').length,5);
+ assert.equal(new Set(even.map(q=>q.id)).size,10);
+ const odd=getMixedQuestionPool('normal',15,()=>0.5);
+ assert.equal(odd.length,15);
+ assert.equal(odd.filter(q=>q.category==='film').length,8);
+ assert.equal(odd.filter(q=>q.category==='comics').length,7);
+ assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
 test('il database Quiz integra 3.546 domande importate e mantiene i cinque livelli',()=>{
   assert.equal(QUESTIONS.length,3664);

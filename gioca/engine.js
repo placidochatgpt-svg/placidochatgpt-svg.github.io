@@ -201,6 +201,19 @@ export function getDistance(a,b){
 export function getQuestionPool(category="all",difficulty="all"){
  return QUESTIONS.filter(q=>(category==="all"||q.category===category)&&(difficulty==="all"||q.difficulty===difficulty));
 }
+export function getMixedQuestionPool(difficulty="all",count=10,random=Math.random){
+ const film=shuffle(getQuestionPool("film",difficulty),random);
+ const comics=shuffle(getQuestionPool("comics",difficulty),random);
+ const target=Math.min(Math.max(0,Number.isInteger(count)?count:0),film.length+comics.length);
+ const filmCount=Math.min(film.length,Math.ceil(target/2));
+ const comicsCount=Math.min(comics.length,Math.floor(target/2));
+ const selected=[...film.slice(0,filmCount),...comics.slice(0,comicsCount)];
+ if(selected.length<target){
+  const remaining=shuffle([...film.slice(filmCount),...comics.slice(comicsCount)],random);
+  selected.push(...remaining.slice(0,target-selected.length));
+ }
+ return shuffle(selected,random);
+}
 export function getProductionPool(seen=new Set(),filter=true){
  return PRODUCTIONS.filter(p=>!filter||seen.has(p.id));
 }
