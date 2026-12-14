@@ -29,7 +29,7 @@ Il file `film-trivia-bank.js` aggiunge domande originali in italiano costruite a
 - Le fonti puntuali sono riportate direttamente nei singoli record della banca.
 ## Espansione Film — dettagli MCU aggiuntivi
 
-Il file `film-details-expansion.js` contiene 360 domande originali in italiano, adattate da 60 dettagli del dataset [Marvel Details](https://github.com/dugwdn/marvel-details), `public/data/trivia.json`. Il dataset dichiara come fonte le pagine Trivia della Marvel Cinematic Universe Wiki (Fandom) e la licenza **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**.
+Il file `film-details-expansion.js` contiene 413 domande originali in italiano, adattate da 60 dettagli del dataset [Marvel Details](https://github.com/dugwdn/marvel-details), `public/data/trivia.json`. Il dataset dichiara come fonte le pagine Trivia della Marvel Cinematic Universe Wiki (Fandom) e la licenza **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**.
 
 - Dataset e attribuzione: https://github.com/dugwdn/marvel-details
 - Licenza dichiarata: https://creativecommons.org/licenses/by-sa/3.0/
