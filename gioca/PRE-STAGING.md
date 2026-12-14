@@ -59,4 +59,7 @@ Before enabling: server-issued run identifiers, authoritative question selection
 - Mapped MCU and Multiverse pools to Film/Serie and Comics to Fumetti; preserved original universe and TVA-entry metadata.
 - Kept legacy TVA entry IDs in their dedicated metadata field; the old project identifiers are not treated as current-site production IDs.
 - Corrected one ambiguous answer option. Flagged 106 generic explanations for a later editorial improvement pass.
+- Reviewed all 118 pre-existing questions individually and assigned explicit difficulty: 60 Facile, 55 Normale and 3 Difficile. None were promoted to Esperto or Leggendario because their content does not require that level of knowledge.
+- Final difficulty totals across all 3,664 questions: 621 Facili, 676 Normali, 1,185 Difficili, 658 Esperte and 524 Leggendarie.
+- Removed the silent fallback that previously assigned missing difficulty to Normale: every question must now declare one of the five valid difficulty keys or the engine fails validation at load.
 - The selected difficulty now determines the question pool; category and difficulty partitions are shared by all players.
