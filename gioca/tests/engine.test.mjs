@@ -96,7 +96,7 @@ test('Boss Rush usa il roster completo indipendentemente dallo storico visualizz
   assert.equal(getBossPool(new Set(['thor']),false).length,BOSS_ROSTER.length);
 });
 test('espansione Film mantiene attribuzione e fonti puntuali',()=>{
- assert.equal(FILM_EXPANSION_QUESTIONS.length,82);
+ assert.equal(FILM_EXPANSION_QUESTIONS.length,132);
  assert.ok(FILM_EXPANSION_QUESTIONS.every(q=>q.source?.startsWith('https://')&&q.sourcePool==='mcu-trivia-expansion'));
 });
 test('espansione Fumetti mantiene attribuzione e fonti puntuali',()=>{
