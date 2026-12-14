@@ -1,11 +1,11 @@
 // Marvel Italia Fans · Gioca offline engine R24
 // Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
 import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expansion.js';
-import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js';
+import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js?v=5';
 import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js';
 import {FILM_EXPANSION_QUESTIONS} from './question-bank/film-expansion.js';
 import {FILM_TRIVIA_QUESTIONS} from './question-bank/film-trivia-bank.js?v=2';
-import {FILM_DETAILS_QUESTIONS} from './question-bank/film-details-expansion.js?v=10';
+import {FILM_DETAILS_QUESTIONS} from './question-bank/film-details-expansion.js?v=11';
 import {COMICS_EXPANSION_QUESTIONS} from './question-bank/comics-expansion.js';
 import {COMICS_CORE_QUESTIONS} from './question-bank/comics-core.js';
 import {COMICS_CHARACTER_QUESTIONS} from './question-bank/comics-character-data.js';

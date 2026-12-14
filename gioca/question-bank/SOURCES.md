@@ -29,9 +29,14 @@ Il file `film-trivia-bank.js` aggiunge domande originali in italiano costruite a
 - Le fonti puntuali sono riportate direttamente nei singoli record della banca.
 ## Espansione Film — dettagli MCU aggiuntivi
 
-Il file `film-details-expansion.js` contiene 413 domande originali in italiano, adattate da 60 dettagli del dataset [Marvel Details](https://github.com/dugwdn/marvel-details), `public/data/trivia.json`. Il dataset dichiara come fonte le pagine Trivia della Marvel Cinematic Universe Wiki (Fandom) e la licenza **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**.
+Il file `film-details-expansion.js` contiene 427 domande originali in italiano, adattate da 60 dettagli del dataset [Marvel Details](https://github.com/dugwdn/marvel-details), `public/data/trivia.json`. Il dataset dichiara come fonte le pagine Trivia della Marvel Cinematic Universe Wiki (Fandom) e la licenza **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**.
 
 - Dataset e attribuzione: https://github.com/dugwdn/marvel-details
 - Licenza dichiarata: https://creativecommons.org/licenses/by-sa/3.0/
 - Ogni domanda conserva `source` (riferimento editoriale specifico) e `wikiSource` (pagina Trivia del titolo).
 - Le domande sono parafrasi italiane, non traduzioni letterali; i quesiti ambigui o basati su interpretazioni non confermate sono esclusi.
+
+
+## Riequilibrio difficoltà del catalogo Film
+
+94 domande del catalogo importato in `film.js`, precedentemente concentrate nel livello Difficile, sono state riclassificate in base alla complessità effettiva: 23 Facile, 13 Medio, 15 Esperto e 43 Leggendario. Le domande e le relative fonti non sono state modificate. Il catalogo Film raggiunge così 500 domande per ciascuno dei cinque livelli.
