@@ -212,3 +212,11 @@
  .g-hud-cell[data-metric=hearts]{border-color:#ff718950;background:linear-gradient(145deg,#281c30,#101927 76%)}
  .g-hud-cell[data-metric=hearts] .g-hud-label{color:#ffd2dd}
 }
+
+/* Shared vector silhouette: life loss changes only the paint, not the geometry. */
+.g-life-heart{display:block;width:1em;height:1em;flex:0 0 1em;overflow:visible;text-shadow:none}
+.g-life-heart path{stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:transparent}
+.g-life-heart.is-full path{fill:currentColor}
+.g-life-heart.is-full{filter:drop-shadow(0 1px 3px #ff597b45)}
+.g-life-heart.is-empty{filter:none}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){.g-life-heart.is-full{filter:drop-shadow(0 1px 4px #ff597b60)}}

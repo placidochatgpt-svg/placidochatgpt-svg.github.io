@@ -78,7 +78,7 @@ function syncMatchHud(host=view.querySelector('.g-match-hud')){
   const cell=el('div','g-hud-cell');cell.append(el('span','g-hud-label',m.label));cell.dataset.metric=m.kind||'number';
   if(m.kind==='hearts'){
    const hearts=el('div','g-hud-hearts');hearts.setAttribute('role','img');hearts.setAttribute('aria-label',m.value+' vite rimaste su '+m.max);
-   for(const full of heartSlots(m.value,m.max)){const heart=el('span','g-life-heart '+(full?'is-full':'is-empty'),full?'♥':'♡');heart.setAttribute('aria-hidden','true');hearts.append(heart);}cell.append(hearts);
+   for(const full of heartSlots(m.value,m.max)){const heart=document.createElementNS('http://www.w3.org/2000/svg','svg');heart.setAttribute('class','g-life-heart '+(full?'is-full':'is-empty'));heart.setAttribute('viewBox','0 0 24 24');heart.setAttribute('aria-hidden','true');heart.setAttribute('focusable','false');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M12 21 3.6 12.6C-1 8 5.2 1.4 9.8 6L12 8.2 14.2 6C18.8 1.4 25 8 20.4 12.6Z');heart.append(path);hearts.append(heart);}cell.append(hearts);
   }else{
    const value=m.kind==='round'?Math.min(m.max,m.value+1):m.value;
    cell.append(el('strong','',m.max===null?String(value):value+' / '+m.max));

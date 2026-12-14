@@ -25,3 +25,5 @@ test('online previews remain unavailable and do not receive playable controls',(
 });
 
 test('enlarged life hearts are restricted to desktop mouse layouts',()=>{const block=css.split('/* Desktop-only life HUD emphasis; keep mobile and touch layouts unchanged. */')[1];assert.ok(block);assert.match(block,/@media \(min-width: 900px\) and \(hover: hover\) and \(pointer: fine\)/);assert.match(block,/font-size:clamp\(35px,3\.8vw,42px\)/);});
+
+test('filled and empty lives use the same SVG path and fixed dimensions',()=>{const render=js.slice(js.indexOf('function syncMatchHud'),js.indexOf('function playView'));assert.match(render,/createElementNS\('http:\/\/www.w3.org\/2000\/svg','svg'\)/);assert.equal((render.match(/path\.setAttribute\('d',/g)||[]).length,1);assert.doesNotMatch(render,/♥|♡/);assert.match(css,/\.g-life-heart\{display:block;width:1em;height:1em;flex:0 0 1em/);assert.match(css,/\.g-life-heart\.is-full path\{fill:currentColor\}/);});
