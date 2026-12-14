@@ -57,5 +57,6 @@ Before enabling: server-issued run identifiers, authoritative question selection
 - Imported 3,546 questions from the Stark Tech Arcade OS source and retained the 118 questions already present in Gioca: 3,664 total, with no duplicate IDs or normalized question texts across the combined bank.
 - Mapped the source ranks to the five Gioca difficulties: Civile → Facile, Recluta → Normale, Vendicatore → Difficile, Stregone Supremo → Esperto, Osservatore → Leggendaria.
 - Mapped MCU and Multiverse pools to Film/Serie and Comics to Fumetti; preserved original universe and TVA-entry metadata.
+- Kept legacy TVA entry IDs in their dedicated metadata field; the old project identifiers are not treated as current-site production IDs.
 - Corrected one ambiguous answer option. Flagged 106 generic explanations for a later editorial improvement pass.
 - The selected difficulty now determines the question pool; category and difficulty partitions are shared by all players.

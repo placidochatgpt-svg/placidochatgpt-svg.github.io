@@ -944,7 +944,7 @@ function startLocalSetup(){
   if(!configuration){feedback.textContent='Scegli nomi differenti per tutti i giocatori.';return;}
   const pool=shuffle(questions(category.value));
   const total=localQuestionCount(pool.length,configuration.players.length,configuration.rounds);
-  if(!total){feedback.textContent='Domande disponibili: '+pool.length+'. Riduci giocatori o turni, cambia categoria oppure aggiorna le produzioni viste nell’Archivio TVA.';return;}
+  if(!total){feedback.textContent='Domande disponibili: '+pool.length+'. Riduci il numero di giocatori o di turni, oppure cambia categoria.';return;}
   const players=shuffle(configuration.players);
   startQuizFlow('local',total,999,category.value,mode.value==='timed'?getDifficulty().time:0,getDifficulty().mult,'',{questions:pool.slice(0,total),requireFull:true,localPlayers:players,localMode:mode.value});
  }));
