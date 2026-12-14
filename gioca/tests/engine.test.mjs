@@ -59,12 +59,12 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
 test('il database Quiz integra 3.546 domande importate e 32 nuove domande Film, mantenendo i cinque livelli',()=>{
-  assert.equal(QUESTIONS.length,3696);
+  assert.equal(QUESTIONS.length,3746);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:621,normal:676,hard:1185,expert:680,legendary:534});
+  assert.deepEqual(counts,{easy:621,normal:676,hard:1185,expert:705,legendary:559});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.equal(getQuestionPool('film','easy').length,302);
   assert.equal(getQuestionPool('comics','legendary').length,302);
@@ -94,7 +94,7 @@ test('Boss Rush usa il roster completo indipendentemente dallo storico visualizz
   assert.equal(getBossPool(new Set(['thor']),false).length,BOSS_ROSTER.length);
 });
 test('espansione Film mantiene attribuzione e fonti puntuali',()=>{
- assert.equal(FILM_EXPANSION_QUESTIONS.length,32);
+ assert.equal(FILM_EXPANSION_QUESTIONS.length,82);
  assert.ok(FILM_EXPANSION_QUESTIONS.every(q=>q.source?.startsWith('https://')&&q.sourcePool==='mcu-trivia-expansion'));
 });
 test('il catalogo non contiene ID di domanda duplicati',()=>{
