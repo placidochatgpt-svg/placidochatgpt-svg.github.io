@@ -272,3 +272,21 @@
 .g-catalog-empty[hidden]{display:none}.g-catalog-empty>span{font-size:27px;line-height:1.1;color:#9bcfff}.g-catalog-empty>strong{font-size:15px;color:#edf5ff}.g-catalog-empty>p{margin:0;max-width:560px;color:#afbed1;font-size:12px;line-height:1.5}
 .g-filters .g-filter[data-filter="favorites"]{border-color:#e8bd7040}.g-filters .g-filter[data-filter="favorites"][aria-pressed=true]{border-color:#e8bd70;background:#3a3020;color:#ffe2a6}
 @media(max-width:600px){.g-filters{gap:6px}.g-filters .g-filter{flex:1 1 auto;padding:9px 10px;font-size:11px}.g-favorite-toggle{width:44px;height:44px;top:6px;right:6px}}
+
+
+/* End-of-quiz answer review: keep explanations out of the timed question flow. */
+.g-answer-review{display:grid;gap:12px}
+.g-answer-review-intro{margin:0 0 4px;color:#b9c9dc;font-size:13px;line-height:1.55}
+.g-answer-review-list{display:grid;gap:10px}
+.g-answer-review-item{min-width:0;padding:14px;border:1px solid #ffffff20;border-radius:12px;background:#0e1929}
+.g-answer-review-item[data-correct=true]{border-color:#65dba250}
+.g-answer-review-item[data-correct=false]{border-color:#ff8b9b45}
+.g-answer-review-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.g-answer-review-number,.g-answer-review-status,.g-answer-review-player{display:inline-flex;align-items:center;min-height:25px;padding:4px 8px;border-radius:7px;background:#1a2a40;color:#c5d5e7;font-size:11px;font-weight:800}
+.g-answer-review-item[data-correct=true] .g-answer-review-status{background:#16352c;color:#bff4d7}
+.g-answer-review-item[data-correct=false] .g-answer-review-status{background:#38242e;color:#ffdce2}
+.g-answer-review-question{margin:0 0 10px;color:#f0f5ff;font-size:15px;line-height:1.45}
+.g-answer-review-answer{margin:5px 0;color:#c7d4e5;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.g-answer-review-correct{color:#bff4d7}
+.g-answer-review-explanation{margin:10px 0 0;padding:10px 12px;border-left:3px solid #83c8ff;border-radius:0 8px 8px 0;background:#17283e;color:#dce9f8;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:600px){.g-answer-review-item{padding:11px}.g-answer-review-question{font-size:14px}.g-answer-review-explanation{padding:9px 10px}}

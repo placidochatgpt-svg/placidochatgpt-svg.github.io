@@ -20,7 +20,7 @@ import {currentEvent,nextEvent,eventForWeek,eventEndMs,normalizeEvents,applyEven
 import {readSoundPreference,writeSoundPreference,playArenaEffect,SOUND_PREFERENCE_KEY} from './effects.js?v=1';
 
 const $=id=>document.getElementById(id);
-const ANSWER_REVEAL_MS=5000;
+const ANSWER_REVEAL_MS=1500;
 let soundEnabled=readSoundPreference(key=>localStorage.getItem(key));
 const dialog=$('game-dialog'),view=$('game-view');
 let preferredTier='normal';
@@ -457,6 +457,27 @@ function finishGame(id,score,won,answered,headline,detail){
  else recordPanel.append(el('small','','Il tuo primo punteggio registrato'));
  summary.append(scorePanel,recordPanel);box.append(summary);
  if(metrics.length){const performance=el('section','g-result-performance');performance.append(el('h3','','Prestazioni'));const grid=el('div','g-result-metrics');for(const m of metrics){const cell=el('div','g-result-metric');cell.append(el('span','',m.label),el('strong','',m.value));grid.append(cell);}performance.append(grid);box.append(performance);}
+ const review=Array.isArray(finished.review)?finished.review:[];
+ if(review.length){
+  const section=el('section','g-result-performance g-answer-review');
+  section.append(el('h3','','Revisione delle risposte'),el('p','g-answer-review-intro','Rivedi le domande affrontate, le tue risposte e le spiegazioni.'));
+  const list=el('div','g-answer-review-list');
+  review.forEach((entry,index)=>{
+   const item=el('article','g-answer-review-item'),isCorrect=entry.selected===entry.correct;
+   item.dataset.correct=String(isCorrect);
+   const meta=el('div','g-answer-review-meta');
+   meta.append(el('span','g-answer-review-number','Domanda '+(index+1)));
+   meta.append(el('span','g-answer-review-status',isCorrect?'Corretta':entry.timedOut?'Tempo scaduto':'Errata'));
+   if(entry.player)meta.append(el('span','g-answer-review-player',entry.player));
+   item.append(meta,el('h4','g-answer-review-question',entry.question));
+   const selected=entry.selected>=0?entry.options[entry.selected]:'Nessuna risposta';
+   item.append(el('p','g-answer-review-answer','La tua risposta: '+selected));
+   item.append(el('p','g-answer-review-answer g-answer-review-correct','Risposta corretta: '+entry.options[entry.correct]));
+   item.append(el('p','g-answer-review-explanation',entry.explanation||'Spiegazione non disponibile per questa domanda.'));
+   list.append(item);
+  });
+  section.append(list);box.append(section);
+ }
  if(local){const podium=el('section','g-result-performance');podium.append(el('h3','','Classifica finale'));const list=el('div','g-list g-result-ranking');for(const [i,player] of local.ranking.entries()){const row=el('div','g-list-item');const rank=local.ranking.findIndex(p=>p.score===player.score)+1;row.append(el('span','g-result-rank',String(rank)),el('strong','',player.name),el('span','g-metric',player.correct+'/'+player.answered+' corrette'),el('span','g-metric',player.score+' punti'));if(rank===1)row.classList.add('is-winner');list.append(row);}podium.append(list);box.append(podium);}
  const earned=newAchievements(previous,stats);
  const promoted=id==='local'?null:masteryPromotion(prior.wins,gameStats(id).wins);
@@ -498,7 +519,7 @@ function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
  const pool=extra?.questions||shuffle(questions(category));
  const chosen=pool.slice(0,count);
  if(chosen.length<count){showMessage('Catalogo non sufficiente','Sono disponibili '+chosen.length+' domande, ma questa modalità ne richiede '+count+'.');return;}
- state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false};
+ state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false,review:[]};
  renderQuizQuestion();
 }
 function renderQuizQuestion(){
@@ -560,6 +581,7 @@ function answerQuestion(index,timedOut=false){
  if(state.timePerQuestion){state.remaining=remainingSeconds(state.deadline,performance.now());if(state.remaining===0){index=-1;timedOut=true;}}
  state.locked=true;clearTimer();
  const q=state.questions[state.index],correct=index===q.correct;
+ state.review.push({question:q.q,options:[...q.options],selected:index,correct:q.correct,explanation:q.why||'',timedOut:!!timedOut,player:state.localPlayers?state.localPlayers[state.index%state.localPlayers.length].name:''});
  playArenaEffect(correct?'correct':'incorrect',soundEnabled);
  state.answered++;
  const buttons=[...view.querySelectorAll('.g-option')];
@@ -569,19 +591,19 @@ function answerQuestion(index,timedOut=false){
   const player=state.localPlayers[state.index%state.localPlayers.length];
   player.answered++;
   if(correct){const points=localPoints(true,state.localMode,state.multiplier,state.remaining);player.score+=points;player.correct++;state.score+=points;state.correct++;}
-  if(feedback)feedback.textContent=correct?'Risposta corretta · '+player.name+' guadagna punti. '+(q.why||''):(timedOut?'Tempo scaduto. ':'Risposta errata. ')+'La risposta corretta era: '+q.options[q.correct]+'. '+(q.why||'');
+  if(feedback)feedback.textContent=correct?'Risposta corretta · '+player.name+' guadagna punti.':timedOut?'Tempo scaduto.':'Risposta errata.';
  }else if(correct){
   const points=questionPoints(state.multiplier,state.remaining,state.timePerQuestion);
   state.score+=points;state.correct++;
-  if(feedback)feedback.textContent='Corretto! '+(q.why||'Punto conquistato.')+' +'+points+' punti.';
+  if(feedback)feedback.textContent='Corretto! +'+points+' punti.';
  }else{
   state.lives--;
-  if(feedback)feedback.textContent=(timedOut?'Tempo scaduto. ':'Risposta errata. ')+'La risposta corretta era: '+q.options[q.correct]+'. '+(q.why||'');
+  if(feedback)feedback.textContent=timedOut?'Tempo scaduto.':'Risposta errata.';
  }
  syncMatchHud();updateTimerBar(state.remaining,state.timePerQuestion);if(feedback){feedback.dataset.correct=String(correct);}
  const current=state,answeredIndex=state.index;
  const advance=()=>{if(state!==current||current.index!==answeredIndex||!current.locked||current.finished)return;current.index++;current.locked=false;current.localReady=false;renderQuizQuestion();};
- if(current.localPlayers){view.append(btn('Continua',advance));}else{view.append(el('p','g-footnote','La prossima domanda partirà automaticamente tra 5 secondi.'),btn('Continua',advance));timer=setTimeout(advance,ANSWER_REVEAL_MS);}
+ if(current.localPlayers){view.append(btn('Continua',advance));}else{view.append(el('p','g-footnote','La prossima domanda partirà automaticamente tra 1,5 secondi.'),btn('Continua',advance));timer=setTimeout(advance,ANSWER_REVEAL_MS);}
 }
 
 function verifiedPassLevel(){return passUserId!==null&&scopeCurrent()&&passUserId===arenaScope?passLevel:null;}
