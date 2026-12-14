@@ -6,11 +6,14 @@ import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from 
 import {BONUS_MODES,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js';
 import {normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
+import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 
 const $=id=>document.getElementById(id);
 const dialog=$('game-dialog'),view=$('game-view'),difficulty=$('difficulty'),spoiler=$('spoiler-filter');
-const STATS_KEY='mif-gioca-stats-v1',SPOILER_KEY='mif-gioca-spoiler-v1';
+const STATS_KEY='mif-gioca-stats-v1',SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
+const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard();
+let returnFocus=null;
 let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
 
 const BOSS_QUESTION_BANK={
@@ -104,6 +107,7 @@ function renderGameStats(){
   const list=el('div','g-list');list.id='g-personal-records-list';details.append(list);
   $('stat-played').closest('.g-stats').after(details);
  }
+ if(!recordsRenderChanged([stats.byGame,stats.best]))return;
  const list=$('g-personal-records-list');list.replaceChildren();
  document.querySelectorAll('#game-grid [data-game]').forEach(button=>{
   const id=button.dataset.game,g=gameStats(id),row=el('div','g-list-item'),body=el('div','');
@@ -125,8 +129,10 @@ function renderMissions(){
   section.append(el('p','g-footnote','Progressi salvati solo su questo browser. Rinnovo a mezzanotte, ora italiana. Nessun XP account o premio competitivo.'));
   $('g-personal-records').after(section);
  }
+ const missions=missionStatus(stats.missions);
+ if(!missionRenderChanged(missions))return;
  const grid=$('g-missions-grid');grid.replaceChildren();
- for(const mission of missionStatus(stats.missions)){
+ for(const mission of missions){
   const card=el('article','g-local-panel');
   card.append(el('h3','',mission.period+' · '+(mission.complete?'Completata!':'In corso')));
   for(const goal of mission.goals){
@@ -149,8 +155,9 @@ function renderAchievements(){
   const grid=el('div','g-pass-grid');grid.id='g-achievement-grid';section.append(grid);
   $('g-missions').after(section);
  }
- const grid=$('g-achievement-grid');grid.replaceChildren();
  const all=achievementStatus(stats);
+ if(!achievementRenderChanged(all))return;
+ const grid=$('g-achievement-grid');grid.replaceChildren();
  section.querySelector('summary').textContent='Traguardi dell’Arena · '+all.filter(x=>x.complete).length+'/'+all.length;
  for(const a of all){
   const card=el('article','g-pass-card'+(a.complete?'':' is-locked'));
@@ -619,7 +626,9 @@ function bonusMode(level){
  const bonus=BONUS_MODES[level];if(bonus)startGame(bonus.id,bonus.variant);
 }
 function renderPassRewards(){
- const grid=$('pass-bonus-grid');grid.replaceChildren();
+ const grid=$('pass-bonus-grid');
+ if(!passRenderChanged([passLevel,passInfo?.today,passInfo?.admin]))return;
+ grid.replaceChildren();
  let info=$('g-pass-info');
  if(!info){info=el('p','g-footnote');info.id='g-pass-info';grid.before(info);}
  info.textContent=passInfo?'Livello '+passLevel+' · '+(passInfo.admin?'Accesso amministratore · ':'')+'XP di attività oggi: '+statNumber(passInfo.today)+'/'+DAILY_XP_CAP+'. '+XP_PER_CREDIT+' XP ogni '+ACTIVE_SECONDS+' secondi di attività qualificata.':'Accedi per ottenere XP di attività. I giochi base, i record e i traguardi locali sono utilizzabili senza account.';
@@ -649,7 +658,7 @@ function bindPassAuth(client){
   }
  });
 }
-async function refreshPass(){
+async function refreshPassNow(){
  const client=window.MIFPortalAccountClient,epoch=++passEpoch;
  if(!client){passLevel=null;passInfo=null;renderPassRewards();return;}
  try{
@@ -662,12 +671,12 @@ async function refreshPass(){
   passUserId=data.user.id;passLevel=Math.max(1,Math.min(100,Math.floor(Number(pass.level)||1)));passInfo=pass;renderPassRewards();
  }catch{if(epoch===passEpoch)clearPass();}
 }
+const refreshPass=createSingleFlight(refreshPassNow);
 function waitForAccount(){
- if(window.MIFPortalAccountClient){portalClient=window.MIFPortalAccountClient;void refreshPass();return;}
- window.addEventListener('mif-portal-account-ready',()=>{portalClient=window.MIFPortalAccountClient;void refreshPass();},{once:true});
- setTimeout(()=>{if(!portalClient)renderPassRewards();},3500);
+ if(window.MIFPortalAccountClient)void refreshPass();
 }
 function applyFilter(category){
+ if(activeFilter===category)return;
  activeFilter=category;
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
  document.querySelectorAll('#game-grid .g-card').forEach(card=>{card.hidden=category!=='all'&&card.dataset.category!==category;});
@@ -680,10 +689,12 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
 dialog.addEventListener('close',()=>{clearTimer();state=null;});
 try{spoiler.checked=localStorage.getItem(SPOILER_KEY)!=='off';}catch{spoiler.checked=true;}
 spoiler.addEventListener('change',()=>{try{localStorage.setItem(SPOILER_KEY,spoiler.checked?'on':'off');}catch{}});
-difficulty.addEventListener('change',()=>{});
+try{difficulty.value=validPreference(localStorage.getItem(DIFFICULTY_KEY),Object.keys(DIFFICULTY),'normal');}catch{}
+difficulty.addEventListener('change',()=>{try{localStorage.setItem(DIFFICULTY_KEY,difficulty.value);}catch{}});
 window.addEventListener('mif-portal-account-ready',refreshPass);
 window.addEventListener('mif-xp-earned',refreshPass);
 window.addEventListener('storage',e=>{if(e.key===SPOILER_KEY)spoiler.checked=e.newValue!=='off';});
 renderStats();renderLocalStats();renderPassRewards();waitForAccount();
 window.addEventListener('focus',renderMissions);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderMissions();});
 setInterval(()=>{if(!document.hidden)renderMissions();},60000);
