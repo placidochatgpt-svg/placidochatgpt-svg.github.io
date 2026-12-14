@@ -127,7 +127,7 @@ test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.ok(FILM_TRIVIA_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
 });
 
-test('espansione dettagli Film aggiunge 60 domande italiane con fonti puntuali',()=>{
+test('espansione dettagli Film contiene 300 domande italiane con fonti puntuali',()=>{
  assert.equal(FILM_DETAILS_QUESTIONS.length,300);
  const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,FILM_DETAILS_QUESTIONS.filter(q=>q.difficulty===t).length]));
  assert.deepEqual(distribution,{easy:100,normal:75,expert:25,legendary:100});
