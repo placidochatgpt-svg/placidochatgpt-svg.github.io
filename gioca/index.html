@@ -137,7 +137,7 @@ a{color:inherit}
 @media(max-width:600px){.g-wrap{width:calc(100% - 22px);padding-top:14px}.g-controls{grid-template-columns:1fr}.g-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-stat{padding:12px}.g-stat b{font-size:21px}.g-grid{grid-template-columns:1fr}.g-card{min-height:175px}.g-local{grid-template-columns:1fr}.g-pass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.g-options{grid-template-columns:1fr}.g-connections{grid-template-columns:repeat(2,minmax(0,1fr))}.g-section-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.g-card{transition:none}.g-card:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="/gioca/arena.css?v=17">
+<link rel="stylesheet" href="/gioca/arena.css?v=18">
 </head>
 <body class="mif-unified-portal">
 <nav id="site-nav" class="mif-unified-nav" aria-label="Sezioni Marvel Italia Fans">
@@ -164,16 +164,11 @@ a{color:inherit}
   <div id="arena-event-list"></div>
   <div class="g-event-banner" id="arena-community-events" hidden><div><h2>Eventi della community</h2><p id="arena-community-event-list"></p></div><a class="g-login-link" href="/account/?test=1#community-missions">Scopri gli eventi →</a></div>
  </section>
- <section class="g-section g-quick-access" id="g-quick-access" aria-labelledby="g-quick-title">
-  <div class="g-section-head"><div><h2 id="g-quick-title">La tua Arena</h2><p>I tuoi giochi preferiti, le ultime partite e le modalità che usi di più.</p></div></div>
-  <div class="g-quick-tabs" role="group" aria-label="Accesso rapido"><button type="button" class="g-quick-tab" data-quick-tab="favorites" aria-pressed="true">★ Preferiti</button><button type="button" class="g-quick-tab" data-quick-tab="recent" aria-pressed="false">◷ Recenti</button><button type="button" class="g-quick-tab" data-quick-tab="popular" aria-pressed="false">↗ Più giocati</button></div>
-  <div class="g-quick-content" id="g-quick-content" aria-live="polite"></div>
- </section>
  <details class="g-section g-catalog" id="singleplayer" open>
   <summary class="g-catalog-summary"><span><strong>Singleplayer</strong><small>12 giochi gratuiti · nessun account necessario</small></span><span class="g-catalog-chevron" aria-hidden="true"></span></summary>
   <div class="g-catalog-body">
-  <div class="g-filters" role="group" aria-label="Filtra giochi">
-   <button class="g-filter" data-filter="all" aria-pressed="true">Tutti</button><button class="g-filter" data-filter="deduzione" aria-pressed="false">Deduzione</button><button class="g-filter" data-filter="quiz" aria-pressed="false">Quiz</button><button class="g-filter" data-filter="sfida" aria-pressed="false">Sfide</button><button class="g-filter" data-filter="timeline" aria-pressed="false">Cronologia</button>
+  <div class="g-filters" role="group" aria-label="Filtra e ordina giochi">
+   <button class="g-filter" data-filter="all" aria-pressed="true">Tutti</button><button class="g-filter" data-filter="deduzione" aria-pressed="false">Deduzione</button><button class="g-filter" data-filter="quiz" aria-pressed="false">Quiz</button><button class="g-filter" data-filter="sfida" aria-pressed="false">Sfide</button><button class="g-filter" data-filter="timeline" aria-pressed="false">Cronologia</button><button class="g-filter" data-filter="favorites" aria-pressed="false">★ Preferiti</button><button class="g-filter" data-filter="recent" aria-pressed="false">◷ Recenti</button><button class="g-filter" data-filter="popular" aria-pressed="false">↗ Più giocati</button>
   </div>
   <div class="g-grid" id="game-grid">
    <article class="g-card" data-category="deduzione"><div class="g-card-top"><img src="/gioca/art/mystery.svg?v=2" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="g-tag">Deduzione</span></div><h3>Marvel Mystery</h3><p>Indovina il personaggio attraverso domande sì/no.</p><div class="g-card-foot"><small>5–12 domande · 1–3 tentativi</small><button class="g-play" data-game="mystery">Gioca</button></div></article>
@@ -189,6 +184,7 @@ a{color:inherit}
    <article class="g-card" data-category="sfida"><div class="g-card-top"><img src="/gioca/art/hardcore.svg?v=2" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="g-tag">Hardcore</span></div><h3>Hardcore Challenge</h3><p>Una sola vita. Ogni errore termina la partita.</p><div class="g-card-foot"><small>1 vita · tempo ridotto</small><button class="g-play" data-game="hardcore">Gioca</button></div></article>
    <article class="g-card" data-category="sfida"><div class="g-card-top"><img src="/gioca/art/prestige.svg?v=2" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="g-tag">Prestigio</span></div><h3>Prestigio Multiversale</h3><p>Affronta la maratona definitiva del Multiverso.</p><div class="g-card-foot"><small>Modalità base gratuita</small><button class="g-play" data-game="prestige">Gioca</button></div></article>
   </div>
+  <div class="g-catalog-empty" id="game-empty" hidden aria-live="polite"><span id="game-empty-mark" aria-hidden="true">☆</span><strong id="game-empty-title">Nessun gioco</strong><p id="game-empty-copy"></p></div>
   </div>
  </details>
  <details class="g-section g-catalog" id="multiplayer" open>
@@ -242,6 +238,6 @@ a{color:inherit}
  </div>
 </main>
 <script type="module" src="/account/portal-account.js?v=19"></script>
-<script type="module" src="/gioca/games.js?v=25"></script>
+<script type="module" src="/gioca/games.js?v=26"></script>
 </body>
 </html>

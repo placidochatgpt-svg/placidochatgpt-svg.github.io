@@ -33,3 +33,13 @@ Before enabling: server-issued run identifiers, authoritative question selection
 - Main touch controls (filters, quick tabs, favorites, quick-open buttons, audio controls and event actions) have a 44px minimum target.
 - Browser smoke checks cover desktop, 390px mobile, 320px narrow mobile and mobile landscape, including horizontal-overflow assertions.
 - Audio and visual feedback remain local-only; they do not award XP or modify game scoring.
+
+
+## Singleplayer catalog — unified filters
+
+- Category filters (All, Deduction, Quiz, Challenges, Timeline) and personal views (Favorites, Recent, Most played) share one filter bar.
+- Favorites, Recent and Most played reorder/filter the same full-size game cards; the separate compact quick-access strip has been removed.
+- Recent games are deduplicated by game, ordered by most recent launch, and retain the last played bonus variant when reopened.
+- Most played sorts all games with recorded plays by descending play count; ties preserve catalog order.
+- Empty personal views show an inline empty state in the catalog rather than a separate section.
+- Game mastery/record cards continue to update for all 12 games even when the catalog is filtered.

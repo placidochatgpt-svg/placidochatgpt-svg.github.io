@@ -26,10 +26,12 @@ let preferredTier='normal',spoilerEnabled=true;
 const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
-const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard(),eventRenderChanged=createRenderGuard(),quickAccessRenderChanged=createRenderGuard();
+const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard(),eventRenderChanged=createRenderGuard();
 let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0,closingRoute=false,eventRunKey='',eventDeadline=0;
 const productionIds=PRODUCTIONS.map(p=>p.id);
-let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all',activeQuickTab='favorites';
+let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
+const catalogCards=Array.from($('game-grid').querySelectorAll('.g-card'));
+const catalogCardById=new Map(catalogCards.map(card=>[card.querySelector('[data-game]')?.dataset.game,card]).filter(([id])=>!!id));
 
 const BOSS_QUESTION_BANK={
  "Doctor Doom":{id:"boss-doom",category:"comics",project:null,q:"Quale nazione governa Doctor Doom?",a:["Latveria","Wakanda","Genosha","Atlantide"],correct:0,why:"Victor von Doom è il sovrano di Latveria."},
@@ -173,8 +175,9 @@ function renderGameStats(){
  if(!recordsRenderChanged([stats.byGame,stats.best]))return;
  const list=$('g-personal-records-list');list.replaceChildren();
  let ranked=0,legendary=0;
- document.querySelectorAll('#game-grid [data-game]').forEach(button=>{
-  const id=button.dataset.game,g=gameStats(id),rank=masteryState(g.wins),card=button.closest('.g-card'),row=el('div','g-list-item g-mastery-list-row'),body=el('div','g-mastery-record-copy');
+ catalogCards.forEach(card=>{
+  const button=card.querySelector('[data-game]');if(!button)return;
+  const id=button.dataset.game,g=gameStats(id),rank=masteryState(g.wins),row=el('div','g-list-item g-mastery-list-row'),body=el('div','g-mastery-record-copy');
   if(rank.tier.goal>0)ranked++;if(!rank.next)legendary++;
   body.append(el('strong','',card.querySelector('h3').textContent));
   const rate=gameWinRate(g.played,g.wins);
@@ -296,7 +299,7 @@ function renderAchievements(){
  }
 }
 function ensureFavoriteButtons(){
- document.querySelectorAll('#game-grid .g-card').forEach(card=>{
+ catalogCards.forEach(card=>{
   const id=card.querySelector('[data-game]')?.dataset.game,top=card.querySelector('.g-card-top');
   if(!id||!top)return;
   let button=top.querySelector('[data-favorite-game]');
@@ -307,50 +310,66 @@ function ensureFavoriteButtons(){
 function toggleFavorite(id){
  if(!SINGLEPLAYER_IDS.includes(id)||!scopeCurrent())return;
  const favorites=new Set(stats.favorites);if(favorites.has(id))favorites.delete(id);else favorites.add(id);
- stats.favorites=SINGLEPLAYER_IDS.filter(game=>favorites.has(game));saveStats();renderQuickAccess();
+ stats.favorites=SINGLEPLAYER_IDS.filter(game=>favorites.has(game));saveStats();renderGameCatalog();
 }
 function trackRecent(id,variant=''){
  if(!SINGLEPLAYER_IDS.includes(id)||!scopeCurrent())return;
  const entry={id,variant:variant||'',at:new Date().toISOString()};
  stats.recent=[entry,...stats.recent.filter(item=>item.id!==id||item.variant!==entry.variant)].slice(0,8);
- saveStats();renderQuickAccess();
+ saveStats();renderGameCatalog();
 }
-function quickVariantLabel(id,variant){
- if(!variant)return 'Modalità base';
- const match=Object.entries(BONUS_MODES).find(([,mode])=>mode.id===id&&mode.variant===variant);
- return match?'Bonus · livello '+match[0]:variant;
-}
-function renderQuickAccess(){
- const host=$('g-quick-content');if(!host)return;
+function renderGameCatalog(){
+ const grid=$('game-grid'),empty=$('game-empty');if(!grid)return;
  ensureFavoriteButtons();
- const popular=SINGLEPLAYER_IDS.map((id,index)=>({id,variant:'',played:gameStats(id).played,index})).filter(item=>item.played>0).sort((a,b)=>b.played-a.played||a.index-b.index).slice(0,4);
- const key=JSON.stringify([activeQuickTab,stats.favorites,stats.recent,popular.map(x=>[x.id,x.played])]);
- document.querySelectorAll('[data-quick-tab]').forEach(button=>{const selected=button.dataset.quickTab===activeQuickTab;button.setAttribute('aria-pressed',String(selected));});
- if(!quickAccessRenderChanged(key))return;
- host.replaceChildren();
- let entries=[],empty='';
- if(activeQuickTab==='favorites'){entries=stats.favorites.map(id=>({id,variant:'',label:'Preferito'}));empty='Non hai ancora aggiunto giochi ai preferiti. Tocca la stella ☆ sulle copertine dei giochi.';}
- else if(activeQuickTab==='recent'){entries=stats.recent.map(item=>({...item,label:quickVariantLabel(item.id,item.variant)}));empty='Le partite che avvii compariranno qui, con la modalità utilizzata.';}
- else{entries=popular.map(item=>({...item,label:item.played+' partite'}));empty='Gioca qualche partita: qui troverai le modalità che utilizzi più spesso.';}
- if(!entries.length){const panel=el('div','g-quick-empty');panel.append(el('span','g-quick-empty-mark',activeQuickTab==='favorites'?'☆':activeQuickTab==='recent'?'◷':'↗'),el('strong','',activeQuickTab==='favorites'?'Nessun preferito':activeQuickTab==='recent'?'Nessuna attività recente':'Nessun gioco frequente'),el('p','',empty));host.append(panel);return;}
- const grid=el('div','g-quick-grid');
- for(const item of entries){
-  const card=el('article','g-quick-card');card.dataset.quickId=item.id;card.dataset.variant=item.variant||'';
-  const art=el('img');art.src='/gioca/art/'+item.id+'.svg?v=2';art.width=640;art.height=360;art.alt='';art.loading='lazy';art.decoding='async';
-  const copy=el('div','g-quick-copy'),meta=el('small','g-quick-meta',item.label);
-  copy.append(meta,el('strong','',gameTitle(item.id)),el('p','',GAME_BRIEFINGS[item.id]?.tagline||'Una sfida Marvel ti aspetta.'));
-  if(activeQuickTab==='recent'&&item.at&&Number.isFinite(Date.parse(item.at))){const when=new Intl.DateTimeFormat('it-IT',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(item.at));copy.append(el('small','g-quick-date','Ultima partita · '+when));}
-  const action=btn('Apri',()=>startGame(item.id,item.variant||''),'secondary');action.classList.add('g-quick-open');
-  card.append(art,copy,action);grid.append(card);
+ let ids=[],emptyState=null;
+ const recentVariants=new Map();
+ if(activeFilter==='favorites'){
+  ids=stats.favorites.filter(id=>catalogCardById.has(id));
+  emptyState=['☆','Nessun preferito','Non hai ancora aggiunto giochi ai preferiti. Usa la stella sulle copertine per creare la tua raccolta.'];
+ }else if(activeFilter==='recent'){
+  for(const entry of stats.recent){
+   if(!catalogCardById.has(entry.id)||recentVariants.has(entry.id))continue;
+   recentVariants.set(entry.id,entry.variant||'');ids.push(entry.id);
+  }
+  emptyState=['◷','Nessuna attività recente','Le partite che avvii compariranno qui, dalla più recente alla meno recente.'];
+ }else if(activeFilter==='popular'){
+  ids=SINGLEPLAYER_IDS.map((id,index)=>({id,index,played:gameStats(id).played}))
+   .filter(item=>item.played>0)
+   .sort((a,b)=>b.played-a.played||a.index-b.index)
+   .map(item=>item.id);
+  emptyState=['↗','Nessun gioco frequente','Gioca qualche partita: qui troverai le modalità che utilizzi più spesso, ordinate per numero di partite.'];
+ }else{
+  ids=catalogCards
+   .filter(card=>activeFilter==='all'||card.dataset.category===activeFilter)
+   .map(card=>card.querySelector('[data-game]')?.dataset.game)
+   .filter(Boolean);
  }
- host.append(grid);
+ for(const card of catalogCards){
+  const id=card.querySelector('[data-game]')?.dataset.game;
+  card.hidden=false;
+  if(activeFilter==='recent'&&recentVariants.has(id))card.dataset.recentVariant=recentVariants.get(id);
+  else delete card.dataset.recentVariant;
+ }
+ const cards=ids.map(id=>catalogCardById.get(id)).filter(Boolean);
+ grid.replaceChildren(...cards);
+ const hasCards=cards.length>0;
+ grid.hidden=!hasCards;
+ if(empty){
+  empty.hidden=hasCards;
+  if(!hasCards&&emptyState){
+   $('game-empty-mark').textContent=emptyState[0];
+   $('game-empty-title').textContent=emptyState[1];
+   $('game-empty-copy').textContent=emptyState[2];
+  }
+ }
+ document.querySelectorAll('#singleplayer [data-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===activeFilter)));
 }
 function renderStats(){
  $('stat-played').textContent=String(stats.played);
  $('stat-wins').textContent=String(stats.wins);
  $('stat-questions').textContent=String(stats.questions);
  $('stat-best').textContent=String(Math.max(0,...Object.values(stats.best).map(statNumber)));
- renderGameStats();renderMissions();renderAchievements();renderArenaScope();renderQuickAccess();
+ renderGameStats();renderMissions();renderAchievements();renderArenaScope();renderGameCatalog();
 }
 function recordResult(id,score,won,answered){
  const value=statNumber(Math.round(Number(score)||0)),g=gameStats(id);
@@ -1004,14 +1023,11 @@ function waitForAccount(){
 }
 function applyFilter(category){
  if(activeFilter===category)return;
- activeFilter=category;
- document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
- document.querySelectorAll('#game-grid .g-card').forEach(card=>{card.hidden=category!=='all'&&card.dataset.category!==category;});
+ activeFilter=category;renderGameCatalog();
 }
 
-document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.game)));
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
-document.querySelectorAll('[data-quick-tab]').forEach(b=>b.addEventListener('click',()=>{activeQuickTab=b.dataset.quickTab;renderQuickAccess();}));
+document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.g-card'),variant=activeFilter==='recent'?card?.dataset.recentVariant||'':'';startGame(b.dataset.game,variant);}));
+document.querySelectorAll('#singleplayer [data-filter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
 document.querySelectorAll('[data-arena-sound-toggle]').forEach(control=>control.addEventListener('change',()=>updateSoundPreference(control.checked)));
 syncSoundControls();
 $('dialog-close').addEventListener('click',()=>closeDialog());
