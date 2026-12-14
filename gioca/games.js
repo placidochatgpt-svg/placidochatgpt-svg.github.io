@@ -653,7 +653,7 @@ function renderBriefing(){
  settings.append(controls);const metrics=el('div','g-briefing-metrics');metrics.id='briefing-metrics';
  function syncMetrics(){metrics.replaceChildren();for(const m of briefingMetrics(id,current.tier,variant)){const n=el('div','g-briefing-metric');n.append(el('strong','',m.value),el('small','',m.label));metrics.append(n);}const best=saved.difficulty?.[current.tier];if(best!==undefined)metrics.append(el('span','g-footnote','Record in '+getTier(current.tier).label+': '+statNumber(best)));}
  select.addEventListener('change',()=>{current.tier=validPreference(select.value,Object.keys(DIFFICULTY),'normal');preferredTier=current.tier;try{localStorage.setItem(DIFFICULTY_KEY,preferredTier);}catch{}syncMetrics();syncLeaderboardPreferences(current);});
- syncMetrics();settings.append(metrics);
+ syncMetrics();settings.append(metrics);if(id==='quiz')settings.append(el('p','g-footnote','La difficoltà regola sia il livello delle domande sia il tempo per rispondere, le vite e il moltiplicatore dei punti.'));
  const actions=el('div','g-briefing-actions');
  if(allowed){actions.append(btn('Inizia partita',()=>{if(briefing!==current)return;launchGame(id,variant,current.tier,current.category,current.dailyKey);},'g-briefing-play'));}
  else{actions.append(el('p','g-briefing-locked','Modalità bonus bloccata · livello '+required+' richiesto'),btn('Apri il Pass',()=>location.href='/account/?test=1#hero-pass','secondary'));}
