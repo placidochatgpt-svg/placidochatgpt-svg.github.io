@@ -4,7 +4,7 @@ import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expa
 import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js';
 import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js';
 import {FILM_EXPANSION_QUESTIONS} from './question-bank/film-expansion.js';
-import {FILM_TRIVIA_QUESTIONS} from './question-bank/film-trivia-bank.js';
+import {FILM_TRIVIA_QUESTIONS} from './question-bank/film-trivia-bank.js?v=2';
 import {COMICS_EXPANSION_QUESTIONS} from './question-bank/comics-expansion.js';
 import {COMICS_CORE_QUESTIONS} from './question-bank/comics-core.js';
 import {COMICS_CHARACTER_QUESTIONS} from './question-bank/comics-character-data.js';
