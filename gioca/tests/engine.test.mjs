@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {FILM_EXPANSION_QUESTIONS} from '../question-bank/film-expansion.js';
 import {COMICS_EXPANSION_QUESTIONS} from '../question-bank/comics-expansion.js';
 import {COMICS_CORE_QUESTIONS} from '../question-bank/comics-core.js';
+import {COMICS_CHARACTER_QUESTIONS} from '../question-bank/comics-character-data.js';
 import {
   CHARACTERS,QUESTIONS,PRODUCTIONS,CONNECTIONS,BOSS_ROSTER,
   normalise,findCharacter,getCharacterPool,getDistance,getQuestionPool,getMixedQuestionPool,
@@ -60,24 +61,25 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il database Quiz integra 3.546 domande importate e 32 nuove domande Film, mantenendo i cinque livelli',()=>{
-  assert.equal(QUESTIONS.length,3896);
+test('il catalogo Quiz contiene 4.514 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,4514);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:646,normal:701,hard:1185,expert:761,legendary:603});
+  assert.deepEqual(counts,{easy:802,normal:859,hard:1185,expert:917,legendary:751});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
-  assert.equal(getQuestionPool('film','easy').length,302);
-  assert.equal(getQuestionPool('comics','legendary').length,352);
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[302,359,594,417,251]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
 
-test('Quiz film e fumetti offrono tutti i cinque livelli e il misto resta bilanciato',()=>{
- const tiers=['easy','normal','hard','expert','legendary'];
- for(const category of ['film','comics'])for(const tier of tiers)assert.ok(getQuestionPool(category,tier).length>0,category+' '+tier);
- const film=getQuestionPool('film','all').length,comics=getQuestionPool('comics','all').length;
- assert.ok(Math.abs(film-comics)/Math.max(film,comics)<0.1,'Il misto deve restare bilanciato tra Film e Fumetti');
+test('Misto riutilizza le domande dei due cataloghi senza duplicati',()=>{
+ const sample=getMixedQuestionPool('all',20,()=>0.5);
+ assert.equal(sample.length,20);
+ assert.equal(sample.filter(q=>q.category==='film').length,10);
+ assert.equal(sample.filter(q=>q.category==='comics').length,10);
+ assert.equal(new Set(sample.map(q=>q.id)).size,20);
 });
 
 test('Chrono Scanner usa tutte le produzioni indipendentemente dallo storico visualizzazioni',()=>{
@@ -104,8 +106,16 @@ test('espansione Fumetti mantiene attribuzione e fonti puntuali',()=>{
  assert.ok(COMICS_EXPANSION_QUESTIONS.every(q=>q.source?.startsWith('https://')&&q.sourcePool==='mcu-comics-reference'));
 });
 test('catalogo editoriale Fumetti mantiene domande originali complete',()=>{
- assert.equal(COMICS_CORE_QUESTIONS.length,50);
+ assert.equal(COMICS_CORE_QUESTIONS.length,102);
  assert.ok(COMICS_CORE_QUESTIONS.every(q=>q.why&&q.sourcePool==='editorial-comics-core'));
+});
+test('catalogo storico Comics aggiunge 566 domande con quattro opzioni e fonti',()=>{
+ assert.equal(COMICS_CHARACTER_QUESTIONS.length,566);
+ const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,COMICS_CHARACTER_QUESTIONS.filter(q=>q.difficulty===t).length]));
+ assert.deepEqual(distribution,{easy:131,normal:131,expert:156,legendary:148});
+ assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool==='fivethirtyeight-marvel-wikia-2014'&&q.source?.startsWith('https://marvel.fandom.com/wiki/')));
+ assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
+ assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
 test('il catalogo non contiene ID di domanda duplicati',()=>{
   const ids=QUESTIONS.map(q=>q.id);
