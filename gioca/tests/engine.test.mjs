@@ -27,18 +27,9 @@ test('normalizzazione e alias riconoscono nomi accentati e varianti',()=>{
   assert.equal(findCharacter('Wade Wilson')?.id,'deadpool');
   assert.equal(findCharacter('T’Challa')?.id,'tchalla');
 });
-test('protezione spoiler: senza produzioni viste restano solo i dossier comics',()=>{
-  const pool=getCharacterPool(new Set(),true);
-  assert.ok(pool.length>=10);
-  assert.ok(pool.every(c=>c.first==='comics'));
-});
-test('protezione spoiler: una produzione sblocca solo i personaggi con prima apparizione compatibile',()=>{
-  const pool=getCharacterPool(new Set(['im']),true);
-  assert.ok(pool.some(c=>c.id==='tony'));
-  assert.ok(pool.every(c=>c.first==='comics'||c.first==='im'));
-});
-test('disattivando il filtro si usa il catalogo personaggi completo',()=>{
+test('il catalogo personaggi completo è uguale indipendentemente dallo storico visualizzazioni',()=>{
   assert.equal(getCharacterPool(new Set(),false).length,CHARACTERS.length);
+  assert.equal(getCharacterPool(new Set(['im','thor']),false).length,CHARACTERS.length);
 });
 test('Radar restituisce distanze simmetriche da 1 a 150 e identità esatta uguale a 1',()=>{
   for(const a of CHARACTERS)for(const b of CHARACTERS.slice(0,12)){
@@ -48,21 +39,15 @@ test('Radar restituisce distanze simmetriche da 1 a 150 e identità esatta ugual
   }
   assert.equal(getDistance(CHARACTERS[0],CHARACTERS[0]),1);
 });
-test('quiz con spoiler attivi mantiene le domande fumetti e filtra i film non visti',()=>{
-  const pool=getQuestionPool('all',new Set(),true);
-  assert.ok(pool.length>=20);
-  assert.ok(pool.every(q=>q.category==='comics'||q.project===null));
-  assert.ok(getQuestionPool('film',new Set(),true).length===0);
+test('il quiz usa il catalogo completo mantenendo separate le categorie',()=>{
+  const all=getQuestionPool('all',new Set(),false);
+  assert.equal(all.length,QUESTIONS.length);
+  assert.equal(getQuestionPool('film',new Set(),false).length,QUESTIONS.filter(q=>q.category==='film').length);
+  assert.equal(getQuestionPool('comics',new Set(),false).length,QUESTIONS.filter(q=>q.category==='comics').length);
 });
-test('una produzione vista rende disponibili le relative domande senza aprire le altre',()=>{
-  const pool=getQuestionPool('film',new Set(['im']),true);
-  assert.ok(pool.length>=1);
-  assert.ok(pool.every(q=>q.project==='im'));
-});
-test('produzioni e Chrono Scanner rispettano il filtro di visione',()=>{
-  assert.equal(getProductionPool(new Set(),true).length,0);
-  assert.ok(getProductionPool(new Set(['im','thor']),true).every(p=>['im','thor'].includes(p.id)));
+test('Chrono Scanner usa tutte le produzioni indipendentemente dallo storico visualizzazioni',()=>{
   assert.equal(getProductionPool(new Set(),false).length,PRODUCTIONS.length);
+  assert.equal(getProductionPool(new Set(['im']),false).length,PRODUCTIONS.length);
 });
 test('Connections contiene quattro gruppi da quattro personaggi distinti',()=>{
   const groups=getConnectionSets();
@@ -71,11 +56,9 @@ test('Connections contiene quattro gruppi da quattro personaggi distinti',()=>{
   assert.ok(groups.every(g=>g.items.length===4));
   assert.equal(new Set(names).size,16);
 });
-test('Boss Rush offre boss comics senza spoiler e nasconde i boss MCU non visti',()=>{
-  const pool=getBossPool(new Set(),true);
-  assert.ok(pool.length>=3);
-  assert.ok(pool.every(b=>b.first==='comics'));
-  assert.ok(getBossPool(new Set(['thor']),true).some(b=>b.first==='thor'));
+test('Boss Rush usa il roster completo indipendentemente dallo storico visualizzazioni',()=>{
+  assert.equal(getBossPool(new Set(),false).length,BOSS_ROSTER.length);
+  assert.equal(getBossPool(new Set(['thor']),false).length,BOSS_ROSTER.length);
 });
 test('il catalogo non contiene ID di domanda duplicati',()=>{
   const ids=QUESTIONS.map(q=>q.id);
@@ -104,9 +87,7 @@ test('Timeline accepts either order within equal release years',()=>{
  assert.equal(timelineCorrectCount([b,a,c]),3);
  assert.equal(timelineCorrectCount([c,b,a]),1);
 });
-test('Connections rotates unique groups without leaking unseen character dossiers',()=>{
- for(const seen of [new Set(),new Set(['im','thor']),new Set(PRODUCTIONS.map(p=>p.id))]){
-  const names=new Set(getCharacterPool(seen,true).map(c=>c.name));
-  for(let i=0;i<20;i++){const groups=getConnectionSets(seen,true);assert.equal(groups.length,4);const items=groups.flatMap(g=>g.items);assert.equal(new Set(items).size,16);assert.ok(items.every(n=>names.has(n)));}
- }
+test('Connections genera gruppi unici usando il catalogo completo dei personaggi',()=>{
+  const names=new Set(getCharacterPool(new Set(),false).map(c=>c.name));
+  for(let i=0;i<20;i++){const groups=getConnectionSets(new Set(),false);assert.equal(groups.length,4);const items=groups.flatMap(g=>g.items);assert.equal(new Set(items).size,16);assert.ok(items.every(n=>names.has(n)));}
 });
