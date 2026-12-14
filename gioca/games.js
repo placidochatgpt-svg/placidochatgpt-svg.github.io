@@ -4,11 +4,11 @@ import {
 } from './engine.js';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
-import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=2';
+import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=3';
 import {SINGLEPLAYER_IDS,normalizeMissions,applyMissionResult,missionStatus} from './missions.js';
 import {DIFFICULTY,getTier,quizRules,questionPoints,scaledPoints,remainingSeconds,yearOptions,deductionAnswer} from './balance.js';
 import {createSingleFlight,createRenderGuard,validPreference,secondsUntilChange} from './performance.js';
-import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=3';
+import {safeCount,normalizeStats,validResult,scopedSeen,arenaPassIdentity} from './integrity.js?v=4';
 import {LOCAL_ROUNDS,localSetup,localQuestionCount,localPoints,localRanking,updateLocalStats} from './local.js';
 import {GAME_BRIEFINGS,briefingMetrics} from './briefing.js?v=1';
 import {dailyChallenge,dailySecondsLeft,awardDaily} from './daily-challenge.js?v=2';
@@ -20,7 +20,7 @@ const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),SPOILER_KEY='mif-gioca-spoiler-v1',DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
 const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard();
-let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0;
+let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0,closingRoute=false;
 const productionIds=PRODUCTIONS.map(p=>p.id);
 let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
 
@@ -253,8 +253,9 @@ function openGameScreen(id,variant,title,dailyKey=''){
  lobby.hidden=true;dialog.hidden=false;window.scrollTo(0,0);$('dialog-title').focus({preventScroll:true});view.scrollTop=0;
 }
 function closeDialog(restoreUrl=true){
- if(dialog.hidden)return;
- if(restoreUrl&&history.state?.arena===true){clearTimer();state=null;briefing=null;dailyRun=null;view.replaceChildren();history.back();return;}
+ if(dialog.hidden||closingRoute&&restoreUrl)return;
+ if(restoreUrl&&history.state?.arena===true){closingRoute=true;clearTimer();state=null;briefing=null;dailyRun=null;view.replaceChildren();$('dialog-close').disabled=true;history.back();return;}
+ closingRoute=false;$('dialog-close').disabled=false;
  clearTimer();state=null;briefing=null;dailyRun=null;activeRoute='';view.replaceChildren();dialog.hidden=true;$('arena-lobby').hidden=false;document.title='Giochi e quiz Marvel gratuiti · Marvel Italia Fans';
  if(restoreUrl)history.replaceState(null,'',lobbyUrl);
  const target=returnFocus;returnFocus=null;
@@ -262,6 +263,7 @@ function closeDialog(restoreUrl=true){
  window.scrollTo(0,lobbyScroll);
 }
 function routeGame(){
+ closingRoute=false;$('dialog-close').disabled=false;
  const params=new URLSearchParams(location.search),id=params.get('game'),variant=params.get('variant')||'',dailyKey=params.get('daily')||'';
  if(!id){if(!dialog.hidden)closeDialog(false);return;}
  if(![...SINGLEPLAYER_IDS,'local'].includes(id)||variant&&!Number.isFinite(requiredGameLevel(id,variant))){history.replaceState(null,'','/gioca/');if(!dialog.hidden)closeDialog(false);return;}
@@ -370,7 +372,7 @@ function renderQuizQuestion(){
  }
  p.append(el('div','g-question',q.q));
  const options=el('div','g-options');
- q.options.forEach((text,index)=>{const option=btn(text,()=>answerQuestion(index),'g-option');option.dataset.choice=String.fromCharCode(65+index);options.append(option);});
+ q.options.forEach((text,index)=>{const option=btn(text,()=>answerQuestion(index),'g-option');option.dataset.choice=String.fromCharCode(65+index);option.setAttribute('aria-label',text);options.append(option);});
  p.append(options);
  const feedback=el('div','g-feedback g-answer-feedback','Seleziona una risposta.');feedback.id='question-feedback';p.append(feedback);
  playView(p);updateTimerBar(state.remaining,state.timePerQuestion);view.scrollTop=0;dialog.scrollTop=0;

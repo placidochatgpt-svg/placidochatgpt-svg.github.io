@@ -1,7 +1,7 @@
 // Defensive local-storage normalization. Not a cryptographic anti-cheat boundary.
 import {SINGLEPLAYER_IDS,normalizeMissions} from './missions.js';
 import {DIFFICULTY} from './balance.js';
-import {normalizeDaily} from './daily-challenge.js?v=1';
+import {normalizeDaily} from './daily-challenge.js?v=2';
 const ids=[...SINGLEPLAYER_IDS,'local'];
 const MAX_COUNT=100000000,MAX_SCORE=100000;
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)?value:{};

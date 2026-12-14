@@ -1,5 +1,5 @@
 // Local Arena progress belongs to the active browser profile. It is not authoritative XP.
-import {normalizeStats,parseStats} from './integrity.js?v=3';
+import {normalizeStats,parseStats} from './integrity.js?v=4';
 import {achievementStatus} from './rewards.js?v=2';
 export const GUEST_ARENA_KEY='mif-gioca-stats-v1';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
