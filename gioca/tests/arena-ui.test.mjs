@@ -16,7 +16,7 @@ test('quick navigation targets exist and playable content precedes local statist
  assert.ok(html.indexOf('id="singleplayer"')<html.indexOf('id="arena-progress"'));
 });
 test('Arena styling respects reduced motion and includes mobile and low-time states',()=>{
- assert.ok(html.includes('/gioca/arena.css?v=1'));
+ assert.match(html,/\/gioca\/arena\.css\?v=\d+/);
  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));
  assert.ok(css.includes('@media(max-width:600px)'));
  assert.ok(css.includes('data-urgent=true'));
