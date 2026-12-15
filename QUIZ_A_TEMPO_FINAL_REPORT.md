@@ -1,3 +1,14 @@
+# Quiz a tempo — checkpoint incrementale R80 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa da R79 `e4fdbeaa8445527f2387329f47519b504885afcc`. Lotto 010, ID q2500_02_026–q2500_02_065: 40 schede confrontate con fonti consultate e registrate individualmente, incluse Disney D23, Framestore, ABC e fonti narrative secondarie. 29 schede riformulate/corrette; 1 riclassificazione; 19 risposte testuali modificate; 0 indici di risposta modificati. Corretti Darkhold già posseduto da Wanda, titolo King Valkyrie, nomi ufficiali delle capre, ruolo di Wong durante il Blip, effetto dell'incantesimo finale di Strange, guida originaria degli Eterni e uso dello Sling Ring da parte di Ned. Sostituiti quesiti ridondanti/tautologici 035,039,053,065 con fatti distinti; equivalenze globali ancora da verificare. Nessuna aggiunta o eliminazione. Le fonti secondarie non equivalgono a certificazione primaria completa.
+
+- Copertura documentata: 1118 / 5.277 (21,19% arrotondato); restano 4.159 schede. Lotto 010: 40/100 registrate. Ripresa: q2500_02_066.
+- Confrontati i 40 hash di partenza con il registro R79, ricalcolati dopo le modifiche, verificati stem, quattro opzioni distinte, indice valido e spiegazione. Controllato che i 40 stem non coincidano fra loro o con altri stem normalizzati nel file Film importato; non è una verifica globale dei duplicati.
+- Delta nominale di difficoltà Film R80: {"normal":-1,"hard":1}. Nessuna uscita dal livello Facile; rimangono da ricalcolare gruppi effettivi e soglie, incluse le modifiche di rotazione R79. Nessuna suite Node/Chromium eseguita in questa sessione. Restano suite completa, simulazioni, duplicati semantici, XP/classifiche/account/prestazioni, versione cache e collaudo finale.
+- Nessuna modifica a main, al database di produzione, agli account o allo staging.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R79 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa da R78 `905f7df558c8c638b6a8547525ba363063368298`. Completato il lotto 009 (q2500_02_006–q2500_02_025): 20 schede confrontate con le fonti effettivamente consultate e registrate individualmente, incluse schede ufficiali Disney D23 e trame dei film. 16 schede riformulate/corrette; 0 riclassificazioni; 11 risposte testuali modificate; 0 indici di risposta modificati. Corretti ruolo di Taskmaster, distruzione della Stanza Rossa, famiglia di copertura e polvere rossa; sostituito un quesito ripetitivo su Dreykov e due formulazioni duplicate/tautologiche su Katy. Mantenuta difficoltà Esperto per q2500_02_018, sostituendo l'identificazione di Morris con l'ispirazione produttiva del suo design. Nessuna aggiunta o eliminazione di schede. Rimossa la singola equivalenza esplicita 013→012 dal motore di rotazione e dal registro perché ora le due domande verificano fatti distinti; ricalcolo globale ancora necessario. Le fonti secondarie non equivalgono a certificazione primaria completa.
