@@ -1,7 +1,8 @@
 import {
  CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
  findCharacter,getDistance,getQuestionPool,getMixedQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
-} from './engine.js?v=27';
+} from './engine.js?v=28';
+import {createQuestionRotation} from './quiz-rotation.js?v=1';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
 import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=5';
@@ -27,6 +28,10 @@ let preferredTier='normal';
 const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
+const QUIZ_HISTORY_KEY=STATS_KEY?STATS_KEY+':quiz-seen-v1':null;
+function readQuizHistory(){try{return QUIZ_HISTORY_KEY&&scopeCurrent()?JSON.parse(localStorage.getItem(QUIZ_HISTORY_KEY)||'[]'):[];}catch{return [];}}
+const quizRotation=createQuestionRotation(QUESTIONS,readQuizHistory());
+function rememberQuizQuestion(q){if(!q?.id)return;quizRotation.merge(readQuizHistory());quizRotation.mark(q);try{if(QUIZ_HISTORY_KEY&&scopeCurrent())localStorage.setItem(QUIZ_HISTORY_KEY,JSON.stringify(quizRotation.snapshot()));}catch{/* In-memory rotation remains active. */}}
 const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard(),eventRenderChanged=createRenderGuard();
 let returnFocus=null,matchTier='normal',storageWritable=true,lobbyUrl='/gioca/',lobbyScroll=0,activeRoute='',routing=false,briefing=null,dailyRun=null,dailyClockKey='',dailyDeadline=0,closingRoute=false,eventRunKey='',eventDeadline=0;
 let state=null,timer=null,passLevel=null,passInfo=null,passEpoch=0,passUserId=null,passAuthClient=null,portalClient=null,activeFilter='all';
@@ -518,13 +523,15 @@ function questionPoolOrWarn(category,min){
 }
 function prepareQuestion(q){
  const options=shuffle(q.a.map((text,index)=>({text,correct:index===q.correct})));
- return {q:q.q,options:options.map(x=>x.text),correct:options.findIndex(x=>x.correct),why:q.why||''};
+ return {id:q.id,q:q.q,options:options.map(x=>x.text),correct:options.findIndex(x=>x.correct),why:q.why||''};
 }
 function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
- const pool=extra?.questions||(category==='all'?getMixedQuestionPool(matchTier,count):shuffle(questions(category)));
+ const rotating=!extra?.questions&&['quiz','survival','hardcore','prestige'].includes(id);
+ if(rotating)quizRotation.merge(readQuizHistory());
+ const pool=extra?.questions||(rotating?quizRotation.select(category,matchTier,count):(category==='all'?getMixedQuestionPool(matchTier,count):shuffle(questions(category))));
  const chosen=pool.slice(0,count);
  if(chosen.length<count){showMessage('Catalogo non sufficiente','Sono disponibili '+chosen.length+' domande, ma questa modalità ne richiede '+count+'.');return;}
- state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false,review:[]};
+ state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false,review:[],rotating,shownIndex:-1};
  renderQuizQuestion();
 }
 function renderQuizQuestion(){
@@ -549,6 +556,7 @@ function renderQuizQuestion(){
  }
  state.remaining=state.timePerQuestion;
  const q=state.questions[state.index],p=panel();p.classList.add('g-quiz-play');
+ if(state.rotating&&state.shownIndex!==state.index){rememberQuizQuestion(q);state.shownIndex=state.index;}
  if(state.localPlayers){
   const player=state.localPlayers[state.index%state.localPlayers.length],turn=el('div','g-match-context');
   turn.append(el('strong','','Turno di '+player.name));
