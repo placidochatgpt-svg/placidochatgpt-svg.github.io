@@ -852,21 +852,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_easy_051",
+    "id": "q_mif_comics_lore_p8_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Victor Borkowski (Earth-616), Douglas Ramsey (Earth-616), Ultron (Earth-616) e Edward Leeds (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quante braccia possiede la versione classica di Spiral nei fumetti Marvel?",
     "a": [
-      "Victor Borkowski (Earth-616)",
-      "Edward Leeds (Earth-616)",
-      "Ultron (Earth-616)",
-      "Douglas Ramsey (Earth-616)"
+      "Quattro",
+      "Sei",
+      "Otto",
+      "Due"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Victor Borkowski (Earth-616) risulta con 184 apparizioni, il conteggio più alto tra le quattro opzioni (Victor Borkowski (Earth-616): 184; Douglas Ramsey (Earth-616): 181; Ultron (Earth-616): 181; Edward Leeds (Earth-616): 181). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Victor_Borkowski_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Spiral ha sei braccia, caratteristica della sua trasformazione.",
+    "source": "https://comicbooks.app/characters/longshot",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
     "id": "q_mif_538_comics_easy_052",
@@ -3113,72 +3113,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_normal_053",
+    "id": "q_mif_comics_lore_p8_001",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Gertrude Yorkes (Earth-616)?",
+    "q": "Quale potere aiuta Longshot a sfuggire ai pericoli nei fumetti Marvel?",
     "a": [
-      "2004",
-      "2003",
-      "2001",
-      "2005"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Gertrude Yorkes (Earth-616) con una prima apparizione nel 2003. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Gertrude_Yorkes_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_054",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Vanessa Fisk (Earth-616)?",
-    "a": [
-      "1969",
-      "1970",
-      "1966",
-      "1963"
+      "Alterare la probabilità a proprio favore",
+      "Diventare invisibile",
+      "Controllare il magnetismo",
+      "Fermare il tempo"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Vanessa Fisk (Earth-616) con una prima apparizione nel 1969. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Vanessa_Fisk_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Longshot può influenzare la fortuna a proprio vantaggio.",
+    "source": "https://www.comics.org/issue/40464/",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_normal_055",
+    "id": "q_mif_comics_lore_p8_003",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Beverly Switzler (Earth-616)?",
+    "q": "Quale di queste capacità possiede Meggan di Excalibur?",
     "a": [
-      "1973",
-      "1975",
-      "1979",
-      "1976"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Beverly Switzler (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Beverly_Switzler_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_056",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Francis Ketch (Earth-616)?",
-    "a": [
-      "1992",
-      "1989",
-      "1990",
-      "1994"
+      "Controllare il metallo",
+      "Generare cloni",
+      "Cambiare aspetto fisico",
+      "Annullare il tempo"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Francis Ketch (Earth-616) con una prima apparizione nel 1990. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Francis_Ketch_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Meggan è una mutaforma in grado di assumere l'aspetto di altre creature.",
+    "source": "https://marvel.fandom.com/wiki/Meggan_Puceanu_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
+  },
+  {
+    "id": "q_mif_comics_lore_p8_005",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale membro di Excalibur proviene dalla specie aliena Shi'ar?",
+    "a": [
+      "Cerise",
+      "Meggan",
+      "Feron",
+      "Micromax"
+    ],
+    "correct": 0,
+    "why": "Cerise è una guerriera Shi'ar che si unisce a Excalibur.",
+    "source": "https://www.marvelcomicsdb.com/characters/1011141",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
+  },
+  {
+    "id": "q_mif_comics_lore_p8_006",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale membro britannico di Excalibur è in grado di riprodurre perfettamente i suoni che ascolta?",
+    "a": [
+      "Micromax",
+      "Kylun",
+      "Feron",
+      "Widget"
+    ],
+    "correct": 1,
+    "why": "Kylun replica i suoni attraverso la sua mutazione.",
+    "source": "https://www.comics.org/character/63119/",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
     "id": "q_mif_comics_lore_p7_013",
@@ -3198,38 +3198,38 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_normal_058",
+    "id": "q_mif_comics_lore_p8_007",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Alexander Aaron (Earth-616)?",
+    "q": "Quale potere usa Micromax nei fumetti di Excalibur?",
     "a": [
-      "2006",
-      "2007",
-      "2000",
-      "2004"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Alexander Aaron (Earth-616) con una prima apparizione nel 2006. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Alexander_Aaron_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_059",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Rachel Carpenter (Earth-616)?",
-    "a": [
-      "1988",
-      "1986",
-      "1987",
-      "1985"
+      "Controllo dei sogni",
+      "Duplicazione corporea",
+      "Variazione delle proprie dimensioni",
+      "Lettura del pensiero"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Rachel Carpenter (Earth-616) con una prima apparizione nel 1987. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Rachel_Carpenter_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Scott Wright può variare dimensioni e massa corporea.",
+    "source": "https://uncannyxmen.net/node/2640",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
+  },
+  {
+    "id": "q_mif_comics_lore_p8_008",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Chi guida originariamente i cacciatori di taglie interdimensionali chiamati Technet?",
+    "a": [
+      "Mojo",
+      "Necrom",
+      "Saturnyne",
+      "Gatecrasher"
+    ],
+    "correct": 3,
+    "why": "Gatecrasher fonda e dirige i Technet.",
+    "source": "https://en.wikipedia.org/wiki/Technet_%28comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
     "id": "q_mif_538_comics_normal_060",
@@ -3895,21 +3895,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_099",
+    "id": "q_mif_comics_lore_p8_016",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jackson Norriss (Earth-616)?",
+    "q": "In quale numero della prima serie di Excalibur debutta Cerise?",
     "a": [
-      "1970",
-      "1972",
-      "1967",
-      "1974"
+      "Numero 42",
+      "Numero 44",
+      "Numero 48",
+      "Numero 46"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jackson Norriss (Earth-616) con una prima apparizione nel 1970. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jackson_Norriss_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Cerise compare per la prima volta in Excalibur #46.",
+    "source": "https://marvel.fandom.com/wiki/Excalibur_Vol_1_46",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
     "id": "q_mif_538_comics_normal_100",
@@ -4133,21 +4133,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_113",
+    "id": "q_mif_comics_lore_p8_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Frank Simpson (Earth-616)?",
+    "q": "In quale numero della serie Excalibur del 1988 debutta Feron?",
     "a": [
-      "1990",
-      "1983",
-      "1986",
-      "1991"
+      "Numero 48",
+      "Numero 42",
+      "Numero 46",
+      "Numero 50"
     ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Frank Simpson (Earth-616) con una prima apparizione nel 1986. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Frank_Simpson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Il debutto di Feron è registrato in Excalibur #48.",
+    "source": "https://marvel.fandom.com/wiki/Excalibur_Vol_1_48",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
     "id": "q_mif_538_comics_normal_114",
@@ -4371,21 +4371,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_127",
+    "id": "q_mif_comics_lore_p8_018",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Blackheart (Earth-616)?",
+    "q": "Come si chiama la principessa di Ee'rath amata da Kylun?",
     "a": [
-      "1988",
-      "1984",
-      "1985",
-      "1989"
+      "Ai'sha",
+      "Sa'tneen",
+      "Cerise",
+      "Lilandra"
     ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Blackheart (Earth-616) con una prima apparizione nel 1989. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Blackheart_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Sa'tneen è la principessa con cui Kylun si fidanza.",
+    "source": "https://uncannyxmen.net/node/46472",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
     "id": "q_mif_538_comics_normal_128",
@@ -4711,140 +4711,140 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_expert_016",
+    "id": "q_mif_comics_lore_p8_004",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Demogoblin (Earth-616) nel catalogo storico?",
+    "q": "Qual è il mestiere di Longshot prima della fuga dalla schiavitù di Mojo?",
     "a": [
-      "Febbraio 1989",
-      "Novembre 1961",
-      "Marzo 1963",
-      "Maggio 1975"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Febbraio 1989 come data della prima apparizione di Demogoblin (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Demogoblin_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_017",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Leopold Stryke (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1950",
-      "Marzo 1941",
-      "Ottobre 1974",
-      "Settembre 1963"
+      "Medico",
+      "Sarto",
+      "Archivista",
+      "Attore d'azione"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Settembre 1963 come data della prima apparizione di Leopold Stryke (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Leopold_Stryke_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Longshot è una star degli spettacoli d'azione di Mojoworld.",
+    "source": "https://en.wikipedia.org/wiki/Longshot_%28Marvel_Comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_expert_018",
+    "id": "q_mif_comics_lore_p8_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Zarathos (Earth-616) nel catalogo storico?",
+    "q": "Quale artista disegna la miniserie originale Longshot del 1985?",
     "a": [
-      "Agosto 1972",
-      "Marzo 1963",
-      "Ottobre 1974",
-      "Marzo 1941"
+      "Arthur Adams",
+      "John Byrne",
+      "Alan Davis",
+      "John Romita Jr."
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Agosto 1972 come data della prima apparizione di Zarathos (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Zarathos_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Arthur Adams realizza i disegni della miniserie scritta da Ann Nocenti.",
+    "source": "https://www.comicsbox.it/serie/LOSH1",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_expert_019",
+    "id": "q_mif_comics_lore_p8_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Sybil Dvorak (Earth-616) nel catalogo storico?",
+    "q": "Quale scienziato di Mojoworld crea Longshot e lo incoraggia a ribellarsi alla schiavitù?",
     "a": [
-      "Gennaio 1979",
-      "Novembre 1961",
-      "Maggio 1975",
-      "Marzo 1941"
+      "Mojo",
+      "Arize",
+      "Necrom",
+      "The High Evolutionary"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Gennaio 1979 come data della prima apparizione di Sybil Dvorak (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Sybil_Dvorak_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Longshot ricorda Arize come il suo creatore e promotore della ribellione.",
+    "source": "https://marvel.fandom.com/wiki/Longshot_Vol_1_5",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_expert_020",
+    "id": "q_mif_comics_lore_p8_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Janice Yanizeski (Earth-616) nel catalogo storico?",
+    "q": "Con quale nome era conosciuta Rita Wayword prima di essere trasformata in Spiral?",
     "a": [
-      "Marzo 1963",
-      "Aprile 1964",
-      "Dicembre 1995",
-      "Agosto 1962"
+      "Lady Mastermind",
+      "Sapphire Styx",
+      "Ricochet Rita",
+      "Red Lotus"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Dicembre 1995 come data della prima apparizione di Janice Yanizeski (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Janice_Yanizeski_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Rita lavorava come stuntwoman sotto il nome di Ricochet Rita.",
+    "source": "https://marvel.fandom.com/wiki/Rita_Wayword_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_expert_021",
+    "id": "q_mif_comics_lore_p8_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Kiskillilla (Earth-616) nel catalogo storico?",
+    "q": "Quale professione svolgeva Scott Wright prima di diventare l'agente mutante Micromax?",
     "a": [
-      "Aprile 1964",
-      "Agosto 1962",
-      "Agosto 1992",
-      "Marzo 1941"
+      "Fotografo",
+      "Avvocato",
+      "Pilota",
+      "Disc jockey"
+    ],
+    "correct": 3,
+    "why": "Scott Wright lavorava alla radio come DJ.",
+    "source": "https://uncannyxmen.net/characters/micromax",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
+  },
+  {
+    "id": "q_mif_comics_lore_p8_013",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale struttura particolare rende lo scheletro di Longshot insolitamente leggero?",
+    "a": [
+      "Ossa cave",
+      "Ossa di vibranio",
+      "Scheletro cartilagineo",
+      "Ossa di adamantio"
+    ],
+    "correct": 0,
+    "why": "Le ossa cave di Longshot ricordano quelle degli uccelli.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=longshot-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
+  },
+  {
+    "id": "q_mif_comics_lore_p8_014",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale giovane mutante viene trasportato da Widget nel mondo di Ee'rath, dove cresce come guerriero?",
+    "a": [
+      "Scott Wright",
+      "Colin McKay",
+      "Jamie Braddock",
+      "Sam Guthrie"
+    ],
+    "correct": 1,
+    "why": "Colin McKay diventa Kylun dopo essere cresciuto nella dimensione alternativa.",
+    "source": "https://marvel.fandom.com/wiki/Excalibur_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
+  },
+  {
+    "id": "q_mif_comics_lore_p8_015",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale membro dei Technet intrappola Rachel Summers grazie ai suoi anelli?",
+    "a": [
+      "Bodybag",
+      "Joyboy",
+      "Ringtoss",
+      "Scatterbrain"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Agosto 1992 come data della prima apparizione di Kiskillilla (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Kiskillilla_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_022",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Steven Harmon (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1992",
-      "Luglio 1963",
-      "Ottobre 1974",
-      "Marzo 1963"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Novembre 1992 come data della prima apparizione di Steven Harmon (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Steven_Harmon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_023",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Johnathon Ohnn (Earth-616) nel catalogo storico?",
-    "a": [
-      "Gennaio 1985",
-      "Marzo 1963",
-      "Settembre 1963",
-      "Luglio 1963"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Gennaio 1985 come data della prima apparizione di Johnathon Ohnn (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Johnathon_Ohnn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Ringtoss utilizza i propri anelli per immobilizzare Rachel.",
+    "source": "https://marvel.fandom.com/wiki/Technet_%28Multiverse%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
     "id": "q_mif_538_comics_expert_024",
@@ -7244,72 +7244,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_legendary_009",
+    "id": "q_mif_comics_lore_p8_019",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Archibald Dyker (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo della serie Excalibur del 1988 appare per la prima volta il piccolo essere metallico Widget?",
     "a": [
-      "37",
-      "31",
-      "33",
-      "34"
+      "Numero 4",
+      "Numero 2",
+      "Numero 1",
+      "Numero 6"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Archibald Dyker (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Archibald_Dyker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Widget debutta in Excalibur #1.",
+    "source": "https://marvel.fandom.com/wiki/Excalibur_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_legendary_010",
+    "id": "q_mif_comics_lore_p8_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Douglas Birely (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale piccolo membro dei Technet chiama Gatecrasher con l'appellativo di madre?",
     "a": [
-      "39",
-      "33",
-      "37",
-      "35"
+      "Ferro",
+      "Elmo",
+      "Thug",
+      "Yap"
     ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Douglas Birely (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Douglas_Birely_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Yap manifesta un forte attaccamento a Gatecrasher e la chiama madre.",
+    "source": "https://marvel.fandom.com/wiki/Yap_%28Multiverse%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_legendary_011",
+    "id": "q_mif_comics_lore_p8_021",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Quasi-Motivational Destruct Organism (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Su quale Terra alternativa è ambientato il futuro da cui proviene la coscienza di Kitty Pryde associata a Widget?",
     "a": [
-      "33",
-      "39",
-      "35",
-      "31"
+      "Terra-811",
+      "Terra-1610",
+      "Terra-928",
+      "Terra-295"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Quasi-Motivational Destruct Organism (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Quasi-Motivational_Destruct_Organism_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Widget è legato alla Katherine Pryde della linea temporale di Giorni di un futuro passato, Terra-811.",
+    "source": "https://marvel.fandom.com/wiki/Katherine_Pryde_%28Earth-811%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_legendary_012",
+    "id": "q_mif_comics_lore_p8_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Albert Potter (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale antica proprietà delle spade di Kylun impedisce loro di ferire determinati avversari?",
     "a": [
-      "34",
-      "38",
-      "33",
-      "28"
+      "Si spezzano contro il vibranio",
+      "Non feriscono chi è puro di cuore",
+      "Funzionano solo in assenza di luce",
+      "Si dissolvono a contatto con l'acqua"
     ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Albert Potter (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Albert_Potter_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Le lame incantate create da Zz'ria non possono danneggiare chi possiede autentica purezza d'animo.",
+    "source": "https://uncannyxmen.net/node/46472",
+    "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
     "id": "q_mif_538_comics_legendary_013",

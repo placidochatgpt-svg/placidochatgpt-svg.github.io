@@ -75,3 +75,8 @@ Sostituite 12 domande statistiche con quesiti originali su Power Pack, Inumani e
 ## Settima revisione editoriale — 15 dicembre 2026
 
 Sostituite 20 domande statistiche con quesiti su Werewolf by Night, Elsa Bloodstone, Machine Man, Sleepwalker, Deathlok, Brother Voodoo e Darkhold. Fonti consultate: Marvel Database, Grand Comics Database e Marvel Comics; riferimenti individuali nei record. Conservate numerosità e difficoltà. Controllati ID, unicità testuale normalizzata rispetto alla banca e ai quesiti importati, quattro alternative distinte e indici di risposta. Avanzamento sostituzione del censimento storico: 134/566 (23.67%), 432 rimanenti. Non equivale a verifica semantica integrale del catalogo.
+
+
+## Ottava revisione editoriale — 15 dicembre 2026
+
+Sostituite 22 domande statistiche con quesiti su Excalibur, Mojoworld e Technet. Riferimenti individuali dai risultati indicizzati di Grand Comics Database, Marvel Database, MarvelDirectory, ComicsBox, UncannyXMen.net e altre fonti secondarie. Alcune pagine Fandom non erano direttamente apribili: usati solo fatti riscontrabili negli estratti. Controllati ID, unicità testuale normalizzata nella banca e nei quesiti importati, quattro alternative distinte, indici di risposta e distribuzione dei livelli. Avanzamento sostituzione del censimento storico: 156/566 (27.56%), 410 rimanenti. Non equivale a verifica semantica integrale del catalogo né a collaudo browser.
