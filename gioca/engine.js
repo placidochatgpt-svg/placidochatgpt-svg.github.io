@@ -317,6 +317,204 @@ const QUESTION_EDITORIAL_CORRECTIONS = {
    "Angelo"
   ],
   "why": "Il visore di Ciclope gli permette di controllare l'emissione dei raggi ottici."
+ },
+ "q_str_9": {
+  "q": "In Doctor Strange nel Multiverso della Follia, dove si trovano le iscrizioni originali da cui è stato copiato il Darkhold?",
+  "a": [
+   "Kamar-Taj",
+   "Monte Wundagore",
+   "Torre degli Illuminati",
+   "Dimensione Specchio"
+  ],
+  "why": "Le iscrizioni originali del Darkhold si trovano nel tempio sul Monte Wundagore.",
+  "acceptedKeywords": [
+   "wundagore",
+   "monte wundagore"
+  ]
+ },
+ "q_str_10": {
+  "q": "In Across the Spider-Verse, quale tecnologia dell'orologio della Spider-Society evita ai visitatori di subire il glitch nelle altre realtà?",
+  "a": [
+   "Un dispositivo di occultamento",
+   "Uno stabilizzatore dimensionale",
+   "Un generatore di ragnatele",
+   "Un inibitore del senso di ragno"
+  ],
+  "why": "Il dispositivo da polso consente di viaggiare tra realtà e stabilizza chi si trova fuori dal proprio universo."
+ },
+ "q_tr2_052": {
+  "q": "In L'incredibile Hulk (2008), quale scienziato viene costretto da Blonsky a somministrargli il sangue di Banner?",
+  "why": "Samuel Sterns somministra a Blonsky il sangue sintetizzato di Banner; la trasformazione interagisce con il siero già ricevuto dal soldato.",
+  "source": "https://marvel.fandom.com/wiki/Samuel_Sterns_%28Earth-199999%29"
+ },
+ "q_tr2_053": {
+  "q": "In WandaVision, quale tipo di rune usa Wanda per neutralizzare la magia di Agatha nella battaglia finale?",
+  "a": [
+   "Rune di teletrasporto",
+   "Rune che riservano la magia a chi le ha tracciate",
+   "Rune di resurrezione",
+   "Rune di illusione permanente"
+  ],
+  "why": "Le rune impediscono alle altre streghe di usare la magia nello spazio in cui sono state tracciate.",
+  "acceptedKeywords": [
+   "rune"
+  ]
+ },
+ "q_tr2_058": {
+  "q": "In Loki, quale variante si nasconde nell'apocalisse di Lamentis-1 dopo essere fuggita dalla TVA insieme a Loki?",
+  "why": "Sylvie raggiunge Lamentis-1 insieme a Loki usando un TemPad; l'apocalisse rende difficile individuare ramificazioni."
+ },
+ "q_tr2_063": {
+  "q": "In Black Panther: Wakanda Forever, quale soprannome spagnolo dato a Namor viene collegato all'origine del suo nome?",
+  "a": [
+   "El niño sin amor",
+   "El rey del mar",
+   "El hijo del sol",
+   "El guardián del agua"
+  ],
+  "why": "Namor racconta che un sacerdote spagnolo lo definì un bambino senza amore, da cui deriva il nome Namor.",
+  "acceptedKeywords": [
+   "el niño sin amor",
+   "nino sin amor"
+  ]
+ },
+ "q_tr2_064": {
+  "q": "In Ant-Man and the Wasp, quale scienziato è il marito di Janet e partecipa alla costruzione del tunnel quantico per recuperarla?",
+  "why": "Hank Pym e Hope lavorano al tunnel per riportare Janet dal Regno Quantico."
+ },
+ "q_oss_4": {
+  "q": "In quale anno ha debuttato la serie live-action Inhumans, incentrata sulla famiglia reale di Attilan?",
+  "a": [
+   "2015",
+   "2017",
+   "2019",
+   "2021"
+  ],
+  "why": "La serie Inhumans ha debuttato nel 2017."
+ },
+ "q_oss_9": {
+  "q": "In What If...? stagione 1, quale titolo ha l'episodio in cui l'Osservatore recluta i Guardiani del Multiverso?",
+  "a": [
+   "What If... The Watcher Broke His Oath?",
+   "What If... Ultron Won?",
+   "What If... Thor Were an Only Child?",
+   "What If... Doctor Strange Lost His Heart Instead of His Hands?"
+  ],
+  "why": "Il nono episodio si intitola What If... The Watcher Broke His Oath?."
+ },
+ "q_tr2_069": {
+  "q": "Quale personaggio si sente parlare fuori campo a Dane Whitman nella seconda scena dei titoli di coda di Eternals?",
+  "why": "La voce fuori campo è quella di Blade, interpretato da Mahershala Ali; non lo si vede in scena."
+ },
+ "q_tr2_080": {
+  "q": "In Moon Knight, quale identità guida la limousine nella scena dei titoli di coda dell'ultimo episodio?",
+  "a": [
+   "Steven Grant",
+   "Jake Lockley",
+   "Marc Spector",
+   "Arthur Harrow"
+  ],
+  "correct": 1,
+  "why": "Jake Lockley è la terza identità rivelata nella scena finale, al servizio di Khonshu.",
+  "acceptedKeywords": [
+   "jake lockley",
+   "lockley"
+  ]
+ },
+ "q_tr2_082": {
+  "q": "In Ms. Marvel, quale membro della famiglia di Kamala recupera un bracciale nel 1942 in un tempio dell'India britannica?",
+  "why": "Aisha recupera il bracciale insieme agli altri Clandestini; non ne viene indicata come creatrice."
+ },
+ "q_tr2_084": {
+  "q": "Nella scena a metà dei titoli di coda di Doctor Strange (2016), quale parente Thor dichiara di cercare insieme a Loki?",
+  "a": [
+   "Odino",
+   "Frigga",
+   "Hela",
+   "Heimdall"
+  ],
+  "correct": 0,
+  "why": "Thor spiega a Strange di essere sulla Terra per cercare Odino insieme a Loki.",
+  "acceptedKeywords": [
+   "odino",
+   "odin"
+  ]
+ },
+ "q_tr2_107": {
+  "q": "In Spider-Man: Across the Spider-Verse, quale versione di Miles Morales si rivela essere Prowler su Terra-42?",
+  "a": [
+   "Miles Morales di Terra-42",
+   "Miles Morales di Terra-1610B",
+   "Aaron Davis di Terra-1610B",
+   "Jefferson Davis di Terra-42"
+  ],
+  "why": "Il Miles nativo di Terra-42 è Prowler; suo zio Aaron è vivo e collabora con lui.",
+  "acceptedKeywords": [
+   "miles morales",
+   "miles di terra 42"
+  ]
+ },
+ "q_v3_071": {
+  "q": "In Captain America: The Winter Soldier, quale scienziato della HYDRA sopravvive come coscienza digitalizzata nella base di Camp Lehigh?",
+  "a": [
+   "Arnim Zola",
+   "Abraham Erskine",
+   "Heinz Kruger",
+   "Daniel Whitehall"
+  ],
+  "correct": 0,
+  "why": "Arnim Zola rivela a Steve e Natasha di aver trasferito la propria coscienza in un sistema informatico.",
+  "acceptedKeywords": [
+   "arnim zola",
+   "zola"
+  ]
+ },
+ "q_v3_127": {
+  "q": "In Shang-Chi, quale creatura priva di volto accompagna Trevor Slattery e aiuta il gruppo a raggiungere Ta Lo?",
+  "a": [
+   "Un hundun",
+   "Un qilin",
+   "Un fenghuang",
+   "Un drago"
+  ],
+  "correct": 0,
+  "why": "Morris è un hundun, una creatura alata priva di volto che conosce il passaggio per Ta Lo.",
+  "acceptedKeywords": [
+   "hundun",
+   "morris"
+  ]
+ },
+ "q_v3_143": {
+  "q": "In Spider-Man: No Way Home, quale dei tre Peter Parker racconta di aver combattuto un alieno nello spazio?",
+  "a": [
+   "Peter Parker di Tobey Maguire",
+   "Peter Parker di Andrew Garfield",
+   "Peter Parker di Tom Holland",
+   "Nessuno dei tre"
+  ],
+  "correct": 2,
+  "why": "Il Peter del MCU ha combattuto nello spazio in Infinity War; quello di Tobey Maguire racconta invece il suo scontro con un simbionte alieno.",
+  "acceptedKeywords": [
+   "tom holland",
+   "peter parker del mcu"
+  ],
+  "source": "https://movies.fandom.com/wiki/Spider-Man%3A_No_Way_Home/Transcript"
+ },
+ "q_v3_145": {
+  "q": "In Captain America: Civil War, quale Avenger viene tenuta nel complesso degli Avengers sotto la sorveglianza di Visione prima di essere liberata da Clint?",
+  "why": "Wanda viene trattenuta nel complesso; Clint Barton la aiuta a raggiungere la squadra di Steve Rogers."
+ },
+ "q_new_e_045": {
+  "q": "Quale titolo originale porta l'episodio di X-Men '97 in cui Gambit si sacrifica durante l'attacco a Genosha?",
+  "a": [
+   "To Me, My X-Men",
+   "Remember It",
+   "Fire Made Flesh",
+   "Bright Eyes"
+  ],
+  "correct": 1,
+  "why": "L'episodio 5 della prima stagione, Remember It, racconta l'attacco a Genosha.",
+  "source": "https://www.gamesradar.com/x-men-97-episode-easter-eggs/"
  }
 };
 export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS].map(q => {
