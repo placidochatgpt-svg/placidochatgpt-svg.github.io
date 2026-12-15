@@ -1,3 +1,14 @@
+# Quiz a tempo — checkpoint incrementale R75 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa da R74 `476a3c10daacebfb5d4bb2bec08f8126467c2154`. Lotto 008, ID q2500_01_055–q2500_01_084: 30 schede sottoposte a revisione con evidenza individuale (trame/cast, Disney D23, TIME, IMDb e wiki specialistica). 21 schede riformulate/corrette; 3 riclassificate; 1 chiave di risposta modificata (q2500_01_073: Steve Rogers, non Natasha Romanoff, per il colpo al fianco mentre combatte accanto a Thor). Corretti anche il falso presupposto del jet pilotato da Stark, il controllo mentale attribuito al Tesseract, il titolo di dio attribuito a Thanos, il ruolo di Fury e i distrattori geografici sovrapposti. Nessuna aggiunta o eliminazione di schede. Le fonti secondarie non equivalgono a certificazione primaria completa; il caso 073 richiede incrocio ulteriore prima del rilascio.
+
+- Copertura documentata: 947 / 5.277 (17,95% arrotondato); restano 4.330 schede. Lotto 008: 69/100 registrate. Ripresa: q2500_01_085.
+- Confrontati i 30 hash di partenza con il registro R74, ricalcolati dopo le modifiche, verificati stem, quattro opzioni distinte, indice valido e spiegazione. Controllato anche che i 30 stem non coincidano con altri stem normalizzati nel file Film importato; non è una verifica globale dei duplicati.
+- Delta nominale di difficoltà Film R75: {"easy":-1,"normal":-1,"hard":2}. Il margine Facile è critico; ricalcolare i gruppi effettivi e ripristinare qualsiasi soglia inferiore a 500 prima di ulteriori spostamenti in uscita e prima della pubblicazione. Non dichiarare soglie R75 certificate. Nessuna suite Node/Chromium eseguita in questa sessione; i test R71/R72 sono storici. Restano suite completa, simulazioni, duplicati semantici, XP/classifiche/account/prestazioni e collaudo finale.
+- Nessuna modifica a main, al database di produzione, agli account o allo staging.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R74 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa da R73 `8a697366d889d7c0da44872cddb44c302ddd87d7`. Lotto 008, ID q2500_01_035–q2500_01_054: 20 schede confrontate con le fonti secondarie individualmente registrate, 13 schede riformulate/corrette e 2 riclassificate (una Facile → Normale, una Normale → Difficile). Corrette fra l'altro la premessa su Peggy Carter, la natura della trasformazione di Blonsky, il riferimento alla scena finale di Hulk e il tipo di bevanda. Nessun cambio del numero di schede o della chiave di risposta. Fonti: schede dei tre film su Wikipedia e Entertainment Weekly per la scena finale di Hulk. Non costituisce certificazione primaria completa.
