@@ -1,8 +1,8 @@
 import {
  CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
  findCharacter,getDistance,getQuestionPool,getMixedQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
-} from './engine.js?v=33';
-import {createQuestionRotation} from './quiz-rotation.js?v=3';
+} from './engine.js?v=34';
+import {createQuestionRotation} from './quiz-rotation.js?v=4';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
 import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=5';
