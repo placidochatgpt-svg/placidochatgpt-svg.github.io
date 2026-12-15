@@ -111,11 +111,18 @@ test('catalogo editoriale Fumetti mantiene domande originali complete',()=>{
  assert.equal(COMICS_CORE_QUESTIONS.length,102);
  assert.ok(COMICS_CORE_QUESTIONS.every(q=>q.why&&q.sourcePool==='editorial-comics-core'));
 });
-test('catalogo storico Comics aggiunge 566 domande con quattro opzioni e fonti',()=>{
+test('catalogo Comics storico e sostituzioni editoriali: 566 domande con fonti',()=>{
  assert.equal(COMICS_CHARACTER_QUESTIONS.length,566);
  const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,COMICS_CHARACTER_QUESTIONS.filter(q=>q.difficulty===t).length]));
  assert.deepEqual(distribution,{easy:122,normal:121,expert:163,legendary:160});
- assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool==='fivethirtyeight-marvel-wikia-2014'&&q.source?.startsWith('https://marvel.fandom.com/wiki/')));
+ const historical=COMICS_CHARACTER_QUESTIONS.filter(q=>q.sourcePool==='fivethirtyeight-marvel-wikia-2014');
+ const lore=COMICS_CHARACTER_QUESTIONS.filter(q=>q.sourcePool==='editorial-comics-lore-20261215');
+ assert.equal(historical.length,540);
+ assert.equal(lore.length,26);
+ assert.equal(lore.filter(q=>q.difficulty==='easy').length,18);
+ assert.equal(lore.filter(q=>q.difficulty==='normal').length,8);
+ assert.ok(lore.every(q=>q.why&&!/censimento|catalogo storico|apparizioni fumettistiche/i.test(q.q)));
+ assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&['fivethirtyeight-marvel-wikia-2014','editorial-comics-lore-20261215'].includes(q.sourcePool)&&q.source?.startsWith('https://marvel.fandom.com/wiki/')));
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
@@ -262,3 +269,12 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
  assert.ok(!byId.get('q_new_b_102').q.includes('Havok'));
  assert.ok(!byId.get('q_rec_8').q.includes('hot-dog'));
 });
+
+ test('correzioni canoniche del secondo audit',()=>{
+ const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+ assert.equal(byId.get('q_tr2_036').a[byId.get('q_tr2_036').correct],'Helmut Zemo');
+ assert.ok(byId.get('q_tr2_033').q.includes('Riot'));
+ assert.equal(byId.get('q2500_12_216').a[byId.get('q2500_12_216').correct],'Margo Damian');
+ assert.ok(byId.get('q2500_04_186').q.includes('Umar'));
+ assert.ok(["q_mif_538_comics_easy_001","q_mif_538_comics_easy_002","q_mif_538_comics_easy_003","q_mif_538_comics_easy_004","q_mif_538_comics_easy_005","q_mif_538_comics_easy_006","q_mif_538_comics_easy_007","q_mif_538_comics_easy_008","q_mif_538_comics_easy_009","q_mif_538_comics_easy_010","q_mif_538_comics_easy_011","q_mif_538_comics_easy_012","q_mif_538_comics_easy_013","q_mif_538_comics_easy_014","q_mif_538_comics_easy_016","q_mif_538_comics_easy_017","q_mif_538_comics_easy_018","q_mif_538_comics_easy_019","q_mif_538_comics_normal_002","q_mif_538_comics_normal_003","q_mif_538_comics_normal_004","q_mif_538_comics_normal_005","q_mif_538_comics_normal_006","q_mif_538_comics_normal_007","q_mif_538_comics_normal_008","q_mif_538_comics_normal_009"].every(id=>!byId.has(id)));
+ });
