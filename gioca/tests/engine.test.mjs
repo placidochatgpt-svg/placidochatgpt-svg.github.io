@@ -708,3 +708,8 @@ test('R66 film editorial fixes use correct answers and retain tiers',()=>{
  assert.match(byId.get('q_tr2_082').q,/recupera/);
  assert.match(byId.get('q_v3_145').q,/Visione/);
 });
+
+test('R67 legendary editorial fixes preserve answers and metadata',()=>{
+ const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+ for(const [id,answer] of [['q_ven_10','Jackson Norriss'],['q_oss_10','Clint Barton'],['q_tr2_079','Gemma della Mente'],['q_tr2_083','Journey Into Mystery'],['q_tr2_121','Oscar Isaac'],['q_v3_014','Henry Cavill'],['q2500_06_016','Classic Loki'],['q2500_06_021','Estrattore di aura temporale'],['q2500_06_062','Taweret'],['q2500_06_088','William Kaplan']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);assert.equal(q.difficulty,'legendary',id);assert.ok(q.acceptedKeywords.includes(answer),id);}
+});
