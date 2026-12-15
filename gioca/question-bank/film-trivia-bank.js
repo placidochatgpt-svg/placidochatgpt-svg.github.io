@@ -4,7 +4,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_001",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "In Agatha All Along, quale programma Sharon cita durante la prova della casa?",
     "a": [
@@ -38,7 +38,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_003",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "hard",
     "project": null,
     "q": "Quale frase di WandaVision viene ripresa da Sharon nell'episodio 3 di Agatha All Along?",
     "a": [
@@ -55,7 +55,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_004",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Quale brano dei Yeah Yeah Yeahs accompagna la chiusura del terzo episodio di Agatha All Along?",
     "a": [
@@ -106,7 +106,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_007",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "A quale orario resta fermo l'orologio nella stanza degli interrogatori di Agatha All Along?",
     "a": [
@@ -123,7 +123,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_008",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale libro è nascosto nell'anagramma del titolo mostrato nella biblioteca di Agatha All Along?",
     "a": [
@@ -157,7 +157,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_010",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale serie a fumetti viene richiamata da Darren Cross con la frase pronunciata in Ant-Man?",
     "a": [
@@ -174,7 +174,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_011",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale bibita già vista in The Incredible Hulk compare nelle pubblicità di Ant-Man?",
     "a": [
@@ -191,7 +191,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_012",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Come si chiama l'hotel in cui alloggia Scott in Ant-Man?",
     "a": [
@@ -242,7 +242,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_015",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale traccia è visibile sull'erba della nuova base degli Avengers in Ant-Man?",
     "a": [
@@ -259,7 +259,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_016",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "hard",
     "project": null,
     "q": "Quale supereroe viene suggerito dal reporter nella scena del notiziario di Ant-Man?",
     "a": [
@@ -276,7 +276,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_017",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale simbolo è tatuato sul collo di uno degli acquirenti all'asta di Yellowjacket?",
     "a": [
@@ -293,7 +293,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_018",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "hard",
     "project": null,
     "q": "Quale struttura dello S.H.I.E.L.D. appare ancora in costruzione nel prologo del 1989 di Ant-Man?",
     "a": [
@@ -327,7 +327,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_020",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "Perché i cartellini con i nomi Jack e Darby compaiono al Baskin-Robbins in Ant-Man?",
     "a": [
@@ -344,7 +344,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_021",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Chi interpreta il capitano della barca turistica in Ant-Man and the Wasp?",
     "a": [
@@ -361,7 +361,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_022",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale film guardano Scott, Hope e Cassie alla fine di Ant-Man and the Wasp?",
     "a": [
@@ -378,7 +378,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_023",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale film è trasmesso in televisione mentre Scott è agli arresti domiciliari in Ant-Man and the Wasp?",
     "a": [
@@ -446,7 +446,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_027",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "Quale parola è scritta sulla lavagna dietro Bill Foster in Ant-Man and the Wasp?",
     "a": [
@@ -497,7 +497,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_030",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "hard",
     "project": null,
     "q": "Quale riconoscimento riceve Scott al Baskin-Robbins in Quantumania?",
     "a": [
@@ -514,7 +514,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_031",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "hard",
     "project": null,
     "q": "Come si intitola il libro autobiografico scritto da Scott Lang in Quantumania?",
     "a": [
@@ -565,7 +565,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_034",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale chip di intelligenza artificiale di Tony porta il nome della sposa androide di Ultron nei fumetti?",
     "a": [
@@ -582,7 +582,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_035",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Chi presta la voce ai droni Iron Legion in Avengers: Age of Ultron?",
     "a": [
@@ -769,7 +769,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_046",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "hard",
     "project": null,
     "q": "Che cosa si trova nella casa di Thor a New Asgard in Endgame?",
     "a": [
@@ -786,7 +786,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_047",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Quali dispenser di caramelle si vedono accanto a Stormbreaker nella stanza di Thor in Endgame?",
     "a": [
@@ -803,7 +803,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_048",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Con quale oggetto Smart Hulk preme i piccoli interruttori della console in Endgame?",
     "a": [
@@ -854,7 +854,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_051",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "In Endgame, come entra Wasp nella scena dei portali?",
     "a": [
@@ -871,7 +871,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_052",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "Quale errore di continuità si nota nello scudo di Captain America nella scena dei portali di Endgame?",
     "a": [
@@ -905,7 +905,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_054",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "hard",
     "project": null,
     "q": "Quali eroi compaiono nel logo Marvel all'inizio di Endgame?",
     "a": [
@@ -922,7 +922,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_055",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Che cosa fa Stan Lee nel cameo ambientato a Camp Lehigh nel 1970 in Endgame?",
     "a": [
@@ -990,7 +990,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_059",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale numero è riportato sul deposito in cui Scott Lang ritrova il furgone in Endgame?",
     "a": [
@@ -1007,7 +1007,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_060",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "Quale libro sta leggendo la guardia interpretata da Ken Jeong nella struttura di deposito in Endgame?",
     "a": [
@@ -1024,7 +1024,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_061",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "A chi appartengono alcuni nomi sulla parete commemorativa dei Vanished in Endgame?",
     "a": [
@@ -1058,7 +1058,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_063",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale gusto di Ben & Jerry's sta mangiando Hulk in Endgame?",
     "a": [
@@ -1109,7 +1109,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_066",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale logo compare sulle auto che inseguono la famiglia all'inizio di Black Widow?",
     "a": [
@@ -1126,7 +1126,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_067",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "Che cosa si trova sulla scrivania di Hank Pym nel 1970 in Endgame?",
     "a": [
@@ -1143,7 +1143,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_068",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "hard",
     "project": null,
     "q": "Quale personaggio di Agent Carter appare come autista di Howard Stark in Endgame?",
     "a": [
@@ -1160,7 +1160,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_069",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale personaggio extraterrestre si intravede dietro Hope durante la battaglia finale di Endgame?",
     "a": [
@@ -1194,7 +1194,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_071",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "hard",
     "project": null,
     "q": "Quale frase si scambiano Steve e Bucky prima che Steve parta per restituire le Gemme in Endgame?",
     "a": [
@@ -1228,7 +1228,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_073",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "hard",
     "project": null,
     "q": "Come chiama Tony Doctor Strange durante la pianificazione della rapina in Endgame?",
     "a": [
@@ -1262,7 +1262,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_075",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale nave di Thor: Ragnarok si riconosce tra i rottami all'inizio di Infinity War?",
     "a": [
@@ -1330,7 +1330,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_079",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "hard",
     "project": null,
     "q": "Che cosa succede agli occhiali da sole di Tony quando attiva l'armatura nanotecnologica in Infinity War?",
     "a": [
@@ -1517,7 +1517,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_090",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale film di James Bond guarda Natasha mentre si nasconde in Norvegia in Black Widow?",
     "a": [
@@ -1551,7 +1551,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_092",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "hard",
     "project": null,
     "q": "A quale film fanno riferimento le scarpe auto-allaccianti create da Shuri in Black Panther?",
     "a": [
@@ -1568,7 +1568,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_093",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Quale marchio di sandali T'Challa indossa e Shuri prende in giro in Black Panther?",
     "a": [
@@ -1619,7 +1619,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_096",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Con quale ruolo viene accreditato Stan Lee in Black Panther?",
     "a": [
