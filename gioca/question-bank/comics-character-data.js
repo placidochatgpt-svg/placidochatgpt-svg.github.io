@@ -1940,174 +1940,174 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_easy_115",
+    "id": "q_mif_comics_lore_p24_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Humberto Lopez (Earth-616), Luchino Nefaria (Earth-616), Jennifer Kale (Earth-616) e Morgan le Fay (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale animale preistorico accompagna Ka-Zar nelle sue avventure?",
     "a": [
-      "Luchino Nefaria (Earth-616)",
-      "Morgan le Fay (Earth-616)",
-      "Humberto Lopez (Earth-616)",
-      "Jennifer Kale (Earth-616)"
+      "Un velociraptor",
+      "Un mammut",
+      "Una tigre dai denti a sciabola",
+      "Uno pteranodonte"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Humberto Lopez (Earth-616) risulta con 66 apparizioni, il conteggio più alto tra le quattro opzioni (Humberto Lopez (Earth-616): 66; Luchino Nefaria (Earth-616): 65; Jennifer Kale (Earth-616): 65; Morgan le Fay (Earth-616): 65). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Humberto_Lopez_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Zabu è un felino dai denti a sciabola e il compagno di Ka-Zar.",
+    "source": "https://comicvine.gamespot.com/ka-zar/4005-3558/",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_easy_116",
+    "id": "q_mif_comics_lore_p24_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Shuri (Earth-616), Gateway (Earth-616), Justin Hammer (Earth-616) e Michael Steel (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale continente si trova la Terra Selvaggia dei fumetti Marvel?",
     "a": [
-      "Shuri (Earth-616)",
-      "Gateway (Earth-616)",
-      "Justin Hammer (Earth-616)",
-      "Michael Steel (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Shuri (Earth-616) risulta con 65 apparizioni, il conteggio più alto tra le quattro opzioni (Shuri (Earth-616): 65; Gateway (Earth-616): 64; Justin Hammer (Earth-616): 64; Michael Steel (Earth-616): 64). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Shuri_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_117",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Lily Hollister (Earth-616), En Dwi Gast (Earth-616), Franklin Hall (Earth-616) e Krang (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "En Dwi Gast (Earth-616)",
-      "Krang (Earth-616)",
-      "Franklin Hall (Earth-616)",
-      "Lily Hollister (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Lily Hollister (Earth-616) risulta con 64 apparizioni, il conteggio più alto tra le quattro opzioni (Lily Hollister (Earth-616): 64; En Dwi Gast (Earth-616): 63; Franklin Hall (Earth-616): 63; Krang (Earth-616): 63). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Lily_Hollister_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_118",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Jeanne Foucault (Earth-616), Arkady Rossovich (Earth-616), Bruno Horgan (Earth-616) e Owen Reece (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Jeanne Foucault (Earth-616)",
-      "Bruno Horgan (Earth-616)",
-      "Owen Reece (Earth-616)",
-      "Arkady Rossovich (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Jeanne Foucault (Earth-616) risulta con 63 apparizioni, il conteggio più alto tra le quattro opzioni (Jeanne Foucault (Earth-616): 63; Arkady Rossovich (Earth-616): 62; Bruno Horgan (Earth-616): 62; Owen Reece (Earth-616): 62). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jeanne_Foucault_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_119",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Brandon Sharpe (Earth-616), Plan Chu (Earth-616), Modred (Earth-616) e William Connors (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Plan Chu (Earth-616)",
-      "William Connors (Earth-616)",
-      "Brandon Sharpe (Earth-616)",
-      "Modred (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Brandon Sharpe (Earth-616) risulta con 62 apparizioni, il conteggio più alto tra le quattro opzioni (Brandon Sharpe (Earth-616): 62; Plan Chu (Earth-616): 61; Modred (Earth-616): 61; William Connors (Earth-616): 61). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Brandon_Sharpe_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_120",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Venus (Siren) (Earth-616), Onslaught (Psychic Entity) (Earth-616), Impossible Man (Earth-616) e Irene Merryweather (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Venus (Siren) (Earth-616)",
-      "Onslaught (Psychic Entity) (Earth-616)",
-      "Impossible Man (Earth-616)",
-      "Irene Merryweather (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Venus (Siren) (Earth-616) risulta con 61 apparizioni, il conteggio più alto tra le quattro opzioni (Venus (Siren) (Earth-616): 61; Onslaught (Psychic Entity) (Earth-616): 60; Impossible Man (Earth-616): 60; Irene Merryweather (Earth-616): 60). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Venus_(Siren)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_121",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra E.V.A. (Earth-616), Melvin Potter (Earth-616), Kro (Earth-616) e Ruth Bat-Seraph (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "E.V.A. (Earth-616)",
-      "Kro (Earth-616)",
-      "Melvin Potter (Earth-616)",
-      "Ruth Bat-Seraph (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, E.V.A. (Earth-616) risulta con 60 apparizioni, il conteggio più alto tra le quattro opzioni (E.V.A. (Earth-616): 60; Melvin Potter (Earth-616): 59; Kro (Earth-616): 59; Ruth Bat-Seraph (Earth-616): 59). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/E.V.A._(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_122",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Toni Turner (Earth-616), Cassandra Webb (Earth-616), Greg Willis (Earth-616) e Debra Whitman (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Cassandra Webb (Earth-616)",
-      "Toni Turner (Earth-616)",
-      "Debra Whitman (Earth-616)",
-      "Greg Willis (Earth-616)"
+      "Africa",
+      "Antartide",
+      "Asia",
+      "Sud America"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Toni Turner (Earth-616) risulta con 59 apparizioni, il conteggio più alto tra le quattro opzioni (Toni Turner (Earth-616): 59; Cassandra Webb (Earth-616): 58; Greg Willis (Earth-616): 58; Debra Whitman (Earth-616): 58). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Toni_Turner_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La Terra Selvaggia è una regione nascosta dell'Antartide.",
+    "source": "https://marvel.fandom.com/wiki/Karl_Lykos_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_easy_123",
+    "id": "q_mif_comics_lore_p24_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Korr (Moloid) (Earth-616), Philippa Sontag (Earth-616), Duvid Fortunov (Earth-616) e Quincy Harker (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale eroina della Terra Selvaggia è conosciuta come Shanna la Diavolessa?",
     "a": [
-      "Duvid Fortunov (Earth-616)",
-      "Quincy Harker (Earth-616)",
-      "Korr (Moloid) (Earth-616)",
-      "Philippa Sontag (Earth-616)"
+      "Shanna O'Hara",
+      "Tanya Anderssen",
+      "Jessica Drew",
+      "Barbara Morse"
     ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Korr (Moloid) (Earth-616) risulta con 58 apparizioni, il conteggio più alto tra le quattro opzioni (Korr (Moloid) (Earth-616): 58; Philippa Sontag (Earth-616): 57; Duvid Fortunov (Earth-616): 57; Quincy Harker (Earth-616): 57). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Korr_(Moloid)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Shanna O'Hara è la protagonista della serie Shanna, the She-Devil.",
+    "source": "https://it.wikipedia.org/wiki/Shanna",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_easy_124",
+    "id": "q_mif_comics_lore_p24_004",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Max Modell (Earth-616), James Braddock Jr. (Earth-616), Johann Fennhoff (Earth-616) e Ayesha (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale forma assume Karl Lykos quando si trasforma in Sauron?",
     "a": [
-      "Johann Fennhoff (Earth-616)",
-      "Ayesha (Earth-616)",
-      "James Braddock Jr. (Earth-616)",
-      "Max Modell (Earth-616)"
+      "Un lupo umanoide",
+      "Un gorilla umanoide",
+      "Un serpente umanoide",
+      "Uno pteranodonte umanoide"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Max Modell (Earth-616) risulta con 57 apparizioni, il conteggio più alto tra le quattro opzioni (Max Modell (Earth-616): 57; James Braddock Jr. (Earth-616): 56; Johann Fennhoff (Earth-616): 56; Ayesha (Earth-616): 56). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Max_Modell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La trasformazione gli conferisce caratteristiche da pterosauro.",
+    "source": "https://marvel.fandom.com/wiki/Karl_Lykos_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_005",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "In quale disciplina scientifica è specializzato l'Alto Evoluzionario?",
+    "a": [
+      "Astrofisica",
+      "Informatica",
+      "Genetica",
+      "Geologia"
+    ],
+    "correct": 2,
+    "why": "Wyndham studia e manipola l'evoluzione biologica.",
+    "source": "https://www.sideshow.com/blog/who-is-the-high-evolutionary-marvel-comics",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_006",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale pianeta artificiale crea l'Alto Evoluzionario come alternativa alla Terra?",
+    "a": [
+      "Ego",
+      "Contro-Terra",
+      "Sakaar",
+      "Battleworld"
+    ],
+    "correct": 1,
+    "why": "La Contro-Terra nasce da un esperimento di evoluzione accelerata.",
+    "source": "https://marvel.fandom.com/wiki/Counter-Earth_%28High_Evolutionary%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_007",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale forza fondamentale controlla Graviton nei fumetti?",
+    "a": [
+      "Gravità",
+      "Elettromagnetismo",
+      "Forza nucleare forte",
+      "Forza nucleare debole"
+    ],
+    "correct": 0,
+    "why": "Franklin Hall acquisisce il controllo della gravità in seguito a un incidente scientifico.",
+    "source": "https://comicbook.com/marvel/news/the-avengers-10-most-iconic-villains-of-the-1970s-ranked-by-importance/",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_008",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale arma tecnologica caratterizza il criminale noto come Laser Vivente all'inizio della sua carriera?",
+    "a": [
+      "Guanti sonici",
+      "Dischi esplosivi",
+      "Bastoni elettrici",
+      "Proiettori laser da polso"
+    ],
+    "correct": 3,
+    "why": "Arthur Parks costruisce dispositivi laser abbastanza piccoli da indossare sui polsi.",
+    "source": "https://en.wikipedia.org/wiki/Living_Laser",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_009",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale capacità permette a Sauron di nutrirsi delle sue vittime senza consumarne la carne?",
+    "a": [
+      "Assorbire il calore corporeo",
+      "Leggere la memoria",
+      "Assorbire l'energia vitale",
+      "Controllare il sangue"
+    ],
+    "correct": 2,
+    "why": "Karl Lykos assorbe la forza vitale degli altri esseri.",
+    "source": "https://marvel.fandom.com/wiki/Karl_Lykos_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_010",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Da quale animale deriva Man-Beast, creatura dell'Alto Evoluzionario?",
+    "a": [
+      "Un orso",
+      "Un lupo",
+      "Un leone",
+      "Un rinoceronte"
+    ],
+    "correct": 1,
+    "why": "L'Alto Evoluzionario modifica geneticamente un lupo fino a renderlo umanoide.",
+    "source": "https://marvel.fandom.com/wiki/Man-Beast_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
     "id": "q_mif_538_comics_easy_125",
@@ -6836,157 +6836,157 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_expert_141",
+    "id": "q_mif_comics_lore_p24_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Agent X (Nijo) (Earth-616) nel catalogo storico?",
+    "q": "Quale legame di parentela unisce Ka-Zar e il criminale Plunderer?",
     "a": [
-      "Maggio 2002",
-      "Novembre 1950",
-      "Aprile 1964",
-      "Settembre 1963"
+      "Sono fratelli",
+      "Sono padre e figlio",
+      "Sono cugini",
+      "Sono zio e nipote"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Maggio 2002 come data della prima apparizione di Agent X (Nijo) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Agent_X_(Nijo)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Parnival Plunder è il fratello di Kevin.",
+    "source": "https://www.comics.org/issue/23903/?display=grid",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_expert_142",
+    "id": "q_mif_comics_lore_p24_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Haroun ibn Sallah al-Rashid (Earth-616) nel catalogo storico?",
+    "q": "Quale professione svolge Shanna O'Hara prima di dedicarsi alla protezione degli animali selvatici?",
     "a": [
-      "Giugno 1984",
-      "Marzo 1963",
-      "Aprile 1964",
-      "Novembre 1961"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Giugno 1984 come data della prima apparizione di Haroun ibn Sallah al-Rashid (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Haroun_ibn_Sallah_al-Rashid_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_143",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Scott Wright (Earth-616) nel catalogo storico?",
-    "a": [
-      "Agosto 1962",
-      "Maggio 1975",
-      "Novembre 1961",
-      "Novembre 1991"
+      "Archeologa",
+      "Paleontologa",
+      "Geologa",
+      "Veterinaria"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Novembre 1991 come data della prima apparizione di Scott Wright (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Scott_Wright_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Shanna lavora come veterinaria allo zoo di Central Park.",
+    "source": "https://centipedia.org/articles/shanna-the-she-devil",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_expert_144",
+    "id": "q_mif_comics_lore_p24_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Brock Jones (Earth-616) nel catalogo storico?",
+    "q": "Quale eroina viene allevata e curata dall'Alto Evoluzionario dopo essersi ammalata a causa dell'esposizione all'uranio?",
     "a": [
-      "Maggio 1962",
-      "Aprile 1964",
-      "Novembre 1950",
-      "Ottobre 1975"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Ottobre 1975 come data della prima apparizione di Brock Jones (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Brock_Jones_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_145",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Kim Il Sung (Earth-616) nel catalogo storico?",
-    "a": [
-      "Luglio 1963",
-      "Ottobre 1974",
-      "Ottobre 1986",
-      "Agosto 1962"
+      "Carol Danvers",
+      "Julia Carpenter",
+      "Jessica Drew",
+      "Monica Rambeau"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Ottobre 1986 come data della prima apparizione di Kim Il Sung (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Kim_Il_Sung_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Wyndham interviene per curare Jessica Drew, futura Spider-Woman.",
+    "source": "https://uncannyxmen.net/characters/high-evolutionary/checklist",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_expert_146",
+    "id": "q_mif_comics_lore_p24_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Peter Parker (Spidercide) (Earth-616) nel catalogo storico?",
+    "q": "Quale Gemma dell'Infinito consegna l'Alto Evoluzionario ad Adam Warlock?",
     "a": [
-      "Maggio 1975",
-      "Settembre 1964",
-      "Ottobre 1974",
-      "Marzo 1995"
+      "Mente",
+      "Anima",
+      "Tempo",
+      "Spazio"
     ],
-    "correct": 3,
-    "why": "Il dataset storico indica Marzo 1995 come data della prima apparizione di Peter Parker (Spidercide) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Peter_Parker_(Spidercide)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Wyndham affida a Warlock la Gemma dell'Anima per la sua missione.",
+    "source": "https://marvel.fandom.com/wiki/Herbert_Wyndham_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_expert_147",
+    "id": "q_mif_comics_lore_p24_015",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Mikhail Rasputin (Earth-616) nel catalogo storico?",
+    "q": "Quale eroe cosmico viene incaricato dall'Alto Evoluzionario di proteggere la Contro-Terra dal Man-Beast?",
     "a": [
-      "Agosto 1962",
-      "Novembre 1950",
-      "Maggio 1962",
-      "Febbraio 1992"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Febbraio 1992 come data della prima apparizione di Mikhail Rasputin (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Mikhail_Rasputin_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_148",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Arthur Nagan (Earth-616) nel catalogo storico?",
-    "a": [
-      "Settembre 1954",
-      "Maggio 1962",
-      "Novembre 1961",
-      "Marzo 1941"
+      "Adam Warlock",
+      "Silver Surfer",
+      "Nova",
+      "Quasar"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Settembre 1954 come data della prima apparizione di Arthur Nagan (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Arthur_Nagan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Wyndham dà a Warlock il nome Adam e gli affida la protezione del nuovo pianeta.",
+    "source": "https://marvel.fandom.com/wiki/Herbert_Wyndham_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_expert_149",
+    "id": "q_mif_comics_lore_p24_016",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Nu-An (Earth-616) nel catalogo storico?",
+    "q": "Quale occupazione esercita Franklin Hall prima di diventare Graviton?",
     "a": [
-      "Aprile 1964",
-      "Ottobre 1974",
-      "Marzo 1941",
-      "Maggio 1974"
+      "Chirurgo",
+      "Avvocato",
+      "Pilota",
+      "Fisico"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Maggio 1974 come data della prima apparizione di Nu-An (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Nu-An_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Hall è un fisico canadese coinvolto in un esperimento gravitazionale.",
+    "source": "https://comicbook.com/marvel/news/the-avengers-10-most-iconic-villains-of-the-1970s-ranked-by-importance/",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_017",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "In quale albo della serie originale Avengers esordisce Graviton?",
+    "a": [
+      "Numero 135",
+      "Numero 164",
+      "Numero 158",
+      "Numero 181"
+    ],
+    "correct": 2,
+    "why": "La prima apparizione di Graviton è in Avengers #158 del 1977.",
+    "source": "https://mightyavengers.net/characters/graviton/checklist",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_018",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale nome civile corrisponde al Laser Vivente?",
+    "a": [
+      "Franklin Hall",
+      "Arthur Parks",
+      "Kenneth Sturdy",
+      "Eliot Franklin"
+    ],
+    "correct": 1,
+    "why": "Arthur Parks è lo scienziato che diventa il Living Laser.",
+    "source": "https://www.comics.org/issue/20512/",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_019",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "In quale albo della serie Thor l'Alto Evoluzionario compie la sua prima apparizione completa?",
+    "a": [
+      "Numero 134",
+      "Numero 126",
+      "Numero 140",
+      "Numero 150"
+    ],
+    "correct": 0,
+    "why": "Herbert Wyndham compare pienamente in Thor #134 del 1966.",
+    "source": "https://www.keycollectorcomics.com/character/high-evolutionary%2C8254/",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
     "id": "q_mif_538_comics_expert_150",
@@ -9267,191 +9267,191 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_legendary_128",
+    "id": "q_mif_comics_lore_p24_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Richard Gill (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale membro degli uomini-scimmia è associato alla morte del padre di Ka-Zar nella sua storia d'origine?",
     "a": [
-      "30",
-      "31",
-      "27",
-      "35"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Richard Gill (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Richard_Gill_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_129",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Helen Feliciano (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "30",
-      "26",
-      "27",
-      "24"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Helen Feliciano (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Helen_Feliciano_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_130",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Edward Lansky (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "36",
-      "29",
-      "30"
+      "Garokk",
+      "Tongah",
+      "Parnival Plunder",
+      "Maa-Gor"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Edward Lansky (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Edward_Lansky_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La tribù di Maa-Gor uccide Lord Plunder; Zabu salva Kevin.",
+    "source": "https://centipedia.org/articles/ka-zar-kevin-plunder",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_legendary_131",
+    "id": "q_mif_comics_lore_p24_021",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Myraddin of Ruta (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale divinità solare serve Zaladane nella sua prima storia come sacerdotessa?",
     "a": [
-      "35",
-      "28",
-      "30",
-      "25"
+      "Set",
+      "Chthon",
+      "Garokk",
+      "Khonshu"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Myraddin of Ruta (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Myraddin_of_Ruta_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Zaladane è la sacerdotessa di Garokk, noto come il Dio Sole.",
+    "source": "https://www.comics.org/issue/28798/?issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_legendary_132",
+    "id": "q_mif_comics_lore_p24_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Nightside (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale criminale potenziato da Parnival attacca Ka-Zar e Shanna al Museo di Storia Naturale in Ka-Zar #5 del 1997?",
     "a": [
-      "30",
-      "24",
-      "29",
-      "28"
+      "Scorpion",
+      "Rhino",
+      "Shocker",
+      "Hammerhead"
+    ],
+    "correct": 1,
+    "why": "Rhino aggredisce la coppia durante un evento al museo.",
+    "source": "https://www.comics.org/issue/60737/?display=list",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_023",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Come si chiama il maggiordomo di Parnival Plunder che compare nello speciale Ka-Zar: Sibling Rivalry del 1997?",
+    "a": [
+      "Willis",
+      "Jarvis",
+      "Carson",
+      "Gregor"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Nightside (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Nightside_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Willis è il maggiordomo di Parnival nella storia del numero -1.",
+    "source": "https://my.comics.org/issue/60503/?issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_legendary_133",
+    "id": "q_mif_comics_lore_p24_024",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Janos Quested (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale albo rivela retroattivamente che il Thanos affrontato da Ka-Zar nel ciclo del 1997 era un duplicato?",
     "a": [
-      "30",
-      "25",
-      "28",
-      "29"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Janos Quested (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Janos_Quested_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_134",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Shinobi Shaw (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "33",
-      "30",
-      "28"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Shinobi Shaw (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Shinobi_Shaw_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_135",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jacob Fury (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "25",
-      "35",
-      "30",
-      "29"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Jacob Fury (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jacob_Fury_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_136",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Malice (Marauders) (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "36",
-      "33",
-      "35",
-      "30"
+      "Infinity War #3",
+      "Infinity Crusade #3",
+      "Thanos Quest #2",
+      "Infinity Abyss #3"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Malice (Marauders) (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Malice_(Marauders)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il vero Thanos chiarisce l'identità del duplicato in Infinity Abyss #3.",
+    "source": "https://fichas.universomarvel.com/usa/kzan97.html",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_legendary_137",
+    "id": "q_mif_comics_lore_p24_025",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Bruce Dickson (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale Inumano aiuta Herbert Wyndham a decifrare il codice genetico nei fumetti?",
     "a": [
-      "36",
-      "27",
-      "34",
-      "30"
+      "Maximus",
+      "Karnak",
+      "Phaeder",
+      "Triton"
     ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Bruce Dickson (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bruce_Dickson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Phaeder fornisce a Wyndham conoscenze fondamentali per le sue ricerche.",
+    "source": "https://www.sideshow.com/blog/who-is-the-high-evolutionary-marvel-comics",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_legendary_138",
+    "id": "q_mif_comics_lore_p24_026",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Miklho (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale scienziato, futuro Sciacallo, collabora inizialmente con Wyndham alla creazione dei New Men?",
     "a": [
-      "30",
-      "36",
-      "35",
-      "29"
+      "Curt Connors",
+      "Miles Warren",
+      "Spencer Smythe",
+      "Mendel Stromm"
+    ],
+    "correct": 1,
+    "why": "Warren assiste l'Alto Evoluzionario nella prima fase degli esperimenti.",
+    "source": "https://uncannyxmen.net/characters/high-evolutionary/checklist",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_027",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale dispositivo regola l'orbita della Contro-Terra e viene usato per punire l'Higher Evolutionary?",
+    "a": [
+      "Orbit-Engine",
+      "Cosmic Control Rod",
+      "Nullifier",
+      "Evolutionary Accelerator"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Miklho (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Miklho_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "L'Higher Evolutionary viene collegato all'Orbit-Engine, da cui dipende la stabilità del pianeta.",
+    "source": "https://marvel.fandom.com/wiki/Higher_Evolutionary_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_028",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale membro dei Thunderbolts assume il ruolo di psicologa di Graviton, mettendo in discussione i suoi obiettivi?",
+    "a": [
+      "Songbird",
+      "Jolt",
+      "Black Widow",
+      "Moonstone"
+    ],
+    "correct": 3,
+    "why": "Karla Sofen cerca di spingerlo a interrogarsi sulle sue ambizioni.",
+    "source": "https://mightyavengers.net/characters/graviton/biography/page/0/1",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_029",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale membro dei Thunderbolts colpisce M'Reel durante lo scontro con Graviton nei numeri 57-58 della serie originale?",
+    "a": [
+      "Atlas",
+      "Songbird",
+      "Fixer",
+      "Mach-3"
+    ],
+    "correct": 2,
+    "why": "Fixer interviene contro M'Reel quando gli altri Thunderbolts distraggono Graviton.",
+    "source": "https://mightyavengers.net/characters/graviton/biography/page/0/1",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
+  },
+  {
+    "id": "q_mif_comics_lore_p24_030",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale scienziato analizza i poteri dei tre criminali della Lethal Legion per trasferirli a Nefaria?",
+    "a": [
+      "Arnim Zola",
+      "Kenneth Sturdy",
+      "Karl Malus",
+      "Jonas Harrow"
+    ],
+    "correct": 1,
+    "why": "Sturdy studia le strutture cellulari dei tre e conferisce al conte i nuovi poteri.",
+    "source": "https://uncannyxmen.net/comics/issue/avengers-1st-series-166",
+    "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
     "id": "q_mif_538_comics_legendary_139",
