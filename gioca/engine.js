@@ -821,6 +821,222 @@ const QUESTION_EDITORIAL_CORRECTIONS = {
   "acceptedKeywords": [
    "William Kaplan"
   ]
+ },
+ "q_tr2_070": {
+  "difficulty": "normal"
+ },
+ "q_tr2_076": {
+  "difficulty": "normal"
+ },
+ "q_tr2_122": {
+  "difficulty": "normal"
+ },
+ "q_new_e_032": {
+  "difficulty": "normal"
+ },
+ "q_new_e_033": {
+  "difficulty": "normal"
+ },
+ "q_new_e_034": {
+  "difficulty": "normal"
+ },
+ "q_new_e_039": {
+  "difficulty": "normal"
+ },
+ "q_new_e_041": {
+  "difficulty": "normal"
+ },
+ "q_new_e_048": {
+  "difficulty": "normal"
+ },
+ "q_new_e_050": {
+  "difficulty": "normal"
+ },
+ "q_new_e_053": {
+  "difficulty": "normal"
+ },
+ "q_new_e_058": {
+  "difficulty": "normal"
+ },
+ "q_mif_film_details_308": {
+  "difficulty": "expert"
+ },
+ "q_mif_film_details_430": {
+  "difficulty": "expert"
+ },
+ "q_mif_film_details_039": {
+  "difficulty": "expert"
+ },
+ "q_mif_film_details_248": {
+  "difficulty": "expert"
+ },
+ "q_mif_film_details_362": {
+  "difficulty": "expert"
+ },
+ "q_mif_mcu_065": {
+  "difficulty": "expert"
+ },
+ "q2500_10_113": {
+  "difficulty": "expert"
+ },
+ "q2500_05_101": {
+  "difficulty": "expert"
+ },
+ "q2500_02_187": {
+  "difficulty": "expert"
+ },
+ "q2500_02_086": {
+  "difficulty": "expert"
+ },
+ "q2500_02_018": {
+  "difficulty": "expert"
+ },
+ "q2500_02_166": {
+  "difficulty": "expert"
+ },
+ "q_mif_film_details_216": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_egg_026": {
+  "difficulty": "legendary"
+ },
+ "q_mif_mcu_057": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_details_083": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_details_447": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_egg_062": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_details_110": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_details_183": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_details_267": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_details_404": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_details_097": {
+  "difficulty": "legendary"
+ },
+ "q_mif_film_details_038": {
+  "difficulty": "legendary"
+ },
+ "q_com_oss_2": {
+  "difficulty": "normal"
+ },
+ "q_qzd_oss_immortus": {
+  "difficulty": "normal"
+ },
+ "q_qzd_oss_living_tribunal": {
+  "difficulty": "normal"
+ },
+ "q_tr2_103": {
+  "difficulty": "normal"
+ },
+ "q_tr2_105": {
+  "difficulty": "normal"
+ },
+ "q_tr2_123": {
+  "difficulty": "normal"
+ },
+ "q_tr2_120": {
+  "difficulty": "normal"
+ },
+ "q_v3_034": {
+  "difficulty": "normal"
+ },
+ "q_v3_168": {
+  "difficulty": "normal"
+ },
+ "q_new_c_047": {
+  "difficulty": "normal"
+ },
+ "q_new_c_048": {
+  "difficulty": "normal"
+ },
+ "q_tr2_124": {
+  "difficulty": "normal"
+ },
+ "q_mif_comics_lore_p20_005": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_p9_004": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_p4_017": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_p5_028": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_p11_008": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_p4_009": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_p5_020": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_p17_011": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_core_030": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_core_046": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_core_087": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_20261215_019": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_lore_p10_014": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p19_014": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p3_023": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p15_007": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p12_012": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p16_019": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_ref_056": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p8_011": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p23_011": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p9_012": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p13_010": {
+  "difficulty": "legendary"
+ },
+ "q_mif_comics_lore_p13_012": {
+  "difficulty": "legendary"
  }
 };
 export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS].map(q => {
