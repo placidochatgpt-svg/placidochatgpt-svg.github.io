@@ -2110,38 +2110,38 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_easy_125",
+    "id": "q_mif_comics_lore_p25_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Vil (Earth-616), Cleo Nefertiti (Earth-616), Eliot Franklin (Clown) (Earth-616) e Psycho-Man (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Qual è lo scopo principale della squadra multiversale degli Exiles?",
     "a": [
-      "Vil (Earth-616)",
-      "Eliot Franklin (Clown) (Earth-616)",
-      "Cleo Nefertiti (Earth-616)",
-      "Psycho-Man (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Vil (Earth-616) risulta con 56 apparizioni, il conteggio più alto tra le quattro opzioni (Vil (Earth-616): 56; Cleo Nefertiti (Earth-616): 55; Eliot Franklin (Clown) (Earth-616): 55; Psycho-Man (Earth-616): 55). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Vil_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_126",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Humanoid Experimental Robot B-Type Integrated Electronics (Earth-616), Captain Universe (Earth-616), Hector Ayala (Earth-616) e Athena Parthenos (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Captain Universe (Earth-616)",
-      "Humanoid Experimental Robot B-Type Integrated Electronics (Earth-616)",
-      "Athena Parthenos (Earth-616)",
-      "Hector Ayala (Earth-616)"
+      "Conquistare pianeti alieni",
+      "Riparare realtà alternative danneggiate",
+      "Proteggere esclusivamente Asgard",
+      "Sorvegliare le prigioni mutanti"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Humanoid Experimental Robot B-Type Integrated Electronics (Earth-616) risulta con 55 apparizioni, il conteggio più alto tra le quattro opzioni (Humanoid Experimental Robot B-Type Integrated Electronics (Earth-616): 55; Captain Universe (Earth-616): 54; Hector Ayala (Earth-616): 54; Athena Parthenos (Earth-616): 54). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Humanoid_Experimental_Robot_B-Type_Integrated_Electronics_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La squadra viene inviata in universi diversi per correggere anomalie che ne minacciano la storia.",
+    "source": "https://share.marvel.com/comics/discover/1147/blink",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_002",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale potere usa Blink per spostare istantaneamente sé stessa e i compagni?",
+    "a": [
+      "Teletrasporto",
+      "Telepatia",
+      "Telecinesi",
+      "Intangibilità"
+    ],
+    "correct": 0,
+    "why": "Blink apre passaggi nello spazio con i suoi poteri.",
+    "source": "https://uncannyxmen.net/groups/exiles-ii",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
     "id": "q_mif_comics_lore_p7_018",
@@ -2161,72 +2161,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_easy_128",
+    "id": "q_mif_comics_lore_p25_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Eva Bell (Earth-616), Graydon Creed (Earth-616), Manuel de la Rocha (Earth-616) e Zuras (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale capacità permette a Morph degli Exiles di imitare l'aspetto di altre persone?",
     "a": [
-      "Manuel de la Rocha (Earth-616)",
-      "Zuras (Earth-616)",
-      "Graydon Creed (Earth-616)",
-      "Eva Bell (Earth-616)"
+      "Manipolare i ricordi",
+      "Proiettare illusioni",
+      "Viaggiare nel tempo",
+      "Mutare forma"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Eva Bell (Earth-616) risulta con 53 apparizioni, il conteggio più alto tra le quattro opzioni (Eva Bell (Earth-616): 53; Graydon Creed (Earth-616): 52; Manuel de la Rocha (Earth-616): 52; Zuras (Earth-616): 52). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Eva_Bell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Morph modifica fisicamente il proprio corpo per assumere forme differenti.",
+    "source": "https://uncannyxmen.net/groups/exiles-i",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
-    "id": "q_mif_538_comics_easy_129",
+    "id": "q_mif_comics_lore_p25_004",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Argon (Microverse) (Earth-616), Antonio Rodriguez (Earth-616), Maximillian Zaran (Earth-616) e Gunther Bain (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale capacità caratterizza il mutante Mimic degli Exiles?",
     "a": [
-      "Argon (Microverse) (Earth-616)",
-      "Antonio Rodriguez (Earth-616)",
-      "Maximillian Zaran (Earth-616)",
-      "Gunther Bain (Earth-616)"
+      "Controllare le macchine",
+      "Manipolare la probabilità",
+      "Replicare poteri altrui",
+      "Generare campi magnetici"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Argon (Microverse) (Earth-616) risulta con 52 apparizioni, il conteggio più alto tra le quattro opzioni (Argon (Microverse) (Earth-616): 52; Antonio Rodriguez (Earth-616): 51; Maximillian Zaran (Earth-616): 51; Gunther Bain (Earth-616): 51). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Argon_(Microverse)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Calvin Rankin può acquisire capacità sovrumane da altri individui.",
+    "source": "https://uncannyxmen.net/groups/exiles-i",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
-    "id": "q_mif_538_comics_easy_130",
+    "id": "q_mif_comics_lore_p25_005",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra John Jonah Jameson, Sr. (Earth-616), Tike Alicar (Earth-616), Sir Percy of Scandia (Earth-616) e Robert Kelly (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale potere permette a Nocturne degli Exiles di controllare temporaneamente altre persone?",
     "a": [
-      "Tike Alicar (Earth-616)",
-      "John Jonah Jameson, Sr. (Earth-616)",
-      "Robert Kelly (Earth-616)",
-      "Sir Percy of Scandia (Earth-616)"
+      "Bloccare il tempo",
+      "Entrare nel loro corpo",
+      "Creare duplicati",
+      "Alterare la gravità"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, John Jonah Jameson, Sr. (Earth-616) risulta con 51 apparizioni, il conteggio più alto tra le quattro opzioni (John Jonah Jameson, Sr. (Earth-616): 51; Tike Alicar (Earth-616): 50; Sir Percy of Scandia (Earth-616): 50; Robert Kelly (Earth-616): 50). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/John_Jonah_Jameson,_Sr._(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Nocturne può fondersi con un ospite e controllarlo.",
+    "source": "https://uncannyxmen.net/groups/exiles-ii",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
-    "id": "q_mif_538_comics_easy_131",
+    "id": "q_mif_comics_lore_p25_006",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Deborah Harris (Earth-616), Roger Bochs (Earth-616), Fabian Cortez (Earth-616) e Deidre Wentworth (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale elemento manipola Mariko Yashida, alias Sunfire degli Exiles, in combattimento?",
     "a": [
-      "Fabian Cortez (Earth-616)",
-      "Deidre Wentworth (Earth-616)",
-      "Roger Bochs (Earth-616)",
-      "Deborah Harris (Earth-616)"
+      "Fuoco",
+      "Ghiaccio",
+      "Acqua",
+      "Sabbia"
     ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Deborah Harris (Earth-616) risulta con 50 apparizioni, il conteggio più alto tra le quattro opzioni (Deborah Harris (Earth-616): 50; Roger Bochs (Earth-616): 49; Fabian Cortez (Earth-616): 49; Deidre Wentworth (Earth-616): 49). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Deborah_Harris_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Questa variante di Sunfire dispone di poteri legati alle fiamme nucleari.",
+    "source": "https://uncannyxmen.net/characters/sunfire/alternate-versions",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
     "id": "q_mif_comics_lore_p7_009",
@@ -6989,123 +6989,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_expert_150",
+    "id": "q_mif_comics_lore_p25_007",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Gustav Krueger (Earth-616) nel catalogo storico?",
+    "q": "Da quale realtà narrativa proviene la Blink che guida gli Exiles nella serie del 2001?",
     "a": [
-      "Aprile 1964",
-      "Marzo 1941",
-      "Agosto 1962",
-      "Ottobre 1985"
+      "Marvel 1602",
+      "L'universo Ultimate",
+      "Marvel Noir",
+      "L'Era di Apocalisse"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Ottobre 1985 come data della prima apparizione di Gustav Krueger (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Gustav_Krueger_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La Clarice Ferguson della formazione originale proviene dall'Era di Apocalisse.",
+    "source": "https://share.marvel.com/comics/discover/1147/blink",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
-    "id": "q_mif_538_comics_expert_151",
+    "id": "q_mif_comics_lore_p25_008",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Steven Lang (Earth-616) nel catalogo storico?",
+    "q": "Chi sono i genitori di Nocturne, membro della formazione originale degli Exiles?",
     "a": [
-      "Marzo 1963",
-      "Settembre 1963",
-      "Dicembre 1975",
-      "Marzo 1941"
+      "Visione e Scarlet Witch",
+      "Gambit e Rogue",
+      "Nightcrawler e Scarlet Witch",
+      "Nightcrawler e Kitty Pryde"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Dicembre 1975 come data della prima apparizione di Steven Lang (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Steven_Lang_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Talia Wagner è figlia delle versioni alternative di Kurt Wagner e Wanda Maximoff.",
+    "source": "https://uncannyxmen.net/groups/exiles-i/page/0/1",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
-    "id": "q_mif_538_comics_expert_152",
+    "id": "q_mif_comics_lore_p25_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Gordon Fraley (Earth-616) nel catalogo storico?",
+    "q": "Quale dispositivo da polso comunica agli Exiles gli obiettivi delle loro missioni?",
     "a": [
-      "Gennaio 1988",
-      "Marzo 1941",
-      "Novembre 1961",
-      "Novembre 1950"
+      "TemPad",
+      "Tallus",
+      "Nega-Band",
+      "Power Prism"
+    ],
+    "correct": 1,
+    "why": "Il Timebroker affida a Blink il Tallus, che trasmette le istruzioni della squadra.",
+    "source": "https://uncannyxmen.net/groups/exiles-i/page/0/1",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_010",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale coppia di personaggi è genitore di Magnus degli Exiles?",
+    "a": [
+      "Magneto e Rogue",
+      "Magneto e Mystica",
+      "Gambit e Rogue",
+      "Ciclope e Jean Grey"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Gennaio 1988 come data della prima apparizione di Gordon Fraley (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Gordon_Fraley_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Magnus è il figlio di Magneto e Rogue in una realtà alternativa.",
+    "source": "https://uncannyxmen.net/node/29161",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
-    "id": "q_mif_538_comics_expert_153",
+    "id": "q_mif_comics_lore_p25_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Madeline Naylor (Earth-616) nel catalogo storico?",
+    "q": "Qual è il limite di poteri assimilati contemporaneamente dal Mimic della formazione originale degli Exiles?",
     "a": [
-      "Agosto 1962",
-      "Aprile 1964",
-      "Maggio 1962",
-      "Settembre 1988"
+      "Due",
+      "Tre",
+      "Dieci",
+      "Cinque"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Settembre 1988 come data della prima apparizione di Madeline Naylor (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Madeline_Naylor_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La variante di Calvin Rankin può conservare cinque mutazioni copiate alla volta.",
+    "source": "https://www.mightyavengers.net/groups/exiles-i",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
-    "id": "q_mif_538_comics_expert_154",
+    "id": "q_mif_comics_lore_p25_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Zoe Culloden (Earth-616) nel catalogo storico?",
+    "q": "Quale figura raduna gli Exiles all'inizio della loro serie del 2001?",
     "a": [
-      "Agosto 1962",
-      "Novembre 1950",
-      "Aprile 1964",
-      "Marzo 1994"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Marzo 1994 come data della prima apparizione di Zoe Culloden (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Zoe_Culloden_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_155",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Peter Parker (Doppelganger) (Earth-616) nel catalogo storico?",
-    "a": [
-      "Ottobre 1974",
-      "Maggio 1962",
-      "Marzo 1941",
-      "Giugno 1992"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Giugno 1992 come data della prima apparizione di Peter Parker (Doppelganger) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Peter_Parker_(Doppelganger)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_156",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Clytemnestra Erwin (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1963",
-      "Maggio 1962",
-      "Giugno 1983",
-      "Agosto 1962"
+      "Immortus",
+      "Uatu",
+      "Timebroker",
+      "Beyonder"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Giugno 1983 come data della prima apparizione di Clytemnestra Erwin (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Clytemnestra_Erwin_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il Timebroker presenta ai mutanti la loro missione interdimensionale.",
+    "source": "https://www.keycollectorcomics.com/issue/exiles-1-1-4%2C28444/",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_013",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale mutante rimpiazza Magnus dopo la sua morte nella prima missione degli Exiles?",
+    "a": [
+      "Sasquatch",
+      "Sunfire",
+      "Nocturne",
+      "Namora"
+    ],
+    "correct": 1,
+    "why": "Mariko Yashida entra in squadra in sostituzione di Magnus.",
+    "source": "https://uncannyxmen.net/glossary/characters/sunfire-exiles",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
     "id": "q_mif_comics_lore_p4_023",
@@ -9454,173 +9454,173 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass24"
   },
   {
-    "id": "q_mif_538_comics_legendary_139",
+    "id": "q_mif_comics_lore_p25_014",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Harley Davis (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale potere aggiunge Mimic al proprio repertorio durante il processo alla Fenice in Exiles #4 del 2001, perdendo le ali di Angelo?",
     "a": [
-      "26",
-      "29",
-      "30",
-      "36"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Harley Davis (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Harley_Davis_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_140",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Sprite (Eternal) (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "28",
-      "30",
-      "32",
-      "33"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Sprite (Eternal) (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sprite_(Eternal)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_141",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Burchell Clemens (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "34",
-      "30",
-      "35",
-      "31"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Burchell Clemens (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Burchell_Clemens_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_142",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per DeMarr Davis (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "35",
-      "33",
-      "30",
-      "32"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per DeMarr Davis (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/DeMarr_Davis_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_143",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Zelda Kurtzberg (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "29",
-      "32",
-      "31",
-      "30"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Zelda Kurtzberg (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Zelda_Kurtzberg_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_144",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Andrea von Strucker (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "26",
-      "30",
-      "32",
-      "34"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Andrea von Strucker (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Andrea_von_Strucker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_145",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Gloria Rider (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "30",
-      "36",
-      "33",
-      "28"
+      "Il potere di Fenice",
+      "Il potere di Tempesta",
+      "Il potere di Colosso",
+      "Il potere di Nightcrawler"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Gloria Rider (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Gloria_Rider_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Calvin copia le capacità di Fenice e perde quelle di Angelo.",
+    "source": "https://uncannyxmen.net/comics/issue/exiles-1st-series-4",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   },
   {
-    "id": "q_mif_538_comics_legendary_146",
+    "id": "q_mif_comics_lore_p25_015",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Mallory Book (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale mutante incontra Mimic nel numero 6 di Exiles del 2001 allo scopo di recuperare una capacità di volo?",
     "a": [
-      "28",
-      "32",
-      "30",
-      "35"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Mallory Book (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Mallory_Book_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_147",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Lindy Lee (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "30",
-      "33",
-      "34"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Lindy Lee (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Lindy_Lee_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_148",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Sondra Brandenberg (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "32",
-      "29",
-      "30"
+      "Cannonball",
+      "Banshee",
+      "Sunspot",
+      "Northstar"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Sondra Brandenberg (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sondra_Brandenberg_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Mimic intende assimilare il volo di Northstar dopo aver perso le ali.",
+    "source": "https://uncannyxmen.net/node/11112",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_016",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Contro quale avversario è costretto a battersi Thunderbird nell'arena di Exiles #8 del 2001?",
+    "a": [
+      "Colosso",
+      "Juggernaut",
+      "Strong Guy",
+      "Sabretooth"
+    ],
+    "correct": 2,
+    "why": "John Proudstar viene contrapposto a Strong Guy, pur non volendo combattere.",
+    "source": "https://uncannyxmen.net/comics/issue/exiles-1st-series-8",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_017",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale araldo precede l'arrivo di Galactus sulla Terra visitata dagli Exiles nei numeri 8-10 della serie originale?",
+    "a": [
+      "Firelord",
+      "Terrax",
+      "Air-Walker",
+      "Stardust"
+    ],
+    "correct": 1,
+    "why": "Terrax raggiunge il mondo occupato dagli Skrull prima del divoratore di pianeti.",
+    "source": "https://uncannyxmen.net/comics/issue/exiles-1st-series-9",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_018",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale artefatto utilizza Thunderbird contro Galactus in Exiles #10 del 2002?",
+    "a": [
+      "Una bomba di antimateria",
+      "Il Nullificatore Assoluto",
+      "Un Cubo Cosmico",
+      "Una Gemma dell'Infinito"
+    ],
+    "correct": 0,
+    "why": "Thunderbird impiega un ordigno proveniente dall'arsenale Skrull.",
+    "source": "https://uncannyxmen.net/node/11116",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_019",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale personaggio Nocturne possiede per indurre una trasformazione rigenerativa durante lo scontro con Hyperion in Exiles #45?",
+    "a": [
+      "Namora",
+      "Blink",
+      "Mariko Yashida",
+      "Heather Hudson"
+    ],
+    "correct": 3,
+    "why": "Nocturne forza Heather a trasformarsi in Sasquatch per favorirne la guarigione.",
+    "source": "https://uncannyxmen.net/comics/issue/exiles-1st-series-45",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_020",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale oggetto indossa Beak quando si unisce agli Exiles nel numero 48 della serie originale?",
+    "a": [
+      "L'elmo di Magneto",
+      "La maschera di Wolverine",
+      "L'elmo di Xorn",
+      "Il casco di Cerebro"
+    ],
+    "correct": 2,
+    "why": "Beak porta con sé l'elmo di Xorn e una mazza.",
+    "source": "https://uncannyxmen.net/comics/issue/exiles-1st-series-48",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_021",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale medico cercano gli Exiles nel numero 67 della serie del 2001 per salvare Mimic gravemente ferito?",
+    "a": [
+      "Hank McCoy",
+      "Curt Connors",
+      "Donald Blake",
+      "Michael Morbius"
+    ],
+    "correct": 1,
+    "why": "Il gruppo spera che le tecnologie mediche di Connors possano salvare Calvin.",
+    "source": "https://uncannyxmen.net/comics/issue/exiles-1st-series-67",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_022",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale membro dello Squadron Supreme presiede come giudice il processo agli Exiles nel numero 78 della serie originale?",
+    "a": [
+      "Nighthawk",
+      "Hyperion",
+      "Doctor Spectrum",
+      "Whizzer"
+    ],
+    "correct": 0,
+    "why": "Nighthawk assume la funzione di giudice, mentre Power Princess rappresenta l'accusa.",
+    "source": "https://uncannyxmen.net/comics/issue/exiles-1st-series-78",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
+  },
+  {
+    "id": "q_mif_comics_lore_p25_023",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Su quale Terra arriva Proteus nella missione narrata in Exiles #77 del 2006, incontrando lo Squadron Supreme?",
+    "a": [
+      "Terra-295",
+      "Terra-1610",
+      "Terra-691",
+      "Terra-712"
+    ],
+    "correct": 3,
+    "why": "Proteus raggiunge Terra-712, la realtà dello Squadron Supreme.",
+    "source": "https://uncannyxmen.net/comics/issue/exiles-1st-series-77",
+    "sourcePool": "editorial-comics-lore-20261215-pass25"
   }
 ];
