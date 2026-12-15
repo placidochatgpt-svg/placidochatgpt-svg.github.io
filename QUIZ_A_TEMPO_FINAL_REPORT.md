@@ -1,3 +1,14 @@
+# Quiz a tempo — checkpoint incrementale R77 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa da R76 `943d1464f34b290acc14c65be7283b6fb2e1fb3e`. Lotto 009, ID q2500_01_116–q2500_01_155: 40 schede confrontate con fonti individualmente registrate (trame/cast, ILM per lo scontro all'aeroporto, CinemaBlend con dichiarazione di James Gunn, wiki specialistiche). 37 schede riformulate/corrette; 3 riclassificate; 13 risposte testuali modificate; 1 indice di risposta modificato. Corrette le premesse su T'Challa, Ayesha, Kraglin, il decathlon di Peter, la provenienza del nucleo Chitauri e l'arrivo di Thor su Sakaar. Sostituiti tre quesiti ripetitivi (132,136,154) con altri fatti della trama; eliminata la doppia risposta valida nel quesito su Dormammu. Nessuna aggiunta o eliminazione di schede. Le fonti secondarie non equivalgono a certificazione primaria completa.
+
+- Copertura documentata: 1018 / 5.277 (19,29% arrotondato); restano 4.259 schede. Lotto 009: 40/100 registrate. Ripresa: q2500_01_156.
+- Confrontati i 40 hash di partenza con il registro R76, ricalcolati dopo le modifiche, verificati stem, quattro opzioni distinte, indice valido e spiegazione. Controllato che i 40 stem non coincidano con altri stem normalizzati nel file Film importato; non è una verifica globale dei duplicati.
+- Delta nominale di difficoltà Film R77: {"easy":-2,"normal":1,"hard":1}. Film Facile richiede riequilibrio prima del rilascio; ricalcolare gruppi effettivi, soglie ed equivalenze delle sostituzioni. Nessuna suite Node/Chromium eseguita in questa sessione. Restano suite completa, simulazioni, duplicati semantici, XP/classifiche/account/prestazioni e collaudo finale.
+- Nessuna modifica a main, al database di produzione, agli account o allo staging.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R76 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa da R75 `49c16fcca8e8627053699a71157f999bfea22187`. Completato il lotto 008, ID q2500_01_085–q2500_01_115: 31 schede confrontate con fonti secondarie consultate e registrate individualmente (trame/cast, intervista 2014 a Sebastian Stan, articolo ComicBook sulla scena del martello). 28 schede riformulate/corrette; 1 riclassificazione (Normale → Facile, protesi di Bucky); 5 risposte testuali modificate, 1 indice di risposta modificato. Due quesiti ripetitivi sulla creazione di Ultron sono stati sostituiti con domande sull'attacco a J.A.R.V.I.S. e sull'obiettivo di Ultron. Corretta l'ambiguità fra Gamora e Nebula, la cronologia della fuga di Fury e la premessa della prova di Mjolnir. Nessuna aggiunta o eliminazione di schede. Le fonti secondarie non equivalgono a certificazione primaria completa.
