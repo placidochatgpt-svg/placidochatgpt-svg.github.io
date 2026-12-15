@@ -117,12 +117,15 @@ test('catalogo Comics storico e sostituzioni editoriali: 566 domande con fonti',
  assert.deepEqual(distribution,{easy:122,normal:121,expert:163,legendary:160});
  const historical=COMICS_CHARACTER_QUESTIONS.filter(q=>q.sourcePool==='fivethirtyeight-marvel-wikia-2014');
  const lore=COMICS_CHARACTER_QUESTIONS.filter(q=>q.sourcePool==='editorial-comics-lore-20261215');
- assert.equal(historical.length,540);
+ assert.equal(historical.length,524);
  assert.equal(lore.length,26);
  assert.equal(lore.filter(q=>q.difficulty==='easy').length,18);
  assert.equal(lore.filter(q=>q.difficulty==='normal').length,8);
  assert.ok(lore.every(q=>q.why&&!/censimento|catalogo storico|apparizioni fumettistiche/i.test(q.q)));
- assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&['fivethirtyeight-marvel-wikia-2014','editorial-comics-lore-20261215'].includes(q.sourcePool)&&q.source?.startsWith('https://marvel.fandom.com/wiki/')));
+ const lore3=COMICS_CHARACTER_QUESTIONS.filter(q=>q.sourcePool==='editorial-comics-lore-20261215-pass3');
+ assert.equal(lore3.length,16);
+ assert.ok(lore3.every(q=>q.why&&q.source?.startsWith('https://')&&!/censimento|catalogo storico/i.test(q.q)));
+ assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&['fivethirtyeight-marvel-wikia-2014','editorial-comics-lore-20261215','editorial-comics-lore-20261215-pass3'].includes(q.sourcePool)&&q.source?.startsWith('https://')));
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
@@ -277,4 +280,13 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
  assert.equal(byId.get('q2500_12_216').a[byId.get('q2500_12_216').correct],'Margo Damian');
  assert.ok(byId.get('q2500_04_186').q.includes('Umar'));
  assert.ok(["q_mif_538_comics_easy_001","q_mif_538_comics_easy_002","q_mif_538_comics_easy_003","q_mif_538_comics_easy_004","q_mif_538_comics_easy_005","q_mif_538_comics_easy_006","q_mif_538_comics_easy_007","q_mif_538_comics_easy_008","q_mif_538_comics_easy_009","q_mif_538_comics_easy_010","q_mif_538_comics_easy_011","q_mif_538_comics_easy_012","q_mif_538_comics_easy_013","q_mif_538_comics_easy_014","q_mif_538_comics_easy_016","q_mif_538_comics_easy_017","q_mif_538_comics_easy_018","q_mif_538_comics_easy_019","q_mif_538_comics_normal_002","q_mif_538_comics_normal_003","q_mif_538_comics_normal_004","q_mif_538_comics_normal_005","q_mif_538_comics_normal_006","q_mif_538_comics_normal_007","q_mif_538_comics_normal_008","q_mif_538_comics_normal_009"].every(id=>!byId.has(id)));
+ });
+
+ test('terza revisione editoriale: sostituzioni senza perdita di copertura',()=>{
+ const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+ const retired=["q_mif_538_comics_easy_020","q_mif_538_comics_easy_021","q_mif_538_comics_easy_022","q_mif_538_comics_easy_023","q_mif_538_comics_normal_010","q_mif_538_comics_normal_011","q_mif_538_comics_normal_012","q_mif_538_comics_normal_013","q_mif_538_comics_normal_014","q_mif_538_comics_normal_016","q_mif_538_comics_normal_017","q_mif_538_comics_normal_018","q_mif_538_comics_expert_001","q_mif_538_comics_expert_002","q_mif_538_comics_expert_003","q_mif_538_comics_expert_004","q2500_03_024","q2500_03_025","q2500_03_028","q2500_03_033","q2500_03_034","q2500_03_051","q2500_04_029","q2500_04_041"];
+ assert.ok(retired.every(id=>!byId.has(id)));
+ const ids=[["q_mif_comics_lore_p3_001","easy"],["q_mif_comics_lore_p3_002","easy"],["q_mif_comics_lore_p3_003","easy"],["q_mif_comics_lore_p3_004","easy"],["q_mif_comics_lore_p3_005","easy"],["q_mif_comics_lore_p3_006","easy"],["q_mif_comics_lore_p3_007","easy"],["q_mif_comics_lore_p3_008","easy"],["q_mif_comics_lore_p3_009","easy"],["q_mif_comics_lore_p3_010","easy"],["q_mif_comics_lore_p3_011","easy"],["q_mif_comics_lore_p3_012","easy"],["q_mif_comics_lore_p3_013","normal"],["q_mif_comics_lore_p3_014","normal"],["q_mif_comics_lore_p3_015","normal"],["q_mif_comics_lore_p3_016","normal"],["q_mif_comics_lore_p3_017","normal"],["q_mif_comics_lore_p3_018","normal"],["q_mif_comics_lore_p3_019","normal"],["q_mif_comics_lore_p3_020","normal"],["q_mif_comics_lore_p3_021","expert"],["q_mif_comics_lore_p3_022","expert"],["q_mif_comics_lore_p3_023","expert"],["q_mif_comics_lore_p3_024","expert"]];
+ for(const [id,tier] of ids){assert.equal(byId.get(id)?.difficulty,tier,id);assert.ok(byId.get(id)?.source?.startsWith('https://'));}
+ assert.equal(byId.get('q2500_04_092').a[byId.get('q2500_04_092').correct],"L'Orbe di Agamotto");
  });
