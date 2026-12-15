@@ -15,7 +15,7 @@ Le domande contenute in `comics-expansion.js` sono adattamenti in lingua italian
 
 ## Domande Fumetti — dati storici sui personaggi
 
-Il file `comics-character-data.js` contiene 524 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
+Il file `comics-character-data.js` contiene 498 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
 
 - Fonte dati: https://github.com/fivethirtyeight/data/blob/master/comic-characters/marvel-wikia-data.csv
 - Licenza del repository: **Creative Commons Attribution 4.0 International (CC BY 4.0)** — https://creativecommons.org/licenses/by/4.0/
@@ -55,3 +55,8 @@ Sostituite 26 domande del censimento storico (18 Facile, 8 Medio) con quesiti or
 ## Terza revisione editoriale — 15 dicembre 2026
 
 Sostituite 16 domande statistiche e 8 quesiti importati (sette ripetizioni concettuali o a basso valore e un errore di continuità su Stormbreaker). Le 24 nuove voci citano Marvel Comics, Marvel Database o ComicBook.com. Quattro ulteriori formulazioni o spiegazioni corrette. Conteggi per categoria e difficoltà invariati; fonti e precedenti revisioni preservate.
+
+
+## Quarta revisione editoriale — 15 dicembre 2026
+
+Sostituite 26 domande del censimento storico e 6 domande importate ripetitive o errate. 32 nuove voci con fonti puntuali consultate (Marvel Comics, Marvel Database, MarvelDirectory), livelli conservati, 5 correzioni aggiuntive. Revisione semantica integrale ancora in corso.
