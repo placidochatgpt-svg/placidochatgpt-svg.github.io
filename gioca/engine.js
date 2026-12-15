@@ -9,7 +9,7 @@ import {FILM_DETAILS_QUESTIONS} from './question-bank/film-details-expansion.js?
 import {COMICS_EXPANSION_QUESTIONS} from './question-bank/comics-expansion.js?v=2';
 import {COMICS_CORE_QUESTIONS} from './question-bank/comics-core.js?v=3';
 import {COMICS_CHARACTER_QUESTIONS} from './question-bank/comics-character-data.js?v=26';
-import {FILM_TIER_BALANCE_QUESTIONS} from './question-bank/film-tier-balance.js?v=1';
+import {FILM_TIER_BALANCE_QUESTIONS} from './question-bank/film-tier-balance.js?v=2';
 export const CHARACTERS = [
 {id:"tony",name:"Iron Man",aliases:["Tony Stark","Iron Man"],first:"im",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/3/3e/Anthony_Stark_%28Earth-199999%29_from_Iron_Man_%28film%29_013.jpg/revision/latest/scale-to-width-down/450",clue:"Un inventore geniale che combatte con un'armatura tecnologica."},
 {id:"steve",name:"Captain America",aliases:["Steve Rogers","Capitan America"],first:"cap",team:"Avengers",species:"umano",role:"eroe",power:"forza",origin:"Terra",era:"classico",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/f/fd/Steven_Rogers_%28Earth-199999%29_from_Captain_America_The_First_Avenger_0003.jpg/revision/latest/scale-to-width-down/450",clue:"Un soldato simbolo di coraggio, disciplina e senso del dovere."},
@@ -1036,6 +1036,45 @@ const QUESTION_EDITORIAL_CORRECTIONS = {
   "difficulty": "legendary"
  },
  "q_mif_comics_lore_p13_012": {
+  "difficulty": "legendary"
+ },
+ "q_mif_mcu_035": {
+  "difficulty": "normal"
+ },
+ "q_mif_mcu_012": {
+  "difficulty": "normal"
+ },
+ "q_mif_mcu_022": {
+  "difficulty": "normal"
+ },
+ "q_mif_film_egg_108": {
+  "difficulty": "normal"
+ },
+ "q_mif_mcu_090": {
+  "difficulty": "normal"
+ },
+ "q_mif_mcu_082": {
+  "difficulty": "expert"
+ },
+ "q_mif_film_details_056": {
+  "difficulty": "expert"
+ },
+ "q_mif_mcu_089": {
+  "difficulty": "expert"
+ },
+ "q_mif_mcu_038": {
+  "difficulty": "expert"
+ },
+ "q_mif_mcu_080": {
+  "difficulty": "expert"
+ },
+ "q_mif_mcu_040": {
+  "difficulty": "expert"
+ },
+ "q_mif_comics_core_092": {
+  "difficulty": "hard"
+ },
+ "q_mif_comics_lore_p16_013": {
   "difficulty": "legendary"
  }
 };
