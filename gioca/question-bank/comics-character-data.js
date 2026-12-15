@@ -1328,89 +1328,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_easy_079",
+    "id": "q_mif_comics_lore_p19_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Vision (Jonas) (Earth-616), George Stacy (Earth-616), Mari (Earth-616) e Hammerhead (Joseph) (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale sostanza può trasformarsi Morris Bench, alias Hydro-Man?",
     "a": [
-      "Mari (Earth-616)",
-      "George Stacy (Earth-616)",
-      "Vision (Jonas) (Earth-616)",
-      "Hammerhead (Joseph) (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Vision (Jonas) (Earth-616) risulta con 119 apparizioni, il conteggio più alto tra le quattro opzioni (Vision (Jonas) (Earth-616): 119; George Stacy (Earth-616): 118; Mari (Earth-616): 118; Hammerhead (Joseph) (Earth-616): 116). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Vision_(Jonas)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_080",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Todd Arliss (Earth-616), Emil Blonsky (Earth-616), Heinrich Zemo (Earth-616) e Arcturus Rann (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Arcturus Rann (Earth-616)",
-      "Todd Arliss (Earth-616)",
-      "Emil Blonsky (Earth-616)",
-      "Heinrich Zemo (Earth-616)"
+      "Sabbia",
+      "Acqua",
+      "Vetro",
+      "Metallo"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Todd Arliss (Earth-616) risulta con 116 apparizioni, il conteggio più alto tra le quattro opzioni (Todd Arliss (Earth-616): 116; Emil Blonsky (Earth-616): 115; Heinrich Zemo (Earth-616): 115; Arcturus Rann (Earth-616): 115). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Todd_Arliss_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il corpo di Hydro-Man può assumere una forma liquida.",
+    "source": "https://marvel.fandom.com/wiki/Morris_Bench_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_easy_081",
+    "id": "q_mif_comics_lore_p19_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra James Woo (Earth-616), Dorma (Earth-616), Doop (Earth-616) e David Alleyne (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale obiettivo ha Curt Connors quando sviluppa il siero che lo trasforma in Lizard?",
     "a": [
-      "David Alleyne (Earth-616)",
-      "James Woo (Earth-616)",
-      "Dorma (Earth-616)",
-      "Doop (Earth-616)"
+      "Rigenerare gli arti perduti",
+      "Leggere il pensiero",
+      "Controllare la gravità",
+      "Rallentare l'invecchiamento"
     ],
-    "correct": 1,
-    "why": "Nel censimento storico del 2014, James Woo (Earth-616) risulta con 114 apparizioni, il conteggio più alto tra le quattro opzioni (James Woo (Earth-616): 114; Dorma (Earth-616): 113; Doop (Earth-616): 113; David Alleyne (Earth-616): 113). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/James_Woo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Connors studia la rigenerazione dei rettili nella speranza di recuperare il proprio arto.",
+    "source": "https://marvel.fandom.com/wiki/Curtis_Connors_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_easy_082",
+    "id": "q_mif_comics_lore_p19_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Lonnie Lincoln (Earth-616), Charlie Cluster-7 (Earth-616), Hepzibah (Earth-616) e Arcade (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale tecnologia impiega abitualmente Mysterio per simulare eventi impossibili?",
     "a": [
-      "Hepzibah (Earth-616)",
-      "Charlie Cluster-7 (Earth-616)",
-      "Lonnie Lincoln (Earth-616)",
-      "Arcade (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Lonnie Lincoln (Earth-616) risulta con 113 apparizioni, il conteggio più alto tra le quattro opzioni (Lonnie Lincoln (Earth-616): 113; Charlie Cluster-7 (Earth-616): 112; Hepzibah (Earth-616): 112; Arcade (Earth-616): 111). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Lonnie_Lincoln_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_083",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Mary Walker (Earth-616), Christopher Summers (Earth-616), Morris Bench (Earth-616) e David Cannon (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Christopher Summers (Earth-616)",
-      "David Cannon (Earth-616)",
-      "Morris Bench (Earth-616)",
-      "Mary Walker (Earth-616)"
+      "Scudi magnetici",
+      "Raggi congelanti",
+      "Particelle Pym",
+      "Proiettori olografici ed effetti speciali"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Mary Walker (Earth-616) risulta con 111 apparizioni, il conteggio più alto tra le quattro opzioni (Mary Walker (Earth-616): 111; Christopher Summers (Earth-616): 110; Morris Bench (Earth-616): 110; David Cannon (Earth-616): 109). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Mary_Walker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Beck combina strumenti scenici e dispositivi ottici per ingannare gli avversari.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=quentin-beck-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_004",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale animale studia Michael Morbius nel tentativo di curare la propria malattia del sangue?",
+    "a": [
+      "Lupi",
+      "Serpenti",
+      "Pipistrelli vampiri",
+      "Ragni"
+    ],
+    "correct": 2,
+    "why": "Il trattamento sperimentale di Morbius sfrutta i pipistrelli vampiri.",
+    "source": "https://marvel.fandom.com/wiki/Michael_Morbius_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_008",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale personaggio dei fumetti Marvel assume una forma simile a un grande felino grazie ai suoi poteri?",
+    "a": [
+      "Puma",
+      "Mysterio",
+      "Shocker",
+      "Molten Man"
+    ],
+    "correct": 0,
+    "why": "Thomas Fireheart può assumere una forma felina umanoide.",
+    "source": "https://comic.collector.life/character/0cc43750-59cb-4c07-a58d-753339095b09",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
     "id": "q_mif_538_comics_easy_084",
@@ -4252,106 +4252,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_normal_120",
+    "id": "q_mif_comics_lore_p19_005",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Elaine Grey (Earth-616)?",
+    "q": "Quale attività criminale esercita Walter Hardy, padre della Gatta Nera?",
     "a": [
-      "1962",
-      "1963",
-      "1970",
-      "1964"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Elaine Grey (Earth-616) con una prima apparizione nel 1964. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Elaine_Grey_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_121",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Richard Rory (Earth-616)?",
-    "a": [
-      "1975",
-      "1970",
-      "1971",
-      "1974"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Richard Rory (Earth-616) con una prima apparizione nel 1974. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Richard_Rory_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_122",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Lincoln Slade (Earth-616)?",
-    "a": [
-      "1966",
-      "1969",
-      "1967",
-      "1972"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Lincoln Slade (Earth-616) con una prima apparizione nel 1972. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Lincoln_Slade_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_123",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Noah Black (Earth-616)?",
-    "a": [
-      "1963",
-      "1964",
-      "1967",
-      "1968"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Noah Black (Earth-616) con una prima apparizione nel 1968. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Noah_Black_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_124",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Slug (Microverse) (Earth-616)?",
-    "a": [
-      "1973",
-      "1979",
-      "1975",
-      "1980"
+      "Contraffazione",
+      "Furti di oggetti preziosi",
+      "Traffico di armi",
+      "Pirateria informatica"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Slug (Microverse) (Earth-616) con una prima apparizione nel 1979. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Slug_(Microverse)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Walter è un celebre ladro e rappresenta un modello per Felicia.",
+    "source": "https://marvel.fandom.com/wiki/Felicia_Hardy_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_normal_125",
+    "id": "q_mif_comics_lore_p19_006",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Samuel Alexander (Earth-616)?",
+    "q": "Come è fissata alla pelle la corazza originale di Rhino nei fumetti?",
     "a": [
-      "2011",
-      "2002",
-      "2013",
-      "2012"
+      "Tramite un campo magnetico",
+      "Con un intervento chirurgico",
+      "Con un incantesimo",
+      "Con un simbionte"
+    ],
+    "correct": 1,
+    "why": "Il rivestimento protettivo è unito chirurgicamente alla pelle.",
+    "source": "https://share.marvel.com/comics/discover/1126/rhino",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_007",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale mezzo usava Norman Osborn per volare alla sua prima apparizione come Goblin?",
+    "a": [
+      "Un jetpack",
+      "Un disco magnetico",
+      "Un razzo Kree",
+      "Una scopa volante tecnologica"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Samuel Alexander (Earth-616) con una prima apparizione nel 2012. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Samuel_Alexander_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il Goblin esordisce con un mezzo volante a forma di scopa.",
+    "source": "https://share.marvel.com/comics/discover/984/green-goblin",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_009",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale professione svolge Quentin Beck prima della sua carriera come Mysterio?",
+    "a": [
+      "Esperto di effetti speciali cinematografici",
+      "Avvocato penalista",
+      "Chirurgo",
+      "Astronomo"
+    ],
+    "correct": 0,
+    "why": "Beck lavora come stuntman e specialista di illusioni cinematografiche.",
+    "source": "https://marvel.fandom.com/wiki/Quentin_Beck_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_010",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale sostanza sperimentale ricopre il corpo di Mark Raxton trasformandolo in Molten Man?",
+    "a": [
+      "Un gel di Terrigen",
+      "Una lega metallica liquida",
+      "Un fluido simbiotico",
+      "Un isotopo di Pym"
+    ],
+    "correct": 1,
+    "why": "Raxton viene ricoperto dalla lega sperimentale durante una colluttazione.",
+    "source": "https://comicspriceguide.com/titles/the-amazing-spider-man/28/tkqrj",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_011",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale criminale finanzia segretamente il trattamento che conferisce alla Gatta Nera il suo potere di alterare la fortuna?",
+    "a": [
+      "Hammerhead",
+      "Tombstone",
+      "Mister Negative",
+      "Kingpin"
+    ],
+    "correct": 3,
+    "why": "Felicia scopre che gli scienziati che l'hanno potenziata lavorano per Fisk.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=felicia-hardy-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
     "id": "q_mif_538_comics_normal_126",
@@ -6088,89 +6088,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_expert_097",
+    "id": "q_mif_comics_lore_p19_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Tilda Johnson (Earth-616) nel catalogo storico?",
+    "q": "Quale giornalista del Daily Bugle conosce Tombstone fin dai tempi della scuola?",
     "a": [
-      "Agosto 1973",
-      "Marzo 1941",
-      "Settembre 1963",
-      "Agosto 1962"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Agosto 1973 come data della prima apparizione di Tilda Johnson (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Tilda_Johnson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_098",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di James Power (Earth-616) nel catalogo storico?",
-    "a": [
-      "Ottobre 1974",
-      "Agosto 1962",
-      "Agosto 1984",
-      "Novembre 1950"
+      "Ben Urich",
+      "Frederick Foswell",
+      "Robbie Robertson",
+      "Ned Leeds"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Agosto 1984 come data della prima apparizione di James Power (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/James_Power_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Lonnie Lincoln e Joe Robertson si conoscono da ragazzi.",
+    "source": "https://marvel.fandom.com/wiki/Alonzo_Lincoln_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_expert_099",
+    "id": "q_mif_comics_lore_p19_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Deathwatch (Earth-616) nel catalogo storico?",
+    "q": "Quale nome in codice adotta Janice Lincoln, la figlia di Tombstone?",
     "a": [
-      "Maggio 1990",
-      "Luglio 1963",
-      "Agosto 1962",
-      "Marzo 1941"
+      "Beetle",
+      "Scorpia",
+      "Screwball",
+      "White Rabbit"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Maggio 1990 come data della prima apparizione di Deathwatch (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Deathwatch_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Janice diventa una nuova incarnazione di Beetle.",
+    "source": "https://www.keycollectorcomics.com/character/tombstone%2C8305/",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_expert_100",
+    "id": "q_mif_comics_lore_p19_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Meranno (Earth-616) nel catalogo storico?",
+    "q": "Quale collega di Mark Raxton partecipa allo sviluppo della lega metallica da cui nasce Molten Man?",
     "a": [
-      "Maggio 1962",
-      "Marzo 1941",
-      "Novembre 1975",
-      "Marzo 1963"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Novembre 1975 come data della prima apparizione di Meranno (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Meranno_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_101",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Gabrielle Haller (Earth-616) nel catalogo storico?",
-    "a": [
-      "Settembre 1963",
-      "Settembre 1982",
-      "Maggio 1975",
-      "Ottobre 1974"
+      "Curt Connors",
+      "Spencer Smythe",
+      "Miles Warren",
+      "Otto Octavius"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Settembre 1982 come data della prima apparizione di Gabrielle Haller (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Gabrielle_Haller_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Raxton lavora con il professor Smythe alla lega sperimentale.",
+    "source": "https://comicspriceguide.com/titles/the-amazing-spider-man/28/tkqrj",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_015",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale ladro veterano addestra Felicia Hardy dopo l'arresto di suo padre?",
+    "a": [
+      "Prowler",
+      "The Rose",
+      "Chameleon",
+      "Black Fox"
+    ],
+    "correct": 3,
+    "why": "Felicia viene presa sotto la guida di Black Fox, già mentore di Walter.",
+    "source": "https://marvel.fandom.com/wiki/Felicia_Hardy_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_016",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale personaggio assume l'identità di Mysterio dopo la morte apparente di Quentin Beck?",
+    "a": [
+      "Daniel Kingsley",
+      "Herman Schultz",
+      "Danny Berkhart",
+      "Fred Myers"
+    ],
+    "correct": 2,
+    "why": "Danny Berkhart è uno dei successori di Beck.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=quentin-beck-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
     "id": "q_mif_538_comics_expert_102",
@@ -8485,106 +8485,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_legendary_082",
+    "id": "q_mif_comics_lore_p19_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Delilah (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "28",
-      "30",
-      "37"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Delilah (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Delilah_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_083",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Druig (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo della serie classica Amazing Spider-Man debutta Molten Man mentre Peter sta per diplomarsi?",
     "a": [
       "28",
-      "36",
-      "33",
-      "31"
+      "31",
+      "39",
+      "41"
+    ],
+    "correct": 0,
+    "why": "Il numero 28 racconta l'origine di Molten Man e il diploma di Peter.",
+    "source": "https://www.comics.org/issue/19454/",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_018",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo si verifica il primo cameo di Tombstone, secondo il Grand Comics Database?",
+    "a": [
+      "Spectacular Spider-Man #139",
+      "Web of Spider-Man #36",
+      "Amazing Spider-Man #256",
+      "Web of Spider-Man #50"
+    ],
+    "correct": 1,
+    "why": "L'indice del numero 36 identifica esplicitamente la comparsa come cameo.",
+    "source": "https://www.comics.org/issue/44233/",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_019",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale criminale ingaggia Thomas Fireheart per colpire Spider-Man in Amazing Spider-Man #256?",
+    "a": [
+      "Kingpin",
+      "Hammerhead",
+      "Tombstone",
+      "The Rose"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Druig (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Druig_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "The Rose contatta Fireheart dopo l'interferenza di Spider-Man nei suoi affari.",
+    "source": "https://comicspriceguide.com/titles/13cross/256/xlyyk",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_legendary_084",
+    "id": "q_mif_comics_lore_p19_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Marius St. Croix (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della serie originale Amazing Spider-Man Sandman e Hydro-Man si fondono per la prima volta in Mud-Thing?",
     "a": [
-      "31",
-      "26",
-      "37",
-      "30"
+      "212",
+      "218",
+      "217",
+      "225"
+    ],
+    "correct": 2,
+    "why": "La fusione avviene alla fine del numero 217.",
+    "source": "https://spiderfan.org/review/comics/spiderman_amazing/217.html",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
+  },
+  {
+    "id": "q_mif_comics_lore_p19_021",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo Felicia Hardy ottiene autentici poteri di alterazione della probabilità dal programma finanziato da Kingpin?",
+    "a": [
+      "Peter Parker, The Spectacular Spider-Man #89",
+      "Amazing Spider-Man #194",
+      "Amazing Spider-Man #226",
+      "Web of Spider-Man #36"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Marius St. Croix (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Marius_St._Croix_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La cronologia di Felicia colloca il potenziamento nel numero 89 di Spectacular Spider-Man.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=felicia-hardy-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_legendary_085",
+    "id": "q_mif_comics_lore_p19_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Fatale (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale altro supereroe appare nell'albo d'esordio di Norman Osborn come Goblin, Amazing Spider-Man #14?",
     "a": [
-      "31",
-      "30",
-      "36",
-      "26"
+      "Iron Man",
+      "Hulk",
+      "Thor",
+      "Daredevil"
     ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Fatale (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Fatale_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_086",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Michael McCain (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "29",
-      "33",
-      "30"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Michael McCain (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Michael_McCain_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_087",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Geirrodur (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "35",
-      "26",
-      "32",
-      "31"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Geirrodur (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Geirrodur_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "La sinossi Marvel segnala Hulk come ospite dell'albo.",
+    "source": "https://share.marvel.com/comics/discover/984/green-goblin",
+    "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
     "id": "q_mif_538_comics_legendary_088",
