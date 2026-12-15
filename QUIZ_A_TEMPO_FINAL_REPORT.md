@@ -1,3 +1,13 @@
+# Quiz a tempo — checkpoint incrementale R73 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa via ChatGPT/GitHub dal commit R72 `4fd10b15f313f91ce383b395b4e01b497b07f24c`. Lotto 008, ID q2500_01_016–q2500_01_034: 19 schede controllate con fonti secondarie registrate individualmente, 13 schede riformulate/corrette e 3 riclassificate da Normale a Difficile. Conservati gli ID, le regole del motore e il numero di schede. Le fonti riguardano Iron Man 2 e Iron Man 3; per i dettagli della petroliera e del protocollo sono state consultate anche schede specialistiche. Non costituisce certificazione primaria completa.
+
+- Copertura documentata: 897 / 5.277 (17,00% arrotondato); restano 4.380 schede.
+- Ripresa: lotto 008, ID q2500_01_035. Hash SHA-256 delle 19 schede di partenza confrontati con il registro R72 prima delle modifiche; hash delle schede aggiornati. Controlli locali di struttura sulle 19 schede, non suite Node/Chromium. Conteggio gruppi, duplicati semantici, soglie e suite completa da ricalcolare prima del rilascio; le metriche R72 sotto restano storiche.
+- Nessuna modifica a main, al database di produzione, agli account o allo staging. L'ultima suite di test eseguita resta quella R72. Il file di correzioni esistente resta il punto di applicazione per gli ID stabili.
+
+---
+
 # Quiz a tempo — checkpoint R72 del 15 dicembre 2026
 
 **In revisione sul ramo `quiz/r71`.** Completati i lotti 001–007 fino a `q2500_01_015`. Ripresa nel secondo macrolotto, lotto 008, ID **`q2500_01_016`**. Dalla radice, `node tools/quiz-review.mjs` controlla gli hash, riapre le schede modificate e indica il primo ID in attesa. I 53 file di registro comprendono anche verifiche mirate oltre il lotto 007.
