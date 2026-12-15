@@ -8030,7 +8030,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quale giovane Inumana viene liberata dalla possessione del Jailer nel dodicesimo numero di Black Bolt?",
+    "q": "Quale giovane telepate aliena viene liberata dal controllo del Jailer nel dodicesimo numero di Black Bolt?",
     "a": [
       "Naja",
       "Iso",
