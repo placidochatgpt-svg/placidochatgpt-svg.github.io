@@ -546,157 +546,157 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_easy_033",
+    "id": "q_mif_comics_lore_p5_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Bullseye (Lester) (Earth-616), Forge (Earth-616), Virginia Potts (Earth-616) e Walter Langkowski (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale dei due eroi Cloak e Dagger crea lame di luce?",
     "a": [
-      "Bullseye (Lester) (Earth-616)",
-      "Virginia Potts (Earth-616)",
-      "Walter Langkowski (Earth-616)",
-      "Forge (Earth-616)"
+      "Dagger",
+      "Cloak",
+      "Entrambi",
+      "Nessuno dei due"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Bullseye (Lester) (Earth-616) risulta con 277 apparizioni, il conteggio più alto tra le quattro opzioni (Bullseye (Lester) (Earth-616): 277; Forge (Earth-616): 276; Virginia Potts (Earth-616): 274; Walter Langkowski (Earth-616): 273). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bullseye_(Lester)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Tandy Bowen genera pugnali energetici luminosi.",
+    "source": "https://marvel.fandom.com/wiki/Tandy_Bowen_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_easy_034",
+    "id": "q_mif_comics_lore_p5_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Gorgon (Earth-616), James Madrox (Earth-616), Heimdall (Earth-616) e Theresa Cassidy (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale dei due eroi Cloak e Dagger può inghiottire persone nella propria oscurità?",
     "a": [
-      "James Madrox (Earth-616)",
-      "Theresa Cassidy (Earth-616)",
-      "Heimdall (Earth-616)",
-      "Gorgon (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Gorgon (Earth-616) risulta con 272 apparizioni, il conteggio più alto tra le quattro opzioni (Gorgon (Earth-616): 272; James Madrox (Earth-616): 271; Heimdall (Earth-616): 270; Theresa Cassidy (Earth-616): 267). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Gorgon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_035",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Laura Kinney (Earth-616), Arthur Douglas (Earth-616), Peter Parker (Ben Reilly) (Earth-616) e Warlock (Technarch) (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Laura Kinney (Earth-616)",
-      "Arthur Douglas (Earth-616)",
-      "Peter Parker (Ben Reilly) (Earth-616)",
-      "Warlock (Technarch) (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Laura Kinney (Earth-616) risulta con 265 apparizioni, il conteggio più alto tra le quattro opzioni (Laura Kinney (Earth-616): 265; Arthur Douglas (Earth-616): 264; Peter Parker (Ben Reilly) (Earth-616): 263; Warlock (Technarch) (Earth-616): 261). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Laura_Kinney_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_036",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Melissa Gold (Earth-616), Mercedes Knight (Earth-616), Moira Kinross (Earth-616) e Karnak (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Mercedes Knight (Earth-616)",
-      "Karnak (Earth-616)",
-      "Melissa Gold (Earth-616)",
-      "Moira Kinross (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Melissa Gold (Earth-616) risulta con 260 apparizioni, il conteggio più alto tra le quattro opzioni (Melissa Gold (Earth-616): 260; Mercedes Knight (Earth-616): 259; Moira Kinross (Earth-616): 259; Karnak (Earth-616): 257). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Melissa_Gold_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_037",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Namorita Prentiss (Earth-616), Lockjaw (Earth-616), Adam Warlock (Earth-616) e Heather McNeil (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Namorita Prentiss (Earth-616)",
-      "Adam Warlock (Earth-616)",
-      "Heather McNeil (Earth-616)",
-      "Lockjaw (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Namorita Prentiss (Earth-616) risulta con 257 apparizioni, il conteggio più alto tra le quattro opzioni (Namorita Prentiss (Earth-616): 257; Lockjaw (Earth-616): 255; Adam Warlock (Earth-616): 252; Heather McNeil (Earth-616): 252). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Namorita_Prentiss_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_038",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Curtis Connors (Earth-616), Theodore Sallis (Earth-616), Adrian Toomes (Earth-616) e Clea (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Theodore Sallis (Earth-616)",
-      "Clea (Earth-616)",
-      "Adrian Toomes (Earth-616)",
-      "Curtis Connors (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Curtis Connors (Earth-616) risulta con 250 apparizioni, il conteggio più alto tra le quattro opzioni (Curtis Connors (Earth-616): 250; Theodore Sallis (Earth-616): 249; Adrian Toomes (Earth-616): 248; Clea (Earth-616): 247). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Curtis_Connors_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_039",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Amora (Earth-616), Mar-Vell (Earth-616), Eugene Judd (Earth-616) e Daimon Hellstrom (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Amora (Earth-616)",
-      "Mar-Vell (Earth-616)",
-      "Eugene Judd (Earth-616)",
-      "Daimon Hellstrom (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Amora (Earth-616) risulta con 247 apparizioni, il conteggio più alto tra le quattro opzioni (Amora (Earth-616): 247; Mar-Vell (Earth-616): 245; Eugene Judd (Earth-616): 245; Daimon Hellstrom (Earth-616): 242). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Amora_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_040",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra John Jonah Jameson III (Earth-616), Aleksei Sytsevich (Earth-616), Santo Vaccarro (Earth-616) e Jonathan Clay (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Aleksei Sytsevich (Earth-616)",
-      "Jonathan Clay (Earth-616)",
-      "John Jonah Jameson III (Earth-616)",
-      "Santo Vaccarro (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, John Jonah Jameson III (Earth-616) risulta con 240 apparizioni, il conteggio più alto tra le quattro opzioni (John Jonah Jameson III (Earth-616): 240; Aleksei Sytsevich (Earth-616): 239; Santo Vaccarro (Earth-616): 238; Jonathan Clay (Earth-616): 237). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/John_Jonah_Jameson_III_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_041",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Guido Carosella (Earth-616), Zabu (Earth-616), Michael Morbius (Earth-616) e Julio Richter (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Zabu (Earth-616)",
-      "Guido Carosella (Earth-616)",
-      "Julio Richter (Earth-616)",
-      "Michael Morbius (Earth-616)"
+      "Dagger",
+      "Cloak",
+      "Entrambi",
+      "Nessuno dei due"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Guido Carosella (Earth-616) risulta con 236 apparizioni, il conteggio più alto tra le quattro opzioni (Guido Carosella (Earth-616): 236; Zabu (Earth-616): 234; Michael Morbius (Earth-616): 231; Julio Richter (Earth-616): 231). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Guido_Carosella_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Tyrone utilizza la sua connessione con la Darkforce.",
+    "source": "https://marvel.fandom.com/wiki/Cloak%27s_Cloak",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_004",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "In quale mestiere scientifico lavora Miguel O'Hara all'inizio della serie Spider-Man 2099?",
+    "a": [
+      "Geologo",
+      "Astronomo",
+      "Chimico farmaceutico",
+      "Genetista"
+    ],
+    "correct": 3,
+    "why": "Miguel è un esperto di ingegneria genetica.",
+    "source": "https://www.comics.org/issue/52058/",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_005",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale grande azienda impiega Miguel O'Hara prima della sua trasformazione in Spider-Man 2099?",
+    "a": [
+      "Alchemax",
+      "Oscorp",
+      "Stark Industries",
+      "Roxxon"
+    ],
+    "correct": 0,
+    "why": "Alchemax è la società per cui lavora Miguel nel fumetto del 1992.",
+    "source": "https://www.comics.org/issue/52058/",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_006",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale caratteristica fisica aiuta Spider-Man 2099 ad arrampicarsi sulle pareti?",
+    "a": [
+      "Ali membranose",
+      "Artigli retrattili",
+      "Ventose artificiali",
+      "Stivali magnetici"
+    ],
+    "correct": 1,
+    "why": "Miguel ha artigli sulle dita delle mani e dei piedi.",
+    "source": "https://marvel.fandom.com/wiki/Miguel_O%27Hara_%28Earth-928%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_007",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale personaggio dei New Warriors si sposta abitualmente con uno skateboard corazzato?",
+    "a": [
+      "Speedball",
+      "Nova",
+      "Night Thrasher",
+      "Justice"
+    ],
+    "correct": 2,
+    "why": "Dwayne Taylor usa lo skateboard anche come attrezzatura da combattimento.",
+    "source": "https://www.mightyavengers.net/glossary/characters/night-thrasher",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_008",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale membro di Alpha Flight si trasforma in animali come l'orso polare?",
+    "a": [
+      "Aurora",
+      "Vindicator",
+      "Marrina",
+      "Snowbird"
+    ],
+    "correct": 3,
+    "why": "Snowbird è capace di assumere forme animali.",
+    "source": "https://uncannyxmen.net/characters/snowbird",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_009",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale eroe di Alpha Flight assume l'aspetto di una grande creatura pelosa?",
+    "a": [
+      "Sasquatch",
+      "Puck",
+      "Guardian",
+      "Northstar"
+    ],
+    "correct": 0,
+    "why": "Walter Langkowski assume la forma di Sasquatch.",
+    "source": "https://it.wikipedia.org/wiki/Sasquatch_%28Marvel_Comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_010",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale membro di Alpha Flight è specializzato nelle arti mistiche?",
+    "a": [
+      "Guardian",
+      "Shaman",
+      "Puck",
+      "Aurora"
+    ],
+    "correct": 1,
+    "why": "Michael Twoyoungmen è un potente mistico.",
+    "source": "https://www.marveldirectory.com/individuals/s/shaman.html",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
     "id": "q_mif_538_comics_easy_042",
@@ -2722,225 +2722,225 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_030",
+    "id": "q_mif_comics_lore_p5_014",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Grace Powell (Earth-616)?",
+    "q": "Come si chiama l'assistente digitale olografica di Miguel O'Hara nel fumetto Spider-Man 2099?",
     "a": [
-      "1986",
-      "1992",
-      "1991",
-      "1988"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Grace Powell (Earth-616) con una prima apparizione nel 1991. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Grace_Powell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_031",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Rick Sheridan (Earth-616)?",
-    "a": [
-      "1988",
-      "1991",
-      "1989",
-      "1993"
+      "J.A.R.V.I.S.",
+      "Lyla",
+      "F.R.I.D.A.Y.",
+      "Karen"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Rick Sheridan (Earth-616) con una prima apparizione nel 1991. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Rick_Sheridan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Lyla assiste Miguel nel suo appartamento.",
+    "source": "https://marvel.fandom.com/wiki/Spider-Man_2099_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_032",
+    "id": "q_mif_comics_lore_p5_015",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Abraham Erskine (Earth-616)?",
+    "q": "Quale nome di supereroina adotta Julia Carpenter dopo essere stata Spider-Woman e prima di diventare Madame Web?",
     "a": [
-      "1947",
-      "1942",
-      "1941",
-      "1939"
+      "Araña",
+      "Silk",
+      "Arachne",
+      "Ghost-Spider"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Abraham Erskine (Earth-616) con una prima apparizione nel 1941. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Abraham_Erskine_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Julia usa l'identità di Arachne prima di ereditare il mantello di Madame Web.",
+    "source": "https://uncannyxmen.net/glossary/characters/madame-web-ii",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_033",
+    "id": "q_mif_comics_lore_p5_016",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Melati Kusuma (Earth-616)?",
+    "q": "Di che tipo di energia sono fatte le ragnatele create da Julia Carpenter?",
     "a": [
-      "2003",
-      "2001",
-      "2006",
-      "2007"
+      "Energia gamma",
+      "Energia termica",
+      "Energia magnetica",
+      "Energia psichica"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Melati Kusuma (Earth-616) con una prima apparizione nel 2007. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Melati_Kusuma_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Julia produce ragnatele di origine psionica.",
+    "source": "https://uncannyxmen.net/glossary/characters/madame-web-ii",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_034",
+    "id": "q_mif_comics_lore_p5_017",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jonas Graymalkin (Earth-616)?",
+    "q": "Quale eroina di Terra-616 ha utilizzato il nome Araña?",
     "a": [
-      "2008",
-      "2004",
-      "2002",
-      "2007"
+      "Anya Corazón",
+      "Jessica Drew",
+      "Julia Carpenter",
+      "Mattie Franklin"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jonas Graymalkin (Earth-616) con una prima apparizione nel 2008. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jonas_Graymalkin_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Anya è conosciuta come Araña e successivamente Spider-Girl.",
+    "source": "https://marvel.fandom.com/wiki/A%C3%B1a_Coraz%C3%B3n_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_035",
+    "id": "q_mif_comics_lore_p5_018",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Shirley Washington (Earth-616)?",
+    "q": "Quale protezione può evocare Anya Corazón grazie ai suoi poteri originari?",
     "a": [
-      "1996",
-      "1998",
-      "1992",
-      "1994"
+      "Un campo magnetico",
+      "Una corazza simile a un esoscheletro",
+      "Uno scudo di vibranio",
+      "Un'armatura di ghiaccio"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Shirley Washington (Earth-616) con una prima apparizione nel 1996. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Shirley_Washington_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Anya può manifestare un carapace protettivo.",
+    "source": "https://marvel.fandom.com/wiki/A%C3%B1a_Coraz%C3%B3n_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_036",
+    "id": "q_mif_comics_lore_p5_019",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Doctor Watson (Earth-616)?",
+    "q": "Qual è il nome civile del fondatore dei New Warriors, Night Thrasher?",
     "a": [
-      "1948",
-      "1944",
-      "1940",
-      "1939"
+      "Robbie Baldwin",
+      "Vance Astrovik",
+      "Dwayne Taylor",
+      "Richard Rider"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Doctor Watson (Earth-616) con una prima apparizione nel 1940. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Doctor_Watson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Dwayne Taylor organizza la squadra.",
+    "source": "https://it.wikipedia.org/wiki/New_Warriors",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_037",
+    "id": "q_mif_comics_lore_p5_020",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Ulysses Bloodstone (Earth-616)?",
+    "q": "Quale nome in codice utilizza Vance Astrovik nei New Warriors prima di diventare Justice?",
     "a": [
-      "1960",
-      "1958",
-      "1965",
-      "1957"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Ulysses Bloodstone (Earth-616) con una prima apparizione nel 1960. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ulysses_Bloodstone_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_038",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jack Pulver (Earth-616)?",
-    "a": [
-      "1964",
-      "1961",
-      "1962",
-      "1957"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jack Pulver (Earth-616) con una prima apparizione nel 1962. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jack_Pulver_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_039",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Maxwell Markham (Earth-616)?",
-    "a": [
-      "1974",
-      "1971",
-      "1976",
-      "1973"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Maxwell Markham (Earth-616) con una prima apparizione nel 1974. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Maxwell_Markham_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_040",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Lindsay McCabe (Earth-616)?",
-    "a": [
-      "1975",
-      "1978",
-      "1976",
-      "1979"
+      "Major Victory",
+      "Speedball",
+      "Darkhawk",
+      "Marvel Boy"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Lindsay McCabe (Earth-616) con una prima apparizione nel 1979. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Lindsay_McCabe_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Vance di Terra-616 inizialmente opera come Marvel Boy.",
+    "source": "https://it.wikipedia.org/wiki/New_Warriors",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_041",
+    "id": "q_mif_comics_lore_p5_021",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Colin Hume (Earth-616)?",
+    "q": "Quale membro dei New Warriors può sfruttare le ombre per spostarsi?",
     "a": [
-      "1990",
-      "1986",
-      "1985",
-      "1988"
+      "Silhouette",
+      "Firestar",
+      "Namorita",
+      "Rage"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Colin Hume (Earth-616) con una prima apparizione nel 1990. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Colin_Hume_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Silhouette usa le ombre per occultarsi e attraversare distanze.",
+    "source": "https://marvel.fandom.com/wiki/New_Warriors_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_042",
+    "id": "q_mif_comics_lore_p5_022",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Regan Wyngarde (Earth-616)?",
+    "q": "Quale araldo di Galactus affrontano insieme i futuri membri dei New Warriors nella loro prima battaglia?",
     "a": [
-      "2001",
-      "1999",
-      "1997",
-      "2002"
+      "Firelord",
+      "Terrax",
+      "Morg",
+      "Silver Surfer"
+    ],
+    "correct": 1,
+    "why": "La battaglia contro Terrax riunisce i fondatori della squadra.",
+    "source": "https://newwarriors.com/team_roster/team_members_iii/namorita",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_023",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Da quale eroina atlantidea deriva geneticamente Namorita?",
+    "a": [
+      "Dorma",
+      "Andromeda",
+      "Namora",
+      "Marrina"
+    ],
+    "correct": 2,
+    "why": "Namorita è un clone geneticamente modificato di Namora.",
+    "source": "https://marvel.fandom.com/wiki/Namorita_Prentiss_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_024",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Qual è il nome civile di Puck, membro di Alpha Flight?",
+    "a": [
+      "James Hudson",
+      "Walter Langkowski",
+      "Michael Twoyoungmen",
+      "Eugene Judd"
+    ],
+    "correct": 3,
+    "why": "Eugene Judd combatte con l'identità di Puck.",
+    "source": "https://marvel.fandom.com/wiki/Eugene_Judd_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_025",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale professione svolge Michael Twoyoungmen, alias Shaman, oltre a quella di supereroe?",
+    "a": [
+      "Medico",
+      "Avvocato",
+      "Pilota",
+      "Archeologo"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Regan Wyngarde (Earth-616) con una prima apparizione nel 2001. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Regan_Wyngarde_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Michael è un medico e un mistico.",
+    "source": "https://www.marveldirectory.com/individuals/s/shaman.html",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_026",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Da quale colonia planetaria proviene Charlie-27, uno dei Guardiani della Galassia originari?",
+    "a": [
+      "Mercurio",
+      "Giove",
+      "Marte",
+      "Nettuno"
+    ],
+    "correct": 1,
+    "why": "Charlie-27 è adattato alla gravità gioviana.",
+    "source": "https://marvel.fandom.com/wiki/Charlie-27_%28Earth-691%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
     "id": "q_mif_538_comics_normal_043",
@@ -2960,38 +2960,38 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_044",
+    "id": "q_mif_comics_lore_p5_027",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Martha Johansson (Earth-616)?",
+    "q": "Da quale corpo celeste proviene Martinex, membro dei Guardiani della Galassia del futuro?",
     "a": [
-      "2002",
-      "1995",
-      "2005",
-      "2001"
+      "Venere",
+      "Giove",
+      "Plutone",
+      "Mercurio"
     ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Martha Johansson (Earth-616) con una prima apparizione nel 2001. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Martha_Johansson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Martinex proviene dalla colonia plutoniana.",
+    "source": "https://comicbook.com/comics/list/the-first-10-classic-guardians-of-the-galaxy-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_045",
+    "id": "q_mif_comics_lore_p5_028",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Michael Pointer (Earth-616)?",
+    "q": "Quale specie aliena conquista la Terra nel futuro in cui si formano i Guardiani della Galassia originali?",
     "a": [
-      "2005",
-      "2006",
-      "2001",
-      "2000"
+      "Kree",
+      "Skrull",
+      "Chitauri",
+      "Badoon"
     ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Michael Pointer (Earth-616) con una prima apparizione nel 2006. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Michael_Pointer_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "I Guardiani si uniscono per combattere l'occupazione dei Badoon.",
+    "source": "https://marvel.fandom.com/wiki/Guardians_of_the_Galaxy_%28Earth-691%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
     "id": "q_mif_538_comics_normal_046",
@@ -4592,106 +4592,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_expert_009",
+    "id": "q_mif_comics_lore_p5_029",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Iann-23 (Earth-616) nel catalogo storico?",
+    "q": "Quale droga somministra Tyler Stone a Miguel O'Hara all'inizio di Spider-Man 2099?",
     "a": [
-      "Marzo 1941",
-      "Ottobre 1974",
-      "Agosto 1962",
-      "Gennaio 1982"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Gennaio 1982 come data della prima apparizione di Iann-23 (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Iann-23_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_010",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Richard Parker (Simulcrum) (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1950",
-      "Ottobre 1974",
-      "Maggio 1975",
-      "Giugno 1992"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Giugno 1992 come data della prima apparizione di Richard Parker (Simulcrum) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Richard_Parker_(Simulcrum)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_011",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Gunna Sijurvald (Earth-616) nel catalogo storico?",
-    "a": [
-      "Maggio 1962",
-      "Novembre 1961",
-      "Maggio 1975",
-      "Agosto 2010"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Agosto 2010 come data della prima apparizione di Gunna Sijurvald (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Gunna_Sijurvald_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_012",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Marie Lathrop (Earth-616) nel catalogo storico?",
-    "a": [
-      "Dicembre 1948",
-      "Maggio 1962",
-      "Settembre 1964",
-      "Novembre 1961"
+      "Rapture",
+      "Terrigene",
+      "Mutant Growth Hormone",
+      "Extremis"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Dicembre 1948 come data della prima apparizione di Marie Lathrop (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Marie_Lathrop_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Stone rende Miguel dipendente dalla Rapture, innescando il suo tentativo di riscrivere il DNA.",
+    "source": "https://spiderman2099.com/about/spider-man-2099-miguel-ohara/",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_expert_013",
+    "id": "q_mif_comics_lore_p5_030",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ajak (Earth-616) nel catalogo storico?",
+    "q": "Quale particolare fibra è alla base del costume originario scelto da Miguel O'Hara?",
     "a": [
-      "Ottobre 1974",
-      "Marzo 1963",
-      "Agosto 1976",
-      "Marzo 1941"
+      "Adamantio tessuto",
+      "Tessuto a molecole instabili",
+      "Vibranio liquido",
+      "Seta di Asgard"
+    ],
+    "correct": 1,
+    "why": "La fibra a molecole instabili resiste agli artigli di Miguel.",
+    "source": "https://spiderman2099.com/about/spider-man-2099-miguel-ohara/",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_031",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale grande bestia è legata alla trasformazione di Walter Langkowski in Sasquatch?",
+    "a": [
+      "Chthon",
+      "Shuma-Gorath",
+      "Tanaraq",
+      "Surtur"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Agosto 1976 come data della prima apparizione di Ajak (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ajak_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Le storie di Alpha Flight rivelano il legame con la Grande Bestia Tanaraq.",
+    "source": "https://comicsbox.it/albo/APF1_023",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_expert_014",
+    "id": "q_mif_comics_lore_p5_032",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Barbarus (Earth-616) nel catalogo storico?",
+    "q": "Quale oggetto magico reclama Elizabeth Twoyoungmen per diventare Talisman?",
     "a": [
-      "Ottobre 1974",
-      "Novembre 1950",
-      "Agosto 1962",
-      "Novembre 1969"
+      "Occhio di Agamotto",
+      "Bastone dell'Uno",
+      "Nega-Bande",
+      "Coronet of Enchantment"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Novembre 1969 come data della prima apparizione di Barbarus (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Barbarus_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il diadema è legato ai poteri di Talisman.",
+    "source": "https://www.marveldirectory.com/individuals/s/shaman.html",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_033",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale nome assume Namorita dopo la sua trasformazione narrata in New Warriors #44?",
+    "a": [
+      "Kymaera",
+      "Namora",
+      "Nereide",
+      "Andromeda"
+    ],
+    "correct": 0,
+    "why": "Namorita sceglie il nome Kymaera.",
+    "source": "https://newwarriors.com/synopsis/new-warriors/new-warriors-volume-1/volume-one-p2/new-warriors-44",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
+  },
+  {
+    "id": "q_mif_comics_lore_p5_034",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale oggetto leggendario cerca Vance Astro durante la Shield Quest dei Guardiani di Terra-691?",
+    "a": [
+      "Il martello di Thor",
+      "Lo scudo di Captain America",
+      "La Gemma dell'Anima",
+      "Il Tesseract"
+    ],
+    "correct": 1,
+    "why": "La squadra segue le tracce dello scudo perduto di Steve Rogers.",
+    "source": "https://marvel.fandom.com/wiki/Earth-691",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
     "id": "q_mif_538_comics_expert_015",
@@ -7176,72 +7176,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_legendary_005",
+    "id": "q_mif_comics_lore_p5_035",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Grady Scraps (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale nome usa la figlia di Eugene Judd che assume anch'essa l'identità di Puck?",
     "a": [
-      "38",
-      "39",
-      "31",
-      "34"
+      "Elizabeth Twoyoungmen",
+      "Narya",
+      "Zuzha Yu",
+      "Jeanne-Marie Beaubier"
     ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 34 apparizioni per Grady Scraps (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Grady_Scraps_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Zuzha Yu è la figlia di Eugene Judd.",
+    "source": "https://marvel.fandom.com/wiki/Zuzha_Yu_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_legendary_006",
+    "id": "q_mif_comics_lore_p5_036",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Major Thorn (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale anno del futuro Vance Astro e Yondu vengono condotti sulla Terra occupata dai Badoon, secondo la storia dei Guardiani originari?",
     "a": [
-      "35",
-      "29",
-      "36",
-      "34"
+      "2099",
+      "2500",
+      "3015",
+      "3007"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 34 apparizioni per Major Thorn (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Major_Thorn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La scheda di Vance Astro colloca questi eventi nel 3007.",
+    "source": "https://marvel.fandom.com/wiki/Vance_Astro_%28Earth-691%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_legendary_007",
+    "id": "q_mif_comics_lore_p5_037",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Arab (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Su quale luna Charlie-27 sfrutta un'eruzione vulcanica per contrastare un incrociatore Badoon in Guardians of the Galaxy Annual #1 del 1991?",
     "a": [
-      "34",
-      "35",
-      "32",
-      "33"
+      "Io",
+      "Europa",
+      "Titano",
+      "Ganimede"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 34 apparizioni per Arab (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Arab_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il combattimento coinvolge l'eruzione del monte Morabito su Io.",
+    "source": "https://marvel.fandom.com/wiki/Guardians_of_the_Galaxy_Annual_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_legendary_008",
+    "id": "q_mif_comics_lore_p5_038",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Arkon (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della seconda serie di Ms. Marvel Julia Carpenter assume l'identità di Arachne?",
     "a": [
-      "35",
-      "34",
-      "37",
-      "33"
+      "Numero 1",
+      "Numero 7",
+      "Numero 12",
+      "Numero 25"
     ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Arkon (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Arkon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Il passaggio viene collocato in Ms. Marvel (seconda serie) #7.",
+    "source": "https://uncannyxmen.net/glossary/characters/madame-web-ii",
+    "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
     "id": "q_mif_538_comics_legendary_009",
