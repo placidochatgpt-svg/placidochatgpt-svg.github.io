@@ -1,5 +1,5 @@
-// Questions adapted from FiveThirtyEight's Marvel Wikia character snapshot (2014).
-// Dataset license: CC BY 4.0. Attribution, source links and historical limitations are documented in SOURCES.md.
+// Original editorial Marvel Comics lore question bank, expanded through reviewed passes.
+// Each question carries its own reference URL and sourcePool revision; see ../question-bank/SOURCES.md.
 export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_comics_lore_20261215_001",
