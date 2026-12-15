@@ -971,21 +971,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_easy_058",
+    "id": "q_mif_comics_lore_p13_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra David Lieberman (Earth-616), James Hudson (Earth-616), En Sabah Nur (Earth-616) e Kallark (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale supereroe guida la formazione dei Thunderbolts che debutta nella serie del 2016?",
     "a": [
-      "James Hudson (Earth-616)",
-      "David Lieberman (Earth-616)",
-      "Kallark (Earth-616)",
-      "En Sabah Nur (Earth-616)"
+      "Winter Soldier",
+      "Iron Man",
+      "Falcon",
+      "Black Panther"
     ],
-    "correct": 1,
-    "why": "Nel censimento storico del 2014, David Lieberman (Earth-616) risulta con 163 apparizioni, il conteggio più alto tra le quattro opzioni (David Lieberman (Earth-616): 163; James Hudson (Earth-616): 161; En Sabah Nur (Earth-616): 160; Kallark (Earth-616): 160). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/David_Lieberman_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Bucky Barnes guida il gruppo introdotto dopo Avengers: Standoff!.",
+    "source": "https://share.marvel.com/comics/discover/2491/every-thunderbolts-team",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
     "id": "q_mif_538_comics_easy_059",
@@ -3674,123 +3674,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_normal_086",
+    "id": "q_mif_comics_lore_p13_002",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Laura Dean (Earth-616)?",
+    "q": "Con quale nome in codice si presenta Moonstone quando viene fondata la prima squadra dei Thunderbolts?",
     "a": [
-      "1985",
-      "1993",
-      "1987",
-      "1984"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Laura Dean (Earth-616) con una prima apparizione nel 1987. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Laura_Dean_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_087",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Alexander Gentry (Earth-616)?",
-    "a": [
-      "1969",
-      "1963",
-      "1967",
-      "1962"
+      "Photon",
+      "Meteorite",
+      "Starlight",
+      "Firestar"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Alexander Gentry (Earth-616) con una prima apparizione nel 1963. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Alexander_Gentry_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Karla Sofen assume il nome di Meteorite per nascondere la propria identità criminale.",
+    "source": "https://my.comics.org/issue/1099261/?issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_normal_088",
+    "id": "q_mif_comics_lore_p13_003",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Christopher Bradley (Earth-616)?",
+    "q": "Quale precedente identità abbandona Abner Jenkins per presentarsi come MACH-1?",
     "a": [
-      "1993",
-      "1994",
-      "1989",
-      "1995"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Christopher Bradley (Earth-616) con una prima apparizione nel 1995. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Christopher_Bradley_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_089",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Erg (Earth-616)?",
-    "a": [
-      "1985",
-      "1986",
-      "1984",
-      "1989"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Erg (Earth-616) con una prima apparizione nel 1985. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Erg_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_090",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Eshu (Earth-616)?",
-    "a": [
-      "1985",
-      "1984",
-      "1983",
-      "1981"
+      "Shocker",
+      "Stilt-Man",
+      "Beetle",
+      "Boomerang"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Eshu (Earth-616) con una prima apparizione nel 1983. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Eshu_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Jenkins modifica la sua armatura di Beetle per diventare MACH-1.",
+    "source": "https://comicbook.com/comics/news/marvel-thunderbolts-comic-original-team-val-bucky-new-thunderbolts-doomstrike/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_normal_091",
+    "id": "q_mif_comics_lore_p13_004",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di James Bourne (Earth-616)?",
+    "q": "Quale capacità fisica caratterizza Atlas nella formazione originale dei Thunderbolts?",
     "a": [
-      "1986",
-      "1988",
-      "1985",
-      "1991"
+      "Teletrasportarsi",
+      "Diventare intangibile",
+      "Duplicare il corpo",
+      "Aumentare le proprie dimensioni"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra James Bourne (Earth-616) con una prima apparizione nel 1986. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/James_Bourne_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Erik Josten dispone della capacità di crescere enormemente.",
+    "source": "https://comicbook.com/comics/list/the-first-10-members-of-the-thunderbolts-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_normal_092",
+    "id": "q_mif_comics_lore_p13_005",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Robert Baxter (Earth-616)?",
+    "q": "Quale professione esercita Karla Sofen prima di impossessarsi della pietra lunare?",
     "a": [
-      "1944",
-      "1942",
-      "1946",
-      "1947"
+      "Psichiatra",
+      "Avvocata",
+      "Chirurga",
+      "Ingegnera"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Robert Baxter (Earth-616) con una prima apparizione nel 1944. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Robert_Baxter_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Sofen usa le sue conoscenze psichiatriche per manipolare i pazienti.",
+    "source": "https://marvel.fandom.com/wiki/Karla_Sofen_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_006",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale criminale conduce gli esperimenti da cui Jolt ottiene i poteri?",
+    "a": [
+      "Mister Sinister",
+      "Arnim Zola",
+      "High Evolutionary",
+      "Barone Strucker"
+    ],
+    "correct": 1,
+    "why": "Zola sottopone Jolt e altri giovani a esperimenti dopo la catastrofe di Onslaught.",
+    "source": "https://comicbook.com/comics/list/the-first-10-members-of-the-thunderbolts-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_007",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale personaggio recluta una formazione dei Thunderbolts per affrontare l'invasione dei draghi simbionti durante King in Black?",
+    "a": [
+      "Nick Fury",
+      "Luke Cage",
+      "Wilson Fisk",
+      "Norman Osborn"
+    ],
+    "correct": 2,
+    "why": "Il sindaco Wilson Fisk incarica un gruppo di criminali di difendere New York.",
+    "source": "https://share.marvel.com/comics/discover/2491/every-thunderbolts-team",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_008",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale natura possiede l'energia che Jolt riesce a manifestare attraverso il proprio corpo?",
+    "a": [
+      "Gravitazionale",
+      "Magnetica",
+      "Ionica",
+      "Bioelettrica"
+    ],
+    "correct": 3,
+    "why": "Jolt è in grado di assumere una forma di energia bioelettrica.",
+    "source": "https://comicbook.com/comics/list/the-first-10-members-of-the-thunderbolts-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
     "id": "q_mif_538_comics_normal_093",
@@ -5340,106 +5340,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_expert_053",
+    "id": "q_mif_comics_lore_p13_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Jacob Conover (Earth-616) nel catalogo storico?",
+    "q": "Quale alias adotta il criminale Fixer nella prima formazione dei Thunderbolts?",
     "a": [
-      "Marzo 1976",
-      "Aprile 1964",
-      "Novembre 1961",
-      "Luglio 1963"
+      "Techno",
+      "Tinkerer",
+      "Overdrive",
+      "Living Laser"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Marzo 1976 come data della prima apparizione di Jacob Conover (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jacob_Conover_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il Fixer prende il nome di Techno e si occupa della tecnologia del gruppo.",
+    "source": "https://my.comics.org/issue/1099261/?issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_expert_054",
+    "id": "q_mif_comics_lore_p13_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Miss Locke (Earth-616) nel catalogo storico?",
+    "q": "Da quale precedente Moonstone Karla Sofen ottiene la pietra che le conferisce i poteri?",
     "a": [
-      "Gennaio 1978",
-      "Settembre 1963",
-      "Settembre 1964",
-      "Marzo 1941"
+      "Frank Payne",
+      "Lloyd Bloch",
+      "Chen Lu",
+      "Carl Creel"
+    ],
+    "correct": 1,
+    "why": "Karla induce il suo paziente Lloyd Bloch a cederle la pietra.",
+    "source": "https://marvel.fandom.com/wiki/Moonstones",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_011",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale tecnologia sonora viene utilizzata per ampliare le capacità di Songbird fino a creare costrutti solidi?",
+    "a": [
+      "Quella di Whirlwind",
+      "Quella di Banshee",
+      "Quella di Klaw",
+      "Quella di Wizard"
+    ],
+    "correct": 2,
+    "why": "Techno sfrutta la tecnologia di Klaw per sviluppare il dispositivo sonico di Melissa.",
+    "source": "https://comicbook.com/comics/list/the-first-10-members-of-the-thunderbolts-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_012",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale identità usa Erik Josten prima di Luke Cage, oltre ai successivi alias Goliath e Atlas?",
+    "a": [
+      "Giant-Man",
+      "Smasher",
+      "Strong Guy",
+      "Power Man"
+    ],
+    "correct": 3,
+    "why": "Erik Josten è stato il primo criminale a usare il nome Power Man.",
+    "source": "https://marvel.fandom.com/wiki/Power_Man",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_013",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale mestiere svolgeva Abner Jenkins prima della sua carriera come criminale in armatura?",
+    "a": [
+      "Tecnico di manutenzione aeronautica",
+      "Pilota di linea",
+      "Controllore del traffico aereo",
+      "Progettista navale"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Gennaio 1978 come data della prima apparizione di Miss Locke (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Miss_Locke_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Jenkins è un tecnico specializzato nella manutenzione degli aeromobili.",
+    "source": "https://marvel.fandom.com/wiki/Abner_Jenkins_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_expert_055",
+    "id": "q_mif_comics_lore_p13_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Cammille Benally (Earth-616) nel catalogo storico?",
+    "q": "Quale eroe dirige i Thunderbolts di detenuti nella formazione del 2010 successiva agli eventi di Siege?",
     "a": [
-      "Agosto 1962",
-      "Novembre 1950",
-      "Ottobre 1974",
-      "Novembre 2005"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Novembre 2005 come data della prima apparizione di Cammille Benally (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Cammille_Benally_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_056",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Steel Serpent (Davos) (Earth-616) nel catalogo storico?",
-    "a": [
-      "Aprile 1964",
-      "Novembre 1961",
-      "Ottobre 1974",
-      "Novembre 1975"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Novembre 1975 come data della prima apparizione di Steel Serpent (Davos) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Steel_Serpent_(Davos)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_057",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Kaina (Earth-616) nel catalogo storico?",
-    "a": [
-      "Settembre 1963",
-      "Luglio 1979",
-      "Novembre 1950",
-      "Ottobre 1974"
+      "Steve Rogers",
+      "Luke Cage",
+      "Danny Rand",
+      "Clint Barton"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Luglio 1979 come data della prima apparizione di Kaina (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Kaina_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_058",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Brood (Warbound) (Earth-616) nel catalogo storico?",
-    "a": [
-      "Ottobre 1974",
-      "Maggio 2007",
-      "Aprile 1964",
-      "Maggio 1962"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Maggio 2007 come data della prima apparizione di Brood (Warbound) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Brood_(Warbound)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Luke Cage guida la formazione che comprende Juggernaut, Ghost e altri detenuti.",
+    "source": "https://share.marvel.com/comics/discover/2491/every-thunderbolts-team",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
     "id": "q_mif_538_comics_expert_059",
@@ -7822,140 +7822,140 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_legendary_043",
+    "id": "q_mif_comics_lore_p13_015",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Matt Slade (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo della serie originale Thunderbolts Hallie Takahama entra nella squadra come Jolt?",
     "a": [
-      "39",
-      "33",
-      "36",
-      "35"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Matt Slade (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Matt_Slade_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_044",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Anastasia Kravinoff (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "36",
-      "35",
-      "32",
-      "33"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Anastasia Kravinoff (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Anastasia_Kravinoff_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_045",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per John Clayton (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "35",
-      "34",
-      "28",
-      "33"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per John Clayton (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/John_Clayton_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_046",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Karl Striklan (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "39",
-      "31",
-      "32"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Karl Striklan (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Karl_Striklan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_047",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Adversary (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "37",
-      "34",
-      "35",
-      "32"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Adversary (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Adversary_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_048",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Bonebreaker (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "27",
-      "38",
-      "30"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Bonebreaker (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bonebreaker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_049",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Sharon Smith (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "27",
-      "26",
-      "37"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Sharon Smith (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sharon_Smith_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_050",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Phillip Sterling (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "26",
-      "38",
-      "32",
-      "37"
+      "Numero 2",
+      "Numero 3",
+      "Numero 4",
+      "Numero 6"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Phillip Sterling (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Phillip_Sterling_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il catalogo Grand Comics Database identifica Thunderbolts #4 del 1997 come l'albo in cui Hallie adotta l'identità di Jolt e si unisce al gruppo.",
+    "source": "https://www.comics.org/issue/60509/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_016",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo fa il proprio esordio Abe Jenkins nei panni di Beetle?",
+    "a": [
+      "Tales of Suspense #50",
+      "Amazing Spider-Man #20",
+      "Daredevil #16",
+      "Strange Tales #123"
+    ],
+    "correct": 3,
+    "why": "Il Beetle originale viene introdotto in Strange Tales #123 del 1964.",
+    "source": "https://comicbook.com/comics/list/the-first-10-members-of-the-thunderbolts-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_017",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale numero della serie originale Thunderbolts Baron Zemo e Techno cessano di far parte del gruppo, secondo l'indice dell'albo?",
+    "a": [
+      "Numero 11",
+      "Numero 8",
+      "Numero 14",
+      "Numero 16"
+    ],
+    "correct": 0,
+    "why": "Il Grand Comics Database registra la loro uscita dalla squadra dopo gli eventi del numero 11.",
+    "source": "https://www.comics.org/issue/61422/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_018",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale formazione, insieme agli Avengers, si trova sotto il controllo di Zemo in Thunderbolts #12 del 1998?",
+    "a": [
+      "Gli X-Men",
+      "I Fantastici Quattro",
+      "I New Warriors",
+      "Gli Inumani"
+    ],
+    "correct": 1,
+    "why": "Nel numero 12 Zemo controlla entrambe le squadre storiche e i Thunderbolts devono fermarlo.",
+    "source": "https://www.comics.org/issue/61524/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_019",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale personaggio viene sottoposto a un'analisi psicologica da Moonstone in Thunderbolts #33 della serie originale?",
+    "a": [
+      "Songbird",
+      "Atlas",
+      "Jolt",
+      "Techno"
+    ],
+    "correct": 2,
+    "why": "La sinossi dell'albo registra la seduta di Moonstone con Jolt.",
+    "source": "https://www.comics.org/issue/63094/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_020",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale poeta inglese del Seicento viene citato da Citizen V per spiegare il nome Thunderbolts nel primo numero?",
+    "a": [
+      "John Donne",
+      "John Milton",
+      "Andrew Marvell",
+      "Thomas Randolph"
+    ],
+    "correct": 3,
+    "why": "Zemo richiama un verso di Thomas Randolph che paragona la giustizia al fulmine.",
+    "source": "https://comicbook.com/comics/news/marvel-thunderbolts-name-explained-comics-team/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_021",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo debutta Melissa Gold come Screaming Mimi?",
+    "a": [
+      "Marvel Two-in-One #54",
+      "Marvel Team-Up #95",
+      "The Avengers #54",
+      "Daredevil #131"
+    ],
+    "correct": 0,
+    "why": "La prima apparizione di Melissa risale a Marvel Two-in-One #54 del 1979.",
+    "source": "https://comicbook.com/comics/list/the-first-10-members-of-the-thunderbolts-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
+  },
+  {
+    "id": "q_mif_comics_lore_p13_022",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale membro dei Thunderbolts riceve una nuova armatura Beetle Mark IV dopo essere stato temporaneamente liberato dal carcere in Thunderbolts #34?",
+    "a": [
+      "Norbert Ebersol",
+      "Abner Jenkins",
+      "Erik Josten",
+      "Helmut Zemo"
+    ],
+    "correct": 1,
+    "why": "Jenkins progetta e supervisiona la costruzione della nuova armatura.",
+    "source": "https://marvel.fandom.com/wiki/Beetle_Armor_MK_IV",
+    "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
     "id": "q_mif_538_comics_legendary_051",

@@ -100,3 +100,8 @@ Sostituite 22 domande statistiche con quesiti sui West Coast Avengers, Wonder Ma
 ## Dodicesima revisione editoriale — 15 dicembre 2026
 
 Sostituite 21 domande statistiche con quesiti originali su Generation X, Chamber, Husk, Synch, Skin ed Emplate. Fonti puntuali riscontrate tramite estratti indicizzati di UncannyXMen.net (schede e sinossi di albi); apertura integrale non disponibile. Quesiti formulati in italiano, con spiegazioni e riferimenti specifici. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 244/566 (43.11%), 322 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
+
+
+## Tredicesima revisione editoriale — 15 dicembre 2026
+
+Sostituite 22 domande statistiche con quesiti originali sulle diverse formazioni dei Thunderbolts e sui loro membri. Fonti: catalogo ufficiale Marvel e ComicBook.com consultati direttamente, Grand Comics Database e Marvel Database tramite estratti indicizzati quando l'apertura integrale non era disponibile. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 266/566 (47.00%), 300 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
