@@ -65,16 +65,16 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 5.247 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,5247);
+test('il catalogo Quiz contiene 5.254 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,5254);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1060,normal:1058,hard:1084,expert:1026,legendary:1019});
+  assert.deepEqual(counts,{easy:1062,normal:1073,hard:1071,expert:1023,legendary:1025});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[544,545,546,521,505]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[546,560,533,518,511]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -405,8 +405,8 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q_new_c_046": "hard",
   "q_new_c_052": "hard",
   "q_new_c_056": "normal",
-  "q_new_d_042": "easy",
-  "q_new_d_047": "easy",
+  "q_new_d_042": "normal",
+  "q_new_d_047": "normal",
   "q_new_d_060": "easy",
   "q_new_d_063": "easy",
   "q_new_d_070": "easy",
@@ -458,7 +458,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q_v3_125": "hard",
   "q_v3_126": "normal",
   "q_v3_129": "easy",
-  "q_v3_142": "easy",
+  "q_v3_142": "normal",
   "q2500_01_072": "hard",
   "q2500_02_008": "easy",
   "q2500_03_184": "easy",
