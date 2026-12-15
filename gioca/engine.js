@@ -515,6 +515,312 @@ const QUESTION_EDITORIAL_CORRECTIONS = {
   "correct": 1,
   "why": "L'episodio 5 della prima stagione, Remember It, racconta l'attacco a Genosha.",
   "source": "https://www.gamesradar.com/x-men-97-episode-easter-eggs/"
+ },
+ "q_ven_10": {
+  "q": "In All Hail the King, quale nome usa l'agente dei Dieci Anelli che intervista Trevor Slattery nel carcere di Seagate?",
+  "a": [
+   "Jackson Norriss",
+   "Aldrich Killian",
+   "Eric Savin",
+   "Jack Taggart"
+  ],
+  "correct": 0,
+  "why": "Jackson Norriss si presenta come documentarista, ma lavora per i Dieci Anelli.",
+  "source": "https://centipedia.org/articles/marvel-one-shots",
+  "acceptedKeywords": [
+   "Jackson Norriss"
+  ]
+ },
+ "q_oss_1": {
+  "q": "Quale stagione di Agents of S.H.I.E.L.D. inizia con gran parte della squadra trasportata nel futuro, a bordo del Lighthouse?",
+  "a": [
+   "Stagione 5",
+   "Stagione 4",
+   "Stagione 6",
+   "Stagione 7"
+  ],
+  "correct": 0,
+  "why": "La quinta stagione si apre con la squadra nel Lighthouse del futuro; non serve attribuire una data precisa alla battaglia di Wakanda.",
+  "acceptedKeywords": [
+   "Stagione 5"
+  ]
+ },
+ "q_oss_2": {
+  "q": "In Agent Carter, quale sostanza anomala studia Isodyne Energy nella seconda stagione?",
+  "why": "Isodyne Energy studia la Zero Matter, nota anche come Darkforce, che contamina Whitney Frost. Non va identificata automaticamente con la Dimensione Oscura di Dormammu."
+ },
+ "q_oss_3": {
+  "q": "Nel Marvel One-Shot Agent Carter, quale nome viene dato all'obiettivo che Peggy recupera durante la missione?",
+  "why": "Peggy recupera il misterioso Zodiac, nonostante l'opposizione del suo superiore Flynn.",
+  "source": "https://www.disneyplus.com/browse/entity-5e7f5aa1-b3ea-4cd3-983f-c5cda970fb0a"
+ },
+ "q_oss_6": {
+  "q": "Quale corto della prima stagione di I Am Groot mostra Baby Groot uscire dal proprio vaso e imparare a camminare?",
+  "why": "Groot's First Steps mostra Baby Groot muovere i primi passi; la domanda evita una collocazione cronologica controversa."
+ },
+ "q_oss_7": {
+  "q": "In Deadpool & Wolverine, quale gruppo di quattro eroi Wade e Logan incontrano nel rifugio della Resistenza dopo l'incontro con Johnny Storm?",
+  "why": "I quattro sono Elektra, Blade, Gambit e Laura/X-23; Johnny Storm apparteneva anch'egli alla Resistenza.",
+  "source": "https://www.murphysmultiverse.com/deadpool-wolverine-meet-the-resistance/"
+ },
+ "q_oss_10": {
+  "q": "Nella scena dei titoli di coda di Black Widow, quale bersaglio Valentina Allegra de Fontaine indica a Yelena mentre si trovano presso la tomba di Natasha?",
+  "a": [
+   "Steve Rogers",
+   "Sam Wilson",
+   "Clint Barton",
+   "Bucky Barnes"
+  ],
+  "correct": 2,
+  "why": "Valentina mostra a Yelena una foto di Clint Barton, attribuendogli la responsabilità della morte di Natasha.",
+  "acceptedKeywords": [
+   "Clint Barton"
+  ]
+ },
+ "q_tr2_071": {
+  "q": "Nella scena a metà dei titoli di coda di Shang-Chi, quale caratteristica dei Dieci Anelli rilevano gli eroi durante l'analisi?",
+  "a": [
+   "Contengono una Gemma dell'Infinito",
+   "Emettono un segnale di origine ignota",
+   "Sono costruiti da Tony Stark",
+   "Sono alimentati da particelle Pym"
+  ],
+  "correct": 1,
+  "why": "Gli Anelli emettono un segnale; nel film non viene rivelata con certezza la loro origine.",
+  "acceptedKeywords": [
+   "Emettono un segnale di origine ignota"
+  ]
+ },
+ "q_tr2_073": {
+  "q": "In Loki, chi presiede il processo della variante di Loki nel primo episodio della serie?",
+  "a": [
+   "Mobius",
+   "Ravonna Renslayer",
+   "Hunter B-15",
+   "Miss Minutes"
+  ],
+  "correct": 1,
+  "why": "Ravonna Renslayer è la giudice che presiede il processo di Loki alla TVA.",
+  "acceptedKeywords": [
+   "Ravonna Renslayer"
+  ]
+ },
+ "q_tr2_078": {
+  "q": "In Avengers: Endgame, quale componente consente agli Avengers di raggiungere uno specifico luogo e momento durante i viaggi nel Regno Quantico?",
+  "a": [
+   "TemPad",
+   "GPS spazio-temporale",
+   "Telaio Temporale",
+   "Occhio di Agamotto"
+  ],
+  "correct": 1,
+  "why": "Tony progetta il GPS spazio-temporale per orientarsi nel Regno Quantico e raggiungere le coordinate desiderate.",
+  "acceptedKeywords": [
+   "GPS spazio-temporale"
+  ]
+ },
+ "q_tr2_079": {
+  "q": "In What If...? stagione 1, quale Gemma dell'Infinito permette a Ultron di dividere Thanos in due prima di impadronirsi delle altre cinque?",
+  "a": [
+   "Gemma della Mente",
+   "Gemma del Potere",
+   "Gemma della Realtà",
+   "Gemma dello Spazio"
+  ],
+  "correct": 0,
+  "why": "Ultron usa il raggio della Gemma della Mente, già incastonata nel suo corpo.",
+  "acceptedKeywords": [
+   "Gemma della Mente"
+  ]
+ },
+ "q_tr2_083": {
+  "q": "In Loki, quale titolo originale porta il quinto episodio della prima stagione, ambientato soprattutto nel Vuoto?",
+  "a": [
+   "Journey Into Mystery",
+   "The Nexus Event",
+   "For All Time. Always.",
+   "Lamentis"
+  ],
+  "correct": 0,
+  "why": "Journey Into Mystery è il quinto episodio, in cui Loki incontra altre varianti e affronta Alioth.",
+  "source": "https://www.tvmaze.com/recaps/4455/loki-journey-into-mystery-recap",
+  "acceptedKeywords": [
+   "Journey Into Mystery"
+  ]
+ },
+ "q_tr2_121": {
+  "q": "In Spider-Man: Across the Spider-Verse, quale attore presta la voce originale a Miguel O'Hara?",
+  "a": [
+   "Oscar Isaac",
+   "Jake Johnson",
+   "Daniel Kaluuya",
+   "Karan Soni"
+  ],
+  "correct": 0,
+  "why": "Oscar Isaac interpreta vocalmente Spider-Man 2099 nella versione originale.",
+  "source": "https://www.sonypictures.com/movies/spidermanacrossthespiderverse",
+  "acceptedKeywords": [
+   "Oscar Isaac"
+  ]
+ },
+ "q_v3_014": {
+  "q": "In Deadpool & Wolverine, quale attore interpreta la variante di Wolverine che Wade soprannomina Cavillrine?",
+  "a": [
+   "Henry Cavill",
+   "Ryan Reynolds",
+   "Liev Schreiber",
+   "Patrick Stewart"
+  ],
+  "correct": 0,
+  "why": "Henry Cavill appare brevemente come variante di Wolverine, soprannominata Cavillrine da Deadpool.",
+  "acceptedKeywords": [
+   "Henry Cavill"
+  ]
+ },
+ "q_v3_178": {
+  "q": "Nella serie Legion, quale nome assume il parassita psichico che ha perseguitato David Haller fin dall'infanzia?",
+  "a": [
+   "Shadow King",
+   "Mister Sinister",
+   "Onslaught",
+   "Cassandra Nova"
+  ],
+  "correct": 0,
+  "why": "Amahl Farouk è lo Shadow King, il mutante telepate che vive nella mente di David.",
+  "acceptedKeywords": [
+   "Shadow King"
+  ]
+ },
+ "q_new_e_036": {
+  "q": "In Fantastici Quattro (2005), chi finanzia la spedizione scientifica nella stazione spaziale dove il gruppo è esposto alla tempesta cosmica?",
+  "a": [
+   "Reed Richards",
+   "S.H.I.E.L.D.",
+   "Norman Osborn",
+   "Victor Von Doom"
+  ],
+  "correct": 3,
+  "why": "Victor finanzia la spedizione e mette a disposizione la propria stazione.",
+  "acceptedKeywords": [
+   "Victor Von Doom"
+  ]
+ },
+ "q_new_e_047": {
+  "q": "In Spider-Man: Across the Spider-Verse, come si chiama la bambina della realtà alternativa in cui Miguel prende il posto di una sua variante deceduta?",
+  "why": "Gabriella è la figlia della variante deceduta di Miguel; il collasso della realtà non è dimostrato come specifico evento canonico della sua morte."
+ },
+ "q_new_e_056": {
+  "q": "In Spider-Man 3 (2007), quale oggetto porta sulla Terra il simbionte che poi si lega a Peter?",
+  "a": [
+   "Una sonda spaziale della NASA",
+   "Un contenitore della Oscorp",
+   "Un satellite militare",
+   "Un meteorite"
+  ],
+  "correct": 3,
+  "why": "Il simbionte arriva su un meteorite mentre Peter e Mary Jane sono insieme, non Peter e Harry.",
+  "acceptedKeywords": [
+   "Un meteorite"
+  ]
+ },
+ "q2500_06_016": {
+  "q": "In Loki, quale variante racconta di essere sopravvissuta a Thanos grazie a un'illusione e di aver vissuto in isolamento su un pianeta remoto?",
+  "a": [
+   "Classic Loki",
+   "Kid Loki",
+   "President Loki",
+   "Alligator Loki"
+  ],
+  "correct": 0,
+  "why": "Classic Loki racconta di essersi nascosto su un pianeta lontano e di essere stato arrestato dalla TVA quando tentò di andarsene.",
+  "acceptedKeywords": [
+   "Classic Loki"
+  ]
+ },
+ "q2500_06_021": {
+  "q": "In Loki stagione 2, quale nome porta il congegno costruito da O.B. per estrarre Loki dal flusso temporale?",
+  "a": [
+   "Estrattore di aura temporale",
+   "TemPad",
+   "Reset Charge",
+   "Time Stick"
+  ],
+  "correct": 0,
+  "why": "O.B. prepara un Temporal Aura Extractor e Mobius lo utilizza nei pressi del Telaio Temporale.",
+  "source": "https://en.wikipedia.org/wiki/Ouroboros_%28Loki%29",
+  "acceptedKeywords": [
+   "Estrattore di aura temporale"
+  ]
+ },
+ "q2500_06_029": {
+  "q": "In Loki stagione 2, quale personaggio spiega a Loki che il Telaio Temporale è un sistema di sicurezza progettato per proteggere la Sacra Linea Temporale?",
+  "a": [
+   "He Who Remains",
+   "O.B.",
+   "Ravonna",
+   "Mobius"
+  ],
+  "correct": 0,
+  "why": "Colui che Rimane spiega nel finale che il Telaio è un dispositivo di sicurezza, non una soluzione per sostenere infinite ramificazioni.",
+  "acceptedKeywords": [
+   "He Who Remains"
+  ]
+ },
+ "q2500_06_048": {
+  "q": "In Hawkeye, quale braccio della criminalità organizzata Maya Lopez guida prima di confrontarsi con Clint Barton?",
+  "a": [
+   "La Mano",
+   "La Maggia",
+   "I Flag Smashers",
+   "La Tracksuit Mafia"
+  ],
+  "correct": 3,
+  "why": "Maya guida la Tracksuit Mafia, che opera sotto il controllo di Kingpin.",
+  "acceptedKeywords": [
+   "La Tracksuit Mafia"
+  ]
+ },
+ "q2500_06_062": {
+  "q": "In Moon Knight, quale creatura mitologica accoglie Marc e Steven sulla nave che attraversa il Duat?",
+  "a": [
+   "Ammit",
+   "Taweret",
+   "Bast",
+   "Khonshu"
+  ],
+  "correct": 1,
+  "why": "Taweret accompagna Marc e Steven nel viaggio attraverso l'aldilà egizio.",
+  "acceptedKeywords": [
+   "Taweret"
+  ]
+ },
+ "q2500_06_082": {
+  "q": "In Secret Invasion, quale nome viene dato al campione genetico raccolto dopo la battaglia di Avengers: Endgame?",
+  "a": [
+   "Project Insight",
+   "The Harvest",
+   "Extremis",
+   "Centipede"
+  ],
+  "correct": 1,
+  "why": "Il Raccolto (Harvest) contiene DNA di diversi individui dotati di poteri raccolto dopo la battaglia.",
+  "acceptedKeywords": [
+   "The Harvest"
+  ]
+ },
+ "q2500_06_088": {
+  "q": "In Agatha All Along, quale nome ha l'adolescente nel cui corpo si risveglia Billy Maximoff dopo la dissoluzione dell'Hex?",
+  "a": [
+   "Nicholas Scratch",
+   "William Kaplan",
+   "Tommy Shepherd",
+   "Eddie"
+  ],
+  "correct": 1,
+  "why": "Billy si risveglia nel corpo di William Kaplan dopo un incidente stradale.",
+  "acceptedKeywords": [
+   "William Kaplan"
+  ]
  }
 };
 export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS].map(q => {
