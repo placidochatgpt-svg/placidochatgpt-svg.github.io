@@ -393,89 +393,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_easy_024",
+    "id": "q_mif_comics_lore_p4_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Thomas Raymond (Earth-616), Hogun (Earth-616), Raven Darkholme (Earth-616) e Barbara Morse (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale nemico dei Fantastici Quattro controlla le persone tramite statuette modellate nell'argilla?",
     "a": [
-      "Thomas Raymond (Earth-616)",
-      "Raven Darkholme (Earth-616)",
-      "Hogun (Earth-616)",
-      "Barbara Morse (Earth-616)"
+      "Puppet Master",
+      "Mole Man",
+      "Diablo",
+      "Annihilus"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Thomas Raymond (Earth-616) risulta con 373 apparizioni, il conteggio più alto tra le quattro opzioni (Thomas Raymond (Earth-616): 373; Hogun (Earth-616): 371; Raven Darkholme (Earth-616): 371; Barbara Morse (Earth-616): 368). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Thomas_Raymond_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Puppet Master modella figure per controllare i soggetti che rappresentano.",
+    "source": "https://share.marvel.com/comics/discover/2514/fantastic-fours-first-major-villains",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_easy_025",
+    "id": "q_mif_comics_lore_p4_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Blackagar Boltagon (Earth-616), Brunnhilde (Earth-616), Alison Blaire (Earth-616) e Venom (Symbiote) (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale Inumana ha il potere di controllare acqua, aria, terra e fuoco?",
     "a": [
-      "Alison Blaire (Earth-616)",
-      "Venom (Symbiote) (Earth-616)",
-      "Brunnhilde (Earth-616)",
-      "Blackagar Boltagon (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Blackagar Boltagon (Earth-616) risulta con 366 apparizioni, il conteggio più alto tra le quattro opzioni (Blackagar Boltagon (Earth-616): 366; Brunnhilde (Earth-616): 361; Alison Blaire (Earth-616): 353; Venom (Symbiote) (Earth-616): 348). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Blackagar_Boltagon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_026",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra John Walker (Earth-616), Greer Grant (Earth-616), Karla Sofen (Earth-616) e William Baker (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Karla Sofen (Earth-616)",
-      "William Baker (Earth-616)",
-      "John Walker (Earth-616)",
-      "Greer Grant (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, John Walker (Earth-616) risulta con 346 apparizioni, il conteggio più alto tra le quattro opzioni (John Walker (Earth-616): 346; Greer Grant (Earth-616): 342; Karla Sofen (Earth-616): 340; William Baker (Earth-616): 338). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/John_Walker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_027",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Sharon Carter (Earth-616), Cain Marko (Earth-616), Maria Hill (Earth-616) e Ben Urich (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Cain Marko (Earth-616)",
-      "Sharon Carter (Earth-616)",
-      "Ben Urich (Earth-616)",
-      "Maria Hill (Earth-616)"
+      "Medusa",
+      "Crystal",
+      "Polaris",
+      "Dazzler"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Sharon Carter (Earth-616) risulta con 332 apparizioni, il conteggio più alto tra le quattro opzioni (Sharon Carter (Earth-616): 332; Cain Marko (Earth-616): 329; Maria Hill (Earth-616): 325; Ben Urich (Earth-616): 324). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sharon_Carter_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Crystal manipola i quattro elementi.",
+    "source": "https://marveldirectory.com/individuals/c/crystal.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_easy_028",
+    "id": "q_mif_comics_lore_p4_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Heather Douglas (Earth-616), Millicent Collins (Earth-616), James Proudstar (Earth-616) e Angelica Jones (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale nemico di Spider-Man indossa una tuta imbottita per proteggersi dalle proprie vibrazioni?",
     "a": [
-      "Heather Douglas (Earth-616)",
-      "James Proudstar (Earth-616)",
-      "Millicent Collins (Earth-616)",
-      "Angelica Jones (Earth-616)"
+      "Rhino",
+      "Scorpion",
+      "Shocker",
+      "Vulture"
+    ],
+    "correct": 2,
+    "why": "Il costume di Shocker assorbe parte delle vibrazioni prodotte dai suoi guanti.",
+    "source": "https://share.marvel.com/comics/discover/757/shocker",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_004",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale criminale riunisce i Sinistri Sei originali per affrontare Spider-Man?",
+    "a": [
+      "Green Goblin",
+      "Kingpin",
+      "Venom",
+      "Doctor Octopus"
+    ],
+    "correct": 3,
+    "why": "Il gruppo originario è organizzato da Otto Octavius.",
+    "source": "https://share.marvel.com/comics/discover/2200/best-sinister-six-battles",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_005",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale assassina dei fumetti assume il ruolo di Daredevil per proteggere Hell's Kitchen?",
+    "a": [
+      "Elektra",
+      "Typhoid Mary",
+      "Black Cat",
+      "Silver Sable"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Heather Douglas (Earth-616) risulta con 323 apparizioni, il conteggio più alto tra le quattro opzioni (Heather Douglas (Earth-616): 323; Millicent Collins (Earth-616): 321; James Proudstar (Earth-616): 320; Angelica Jones (Earth-616): 319). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Heather_Douglas_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Elektra Natchios raccoglie il ruolo di protettrice del quartiere.",
+    "source": "https://share.marvel.com/comics/discover/692/essential-reading",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
     "id": "q_mif_538_comics_easy_029",
@@ -495,55 +495,55 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_easy_030",
+    "id": "q_mif_comics_lore_p4_006",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Jean-Paul Beaubier (Earth-616), Daniel Ketch (Earth-616), Neena Thurman (Earth-616) e Wong (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale eroina degli Inumani è la sorella di Medusa?",
     "a": [
-      "Jean-Paul Beaubier (Earth-616)",
-      "Wong (Earth-616)",
-      "Neena Thurman (Earth-616)",
-      "Daniel Ketch (Earth-616)"
+      "Mantis",
+      "Crystal",
+      "Sersi",
+      "Thena"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Jean-Paul Beaubier (Earth-616) risulta con 313 apparizioni, il conteggio più alto tra le quattro opzioni (Jean-Paul Beaubier (Earth-616): 313; Daniel Ketch (Earth-616): 311; Neena Thurman (Earth-616): 310; Wong (Earth-616): 306). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jean-Paul_Beaubier_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Medusa e Crystal sono sorelle nella famiglia reale.",
+    "source": "https://marveldirectory.com/individuals/c/crystal.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_easy_031",
+    "id": "q_mif_comics_lore_p4_007",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Thanos (Earth-616), Shang-Chi (Earth-616), Alicia Masters (Earth-616) e Robert Baldwin (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale nome identifica il gruppo di criminali formato per contrastare i Fantastici Quattro?",
     "a": [
-      "Thanos (Earth-616)",
-      "Shang-Chi (Earth-616)",
-      "Alicia Masters (Earth-616)",
-      "Robert Baldwin (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Thanos (Earth-616) risulta con 306 apparizioni, il conteggio più alto tra le quattro opzioni (Thanos (Earth-616): 306; Shang-Chi (Earth-616): 296; Alicia Masters (Earth-616): 293; Robert Baldwin (Earth-616): 293). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Thanos_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_032",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Wendell Vaughn (Earth-616), Abner Jenkins (Earth-616), Chili Storm (Earth-616) e Elektra Natchios (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Abner Jenkins (Earth-616)",
-      "Elektra Natchios (Earth-616)",
-      "Wendell Vaughn (Earth-616)",
-      "Chili Storm (Earth-616)"
+      "Sinister Six",
+      "Masters of Evil",
+      "Frightful Four",
+      "Wrecking Crew"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Wendell Vaughn (Earth-616) risulta con 290 apparizioni, il conteggio più alto tra le quattro opzioni (Wendell Vaughn (Earth-616): 290; Abner Jenkins (Earth-616): 284; Chili Storm (Earth-616): 284; Elektra Natchios (Earth-616): 280). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Wendell_Vaughn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "I Frightful Four sono una squadra di avversari della Prima Famiglia.",
+    "source": "https://marvel.fandom.com/wiki/Frightful_Four_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_008",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale eroe degli Avengers sposa Crystal degli Inumani nei fumetti?",
+    "a": [
+      "Hawkeye",
+      "Visione",
+      "Wonder Man",
+      "Quicksilver"
+    ],
+    "correct": 3,
+    "why": "Crystal e Pietro Maximoff si sposano nella continuity classica.",
+    "source": "https://share.marvel.com/comics/discover/622/prelude-to-inhumans-vs-x-men",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
     "id": "q_mif_538_comics_easy_033",
@@ -2535,174 +2535,174 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_normal_019",
+    "id": "q_mif_comics_lore_p4_009",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Nekra Sinclair (Earth-616)?",
+    "q": "Chi è il patrigno di Alicia Masters?",
     "a": [
-      "1973",
-      "1978",
-      "1968",
-      "1972"
+      "Phillip Masters",
+      "Franklin Storm",
+      "Harvey Elder",
+      "Willie Lumpkin"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Nekra Sinclair (Earth-616) con una prima apparizione nel 1973. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Nekra_Sinclair_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Phillip, noto come Puppet Master, è il patrigno di Alicia.",
+    "source": "https://marvel.fandom.com/wiki/Phillip_Masters_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_normal_020",
+    "id": "q_mif_comics_lore_p4_010",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Richard Gilmore (Earth-616)?",
+    "q": "Qual è il nome civile del Wizard, nemico dei Fantastici Quattro?",
     "a": [
-      "1998",
-      "1996",
-      "1999",
-      "2003"
+      "Harvey Elder",
+      "Bentley Wittman",
+      "Ivan Kragoff",
+      "Peter Petruski"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Richard Gilmore (Earth-616) con una prima apparizione nel 1998. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Richard_Gilmore_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Bentley Wittman opera come Wizard.",
+    "source": "https://marvel.fandom.com/wiki/Bentley_Wittman_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_normal_021",
+    "id": "q_mif_comics_lore_p4_011",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Starbolt (Earth-616)?",
+    "q": "Quale criminale era noto come Paste-Pot Pete prima di cambiare identità?",
     "a": [
-      "1977",
-      "1976",
-      "1979",
-      "1978"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Starbolt (Earth-616) con una prima apparizione nel 1977. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Starbolt_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_022",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Tarene (Earth-616)?",
-    "a": [
-      "2000",
-      "2001",
-      "1998",
-      "1994"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Tarene (Earth-616) con una prima apparizione nel 2000. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Tarene_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_023",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Blood Brothers (Earth-616)?",
-    "a": [
-      "1974",
-      "1968",
-      "1970",
-      "1973"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Blood Brothers (Earth-616) con una prima apparizione nel 1973. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Blood_Brothers_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_024",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Satannish (Earth-616)?",
-    "a": [
-      "1965",
-      "1964",
-      "1969",
-      "1968"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Satannish (Earth-616) con una prima apparizione nel 1968. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Satannish_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_025",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Sha Shan (Earth-616)?",
-    "a": [
-      "1975",
-      "1968",
-      "1967",
-      "1972"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Sha Shan (Earth-616) con una prima apparizione nel 1972. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Sha_Shan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_026",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Frances Barrison (Earth-616)?",
-    "a": [
-      "1996",
-      "1998",
-      "1993",
-      "1991"
+      "Shocker",
+      "Boomerang",
+      "Trapster",
+      "Beetle"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Frances Barrison (Earth-616) con una prima apparizione nel 1993. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Frances_Barrison_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Peter Petruski adotta il nome Trapster.",
+    "source": "https://marvel.fandom.com/wiki/Peter_Petruski_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_normal_027",
+    "id": "q_mif_comics_lore_p4_012",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Abraham Brown (Earth-616)?",
+    "q": "Quale androide viene impiegato dal Pensatore Pazzo nei suoi piani contro i Fantastici Quattro?",
     "a": [
-      "1974",
-      "1977",
-      "1979",
-      "1976"
+      "H.E.R.B.I.E.",
+      "Visione",
+      "Jocasta",
+      "Awesome Android"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Abraham Brown (Earth-616) con una prima apparizione nel 1974. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Abraham_Brown_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Awesome Android è una delle principali creazioni associate al Pensatore Pazzo.",
+    "source": "https://marvel.fandom.com/wiki/Awesome_Android_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_normal_028",
+    "id": "q_mif_comics_lore_p4_013",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Mamie Muggins (Earth-616)?",
+    "q": "Quale potere acquisisce Ivan Kragoff diventando Fantasma Rosso?",
     "a": [
-      "1974",
-      "1978",
-      "1969",
-      "1973"
+      "Intangibilità",
+      "Controllo della gravità",
+      "Telepatia",
+      "Pirocinesi"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Mamie Muggins (Earth-616) con una prima apparizione nel 1974. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Mamie_Muggins_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Kragoff può rendere il proprio corpo intangibile.",
+    "source": "https://marvel.fandom.com/wiki/Complete_Fantastic_Four_Vol_1_26",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_014",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Come si chiama la figlia di Crystal e Pietro Maximoff?",
+    "a": [
+      "Ahura",
+      "Luna",
+      "Valeria",
+      "Alicia"
+    ],
+    "correct": 1,
+    "why": "Luna Maximoff è la figlia dei due eroi.",
+    "source": "https://marvel.fandom.com/wiki/Luna_Maximoff_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_015",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale figlio hanno Freccia Nera e Medusa nei fumetti di Terra-616?",
+    "a": [
+      "Gorgon",
+      "Triton",
+      "Ahura",
+      "Karnak"
+    ],
+    "correct": 2,
+    "why": "Ahura Boltagon è il loro figlio.",
+    "source": "https://marvel.fandom.com/wiki/Blackagar_Boltagon_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_016",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale araldo di Galactus è associato all'elemento aria?",
+    "a": [
+      "Firelord",
+      "Terrax",
+      "Silver Surfer",
+      "Air-Walker"
+    ],
+    "correct": 3,
+    "why": "Nell'associazione elementale degli araldi, Air-Walker rappresenta l'aria.",
+    "source": "https://marvel.fandom.com/wiki/Heralds_of_Galactus_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_017",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale membro dei Frightful Four originali appartiene anche alla famiglia reale degli Inumani?",
+    "a": [
+      "Medusa",
+      "Crystal",
+      "Gorgon",
+      "Triton"
+    ],
+    "correct": 0,
+    "why": "Medusa è tra i membri della formazione originaria.",
+    "source": "https://marvel.fandom.com/wiki/Bentley_Wittman_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_018",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale alchimista tenta di curare la Cosa nel suo esordio in Fantastic Four #30?",
+    "a": [
+      "Puppet Master",
+      "Diablo",
+      "Wizard",
+      "Mole Man"
+    ],
+    "correct": 1,
+    "why": "Diablo promette una soluzione alla condizione di Ben Grimm.",
+    "source": "https://share.marvel.com/comics/discover/2514/fantastic-fours-first-major-villains",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
     "id": "q_mif_538_comics_normal_029",
@@ -4524,72 +4524,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_expert_005",
+    "id": "q_mif_comics_lore_p4_019",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Noah Burstein (Earth-616) nel catalogo storico?",
+    "q": "Qual era il ruolo di Pyreus Kril prima di diventare Firelord?",
     "a": [
-      "Novembre 1950",
-      "Marzo 1963",
-      "Giugno 1972",
-      "Marzo 1941"
+      "Accusatore Kree",
+      "Pretore Shi'ar",
+      "Centurione dei Nova Corps",
+      "Guerriero Skrull"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Giugno 1972 come data della prima apparizione di Noah Burstein (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Noah_Burstein_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Kril serviva nei Nova Corps prima di ricevere il Potere Cosmico.",
+    "source": "https://marvel.fandom.com/wiki/Pyreus_Kril_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_expert_006",
+    "id": "q_mif_comics_lore_p4_020",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Juston Seyfert (Earth-616) nel catalogo storico?",
+    "q": "Quale araldo viene recuperato e riassemblato dagli ex servitori di Galactus per affrontare Morg?",
     "a": [
-      "Agosto 1962",
-      "Maggio 1962",
-      "Aprile 1964",
-      "Giugno 2003"
+      "Terrax",
+      "Firelord",
+      "Red Shift",
+      "Air-Walker"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Giugno 2003 come data della prima apparizione di Juston Seyfert (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Juston_Seyfert_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Gli ex araldi recuperano l'automa Air-Walker per la battaglia.",
+    "source": "https://marvel.fandom.com/wiki/Morg_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_expert_007",
+    "id": "q_mif_comics_lore_p4_021",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Lin Sun (Earth-616) nel catalogo storico?",
+    "q": "Quale elemento Reed Richards cerca nella Zona Negativa per salvare il bambino di Sue in Fantastic Four Annual #6?",
     "a": [
-      "Ottobre 1974",
-      "Aprile 1974",
-      "Settembre 1963",
-      "Agosto 1962"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Aprile 1974 come data della prima apparizione di Lin Sun (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Lin_Sun_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_008",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Century (Alien) (Earth-616) nel catalogo storico?",
-    "a": [
-      "Luglio 1994",
-      "Settembre 1964",
-      "Agosto 1962",
-      "Marzo 1963"
+      "Elemento X",
+      "Vibranio",
+      "Terrigene",
+      "Mysterium"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Luglio 1994 come data della prima apparizione di Century (Alien) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Century_(Alien)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il viaggio è motivato dalla ricerca dell'Elemento X necessario a proteggere il bambino.",
+    "source": "https://share.marvel.com/comics/discover/2514/fantastic-fours-first-major-villains",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_022",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale regione è associata alla provenienza dell'argilla speciale di Puppet Master?",
+    "a": [
+      "Latveria",
+      "La Transia",
+      "Wakanda",
+      "Symkaria"
+    ],
+    "correct": 1,
+    "why": "L'argilla è collegata alla terra natale di Phillip Masters, in Transia.",
+    "source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_1_8",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
     "id": "q_mif_538_comics_expert_009",
@@ -7108,72 +7108,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_legendary_001",
+    "id": "q_mif_comics_lore_p4_023",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Keith Kincaid (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo della serie Fantastic Four del 2018 si celebrano le nozze tra Ben Grimm e Alicia Masters?",
     "a": [
-      "32",
-      "34",
-      "35",
-      "40"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 34 apparizioni per Keith Kincaid (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Keith_Kincaid_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_002",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Victor Alvarez (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "36",
-      "34",
-      "38",
-      "35"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 34 apparizioni per Victor Alvarez (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Victor_Alvarez_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_003",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Doug Powell (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "31",
-      "34",
-      "33"
+      "Numero 1",
+      "Numero 12",
+      "Numero 5",
+      "Numero 25"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 34 apparizioni per Doug Powell (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Doug_Powell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il matrimonio è raccontato nel quinto albo della serie iniziata nel 2018.",
+    "source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_6_5",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_legendary_004",
+    "id": "q_mif_comics_lore_p4_024",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Cilicia (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale dei Super-Apes originali è un orango?",
     "a": [
-      "34",
-      "31",
-      "32",
-      "29"
+      "Igor",
+      "Miklho",
+      "Gorgon",
+      "Peotor"
+    ],
+    "correct": 3,
+    "why": "Peotor è l'orango del trio di Fantasma Rosso.",
+    "source": "https://marvel.fandom.com/wiki/Igor_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_025",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo della serie classica Fantastic Four fa il suo esordio Puppet Master?",
+    "a": [
+      "Numero 8",
+      "Numero 5",
+      "Numero 13",
+      "Numero 30"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 34 apparizioni per Cilicia (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Cilicia_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "L'esordio avviene in Fantastic Four #8.",
+    "source": "https://share.marvel.com/comics/discover/2514/fantastic-fours-first-major-villains",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
+  },
+  {
+    "id": "q_mif_comics_lore_p4_026",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale meccanismo della Barra di Controllo Cosmico contribuisce alla longevità di Annihilus?",
+    "a": [
+      "Trasferisce la sua mente in un androide",
+      "Rallenta la degenerazione cellulare",
+      "Blocca il tempo della Zona Negativa",
+      "Genera cloni Skrull"
+    ],
+    "correct": 1,
+    "why": "L'energia della Barra prolunga la vita di chi la utilizza.",
+    "source": "https://marvel.fandom.com/wiki/Cosmic_Control_Rod",
+    "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
     "id": "q_mif_538_comics_legendary_005",
