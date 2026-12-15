@@ -242,7 +242,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_015",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Tra Patricia Walker (Earth-616), Human Torch (Android) (Earth-616), Loki Laufeyson (Earth-616) e Brian Braddock (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -480,7 +480,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_029",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Tra Edward Brock (Earth-616), MacDonald Gargan (Earth-616), Mephisto (Earth-616) e Tabitha Smith (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -718,7 +718,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_043",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Tra Maxwell Dillon (Earth-616), Anna May (Earth-616), Vlad Dracula (Earth-616) e Tandy Bowen (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -956,7 +956,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_057",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Tra Redwing (Earth-616), Wolfgang von Strucker (Earth-616), Dirk Garthwaite (Earth-616) e Harvey Elder (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -1194,7 +1194,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_071",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Tra Jasper Sitwell (Earth-616), Mad Thinker (Earth-616), Arthur Maddicks (Earth-616) e Brian Calusky (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -1432,7 +1432,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_085",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Tra Layla Miller (Earth-616), Leland Owlsley (Earth-616), Jason Macendale Jr. (Earth-616) e Karl Lykos (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -1670,7 +1670,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_099",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Tra Karolina Dean (Earth-616), Bastion (Earth-616), Laynia Petrovna (Earth-616) e Satana Hellstrom (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -1908,7 +1908,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_113",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Tra Criti Noll (Clone) (Earth-616), Basil Sandhurst (Earth-616), Rita DeMara (Earth-616) e Calvin Rankin (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -2146,7 +2146,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_easy_127",
     "category": "comics",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Tra Mister Negative (Earth-616), Vanessa Carlysle (Earth-616), Ego (Earth-616) e Brian Falsworth (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
     "a": [
@@ -2231,7 +2231,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_001",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Tania Belinskaya (Earth-616)?",
     "a": [
@@ -2469,7 +2469,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_015",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di In-Betweener (Earth-616)?",
     "a": [
@@ -2707,7 +2707,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_029",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Tsu-Zana (Earth-616)?",
     "a": [
@@ -2945,7 +2945,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_043",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Baron Karza (Earth-616)?",
     "a": [
@@ -3183,7 +3183,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_057",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di John Grey (Earth-616)?",
     "a": [
@@ -3421,7 +3421,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_071",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Miranda Leevald (Earth-616)?",
     "a": [
@@ -3659,7 +3659,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_085",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Ahmet Abdol (Earth-616)?",
     "a": [
@@ -3897,7 +3897,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_099",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jackson Norriss (Earth-616)?",
     "a": [
@@ -4135,7 +4135,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_113",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Frank Simpson (Earth-616)?",
     "a": [
@@ -4373,7 +4373,7 @@ export const COMICS_CHARACTER_QUESTIONS = [
   {
     "id": "q_mif_538_comics_normal_127",
     "category": "comics",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Blackheart (Earth-616)?",
     "a": [
