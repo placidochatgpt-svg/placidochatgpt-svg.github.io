@@ -4354,21 +4354,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_normal_126",
+    "id": "q_mif_comics_lore_p20_001",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Andromeda Attumasen (Earth-616)?",
+    "q": "In quale città del Wisconsin si formano i Great Lakes Avengers?",
     "a": [
-      "1983",
-      "1985",
-      "1989",
-      "1986"
+      "Madison",
+      "Milwaukee",
+      "Green Bay",
+      "Kenosha"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Andromeda Attumasen (Earth-616) con una prima apparizione nel 1985. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Andromeda_Attumasen_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La squadra viene fondata a Milwaukee.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
     "id": "q_mif_comics_lore_p8_018",
@@ -4388,72 +4388,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_normal_128",
+    "id": "q_mif_comics_lore_p20_002",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Lilith Drake (Earth-616)?",
+    "q": "Quale coppia di Vendicatori addestra i Great Lakes Avengers dopo averli incontrati?",
     "a": [
-      "1972",
-      "1970",
-      "1974",
-      "1976"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Lilith Drake (Earth-616) con una prima apparizione nel 1974. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Lilith_Drake_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_129",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Lord Chaos (Earth-616)?",
-    "a": [
-      "1972",
-      "1971",
-      "1978",
-      "1977"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Lord Chaos (Earth-616) con una prima apparizione nel 1977. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Lord_Chaos_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_130",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Katerina van Horn (Earth-616)?",
-    "a": [
-      "1968",
-      "1973",
-      "1974",
-      "1969"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Katerina van Horn (Earth-616) con una prima apparizione nel 1973. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Katerina_van_Horn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_131",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Pantu Hurageb (Earth-616)?",
-    "a": [
-      "1990",
-      "1996",
-      "1985",
-      "1987"
+      "Hawkeye e Mockingbird",
+      "Visione e Scarlet Witch",
+      "Wonder Man e Tigra",
+      "Wasp e Giant-Man"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Pantu Hurageb (Earth-616) con una prima apparizione nel 1990. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Pantu_Hurageb_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Clint Barton e Bobbi Morse decidono di allenare il gruppo.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
+  },
+  {
+    "id": "q_mif_comics_lore_p20_003",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale professione di Big Bertha contribuisce a finanziare le prime attività dei Great Lakes Avengers?",
+    "a": [
+      "Avvocata",
+      "Attrice teatrale",
+      "Giornalista",
+      "Modella"
+    ],
+    "correct": 3,
+    "why": "Ashley Crawford sostiene la squadra con i guadagni della sua attività di modella.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
+  },
+  {
+    "id": "q_mif_comics_lore_p20_004",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Per quale agenzia lavora Jimmy Woo prima della sua carriera nello S.H.I.E.L.D.?",
+    "a": [
+      "CIA",
+      "Interpol",
+      "FBI",
+      "NSA"
+    ],
+    "correct": 2,
+    "why": "Woo è un agente federale dell'FBI negli anni Cinquanta.",
+    "source": "https://marvel.fandom.com/wiki/Agents_of_Atlas_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
+  },
+  {
+    "id": "q_mif_comics_lore_p20_005",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale nome criminale usa Plan Chu, l'antagonista storico di Jimmy Woo?",
+    "a": [
+      "Silver Samurai",
+      "Yellow Claw",
+      "Mandarino",
+      "Crimson Dynamo"
+    ],
+    "correct": 1,
+    "why": "Plan Chu assume l'identità di Yellow Claw, nota anche come Golden Claw.",
+    "source": "https://marvel.fandom.com/wiki/Agents_of_Atlas_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
     "id": "q_mif_comics_lore_p3_021",
@@ -6173,140 +6173,140 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_expert_102",
+    "id": "q_mif_comics_lore_p20_006",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Norton Fester (Earth-616) nel catalogo storico?",
+    "q": "In quale albo debuttano come squadra i Great Lakes Avengers?",
     "a": [
-      "Maggio 1962",
-      "Ottobre 1974",
-      "Novembre 1950",
-      "Maggio 1966"
+      "West Coast Avengers #46",
+      "Avengers #309",
+      "West Coast Avengers #64",
+      "Avengers Annual #19"
+    ],
+    "correct": 0,
+    "why": "Il gruppo appare per la prima volta nel numero 46 di West Coast Avengers (serie del 1985).",
+    "source": "https://www.comics.org/issue/46496/",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
+  },
+  {
+    "id": "q_mif_comics_lore_p20_007",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale antagonista affrontano i Great Lakes Avengers nella miniserie G.L.A. del 2005?",
+    "a": [
+      "Terminus",
+      "Graviton",
+      "Count Nefaria",
+      "Maelstrom"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Maggio 1966 come data della prima apparizione di Norton Fester (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Norton_Fester_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Maelstrom costituisce la minaccia centrale della miniserie del 2005.",
+    "source": "https://www.comics.org/issue/229715/",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_expert_103",
+    "id": "q_mif_comics_lore_p20_008",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Lancaster Sneed (Earth-616) nel catalogo storico?",
+    "q": "Con quale mezzo Mr. Immortal recluta inizialmente i futuri Great Lakes Avengers?",
     "a": [
-      "Maggio 1962",
-      "Luglio 1976",
-      "Settembre 1963",
-      "Agosto 1962"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Luglio 1976 come data della prima apparizione di Lancaster Sneed (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Lancaster_Sneed_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_104",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Marcy Masterson (Earth-616) nel catalogo storico?",
-    "a": [
-      "Maggio 1975",
-      "Dicembre 1989",
-      "Agosto 1962",
-      "Maggio 1962"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Dicembre 1989 come data della prima apparizione di Marcy Masterson (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Marcy_Masterson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_105",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Franklin Roosevelt (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1941",
-      "Agosto 1962",
-      "Agosto 1940",
-      "Settembre 1964"
+      "Un messaggio radio",
+      "Una lettera agli Avengers",
+      "Un annuncio sul giornale",
+      "Un concorso televisivo"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Agosto 1940 come data della prima apparizione di Franklin Roosevelt (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Franklin_Roosevelt_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Craig Hollis pubblica un annuncio per radunare aspiranti eroi.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_expert_106",
+    "id": "q_mif_comics_lore_p20_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Bella Donna Boudreaux (Earth-616) nel catalogo storico?",
+    "q": "Quale nome ispirato ai Thunderbolts adottano temporaneamente i Great Lakes Avengers?",
     "a": [
-      "Novembre 1961",
-      "Settembre 1964",
-      "Maggio 1992",
-      "Maggio 1962"
+      "Great Lakes Champions",
+      "Lightning Rods",
+      "Great Lakes Defenders",
+      "Great Lakes Initiative"
     ],
-    "correct": 2,
-    "why": "Il dataset storico indica Maggio 1992 come data della prima apparizione di Bella Donna Boudreaux (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Bella_Donna_Boudreaux_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Dopo Onslaught il gruppo si ribattezza Lightning Rods per sfruttare la popolarità dei Thunderbolts.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_expert_107",
+    "id": "q_mif_comics_lore_p20_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ormond Wychwood (Earth-616) nel catalogo storico?",
+    "q": "Chi ricostruisce il corpo di Jimmy Woo dopo la missione disastrosa alla Fondazione Atlas?",
     "a": [
-      "Marzo 1941",
-      "Ottobre 1974",
-      "Agosto 1962",
-      "Giugno 1992"
+      "Marvel Boy",
+      "Gorilla-Man",
+      "M-11",
+      "Namora"
+    ],
+    "correct": 0,
+    "why": "Bob Grayson lo ricostruisce secondo il ricordo che aveva di Woo negli anni Cinquanta.",
+    "source": "https://marvel.fandom.com/wiki/Agents_of_Atlas_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
+  },
+  {
+    "id": "q_mif_comics_lore_p20_011",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "In quale continente gli Agents of Atlas ritrovano Namora viva nella miniserie del 2006?",
+    "a": [
+      "Africa",
+      "Asia",
+      "Oceania",
+      "Antartide"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Giugno 1992 come data della prima apparizione di Ormond Wychwood (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ormond_Wychwood_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "M-11 conduce la squadra in Antartide, dove Namora viene liberata.",
+    "source": "https://marvel.fandom.com/wiki/Agents_of_Atlas_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_expert_108",
+    "id": "q_mif_comics_lore_p20_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Madeline Berry (Earth-616) nel catalogo storico?",
+    "q": "Chi riconosce la vera natura di Venus nel quinto numero di Agents of Atlas del 2006?",
     "a": [
-      "Aprile 1964",
-      "Novembre 1950",
-      "Agosto 2010",
-      "Settembre 1964"
+      "Jimmy Woo",
+      "Gorilla-Man",
+      "Namora",
+      "Marvel Boy"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Agosto 2010 come data della prima apparizione di Madeline Berry (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Madeline_Berry_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Namora comprende che Venus è una sirena e lo comunica a Jimmy.",
+    "source": "https://www.comics.org/issue/321858/?display=grid",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_expert_109",
+    "id": "q_mif_comics_lore_p20_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Tiberius Stone (Earth-616) nel catalogo storico?",
+    "q": "Quale autore scrive la miniserie Agents of Atlas del 2006?",
     "a": [
-      "Novembre 1950",
-      "Agosto 1962",
-      "Febbraio 2001",
-      "Marzo 1941"
+      "Brian Michael Bendis",
+      "Jeff Parker",
+      "Dan Slott",
+      "Ed Brubaker"
     ],
-    "correct": 2,
-    "why": "Il dataset storico indica Febbraio 2001 come data della prima apparizione di Tiberius Stone (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Tiberius_Stone_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Jeff Parker è accreditato come sceneggiatore della miniserie.",
+    "source": "https://www.comics.org/issue/321859/",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
     "id": "q_mif_538_comics_expert_110",
@@ -8587,123 +8587,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_legendary_088",
+    "id": "q_mif_comics_lore_p20_014",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Martin Blank (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale drago incontrano gli Agents of Atlas nella base finale di Plan Chu in Agents of Atlas #6 del 2006?",
     "a": [
-      "32",
-      "30",
-      "35",
-      "31"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Martin Blank (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Martin_Blank_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_089",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Gideon (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "30",
-      "35",
-      "29"
+      "Mr. Lao",
+      "Fin Fang Foom",
+      "Shou-Lao",
+      "Fafnir"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Gideon (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Gideon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Mr. Lao è il drago presente nella base in cui Woo scopre il progetto di Plan Chu.",
+    "source": "https://www.comics.org/issue/321859/",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_legendary_090",
+    "id": "q_mif_comics_lore_p20_015",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Maggott (Japheth) (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale agente riceve da Jimmy Woo l'incarico di far credere allo S.H.I.E.L.D. che la squadra sia morta nel tempio Atlas?",
     "a": [
-      "34",
-      "32",
-      "35",
-      "31"
+      "Dum Dum Dugan",
+      "Clay Quartermain",
+      "Gabe Jones",
+      "Derek Khanata"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Maggott (Japheth) (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Maggott_(Japheth)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Woo chiede a Khanata di diffondere quella versione per mantenere segreta l'operazione.",
+    "source": "https://marvel.fandom.com/wiki/Agents_of_Atlas_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_legendary_091",
+    "id": "q_mif_comics_lore_p20_016",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Alexi Shostakov (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale deposito d'oro saccheggiano gli Agents of Atlas per accreditarsi presso la criminalità dopo Secret Invasion?",
     "a": [
-      "29",
-      "35",
-      "31",
-      "30"
+      "Federal Reserve Bank di New York",
+      "Zecca di Denver",
+      "Fort Knox",
+      "Zecca di Philadelphia"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Alexi Shostakov (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Alexi_Shostakov_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La squadra sottrae l'oro destinato ai programmi di Norman Osborn come parte della copertura criminale.",
+    "source": "https://marvel.fandom.com/wiki/Agents_of_Atlas_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_legendary_092",
+    "id": "q_mif_comics_lore_p20_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Seth Voelker (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale membro dei Great Lakes Avengers batte la Cosa al torneo di poker narrato in The Thing (vol. 2) #8?",
     "a": [
-      "30",
-      "33",
-      "32",
-      "31"
+      "Mr. Immortal",
+      "Flatman",
+      "Doorman",
+      "Big Bertha"
     ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Seth Voelker (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Seth_Voelker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Flatman vince contro Ben Grimm, prima del cambio di nome della squadra.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_legendary_093",
+    "id": "q_mif_comics_lore_p20_018",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Sikorsky (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale avvocata degli Avengers negozia con Flatman la questione del marchio Avengers nella serie Great Lakes Avengers del 2016?",
     "a": [
-      "34",
-      "35",
-      "37",
-      "31"
+      "Connie Ferrari",
+      "Jennifer Walters",
+      "Jeri Hogarth",
+      "Becky Blake"
     ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Sikorsky (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sikorsky_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Connie Ferrari tratta con Flatman per il nome Avengers e il riconoscimento del gruppo.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_legendary_094",
+    "id": "q_mif_comics_lore_p20_019",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Angelina Brancale (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale nome in codice adotta Goodness Silva entrando nei Great Lakes Avengers?",
     "a": [
-      "33",
-      "32",
-      "35",
-      "31"
+      "Wolf Cub",
+      "Wolfsbane",
+      "Man-Wolf",
+      "Good Boy"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Angelina Brancale (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Angelina_Brancale_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Goodness Silva, capace di trasformarsi in un lupo, assume il nome Good Boy.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
+  },
+  {
+    "id": "q_mif_comics_lore_p20_020",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale nuovo membro viene smascherato come Skrull durante Secret Invasion tra i Great Lakes Initiative?",
+    "a": [
+      "Gravity",
+      "Flatman",
+      "Grasshopper",
+      "Doorman"
+    ],
+    "correct": 2,
+    "why": "La squadra scopre che il nuovo Grasshopper è un infiltrato Skrull.",
+    "source": "https://marvel.fandom.com/wiki/Great_Lakes_Avengers_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
     "id": "q_mif_538_comics_legendary_095",
