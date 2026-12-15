@@ -2,242 +2,242 @@
 // Dataset license: CC BY 4.0. Attribution, source links and historical limitations are documented in SOURCES.md.
 export const COMICS_CHARACTER_QUESTIONS = [
   {
-    "id": "q_mif_538_comics_easy_001",
+    "id": "q_mif_comics_lore_20261215_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Spider-Man (Peter Parker), Captain America (Steven Rogers), Wolverine (James \\\"Logan\\\" Howlett) e Iron Man (Anthony \\\"Tony\\\" Stark), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Nei fumetti, quale professione esercita Jessica Jones nella sua agenzia Alias?",
     "a": [
-      "Captain America (Steven Rogers)",
-      "Iron Man (Anthony \\\"Tony\\\" Stark)",
-      "Wolverine (James \\\"Logan\\\" Howlett)",
-      "Spider-Man (Peter Parker)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Spider-Man (Peter Parker) risulta con 4043 apparizioni, il conteggio più alto tra le quattro opzioni (Spider-Man (Peter Parker): 4043; Captain America (Steven Rogers): 3360; Wolverine (James \\\"Logan\\\" Howlett): 3061; Iron Man (Anthony \\\"Tony\\\" Stark): 2961). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Spider-Man_(Peter_Parker)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_002",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Thor (Thor Odinson), Benjamin Grimm (Earth-616), Reed Richards (Earth-616) e Hulk (Robert Bruce Banner), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Thor (Thor Odinson)",
-      "Reed Richards (Earth-616)",
-      "Hulk (Robert Bruce Banner)",
-      "Benjamin Grimm (Earth-616)"
+      "Investigatrice privata",
+      "Avvocata penalista",
+      "Giornalista investigativa",
+      "Medico legale"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Thor (Thor Odinson) risulta con 2258 apparizioni, il conteggio più alto tra le quattro opzioni (Thor (Thor Odinson): 2258; Benjamin Grimm (Earth-616): 2255; Reed Richards (Earth-616): 2072; Hulk (Robert Bruce Banner): 2017). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Thor_(Thor_Odinson)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Jessica lavora come detective privata presso Alias Investigations.",
+    "source": "https://marvel.fandom.com/wiki/Jessica_Jones_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_003",
+    "id": "q_mif_comics_lore_20261215_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Scott Summers (Earth-616), Jonathan Storm (Earth-616), Henry McCoy (Earth-616) e Susan Storm (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale parte del corpo di Misty Knight viene sostituita da una protesi bionica?",
     "a": [
-      "Susan Storm (Earth-616)",
-      "Scott Summers (Earth-616)",
-      "Jonathan Storm (Earth-616)",
-      "Henry McCoy (Earth-616)"
+      "La gamba sinistra",
+      "Il braccio destro",
+      "L'occhio destro",
+      "La mano sinistra"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Scott Summers (Earth-616) risulta con 1955 apparizioni, il conteggio più alto tra le quattro opzioni (Scott Summers (Earth-616): 1955; Jonathan Storm (Earth-616): 1934; Henry McCoy (Earth-616): 1825; Susan Storm (Earth-616): 1713). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Scott_Summers_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Tony Stark le fornisce un braccio artificiale dopo la perdita dell'arto destro.",
+    "source": "https://marvel.fandom.com/wiki/Mercedes_Knight_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_004",
+    "id": "q_mif_comics_lore_20261215_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Ororo Munroe (Earth-616), Clinton Barton (Earth-616), Matthew Murdock (Earth-616) e Stephen Strange (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale arma tradizionale giapponese usa Colleen Wing nei fumetti?",
     "a": [
-      "Matthew Murdock (Earth-616)",
-      "Clinton Barton (Earth-616)",
-      "Ororo Munroe (Earth-616)",
-      "Stephen Strange (Earth-616)"
+      "Il nunchaku",
+      "La naginata",
+      "La katana",
+      "Il kusarigama"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Ororo Munroe (Earth-616) risulta con 1512 apparizioni, il conteggio più alto tra le quattro opzioni (Ororo Munroe (Earth-616): 1512; Clinton Barton (Earth-616): 1394; Matthew Murdock (Earth-616): 1338; Stephen Strange (Earth-616): 1307). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ororo_Munroe_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Colleen è una maestra di arti marziali e combatte abitualmente con una katana.",
+    "source": "https://marvel.fandom.com/wiki/Colleen_Wing%27s_Katana",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_005",
+    "id": "q_mif_comics_lore_20261215_004",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Mary Jane Watson (Earth-616), John Jonah Jameson (Earth-616), Robert Drake (Earth-616) e Henry Pym (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale capacità permette a Echo di riprodurre le mosse che osserva?",
     "a": [
-      "John Jonah Jameson (Earth-616)",
-      "Henry Pym (Earth-616)",
-      "Robert Drake (Earth-616)",
-      "Mary Jane Watson (Earth-616)"
+      "La telepatia",
+      "La precognizione",
+      "Il controllo della gravità",
+      "I riflessi fotografici"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Mary Jane Watson (Earth-616) risulta con 1304 apparizioni, il conteggio più alto tra le quattro opzioni (Mary Jane Watson (Earth-616): 1304; John Jonah Jameson (Earth-616): 1266; Robert Drake (Earth-616): 1265; Henry Pym (Earth-616): 1237). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Mary_Jane_Watson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Maya Lopez imita i movimenti grazie alla sua memoria motoria e ai riflessi fotografici.",
+    "source": "https://marvel.fandom.com/wiki/Maya_Lopez_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_006",
+    "id": "q_mif_comics_lore_20261215_005",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Charles Xavier (Earth-616), Warren Worthington III (Earth-616), Piotr Rasputin (Earth-616) e Wanda Maximoff (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale forma hanno i portali dimensionali aperti da America Chavez?",
     "a": [
-      "Charles Xavier (Earth-616)",
-      "Wanda Maximoff (Earth-616)",
-      "Piotr Rasputin (Earth-616)",
-      "Warren Worthington III (Earth-616)"
+      "Una stella",
+      "Una spirale",
+      "Un triangolo",
+      "Una mezzaluna"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Charles Xavier (Earth-616) risulta con 1233 apparizioni, il conteggio più alto tra le quattro opzioni (Charles Xavier (Earth-616): 1233; Warren Worthington III (Earth-616): 1230; Piotr Rasputin (Earth-616): 1162; Wanda Maximoff (Earth-616): 1161). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Charles_Xavier_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "America apre caratteristici varchi a forma di stella.",
+    "source": "https://marvel.fandom.com/wiki/America_Chavez_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_007",
+    "id": "q_mif_comics_lore_20261215_006",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Nicholas Fury (Earth-616), Janet van Dyne (Earth-616), Jean Grey (Earth-616) e Natalia Romanova (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Che tipo di creatura è Jeff, il piccolo compagno di diversi eroi Marvel?",
     "a": [
-      "Natalia Romanova (Earth-616)",
-      "Nicholas Fury (Earth-616)",
-      "Janet van Dyne (Earth-616)",
-      "Jean Grey (Earth-616)"
+      "Un drago in miniatura",
+      "Uno squalo terrestre",
+      "Un cane robotico",
+      "Un alligatore mutante"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Nicholas Fury (Earth-616) risulta con 1137 apparizioni, il conteggio più alto tra le quattro opzioni (Nicholas Fury (Earth-616): 1137; Janet van Dyne (Earth-616): 1120; Jean Grey (Earth-616): 1107; Natalia Romanova (Earth-616): 1050). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Nicholas_Fury_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Jeff è un piccolo Land Shark, uno squalo capace di muoversi sulla terraferma.",
+    "source": "https://marvel.fandom.com/wiki/Jeffrey_%28Land_Shark%29_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_008",
+    "id": "q_mif_comics_lore_20261215_007",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Kurt Wagner (Earth-616), Vision (Earth-616), May Reilly (Earth-616) e Katherine Pryde (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Qual è il nome della protagonista dei fumetti Gwenpool?",
     "a": [
-      "May Reilly (Earth-616)",
-      "Vision (Earth-616)",
-      "Kurt Wagner (Earth-616)",
-      "Katherine Pryde (Earth-616)"
+      "Gwen Stacy",
+      "Mary Jane Watson",
+      "Gwen Poole",
+      "Gwen Warren"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Kurt Wagner (Earth-616) risulta con 1047 apparizioni, il conteggio più alto tra le quattro opzioni (Kurt Wagner (Earth-616): 1047; Vision (Earth-616): 1007; May Reilly (Earth-616): 1000; Katherine Pryde (Earth-616): 886). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Kurt_Wagner_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Gwenpool è Gwen Poole, un personaggio distinto da Gwen Stacy.",
+    "source": "https://marvel.fandom.com/wiki/Gwenpool_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_009",
+    "id": "q_mif_comics_lore_20261215_008",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Jennifer Walters (Earth-616), Emma Frost (Earth-616), Frank Castle (Earth-616) e Luke Cage (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Da quale oggetto trae i suoi poteri Hector Ayala, il primo White Tiger?",
     "a": [
-      "Emma Frost (Earth-616)",
-      "Luke Cage (Earth-616)",
-      "Frank Castle (Earth-616)",
-      "Jennifer Walters (Earth-616)"
+      "Un siero sperimentale",
+      "Un'armatura tecnologica",
+      "Una pietra cosmica",
+      "Amuleti magici"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Jennifer Walters (Earth-616) risulta con 881 apparizioni, il conteggio più alto tra le quattro opzioni (Jennifer Walters (Earth-616): 881; Emma Frost (Earth-616): 880; Frank Castle (Earth-616): 878; Luke Cage (Earth-616): 856). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jennifer_Walters_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Gli amuleti della Tigre conferiscono a Hector le sue capacità.",
+    "source": "https://marvel.fandom.com/wiki/Hector_Ayala_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_010",
+    "id": "q_mif_comics_lore_20261215_009",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Conan (Earth-616), Joseph Robertson (Earth-616), Pietro Maximoff (Earth-616) e Hercules (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale mestiere svolge Simon Williams, alias Wonder Man, oltre alla vita da supereroe?",
     "a": [
-      "Conan (Earth-616)",
-      "Pietro Maximoff (Earth-616)",
-      "Hercules (Earth-616)",
-      "Joseph Robertson (Earth-616)"
+      "L'attore",
+      "Il chirurgo",
+      "Il pilota militare",
+      "Il fotografo"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Conan (Earth-616) risulta con 787 apparizioni, il conteggio più alto tra le quattro opzioni (Conan (Earth-616): 787; Joseph Robertson (Earth-616): 752; Pietro Maximoff (Earth-616): 740; Hercules (Earth-616): 725). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Conan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Simon Williams intraprende una carriera di attore.",
+    "source": "https://marvel.fandom.com/wiki/Simon_Williams_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_011",
+    "id": "q_mif_comics_lore_20261215_010",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Victor von Doom (Earth-616), Max Eisenhardt (Earth-616), Elizabeth Braddock (Earth-616) e Norrin Radd (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Qual è il talento mutante di Forge negli X-Men?",
     "a": [
-      "Elizabeth Braddock (Earth-616)",
-      "Norrin Radd (Earth-616)",
-      "Victor von Doom (Earth-616)",
-      "Max Eisenhardt (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Victor von Doom (Earth-616) risulta con 721 apparizioni, il conteggio più alto tra le quattro opzioni (Victor von Doom (Earth-616): 721; Max Eisenhardt (Earth-616): 709; Elizabeth Braddock (Earth-616): 708; Norrin Radd (Earth-616): 696). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Victor_von_Doom_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_012",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Norman Osborn (Earth-616), Eugene Thompson (Earth-616), Simon Williams (Earth-616) e Samuel Guthrie (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Simon Williams (Earth-616)",
-      "Samuel Guthrie (Earth-616)",
-      "Eugene Thompson (Earth-616)",
-      "Norman Osborn (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Norman Osborn (Earth-616) risulta con 692 apparizioni, il conteggio più alto tra le quattro opzioni (Norman Osborn (Earth-616): 692; Eugene Thompson (Earth-616): 689; Simon Williams (Earth-616): 686; Samuel Guthrie (Earth-616): 657). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Norman_Osborn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_013",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra James Buchanan Barnes (Earth-616), Remy LeBeau (Earth-616), Daniel Rand (Earth-616) e Nathan Summers (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "James Buchanan Barnes (Earth-616)",
-      "Remy LeBeau (Earth-616)",
-      "Daniel Rand (Earth-616)",
-      "Nathan Summers (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, James Buchanan Barnes (Earth-616) risulta con 641 apparizioni, il conteggio più alto tra le quattro opzioni (James Buchanan Barnes (Earth-616): 641; Remy LeBeau (Earth-616): 636; Daniel Rand (Earth-616): 618; Nathan Summers (Earth-616): 612). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/James_Buchanan_Barnes_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_014",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Elizabeth Brant (Earth-616), Richard Jones (Earth-616), Edwin Jarvis (Earth-616) e Alexander Summers (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Richard Jones (Earth-616)",
-      "Elizabeth Brant (Earth-616)",
-      "Alexander Summers (Earth-616)",
-      "Edwin Jarvis (Earth-616)"
+      "Controllare il tempo atmosferico",
+      "Inventare dispositivi tecnologici",
+      "Attraversare la materia",
+      "Assorbire l'energia solare"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Elizabeth Brant (Earth-616) risulta con 599 apparizioni, il conteggio più alto tra le quattro opzioni (Elizabeth Brant (Earth-616): 599; Richard Jones (Earth-616): 590; Edwin Jarvis (Earth-616): 567; Alexander Summers (Earth-616): 558). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Elizabeth_Brant_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Forge possiede un talento intuitivo sovrumano per la progettazione di macchine.",
+    "source": "https://marvel.fandom.com/wiki/Forge_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_011",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Che cosa sa fare Multiple Man grazie alla sua mutazione?",
+    "a": [
+      "Diventare invisibile",
+      "Mutare in metallo",
+      "Creare duplicati di se stesso",
+      "Generare portali dimensionali"
+    ],
+    "correct": 2,
+    "why": "Jamie Madrox può produrre copie fisiche di se stesso.",
+    "source": "https://marvel.fandom.com/wiki/James_Madrox_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_012",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale oggetto consente a Chris Powell di assumere l'identità di Darkhawk?",
+    "a": [
+      "Un martello",
+      "Un paio di occhiali",
+      "Un anello",
+      "Un amuleto"
+    ],
+    "correct": 3,
+    "why": "Chris scopre un amuleto collegato all'armatura di Darkhawk.",
+    "source": "https://marvel.fandom.com/wiki/Christopher_Powell_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_013",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quali indumenti magici ottiene Parker Robbins all'origine di The Hood?",
+    "a": [
+      "Un mantello e degli stivali",
+      "Un elmo e dei guanti",
+      "Una cintura e un anello",
+      "Una maschera e una corazza"
+    ],
+    "correct": 0,
+    "why": "Parker sottrae a un demone un mantello con cappuccio e un paio di stivali.",
+    "source": "https://marvel.fandom.com/wiki/Hood_of_the_Nisanti",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_014",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale energia manipola Speedball per rimbalzare durante gli scontri?",
+    "a": [
+      "L'energia termica",
+      "L'energia cinetica",
+      "L'energia psichica",
+      "L'energia gravitazionale"
+    ],
+    "correct": 1,
+    "why": "Robbie Baldwin sviluppa un campo che reagisce agli urti e all'energia cinetica.",
+    "source": "https://marvel.fandom.com/wiki/Speedball_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
     "id": "q_mif_538_comics_easy_015",
@@ -257,72 +257,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_easy_016",
+    "id": "q_mif_comics_lore_20261215_015",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Franklin Nelson (Earth-616), Otto Octavius (Earth-616), James Rhodes (Earth-616) e Timothy Dugan (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale materiale può trasformarsi la mutante Dust?",
     "a": [
-      "James Rhodes (Earth-616)",
-      "Timothy Dugan (Earth-616)",
-      "Otto Octavius (Earth-616)",
-      "Franklin Nelson (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Franklin Nelson (Earth-616) risulta con 528 apparizioni, il conteggio più alto tra le quattro opzioni (Franklin Nelson (Earth-616): 528; Otto Octavius (Earth-616): 526; James Rhodes (Earth-616): 525; Timothy Dugan (Earth-616): 517). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Franklin_Nelson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_017",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Samuel Wilson (Earth-616), Wilson Fisk (Earth-616), Odin Borson (Earth-616) e Deadpool (Wade Wilson), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Samuel Wilson (Earth-616)",
-      "Odin Borson (Earth-616)",
-      "Wilson Fisk (Earth-616)",
-      "Deadpool (Wade Wilson)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Samuel Wilson (Earth-616) risulta con 512 apparizioni, il conteggio più alto tra le quattro opzioni (Samuel Wilson (Earth-616): 512; Wilson Fisk (Earth-616): 503; Odin Borson (Earth-616): 502; Deadpool (Wade Wilson): 500). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Samuel_Wilson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_018",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Dane Whitman (Earth-616), Harold Osborn (Earth-616), Franklin Richards (Earth-616) e Jessica Drew (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Harold Osborn (Earth-616)",
-      "Dane Whitman (Earth-616)",
-      "Jessica Drew (Earth-616)",
-      "Franklin Richards (Earth-616)"
-    ],
-    "correct": 1,
-    "why": "Nel censimento storico del 2014, Dane Whitman (Earth-616) risulta con 478 apparizioni, il conteggio più alto tra le quattro opzioni (Dane Whitman (Earth-616): 478; Harold Osborn (Earth-616): 474; Franklin Richards (Earth-616): 473; Jessica Drew (Earth-616): 471). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Dane_Whitman_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_019",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Roberto da Costa (Earth-616), Rahne Sinclair (Earth-616), Elizabeth Ross (Earth-616) e Lorna Dane (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Elizabeth Ross (Earth-616)",
-      "Lorna Dane (Earth-616)",
-      "Roberto da Costa (Earth-616)",
-      "Rahne Sinclair (Earth-616)"
+      "Ghiaccio",
+      "Metallo liquido",
+      "Sabbia",
+      "Cristallo"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Roberto da Costa (Earth-616) risulta con 464 apparizioni, il conteggio più alto tra le quattro opzioni (Roberto da Costa (Earth-616): 464; Rahne Sinclair (Earth-616): 448; Elizabeth Ross (Earth-616): 446; Lorna Dane (Earth-616): 433). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Roberto_da_Costa_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Sooraya Qadir può assumere una forma composta da particelle simili a sabbia.",
+    "source": "https://marvel.fandom.com/wiki/Sooraya_Qadir_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_016",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale caratteristica fisica distingue il giovane mutante Anole?",
+    "a": [
+      "Ali piumate",
+      "Pelle metallica",
+      "Corna da cervo",
+      "Tratti rettiliani"
+    ],
+    "correct": 3,
+    "why": "Victor Borkowski presenta caratteristiche simili a quelle di un rettile.",
+    "source": "https://marvel.fandom.com/wiki/Victor_Borkowski_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_017",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Di quale materiale è composto il corpo che Rockslide può ricostruire?",
+    "a": [
+      "Roccia",
+      "Ghiaccio",
+      "Sabbia",
+      "Acciaio"
+    ],
+    "correct": 0,
+    "why": "Santo Vaccarro può formare un corpo solido di pietra.",
+    "source": "https://marvel.fandom.com/wiki/Hellions_Squad_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_018",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale nome in codice usa la giovane mutante Hisako Ichiki?",
+    "a": [
+      "Pixie",
+      "Armor",
+      "Surge",
+      "Dust"
+    ],
+    "correct": 1,
+    "why": "Hisako Ichiki è conosciuta come Armor.",
+    "source": "https://marvel.fandom.com/wiki/Armor",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
     "id": "q_mif_538_comics_easy_020",
@@ -2246,140 +2246,140 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_002",
+    "id": "q_mif_comics_lore_20261215_019",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di William Nasland (Earth-616)?",
+    "q": "Come si chiama il gruppo di mercenari guidato da Silver Sable?",
     "a": [
-      "1979",
-      "1973",
-      "1977",
-      "1971"
+      "Serpent Society",
+      "Wrecking Crew",
+      "Wild Pack",
+      "Hellfire Club"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra William Nasland (Earth-616) con una prima apparizione nel 1977. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/William_Nasland_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Silver Sable guida la squadra Wild Pack.",
+    "source": "https://marvel.fandom.com/wiki/Wild_Pack_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_normal_003",
+    "id": "q_mif_comics_lore_20261215_020",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Marcus Stone (Earth-616)?",
+    "q": "Da quale nazione immaginaria proviene Silver Sable?",
     "a": [
-      "1992",
-      "1983",
-      "1985",
-      "1989"
+      "Latveria",
+      "Sokovia",
+      "Madripoor",
+      "Symkaria"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Marcus Stone (Earth-616) con una prima apparizione nel 1989. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Marcus_Stone_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Silver Sable è legata alla nazione di Symkaria.",
+    "source": "https://marvel.fandom.com/wiki/Silver_Sable_and_the_Wild_Pack_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_normal_004",
+    "id": "q_mif_comics_lore_20261215_021",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Robert Rider (Earth-616)?",
+    "q": "Come si chiamano i guanti tecnologici utilizzati da Chase Stein nei Runaways?",
     "a": [
-      "1975",
-      "1971",
-      "1974",
-      "1976"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Robert Rider (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Robert_Rider_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_005",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Rumiko Fujikawa (Earth-616)?",
-    "a": [
-      "1992",
-      "2003",
-      "1997",
-      "1998"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Rumiko Fujikawa (Earth-616) con una prima apparizione nel 1998. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Rumiko_Fujikawa_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_006",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Henry Tinkelbaum (Earth-616)?",
-    "a": [
-      "1943",
-      "1949",
-      "1941",
-      "1942"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Henry Tinkelbaum (Earth-616) con una prima apparizione nel 1941. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Henry_Tinkelbaum_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_007",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Raymond Dawson (Earth-616)?",
-    "a": [
-      "1943",
-      "1948",
-      "1940",
-      "1939"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Raymond Dawson (Earth-616) con una prima apparizione nel 1940. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Raymond_Dawson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_008",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Gabriel Cohuelo (Earth-616)?",
-    "a": [
-      "2010",
-      "2001",
-      "2008",
-      "2012"
+      "Fistigons",
+      "Nega-Bande",
+      "Bracciali quantici",
+      "Bracciali repulsori"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Gabriel Cohuelo (Earth-616) con una prima apparizione nel 2010. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Gabriel_Cohuelo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Chase Stein usa i guanti chiamati Fistigons.",
+    "source": "https://marvel.fandom.com/wiki/Fistigons",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_normal_009",
+    "id": "q_mif_comics_lore_20261215_022",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Phillip Coulson (Earth-616)?",
+    "q": "Qual è il nome civile del criminale The Hood nei fumetti?",
     "a": [
-      "2012",
-      "2003",
-      "2013",
-      "2009"
+      "Wilson Fisk",
+      "Parker Robbins",
+      "Franklin Hall",
+      "Lonnie Lincoln"
+    ],
+    "correct": 1,
+    "why": "The Hood è l'alias di Parker Robbins.",
+    "source": "https://marvel.fandom.com/wiki/Hood_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_023",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale sostanza è legata all'origine dei poteri di Jack of Hearts?",
+    "a": [
+      "Terrigene",
+      "Particelle Pym",
+      "Zero Fluid",
+      "Siero del supersoldato"
+    ],
+    "correct": 2,
+    "why": "Jack Hart entra in contatto con Zero Fluid e ottiene poteri energetici.",
+    "source": "https://marvel.fandom.com/wiki/Zero_Fluid",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_024",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Da quale mondo proviene originariamente Shatterstar?",
+    "a": [
+      "Knowhere",
+      "Asgard",
+      "Ta-Lo",
+      "Mojoworld"
+    ],
+    "correct": 3,
+    "why": "Shatterstar è originario di Mojoworld, il mondo di Mojo.",
+    "source": "https://marvel.fandom.com/wiki/Shatterstar",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_025",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale agenzia investigativa è associata a Jamie Madrox?",
+    "a": [
+      "X-Factor Investigations",
+      "Alias Investigations",
+      "Damage Control",
+      "Heroes for Hire"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Phillip Coulson (Earth-616) con una prima apparizione nel 2012. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Phillip_Coulson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Madrox dirige X-Factor Investigations.",
+    "source": "https://marvel.fandom.com/wiki/X-Factor_Investigations_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
+  },
+  {
+    "id": "q_mif_comics_lore_20261215_026",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Come si chiama la madre di David Haller, alias Legione?",
+    "a": [
+      "Moira MacTaggert",
+      "Gabrielle Haller",
+      "Lilandra Neramani",
+      "Cassandra Nova"
+    ],
+    "correct": 1,
+    "why": "Gabrielle Haller è la madre di David, figlio di Charles Xavier.",
+    "source": "https://marvel.fandom.com/wiki/David_Haller_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215"
   },
   {
     "id": "q_mif_538_comics_normal_010",
