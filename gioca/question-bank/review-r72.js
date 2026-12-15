@@ -526,4 +526,18 @@ export const REVIEW_R72 = {
  "q2500_01_032":{"q":"A quale società appartiene originariamente la petroliera Norco, teatro dello scontro finale di Iron Man 3?","a":["A.I.M.","Roxxon","Stark Industries","Hammer Industries"],"why":"La Norco è una petroliera della Roxxon, acquisita da Killian per il suo piano.","difficulty":"hard"},
  "q2500_01_033":{"q":"Che cosa fa Tony Stark con il reattore Arc toracico ormai inutile alla fine di Iron Man 3?","a":["Lo getta in mare","Lo potenzia con Extremis","Lo regala a Pepper","Lo nasconde in una cassaforte"],"why":"Dopo l'intervento per rimuovere le schegge, Tony getta il vecchio reattore Arc in mare."},
  "q2500_01_034":{"q":"Quale protocollo ordina Tony Stark a J.A.R.V.I.S. per richiamare la Iron Legion nello scontro finale di Iron Man 3?","a":["Clean Slate","Veronica","Ultron","House Party"],"why":"House Party attiva le armature della Iron Legion e le invia in aiuto di Tony; Clean Slate è invece il comando di distruzione.","difficulty":"hard"},
+ // R74 — secondo segmento del lotto 008.
+ "q2500_01_035":{"a":["Nick Fury","James Rhodes","Thaddeus Ross","Emil Blonsky"],"why":"Ross vuole sfruttare militarmente la trasformazione di Banner."},
+ "q2500_01_036":{"q":"Chi era la compagna di Bruce Banner prima della sua fuga ne L'Incredibile Hulk (2008)?","why":"Betty Ross è la figlia del generale e la collega di Bruce; durante la sua assenza ha una relazione con Leonard Samson."},
+ "q2500_01_038":{"why":"Blonsky si trasforma dopo che Sterns gli inietta il sangue di Banner, in seguito ai precedenti trattamenti sperimentali."},
+ "q2500_01_040":{"a":["Hank Pym","Samuel Sterns","Erik Selvig","Leonard Samson"]},
+ "q2500_01_041":{"a":["Una bibita gassata","Una birra","Un succo di frutta","Un caffè"],"why":"Una goccia di sangue finisce in una bottiglia durante il lavoro di Banner in Brasile.","difficulty":"hard"},
+ "q2500_01_042":{"q":"Chi incontra il generale Ross al bar nella scena conclusiva de L'Incredibile Hulk (2008)?","why":"Tony Stark annuncia che si sta formando una squadra. La scena precede i titoli di coda nella versione distribuita in home video."},
+ "q2500_01_043":{"q":"Chi è il padre di Thor nel film Thor (2011)?"},
+ "q2500_01_045":{"q":"In quale stato americano arriva Thor dopo il suo esilio sulla Terra nel film del 2011?","difficulty":"normal"},
+ "q2500_01_047":{"q":"Quali personaggi formano i Tre Guerrieri nel film Thor (2011)?"},
+ "q2500_01_049":{"q":"Quale automa invia Loki sulla Terra per eliminare Thor nel film del 2011?","why":"Loki invia il Distruttore, un'armatura animata che Thor affronta sulla Terra."},
+ "q2500_01_052":{"q":"Quale agente britannica partecipa al progetto del supersoldato in Captain America: Il primo Vendicatore?","a":["Jane Foster","Peggy Carter","Natasha Romanoff","Maria Hill"],"why":"Peggy Carter è un'agente britannica assegnata al progetto, non una scienziata. Erskine sviluppa il siero."},
+ "q2500_01_053":{"q":"Qual è il vero nome di Teschio Rosso in Captain America: Il primo Vendicatore?"},
+ "q2500_01_054":{"q":"Su quale tipo di velivolo Steve Rogers affronta Teschio Rosso nel finale di Captain America: Il primo Vendicatore?","why":"Steve sale sul bombardiere dell'Hydra e lo fa precipitare nell'Artico per scongiurare l'attacco alle città americane."},
 };

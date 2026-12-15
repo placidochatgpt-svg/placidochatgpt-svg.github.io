@@ -1,3 +1,13 @@
+# Quiz a tempo — checkpoint incrementale R74 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa da R73 `8a697366d889d7c0da44872cddb44c302ddd87d7`. Lotto 008, ID q2500_01_035–q2500_01_054: 20 schede confrontate con le fonti secondarie individualmente registrate, 13 schede riformulate/corrette e 2 riclassificate (una Facile → Normale, una Normale → Difficile). Corrette fra l'altro la premessa su Peggy Carter, la natura della trasformazione di Blonsky, il riferimento alla scena finale di Hulk e il tipo di bevanda. Nessun cambio del numero di schede o della chiave di risposta. Fonti: schede dei tre film su Wikipedia e Entertainment Weekly per la scena finale di Hulk. Non costituisce certificazione primaria completa.
+
+- Copertura documentata: 917 / 5.277 (17,38% arrotondato); restano 4.360 schede.
+- Ripresa: lotto 008, ID q2500_01_055. Confrontati tutti i 20 hash di partenza con il registro R73, ricalcolati dopo le modifiche e controllate le quattro opzioni e la presenza di spiegazione. Nessuna suite Node/Chromium eseguita in questa sessione. Conteggio gruppi, duplicati semantici, soglie e suite completa da ricalcolare prima del rilascio; le metriche storiche restano tali.
+- Nessuna modifica a main, account, database di produzione o staging.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R73 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa via ChatGPT/GitHub dal commit R72 `4fd10b15f313f91ce383b395b4e01b497b07f24c`. Lotto 008, ID q2500_01_016–q2500_01_034: 19 schede controllate con fonti secondarie registrate individualmente, 13 schede riformulate/corrette e 3 riclassificate da Normale a Difficile. Conservati gli ID, le regole del motore e il numero di schede. Le fonti riguardano Iron Man 2 e Iron Man 3; per i dettagli della petroliera e del protocollo sono state consultate anche schede specialistiche. Non costituisce certificazione primaria completa.
