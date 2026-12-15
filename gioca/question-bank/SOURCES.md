@@ -117,3 +117,8 @@ Nota di ricontrollo: Blinky è una telepate aliena, non una Inumana; corretta la
 ## Quindicesima revisione editoriale — 15 dicembre 2026
 
 Sostituite 24 domande statistiche con quesiti sui New Warriors, Firestar, Justice, Rage, Microbe, Debrii, Psionex e Folding Circle. Riscontri mediante ricerca web: New Warriors Dot Com (anche pagine complete), UncannyXMen.net, Grand Comics Database, Kapow, Mighty Avengers e Marvel Database; alcuni siti accessibili soltanto tramite estratti indicizzati. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 312/566 (55.12%), 254 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
+
+
+## Sedicesima revisione editoriale — 15 dicembre 2026
+
+Sostituite 20 domande statistiche con quesiti sui nemici di Spider-Man, Fantastici Quattro, Alpha Flight, Future Foundation e araldi di Galactus. Riscontri da liste di lettura ufficiali Marvel consultate e schede specialistiche (risultati indicizzati Marvel Database, UncannyXMen, Grand Comics Database, Comic Vine, ComicBook e MarvelDirectory). Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 332/566 (58.66%), 234 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.

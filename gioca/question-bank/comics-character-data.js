@@ -1039,106 +1039,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_easy_062",
+    "id": "q_mif_comics_lore_p16_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Cassandra Lang (Earth-616), Samuel Sterns (Earth-616), Leech (Earth-616) e Glenn Talbot (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale effetto producono i guanti tecnologici di Shocker nei fumetti?",
     "a": [
-      "Cassandra Lang (Earth-616)",
-      "Glenn Talbot (Earth-616)",
-      "Leech (Earth-616)",
-      "Samuel Sterns (Earth-616)"
+      "Onde d'urto",
+      "Raggi congelanti",
+      "Getti di ragnatela",
+      "Nubi di veleno"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Cassandra Lang (Earth-616) risulta con 153 apparizioni, il conteggio più alto tra le quattro opzioni (Cassandra Lang (Earth-616): 153; Samuel Sterns (Earth-616): 152; Leech (Earth-616): 152; Glenn Talbot (Earth-616): 151). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Cassandra_Lang_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "I guanti costruiti da Herman Schultz generano forti vibrazioni e onde d'urto.",
+    "source": "https://comicvine.gamespot.com/shocker/4005-4825/",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_easy_063",
+    "id": "q_mif_comics_lore_p16_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Bug (Earth-616), Julie Power (Earth-616), Peter Petruski (Earth-616) e Giuletta Nefaria (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Perché il costume di Shocker è dotato di una speciale imbottitura?",
     "a": [
-      "Giuletta Nefaria (Earth-616)",
-      "Bug (Earth-616)",
-      "Julie Power (Earth-616)",
-      "Peter Petruski (Earth-616)"
+      "Per permettergli di volare",
+      "Per proteggerlo dal contraccolpo delle vibrazioni",
+      "Per cambiare colore",
+      "Per respirare sott'acqua"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Bug (Earth-616) risulta con 151 apparizioni, il conteggio più alto tra le quattro opzioni (Bug (Earth-616): 151; Julie Power (Earth-616): 150; Peter Petruski (Earth-616): 150; Giuletta Nefaria (Earth-616): 149). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bug_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il rivestimento lo isola dagli effetti delle sue stesse armi.",
+    "source": "https://marvel.fandom.com/wiki/Herman_Schultz_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_easy_064",
+    "id": "q_mif_comics_lore_p16_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Robert Ralston (Earth-616), Genis-Vell (Earth-616), Hisako Ichiki (Earth-616) e Maximus (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale disciplina utilizza Diablo per preparare i suoi elisir nei fumetti dei Fantastici Quattro?",
     "a": [
-      "Hisako Ichiki (Earth-616)",
-      "Genis-Vell (Earth-616)",
-      "Robert Ralston (Earth-616)",
-      "Maximus (Earth-616)"
+      "Robotica",
+      "Astronomia",
+      "Alchimia",
+      "Telepatia"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Robert Ralston (Earth-616) risulta con 148 apparizioni, il conteggio più alto tra le quattro opzioni (Robert Ralston (Earth-616): 148; Genis-Vell (Earth-616): 147; Hisako Ichiki (Earth-616): 147; Maximus (Earth-616): 147). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Robert_Ralston_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Diablo ottiene le sue capacità attraverso composti alchemici.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=esteban-corazan-del-diablo-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_easy_065",
+    "id": "q_mif_comics_lore_p16_004",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Eliot Franklin (Thunderball) (Earth-616), Herman Schultz (Earth-616), Noriko Ashida (Earth-616) e Adolf Hitler (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale nemico dei Fantastici Quattro controlla le persone tramite statuette modellate a loro immagine?",
     "a": [
-      "Herman Schultz (Earth-616)",
-      "Adolf Hitler (Earth-616)",
-      "Noriko Ashida (Earth-616)",
-      "Eliot Franklin (Thunderball) (Earth-616)"
+      "Annihilus",
+      "Blastaar",
+      "Super-Skrull",
+      "Puppet Master"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Eliot Franklin (Thunderball) (Earth-616) risulta con 146 apparizioni, il conteggio più alto tra le quattro opzioni (Eliot Franklin (Thunderball) (Earth-616): 146; Herman Schultz (Earth-616): 145; Noriko Ashida (Earth-616): 145; Adolf Hitler (Earth-616): 145). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Eliot_Franklin_(Thunderball)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Puppet Master manipola le vittime attraverso effigi scolpite nella sua argilla speciale.",
+    "source": "https://share.marvel.com/comics/discover/2514/fantastic-fours-first-major-villains",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_easy_066",
+    "id": "q_mif_comics_lore_p16_005",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Chen Lu (Earth-616), Ulysses Klaw (Earth-616), Cessily Kincaid (Earth-616) e Kyle Gibney (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale caratteristica contraddistingue la capacità di movimento di Northstar, membro di Alpha Flight?",
     "a": [
-      "Chen Lu (Earth-616)",
-      "Kyle Gibney (Earth-616)",
-      "Cessily Kincaid (Earth-616)",
-      "Ulysses Klaw (Earth-616)"
+      "Velocità sovrumana",
+      "Teletrasporto attraverso specchi",
+      "Passaggio attraverso la materia",
+      "Volo su una tavola cosmica"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Chen Lu (Earth-616) risulta con 144 apparizioni, il conteggio più alto tra le quattro opzioni (Chen Lu (Earth-616): 144; Ulysses Klaw (Earth-616): 143; Cessily Kincaid (Earth-616): 143; Kyle Gibney (Earth-616): 142). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Chen_Lu_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Northstar può muoversi a velocità straordinarie, prossime a quella della luce.",
+    "source": "https://comicbook.com/comics/list/the-first-10-members-of-alpha-flight-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_easy_067",
+    "id": "q_mif_comics_lore_p16_006",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Jack Monroe (Earth-616), Jocasta (Earth-616), Peter Wisdom (Earth-616) e Madeline Joyce (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale identità usa Mister Negative quando si presenta come benefattore di New York?",
     "a": [
-      "Madeline Joyce (Earth-616)",
-      "Jack Monroe (Earth-616)",
-      "Jocasta (Earth-616)",
-      "Peter Wisdom (Earth-616)"
+      "Wilson Fisk",
+      "Martin Li",
+      "Herman Schultz",
+      "Eddie Brock"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Jack Monroe (Earth-616) risulta con 141 apparizioni, il conteggio più alto tra le quattro opzioni (Jack Monroe (Earth-616): 141; Jocasta (Earth-616): 140; Peter Wisdom (Earth-616): 140; Madeline Joyce (Earth-616): 140). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jack_Monroe_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Mister Negative si presenta alla società civile con il nome Martin Li.",
+    "source": "https://share.marvel.com/comics/discover/761/mister-negative",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
     "id": "q_mif_538_comics_easy_068",
@@ -3963,89 +3963,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_normal_103",
+    "id": "q_mif_comics_lore_p16_007",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Silas Burr (Earth-616)?",
+    "q": "Con quale mezzo James Hudson, alias Guardian, ottiene le sue capacità di volo?",
     "a": [
-      "1990",
-      "1994",
-      "1989",
-      "1991"
+      "Un anello magico",
+      "Una mutazione",
+      "Una tuta tecnologica",
+      "Un simbionte"
+    ],
+    "correct": 2,
+    "why": "La tuta di Guardian sfrutta l'elettromagnetismo per consentirgli di volare.",
+    "source": "https://comicbookrealm.com/report/character/856/alpha-flight-team",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
+  },
+  {
+    "id": "q_mif_comics_lore_p16_008",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale membro dei Sinistri Sei originali è il fratellastro del Camaleonte?",
+    "a": [
+      "Electro",
+      "Avvoltoio",
+      "Mysterio",
+      "Kraven"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Silas Burr (Earth-616) con una prima apparizione nel 1991. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Silas_Burr_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Dmitri Smerdyakov è il fratellastro di Sergei Kravinoff.",
+    "source": "https://marvel.fandom.com/wiki/Dmitri_Smerdyakov_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_normal_104",
+    "id": "q_mif_comics_lore_p16_009",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Roger Aubrey (Earth-616)?",
+    "q": "Quale personaggio dei Fantastici Quattro libera inconsapevolmente Diablo dalla prigionia durante una vacanza?",
     "a": [
-      "1948",
-      "1943",
-      "1945",
-      "1939"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Roger Aubrey (Earth-616) con una prima apparizione nel 1943. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Roger_Aubrey_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_105",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Edward Lavell (Earth-616)?",
-    "a": [
-      "1982",
-      "1977",
-      "1983",
-      "1985"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Edward Lavell (Earth-616) con una prima apparizione nel 1983. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Edward_Lavell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_106",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Milos Masaryk (Earth-616)?",
-    "a": [
-      "1964",
-      "1968",
-      "1959",
-      "1966"
+      "La Cosa",
+      "La Donna Invisibile",
+      "Mister Fantastic",
+      "La Torcia Umana"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Milos Masaryk (Earth-616) con una prima apparizione nel 1964. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Milos_Masaryk_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Ben Grimm viene attirato al castello e libera l'alchimista.",
+    "source": "https://comicspriceguide.com/titles/the-fantastic-four/30/thwwl",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_normal_107",
+    "id": "q_mif_comics_lore_p16_010",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Howard Stark (Earth-616)?",
+    "q": "Quale nemico trasforma Hammerhead in un cyborg dotato di scheletro di adamantio?",
     "a": [
-      "1969",
-      "1973",
-      "1970",
-      "1971"
+      "Doctor Octopus",
+      "Mister Negative",
+      "Mysterio",
+      "Kingpin"
+    ],
+    "correct": 1,
+    "why": "Mister Negative organizza il trasferimento del cervello di Hammerhead in un corpo cibernetico.",
+    "source": "https://marvel.fandom.com/wiki/Mister_Negative_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
+  },
+  {
+    "id": "q_mif_comics_lore_p16_011",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale personaggio di Alpha Flight appartiene alla specie extraterrestre Plodex?",
+    "a": [
+      "Aurora",
+      "Snowbird",
+      "Marrina",
+      "Vindicator"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Howard Stark (Earth-616) con una prima apparizione nel 1970. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Howard_Stark_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Marrina è un membro della specie Plodex, cresciuto sulla Terra.",
+    "source": "https://comicbook.com/comics/list/the-first-10-members-of-alpha-flight-ranked-by-power/",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
     "id": "q_mif_538_comics_normal_108",
@@ -5765,106 +5765,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_078",
+    "id": "q_mif_comics_lore_p16_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Marduk Kurios (Earth-616) nel catalogo storico?",
+    "q": "Quale personaggio è al centro della missione di ricostruzione intrapresa dalla Future Foundation nella serie del 2019?",
     "a": [
-      "Settembre 1963",
-      "Marzo 1963",
-      "Gennaio 1974",
-      "Aprile 1964"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Gennaio 1974 come data della prima apparizione di Marduk Kurios (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Marduk_Kurios_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_079",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Daniel Drumm (Earth-616) nel catalogo storico?",
-    "a": [
-      "Settembre 1963",
-      "Marzo 1941",
-      "Settembre 1973",
-      "Maggio 1975"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Settembre 1973 come data della prima apparizione di Daniel Drumm (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Daniel_Drumm_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_080",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Anne Ghazikhanian (Earth-616) nel catalogo storico?",
-    "a": [
-      "Ottobre 1974",
-      "Agosto 1962",
-      "Novembre 1961",
-      "Ottobre 2002"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Ottobre 2002 come data della prima apparizione di Anne Ghazikhanian (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Anne_Ghazikhanian_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_081",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Susan Scarbo (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1941",
-      "Ottobre 1974",
-      "Novembre 1950",
-      "Marzo 1970"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Marzo 1970 come data della prima apparizione di Susan Scarbo (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Susan_Scarbo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_082",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Geoffrey Wilder (Earth-616) nel catalogo storico?",
-    "a": [
-      "Luglio 1963",
-      "Luglio 2003",
-      "Maggio 1975",
-      "Agosto 1962"
+      "Uatu",
+      "Molecule Man",
+      "Silver Surfer",
+      "Terrax"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Luglio 2003 come data della prima apparizione di Geoffrey Wilder (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Geoffrey_Wilder_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La squadra ricerca i frammenti di Molecule Man per ricomporlo.",
+    "source": "https://share.marvel.com/comics/discover/2508/the-future-foundation",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_expert_083",
+    "id": "q_mif_comics_lore_p16_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Elloe Kaifi (Earth-616) nel catalogo storico?",
+    "q": "Quale elemento cerca Reed Richards nella Zona Negativa per proteggere il bambino di Sue durante il parto?",
     "a": [
-      "Aprile 1964",
-      "Maggio 1962",
-      "Maggio 1975",
-      "Maggio 2006"
+      "Elemento X",
+      "Vibranio",
+      "Isotopo-8",
+      "Pietra di Moondragon"
+    ],
+    "correct": 0,
+    "why": "In Fantastic Four Annual #6 Reed deve procurarsi l'Elemento X, posseduto da Annihilus.",
+    "source": "https://share.marvel.com/comics/discover/2514/fantastic-fours-first-major-villains",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
+  },
+  {
+    "id": "q_mif_comics_lore_p16_014",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale araldo di Galactus si chiamava Tyros prima di ricevere il Potere Cosmico?",
+    "a": [
+      "Air-Walker",
+      "Terrax",
+      "Firelord",
+      "Morg"
+    ],
+    "correct": 1,
+    "why": "Galactus sceglie Tyros e lo trasforma in Terrax.",
+    "source": "https://share.marvel.com/comics/discover/2511/the-heralds-of-galactus",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
+  },
+  {
+    "id": "q_mif_comics_lore_p16_015",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale potere di Anti-Venom può essere temporaneamente neutralizzato dal contatto di Mister Negative?",
+    "a": [
+      "La forza fisica",
+      "La capacità di aderire ai muri",
+      "La capacità curativa",
+      "La capacità di modificare la propria forma"
+    ],
+    "correct": 2,
+    "why": "L'energia di Mister Negative può contrastare le proprietà curative di Anti-Venom.",
+    "source": "https://marvel.fandom.com/wiki/Mister_Negative_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
+  },
+  {
+    "id": "q_mif_comics_lore_p16_016",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale tipo di tecnologia utilizza la versione geotermica della tuta di Heather Hudson?",
+    "a": [
+      "Proiezioni olografiche",
+      "Conversione della luce in materia",
+      "Controllo dei ricordi",
+      "Manipolazione del calore del sottosuolo"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Maggio 2006 come data della prima apparizione di Elloe Kaifi (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Elloe_Kaifi_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La tuta geotermica di Vindicator consente di controllare l'energia termica e fenomeni vulcanici.",
+    "source": "https://uncannyxmen.net/groups/alpha-flight",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
+  },
+  {
+    "id": "q_mif_comics_lore_p16_019",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale criminale guida i Savage Six nell'evento Sinister War del 2021?",
+    "a": [
+      "Mysterio",
+      "Rhino",
+      "Avvoltoio",
+      "Shocker"
+    ],
+    "correct": 2,
+    "why": "Nel conflitto del 2021 l'Avvoltoio contrappone i Savage Six ai Sinistri Sei di Doctor Octopus.",
+    "source": "https://share.marvel.com/comics/discover/2200/best-sinister-six-battles",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
     "id": "q_mif_538_comics_expert_084",
@@ -8213,55 +8213,55 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_legendary_066",
+    "id": "q_mif_comics_lore_p16_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Samuels (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della serie originale Alpha Flight James Hudson decide di abbandonare il nome Vindicator per adottare Guardian?",
     "a": [
-      "29",
-      "37",
-      "32",
-      "28"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Samuels (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Samuels_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_067",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Craig Hollis (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "29",
-      "35",
-      "31"
+      "2",
+      "4",
+      "8",
+      "12"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Craig Hollis (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Craig_Hollis_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il cambiamento del nome è documentato nella sinossi di Alpha Flight #2.",
+    "source": "https://www.comics.org/issue/37759/?display=grid",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_legendary_068",
+    "id": "q_mif_comics_lore_p16_018",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Caiera (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo della serie Thor iniziata nel 1966 viene introdotto Firelord come nuovo araldo?",
     "a": [
-      "34",
-      "32",
-      "36",
-      "33"
+      "180",
+      "337",
+      "225",
+      "390"
     ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Caiera (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Caiera_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Il numero 225 di Thor introduce Firelord.",
+    "source": "https://share.marvel.com/comics/discover/2511/the-heralds-of-galactus",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
+  },
+  {
+    "id": "q_mif_comics_lore_p16_020",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale alleato cosmico viene coinvolto come professore ospite nella serie Future Foundation del 2019?",
+    "a": [
+      "Adam Warlock",
+      "Star-Lord",
+      "Rocket Raccoon",
+      "Yondu Udonta"
+    ],
+    "correct": 3,
+    "why": "La sinossi del primo albo del 2019 presenta Yondu nel ruolo di professore ospite.",
+    "source": "https://share.marvel.com/comics/discover/2508/the-future-foundation",
+    "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
     "id": "q_mif_538_comics_legendary_069",
