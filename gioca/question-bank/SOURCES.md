@@ -70,3 +70,8 @@ Sostituite 34 domande del censimento storico e 4 domande importate ripetitive o 
 ## Sesta revisione editoriale — 15 dicembre 2026
 
 Sostituite 12 domande statistiche con quesiti originali su Power Pack, Inumani e Runaways, conservando il livello di ciascun record sostituito. Fonti puntuali consultate: Marvel Database, MarvelDirectory e ComicBook.com. Avanzamento sostituzione del censimento storico: 114/566 (20.14%), 452 rimanenti. Verifiche locali della banca: ID e testi normalizzati univoci, quattro opzioni distinte, indici validi; nessuna attestazione di revisione integrale o di collaudo browser.
+
+
+## Settima revisione editoriale — 15 dicembre 2026
+
+Sostituite 20 domande statistiche con quesiti su Werewolf by Night, Elsa Bloodstone, Machine Man, Sleepwalker, Deathlok, Brother Voodoo e Darkhold. Fonti consultate: Marvel Database, Grand Comics Database e Marvel Comics; riferimenti individuali nei record. Conservate numerosità e difficoltà. Controllati ID, unicità testuale normalizzata rispetto alla banca e ai quesiti importati, quattro alternative distinte e indici di risposta. Avanzamento sostituzione del censimento storico: 134/566 (23.67%), 432 rimanenti. Non equivale a verifica semantica integrale del catalogo.

@@ -801,55 +801,55 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
-    "id": "q_mif_538_comics_easy_048",
+    "id": "q_mif_comics_lore_p7_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Alexander Power (Earth-616), Jessica Jones (Earth-616), Matthew Hawk (Earth-616) e Eric Brooks (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale trasformazione subisce Jack Russell, il classico Werewolf by Night dei fumetti?",
     "a": [
-      "Matthew Hawk (Earth-616)",
-      "Eric Brooks (Earth-616)",
-      "Alexander Power (Earth-616)",
-      "Jessica Jones (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Alexander Power (Earth-616) risulta con 197 apparizioni, il conteggio più alto tra le quattro opzioni (Alexander Power (Earth-616): 197; Jessica Jones (Earth-616): 195; Matthew Hawk (Earth-616): 195; Eric Brooks (Earth-616): 194). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Alexander_Power_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_049",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Frederick Dukes (Earth-616), Madison Jeffries (Earth-616), Eros (Earth-616) e Mandarin (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Madison Jeffries (Earth-616)",
-      "Frederick Dukes (Earth-616)",
-      "Mandarin (Earth-616)",
-      "Eros (Earth-616)"
+      "Diventa un vampiro",
+      "Diventa un lupo mannaro",
+      "Diventa un fantasma",
+      "Diventa un demone di fuoco"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Frederick Dukes (Earth-616) risulta con 194 apparizioni, il conteggio più alto tra le quattro opzioni (Frederick Dukes (Earth-616): 194; Madison Jeffries (Earth-616): 193; Eros (Earth-616): 193; Mandarin (Earth-616): 190). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Frederick_Dukes_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Jack Russell è afflitto dalla licantropia, una maledizione ereditaria.",
+    "source": "https://marvel.fandom.com/wiki/Jack_Russell_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_easy_050",
+    "id": "q_mif_comics_lore_p7_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Akihiro (Earth-616), Sergei Kravinoff (Earth-616), Jonothon Starsmore (Earth-616) e Helmut Zemo (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Qual è l'attività principale di Elsa Bloodstone nei fumetti?",
     "a": [
-      "Akihiro (Earth-616)",
-      "Jonothon Starsmore (Earth-616)",
-      "Sergei Kravinoff (Earth-616)",
-      "Helmut Zemo (Earth-616)"
+      "Esploratrice spaziale",
+      "Agente dello S.H.I.E.L.D.",
+      "Cacciatrice di mostri",
+      "Pilota collaudatrice"
+    ],
+    "correct": 2,
+    "why": "Elsa ha ereditato la tradizione familiare della caccia ai mostri.",
+    "source": "https://marvel.fandom.com/wiki/Elsa_Bloodstone_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
+  },
+  {
+    "id": "q_mif_comics_lore_p7_003",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale fra questi personaggi Marvel è un robot senziente costruito da esseri umani?",
+    "a": [
+      "Machine Man",
+      "Daredevil",
+      "Shang-Chi",
+      "Hawkeye"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Akihiro (Earth-616) risulta con 189 apparizioni, il conteggio più alto tra le quattro opzioni (Akihiro (Earth-616): 189; Sergei Kravinoff (Earth-616): 188; Jonothon Starsmore (Earth-616): 187; Helmut Zemo (Earth-616): 184). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Akihiro_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Machine Man, conosciuto come Aaron Stack, è un robot dotato di coscienza.",
+    "source": "https://marvel.fandom.com/wiki/Aaron_Stack_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_easy_051",
@@ -954,21 +954,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_easy_057",
+    "id": "q_mif_comics_lore_p7_015",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Tra Redwing (Earth-616), Wolfgang von Strucker (Earth-616), Dirk Garthwaite (Earth-616) e Harvey Elder (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale albo della serie Marvel 2001: A Space Odyssey compare per la prima volta il robot X-51?",
     "a": [
-      "Redwing (Earth-616)",
-      "Dirk Garthwaite (Earth-616)",
-      "Wolfgang von Strucker (Earth-616)",
-      "Harvey Elder (Earth-616)"
+      "Numero 3",
+      "Numero 5",
+      "Numero 8",
+      "Numero 10"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Redwing (Earth-616) risulta con 165 apparizioni, il conteggio più alto tra le quattro opzioni (Redwing (Earth-616): 165; Wolfgang von Strucker (Earth-616): 164; Dirk Garthwaite (Earth-616): 164; Harvey Elder (Earth-616): 164). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Redwing_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Il debutto editoriale di X-51 avviene nel numero 8 della serie iniziata nel 1976.",
+    "source": "https://www.comics.org/issue/31218/?display=list&issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_easy_058",
@@ -1192,21 +1192,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_easy_071",
+    "id": "q_mif_comics_lore_p7_016",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Tra Jasper Sitwell (Earth-616), Mad Thinker (Earth-616), Arthur Maddicks (Earth-616) e Brian Calusky (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale ufficiale è responsabile della trasformazione di Luther Manning in Deathlok nel suo albo d'esordio?",
     "a": [
-      "Arthur Maddicks (Earth-616)",
-      "Mad Thinker (Earth-616)",
-      "Jasper Sitwell (Earth-616)",
-      "Brian Calusky (Earth-616)"
+      "John Ryker",
+      "Curtis Giles",
+      "Julian Biggs",
+      "Simon Ryker"
     ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Jasper Sitwell (Earth-616) risulta con 134 apparizioni, il conteggio più alto tra le quattro opzioni (Jasper Sitwell (Earth-616): 134; Mad Thinker (Earth-616): 133; Arthur Maddicks (Earth-616): 133; Brian Calusky (Earth-616): 133). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jasper_Sitwell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "In Astonishing Tales #25, Manning ricorda il ruolo del maggiore Simon Ryker nella sua trasformazione.",
+    "source": "https://www.comics.org/issue/27633/",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_easy_072",
@@ -1430,21 +1430,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_easy_085",
+    "id": "q_mif_comics_lore_p7_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Tra Layla Miller (Earth-616), Leland Owlsley (Earth-616), Jason Macendale Jr. (Earth-616) e Karl Lykos (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Come si chiama il dispositivo che Rick Sheridan strappa a Sleepwalker, ostacolandone il ritorno al suo reame?",
     "a": [
-      "Karl Lykos (Earth-616)",
-      "Layla Miller (Earth-616)",
-      "Leland Owlsley (Earth-616)",
-      "Jason Macendale Jr. (Earth-616)"
+      "Imaginator",
+      "Mindrake",
+      "Dreamstone",
+      "Psycho-Prism"
     ],
-    "correct": 1,
-    "why": "Nel censimento storico del 2014, Layla Miller (Earth-616) risulta con 108 apparizioni, il conteggio più alto tra le quattro opzioni (Layla Miller (Earth-616): 108; Leland Owlsley (Earth-616): 107; Jason Macendale Jr. (Earth-616): 107; Karl Lykos (Earth-616): 107). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Layla_Miller_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "L'Imaginator serve agli Sleepwalkers per spostarsi nel loro piano di esistenza.",
+    "source": "https://marvel.fandom.com/wiki/Sleepwalker_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_easy_086",
@@ -2144,21 +2144,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_easy_127",
+    "id": "q_mif_comics_lore_p7_018",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Tra Mister Negative (Earth-616), Vanessa Carlysle (Earth-616), Ego (Earth-616) e Brian Falsworth (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale società assume Machine Man come investigatore assicurativo nella sua identità civile?",
     "a": [
-      "Ego (Earth-616)",
-      "Brian Falsworth (Earth-616)",
-      "Mister Negative (Earth-616)",
-      "Vanessa Carlysle (Earth-616)"
+      "Damage Control",
+      "Delmar Insurance Company",
+      "Roxxon",
+      "Rand Corporation"
     ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Mister Negative (Earth-616) risulta con 54 apparizioni, il conteggio più alto tra le quattro opzioni (Mister Negative (Earth-616): 54; Vanessa Carlysle (Earth-616): 53; Ego (Earth-616): 53; Brian Falsworth (Earth-616): 53). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Mister_Negative_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Aaron Stack lavora per la Delmar Insurance Company.",
+    "source": "https://marvel.fandom.com/wiki/Aaron_Stack_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_easy_128",
@@ -2229,21 +2229,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_001",
+    "id": "q_mif_comics_lore_p7_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Tania Belinskaya (Earth-616)?",
+    "q": "Quale studente ospita Sleepwalker nella propria mente nella serie originale?",
     "a": [
-      "1974",
-      "1976",
-      "1978",
-      "1979"
+      "Rick Sheridan",
+      "Chris Powell",
+      "Danny Ketch",
+      "Richard Rider"
     ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Tania Belinskaya (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Tania_Belinskaya_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Sleepwalker rimane legato alla mente dello studente Rick Sheridan.",
+    "source": "https://marvel.fandom.com/wiki/Sleepwalker_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_comics_lore_20261215_019",
@@ -2467,21 +2467,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_normal_015",
+    "id": "q_mif_comics_lore_p7_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di In-Betweener (Earth-616)?",
+    "q": "Quale gruppo combatte la Beyond Corporation con Elsa Bloodstone nella serie del 2006?",
     "a": [
-      "1979",
-      "1975",
-      "1977",
-      "1974"
+      "Excalibur",
+      "Nextwave",
+      "New Warriors",
+      "X-Statix"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra In-Betweener (Earth-616) con una prima apparizione nel 1975. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/In-Betweener_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Elsa partecipa alle avventure di Nextwave contro la Beyond Corporation.",
+    "source": "https://marvel.fandom.com/wiki/Elsa_Bloodstone_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_comics_lore_p3_018",
@@ -2705,21 +2705,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_normal_029",
+    "id": "q_mif_comics_lore_p7_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Tsu-Zana (Earth-616)?",
+    "q": "Quale scienziato accoglie Machine Man come un figlio nella sua storia d'origine?",
     "a": [
-      "1992",
-      "1991",
-      "1994",
-      "1996"
+      "Oliver Broadhurst",
+      "Phineas Horton",
+      "Abel Stack",
+      "Peter Spalding"
     ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Tsu-Zana (Earth-616) con una prima apparizione nel 1996. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Tsu-Zana_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Abel Stack considera il robot X-51 parte della propria famiglia.",
+    "source": "https://marvel.fandom.com/wiki/Aaron_Stack_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_comics_lore_p5_014",
@@ -2943,21 +2943,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_043",
+    "id": "q_mif_comics_lore_p7_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Baron Karza (Earth-616)?",
+    "q": "Quale identità umana appartiene al Deathlok originale introdotto nel 1974?",
     "a": [
-      "1981",
-      "1979",
-      "1977",
-      "1974"
+      "Michael Collins",
+      "Jack Truman",
+      "Henry Hayes",
+      "Luther Manning"
     ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Baron Karza (Earth-616) con una prima apparizione nel 1979. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Baron_Karza_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Il primo Deathlok è il cyborg Luther Manning della realtà Terra-7484.",
+    "source": "https://www.comics.org/issue/27633/",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_comics_lore_p5_027",
@@ -3028,89 +3028,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
-    "id": "q_mif_538_comics_normal_048",
+    "id": "q_mif_comics_lore_p7_004",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Wundarr (Earth-616)?",
+    "q": "Quale entità degli antichi dei Marvel è l'autrice del Darkhold?",
     "a": [
-      "1975",
-      "1970",
-      "1974",
-      "1973"
+      "Cyttorak",
+      "Dormammu",
+      "Mephisto",
+      "Chthon"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Wundarr (Earth-616) con una prima apparizione nel 1973. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Wundarr_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il Darkhold raccoglie la magia oscura attribuita all'antico dio Chthon.",
+    "source": "https://share.marvel.com/comics/discover/593/the-darkhold",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_normal_049",
+    "id": "q_mif_comics_lore_p7_005",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Cerise (Earth-616)?",
+    "q": "Come si chiama il padre di Elsa Bloodstone, anch'egli cacciatore di mostri?",
     "a": [
-      "1998",
-      "1994",
-      "1992",
-      "1993"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Cerise (Earth-616) con una prima apparizione nel 1992. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Cerise_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_050",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Stephanie Hunter (Earth-616)?",
-    "a": [
-      "1982",
-      "1976",
-      "1975",
-      "1980"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Stephanie Hunter (Earth-616) con una prima apparizione nel 1980. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Stephanie_Hunter_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_051",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Edgar Plunder (Earth-616)?",
-    "a": [
-      "1966",
-      "1965",
-      "1968",
-      "1967"
+      "Ulysses",
+      "Abraham",
+      "Cullen",
+      "Simon"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Edgar Plunder (Earth-616) con una prima apparizione nel 1966. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Edgar_Plunder_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Ulysses Bloodstone è il padre di Elsa.",
+    "source": "https://marvel.fandom.com/wiki/Elsa_Bloodstone_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_normal_052",
+    "id": "q_mif_comics_lore_p7_006",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Myles Alfred (Earth-616)?",
+    "q": "Da quale dimensione proviene Sleepwalker, il guardiano dei sogni dei fumetti Marvel?",
     "a": [
-      "2006",
-      "2001",
-      "1999",
-      "2003"
+      "Limbo",
+      "Mindscape",
+      "Zona Negativa",
+      "Dimensione Oscura"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Myles Alfred (Earth-616) con una prima apparizione nel 2001. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Myles_Alfred_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Sleepwalker appartiene ai guardiani del Mindscape, un reame collegato alle menti.",
+    "source": "https://marvel.fandom.com/wiki/Sleepwalker_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
+  },
+  {
+    "id": "q_mif_comics_lore_p7_007",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale parente di Jericho Drumm unisce il proprio spirito a lui nella storia d'origine di Brother Voodoo?",
+    "a": [
+      "Il padre",
+      "Lo zio",
+      "Il fratello gemello",
+      "Il nonno"
+    ],
+    "correct": 2,
+    "why": "Lo spirito del gemello Daniel Drumm si unisce a Jericho.",
+    "source": "https://www.comics.org/issue/26665/",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
+  },
+  {
+    "id": "q_mif_comics_lore_p7_008",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale parte del corpo può allungare meccanicamente Machine Man durante un combattimento?",
+    "a": [
+      "Solo il collo",
+      "Soltanto le dita",
+      "Solo la mandibola",
+      "Gli arti"
+    ],
+    "correct": 3,
+    "why": "Il robot è dotato di arti estensibili.",
+    "source": "https://marvel.fandom.com/wiki/Aaron_Stack_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_normal_053",
@@ -3181,21 +3181,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_057",
+    "id": "q_mif_comics_lore_p7_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di John Grey (Earth-616)?",
+    "q": "Quale nemico intrappola Sleepwalker nella mente del suo ospite umano?",
     "a": [
-      "1959",
-      "1966",
-      "1964",
-      "1965"
+      "Cobweb",
+      "Nightmare",
+      "D'Spayre",
+      "Blackout"
     ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra John Grey (Earth-616) con una prima apparizione nel 1964. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/John_Grey_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Cobweb induce Sleepwalker a entrare nella mente di Rick Sheridan, dove rimane bloccato.",
+    "source": "https://marvel.fandom.com/wiki/Sleepwalker_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_normal_058",
@@ -3419,21 +3419,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_071",
+    "id": "q_mif_comics_lore_p7_019",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Miranda Leevald (Earth-616)?",
+    "q": "In quale numero di Strange Tales inizia la storia d'origine di Brother Voodoo?",
     "a": [
-      "2001",
-      "1997",
-      "1999",
-      "1998"
+      "Numero 135",
+      "Numero 159",
+      "Numero 169",
+      "Numero 178"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Miranda Leevald (Earth-616) con una prima apparizione nel 2001. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Miranda_Leevald_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "La storia d'origine dei fratelli Drumm viene introdotta in Strange Tales #169.",
+    "source": "https://www.comics.org/issue/26665/",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_normal_072",
@@ -3657,21 +3657,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_085",
+    "id": "q_mif_comics_lore_p7_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Ahmet Abdol (Earth-616)?",
+    "q": "In quale istituto Elsa Bloodstone iscrive suo fratello Cullen dopo aver scoperto la sua trasformazione?",
     "a": [
-      "1969",
-      "1972",
-      "1975",
-      "1966"
+      "Avengers Academy",
+      "Xavier Institute",
+      "Strange Academy",
+      "Braddock Academy"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Ahmet Abdol (Earth-616) con una prima apparizione nel 1969. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ahmet_Abdol_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Elsa affida Cullen alla Braddock Academy; l'episodio è raccontato in Avengers Arena.",
+    "source": "https://marvel.fandom.com/wiki/Elsa_Bloodstone_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_normal_086",
@@ -4694,21 +4694,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_expert_015",
+    "id": "q_mif_comics_lore_p7_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Dead Girl (Moonbeam) (Earth-616) nel catalogo storico?",
+    "q": "Quale nome di nascita aveva Jack Russell prima di adottare il cognome Russell?",
     "a": [
-      "Marzo 1941",
-      "Settembre 1964",
-      "Aprile 2002",
-      "Luglio 1963"
+      "Gregor Russoff",
+      "Jacob Russoff",
+      "Philip Russoff",
+      "Grigory Russoff"
     ],
-    "correct": 2,
-    "why": "Il dataset storico indica Aprile 2002 come data della prima apparizione di Dead Girl (Moonbeam) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Dead_Girl_(Moonbeam)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Nato Jacob Russoff, assume in seguito il nome Jack Russell.",
+    "source": "https://marvel.fandom.com/wiki/Jack_Russell_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
     "id": "q_mif_538_comics_expert_016",
