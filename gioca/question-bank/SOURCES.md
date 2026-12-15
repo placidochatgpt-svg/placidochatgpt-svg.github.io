@@ -185,3 +185,17 @@ Il filtro per categoria e difficoltà era già esatto, ma le estrazioni ripartiv
 - Prima revisione editoriale: riclassificazione delle curiosità cinematografiche per distinguere fatti di trama, dettagli di scena, camei/riferimenti e riferimenti bibliografici; prime apparizioni a fumetti portate a Leggendario e quesiti di continuity approfondita a Esperto.
 - Le soglie 500 sono conteggi di record. La rotazione applica anche la deduplicazione semantica; in alcune sezioni Film il numero di fatti distinti giocabili resta inferiore a 500 e richiede un'espansione editoriale dedicata prima della dichiarazione di completamento.
 - Regole di difficoltà: Facile = personaggi, luoghi e fatti centrali; Medio = conoscenza di supporto e dettagli riconoscibili; Difficile = scene, oggetti e continuità specifiche; Esperto = riferimenti, personaggi e collegamenti poco comuni; Leggendario = numeri, date, prime apparizioni e dettagli nascosti molto specifici.
+
+## Espansione Film — riequilibrio dei fatti unici (15 dicembre 2026)
+
+Il file `film-tier-balance.js` aggiunge 23 quesiti editoriali originali per portare ogni sezione Film ad almeno 500 fatti distinti effettivamente selezionabili dopo la deduplicazione della rotazione: 11 Facile, 2 Medio, 5 Difficile, 3 Esperto e 2 Leggendario. I quesiti coprono Thunderbolts*, Captain America: Brave New World, The Fantastic Four: First Steps, Ironheart e Daredevil: Born Again. Ogni voce conserva una fonte puntuale nel campo `source`; le formulazioni e le alternative sono originali.
+
+- Thunderbolts*: O.X.E. Vault, posizione, appartenenza e scontro con Taskmaster — https://marvelcinematicuniverse.fandom.com/wiki/O.X.E._Vault e https://marvelcinematicuniverse.fandom.com/wiki/Battle_at_the_O.X.E._Vault
+- Captain America: Brave New World: adamantio, Ozaki, Camp Echo One e accordi Ozaki-Ross — https://marvelcinematicuniverse.fandom.com/wiki/Captain_America%3A_Brave_New_World
+- The Fantastic Four: First Steps: Terra-828, Harvey Elder, cast e riferimenti a Fantastic Four #10 e #13 — https://marvelcinematicuniverse.fandom.com/wiki/The_Fantastic_Four%3A_First_Steps e https://marvelcinematicuniverse.fandom.com/wiki/The_Fantastic_Four%3A_First_Steps/Trivia
+- Ironheart: N.A.T.A.L.I.E., Natalie Washington, Griot e Chicago — https://marvelcinematicuniverse.fandom.com/wiki/Ironheart e https://marvelcinematicuniverse.fandom.com/wiki/N.A.T.A.L.I.E.
+- Daredevil: Born Again: titoli di episodio e Safer Streets Initiative — https://marvelcinematicuniverse.fandom.com/wiki/Daredevil%3A_Born_Again/Trivia
+
+## Deduplicazione della rotazione
+
+La somiglianza lessicale è stata resa conservativa: una risposta condivisa non basta più a fondere due quesiti. L'accorpamento automatico richiede spiegazione identica e alta somiglianza della domanda, oppure opzioni identiche e somiglianza molto alta. Le equivalenze con formulazioni diverse sono gestite da una lista editoriale esplicita di fatti verificati. In questo modo, per esempio, domande sullo stesso regista riferite a film diversi restano distinte. La regressione verifica sia l'assenza di doppioni equivalenti nelle estrazioni sia la disponibilità di almeno 500 fatti distinti in ciascuna delle dieci sezioni Film/Fumetti × difficoltà.
