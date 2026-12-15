@@ -15,7 +15,7 @@ Le domande contenute in `comics-expansion.js` sono adattamenti in lingua italian
 
 ## Domande Fumetti — dati storici sui personaggi
 
-Il file `comics-character-data.js` contiene 464 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
+Il file `comics-character-data.js` conteneva inizialmente 566 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
 
 - Fonte dati: https://github.com/fivethirtyeight/data/blob/master/comic-characters/marvel-wikia-data.csv
 - Licenza del repository: **Creative Commons Attribution 4.0 International (CC BY 4.0)** — https://creativecommons.org/licenses/by/4.0/
@@ -137,3 +137,8 @@ Sostituite 24 domande statistiche con quesiti su Luke Cage, Iron Fist, Misty Kni
 ## Diciannovesima revisione editoriale — 15 dicembre 2026
 
 Sostituite 22 domande statistiche con quesiti su Hydro-Man, Lizard, Morbius, Mysterio, Gatta Nera, Puma, Molten Man, Tombstone e Goblin. Riscontri da guide Marvel, MarvelDirectory e SpiderFan lette direttamente, estratti indicizzati Marvel Database, Grand Comics Database e altre schede bibliografiche. Distinto primo cameo di Tombstone da prima apparizione completa. Corretto inoltre il riferimento improprio a Oscorp nella domanda importata q2500_03_111; non contato fra le sostituzioni. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 401/566 (70.85%), 165 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
+
+
+## Ventesima revisione editoriale — 15 dicembre 2026
+
+Sostituite 20 domande statistiche (5 Medio, 8 Esperto, 7 Leggendario) con quesiti sugli Agents of Atlas e sui Great Lakes Avengers. Riscontri da Marvel Database e Grand Comics Database (alcuni tramite estratti indicizzati). Corrette inoltre tre formulazioni nel catalogo core: natura di Venus, potere del suo canto e distinzione del Marvel Boy del 1950 dalle incarnazioni precedenti. Queste tre correzioni non rientrano nel conteggio delle sostituzioni. Verificati ID e testi normalizzati dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi, serializzazione JSON e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 421/566 (74.38%), 145 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
