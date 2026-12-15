@@ -670,3 +670,23 @@ test('rotazione: conserva lo storico tra partite e lo riutilizza solo dopo le do
  assert.equal(exhausted.length,2);
  assert.equal(new Set(exhausted.map(q=>restored.groups.get(q.id))).size,2);
 });
+
+test('editorial corrections are active in the actual catalog',()=>{
+ const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+ for(const id of ['q_v3_011','q_v3_044','q_qzd_str_tesseract','q_rec_11'])assert.equal(byId.get(id).difficulty,'easy',id);
+ for(const [suffix,tier] of [['001','hard'],['007','expert'],['008','hard'],['011','normal']])assert.equal(byId.get('q_mif_film_balance_20261215_'+suffix).difficulty,tier,suffix);
+ const frigga=byId.get('q_tr2_030');assert.equal(frigga.a[frigga.correct],'Kurse (Algrim)');
+ assert.match(byId.get('q_tr2_067').q,/seconda stagione/);
+ assert.equal(byId.get('q_oss_12').a[byId.get('q_oss_12').correct],'Terra-50101');
+ assert.doesNotMatch(byId.get('q_oss_12').q,/Fantastic Four/);
+ assert.match(byId.get('q_tr2_077').q,/incantare Alioth/);
+ assert.match(byId.get('q_mif_film_balance_20261215_022').q,/Ironheart/);
+});
+test('rotation merges a confirmed alias without merging different numbered installments or opposite qualifiers',()=>{
+ const q=(id,stem)=>({id,category:'film',difficulty:'easy',q:stem,a:['Ego','Yondu','Thanos','Ronan'],correct:0,why:'Risposta comune del caso di regressione.'});
+ const bank=[q('a','Chi è il padre biologico di Peter Quill?'),q('b','Chi è il padre biologico di Star-Lord?'),q('c','Chi compare nel volume 1 dei Guardiani della Galassia?'),q('d','Chi compare nel volume 2 dei Guardiani della Galassia?'),q('e','Chi compare prima della battaglia dei Guardiani della Galassia?'),q('f','Chi compare dopo la battaglia dei Guardiani della Galassia?')];
+ const rotation=createQuestionRotation(bank,[],()=>0.5);
+ assert.equal(rotation.groups.get('a'),rotation.groups.get('b'));
+ assert.notEqual(rotation.groups.get('c'),rotation.groups.get('d'));
+ assert.notEqual(rotation.groups.get('e'),rotation.groups.get('f'));
+});
