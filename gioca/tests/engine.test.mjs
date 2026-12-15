@@ -71,10 +71,10 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1073,normal:1116,hard:1055,expert:1010,legendary:1023});
+  assert.deepEqual(counts,{easy:1071,normal:1109,hard:1064,expert:1010,legendary:1023});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[557,603,517,505,509]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[555,596,526,505,509]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -772,4 +772,16 @@ test('R72 conserva le decisioni sulle coppie R71 e distingue esordi nello stesso
   assert.ok(groups.has(a)&&groups.has(b)&&reason);
   assert.equal(groups.get(a)===groups.get(b),decision==='merge',a+' '+b);
  }
+});
+
+// R84: prevent regression to obsolete aliases and overly simple Expert prompts.
+test('R84 distingue le tre sostituzioni e conserva il livello Esperto con dettagli puntuali',()=>{
+ const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+ const {groups}=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q2500_02_171','q2500_02_099'],['q2500_02_172','exf34'],['q2500_02_186','q2500_02_124']])assert.notEqual(groups.get(a),groups.get(b));
+ for(const [id,answer] of [['q2500_02_166','Le porte di Osiride'],['q2500_02_187','Boston']]){
+  const q=byId.get(id);assert.equal(q.difficulty,'expert');assert.equal(q.a[q.correct],answer);
+ }
+ const nikki=byId.get('q2500_02_178');assert.equal(nikki.a[nikki.correct],'Ginger Gonzaga');assert.ok(nikki.why.includes('paralegale'));
+ assert.doesNotMatch(byId.get('q2500_02_164').a[0],/British Museum/i);
 });

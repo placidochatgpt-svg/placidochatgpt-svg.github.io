@@ -1,3 +1,22 @@
+# Quiz a tempo — checkpoint incrementale R84 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa da R83 `30b56aabbcf1ecbab684f7a2de61471b1412c392`. Revisionate 24 nuove schede del lotto 011, q2500_02_166–q2500_02_189, e rettificata una scheda R83 (164). Fonti individuali registrate nel lotto: D23, Disney+, The Walt Disney Company, Wikipedia e recap specialistici. Rettifica del lavoro di Steven (nome del museo non verificato); eliminati/errori corretti su Nikki (paralegale), Leap-Frog (controversia sulla tuta) e Rhodey (sostituito da Raava). Sostituiti quesiti ripetuti su casting, residenza e ruoli con fatti differenti. Trasformate due domande troppo semplici etichettate Esperto in dettagli specifici (porte di Osiride e Boston) senza ridurre il bacino. 22 schede modificate, 19 risposte testuali modificate (conteggio comprensivo di riformulazioni e della rettifica retroattiva), nessun cambio nominale di livello o di numero di schede. Tre alias espliciti rimossi (171/099, 172/exf34, 186/124), ora fatti distinti; non è una certificazione di assenza di tutti i duplicati semantici. Le fonti secondarie non equivalgono a certificazione primaria completa.
+
+- Copertura documentata: 1.242 / 5.277 (23,54%); restano 4.035 schede. Lotto 011: 64/100. Ripresa: q2500_05_001. Confrontati 25 hash di partenza con il registro R83, ricalcolati dopo le modifiche, validati tutti gli stem normalizzati e le quattro opzioni dei 25 ID. Nessuna aggiunta o eliminazione.
+- Eseguito realmente il motore JavaScript R84 con Node 24.24: 5.056 gruppi di fatti riconosciuti, 2.513 Film / 2.543 Fumetti. Tutti i bacini raggiungono la soglia richiesta. I gruppi rappresentano le equivalenze riconosciute, non la certificazione semantica umana completa.
+
+| Gruppi distinti | Facile | Normale | Difficile | Esperto | Leggendario | Intera categoria |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Film | 504 | 557 | 525 | 500 | 504 | 2.513 |
+| Fumetti | 505 | 510 | 536 | 505 | 514 | 2.543 |
+| Misto | 1.009 | 1.067 | 1.061 | 1.005 | 1.018 | 5.056 |
+
+- Suite mirata `node --test gioca/tests/engine.test.mjs gioca/tests/arena-ui.test.mjs`: 57/57. Prima esecuzione: 54/56, con due fallimenti causati da aspettative R72 non aggiornate (distribuzione nominale e quattro coppie ora distinte). Verificati i fatti correnti e aggiornato il registro delle decisioni con motivazione, non rimossi i controlli; aggiunto test R84 su alias, due domande Esperto e correzioni di contenuto. Tutti i controlli mirati superati alla seconda esecuzione.
+- Simulazione `node gioca/tests/quiz-sim.mjs`: 10.500 partite in 15 combinazioni, 105.000 domande, copertura integrale dei gruppi riconosciuti per bacino; zero ripetizioni interne o fra partite immediatamente consecutive nella stessa combinazione. Misto 5 Film + 5 Fumetti, tempo 17 secondi e tre vite per ogni difficoltà. Output `.quiz-review/simulation-r84.json`. Restano revisione residua, verifica dei duplicati semantici globali, suite completa, Chromium, XP/classifiche/account/prestazioni, versione cache e collaudo finale.
+- Nessuna modifica a main, al database di produzione, agli account o allo staging.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R83 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa da R82 `161bcd2f13d231c3edb074360c56cc917bc49ecf`. Revisionato il segmento q2500_02_126–q2500_02_165 del lotto 011: 40 schede confrontate con fonti consultate e registrate individualmente, tra cui Disney+ Press, D23 e i materiali degli episodi. 18 schede riformulate/corrette; 1 riclassificazione/i; 16 risposte testuali modificate. Corrette le duplicazioni su Westview, Agatha All Along, Monica Rambeau, Bucky ed Eli Bradley; rettificato Ralph Bohner (non è il marito di Agatha), precisati Madripoor e il ruolo di Sharon, e aggiornato il casting di Eli Bradley. Corretto il cane Lucky: Kate lo salva e Clint con la famiglia lo adotta. Corretto anche il quesito sulla spada di Ronin: viene messa all'asta e Jack se ne impossessa, non Kate. Steven Grant è specificato come addetto al negozio di souvenir del British Museum. Rimossi tre alias espliciti divenuti obsoleti (q2500_02_129/q_new_d_042, q2500_02_133/q2500_02_114, q2500_06_042/q2500_02_138) da registro duplicati, rotazione/equivalenze; i tre quesiti ora verificano fatti distinti. Nessuna aggiunta o eliminazione. Le fonti secondarie e i materiali promozionali non sostituiscono la certificazione primaria completa.

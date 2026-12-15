@@ -1,0 +1,242 @@
+[
+ {
+  "tier": "easy",
+  "category": "film",
+  "games": 700,
+  "film": 7000,
+  "repeats": 0,
+  "coverage": 504,
+  "min": 13,
+  "max": 14,
+  "positions": [
+   1758,
+   1714,
+   1759,
+   1769
+  ]
+ },
+ {
+  "tier": "easy",
+  "category": "comics",
+  "games": 700,
+  "film": 0,
+  "repeats": 0,
+  "coverage": 505,
+  "min": 13,
+  "max": 14,
+  "positions": [
+   1747,
+   1767,
+   1751,
+   1735
+  ]
+ },
+ {
+  "tier": "easy",
+  "category": "all",
+  "games": 700,
+  "film": 3500,
+  "repeats": 0,
+  "coverage": 1009,
+  "min": 6,
+  "max": 7,
+  "positions": [
+   1724,
+   1746,
+   1740,
+   1790
+  ]
+ },
+ {
+  "tier": "normal",
+  "category": "film",
+  "games": 700,
+  "film": 7000,
+  "repeats": 0,
+  "coverage": 557,
+  "min": 12,
+  "max": 13,
+  "positions": [
+   1718,
+   1851,
+   1709,
+   1722
+  ]
+ },
+ {
+  "tier": "normal",
+  "category": "comics",
+  "games": 700,
+  "film": 0,
+  "repeats": 0,
+  "coverage": 510,
+  "min": 13,
+  "max": 14,
+  "positions": [
+   1709,
+   1794,
+   1783,
+   1714
+  ]
+ },
+ {
+  "tier": "normal",
+  "category": "all",
+  "games": 700,
+  "film": 3500,
+  "repeats": 0,
+  "coverage": 1067,
+  "min": 6,
+  "max": 7,
+  "positions": [
+   1810,
+   1749,
+   1682,
+   1759
+  ]
+ },
+ {
+  "tier": "hard",
+  "category": "film",
+  "games": 700,
+  "film": 7000,
+  "repeats": 0,
+  "coverage": 525,
+  "min": 13,
+  "max": 14,
+  "positions": [
+   1808,
+   1739,
+   1728,
+   1725
+  ]
+ },
+ {
+  "tier": "hard",
+  "category": "comics",
+  "games": 700,
+  "film": 0,
+  "repeats": 0,
+  "coverage": 536,
+  "min": 12,
+  "max": 14,
+  "positions": [
+   1773,
+   1782,
+   1720,
+   1725
+  ]
+ },
+ {
+  "tier": "hard",
+  "category": "all",
+  "games": 700,
+  "film": 3500,
+  "repeats": 0,
+  "coverage": 1061,
+  "min": 6,
+  "max": 7,
+  "positions": [
+   1753,
+   1719,
+   1815,
+   1713
+  ]
+ },
+ {
+  "tier": "expert",
+  "category": "film",
+  "games": 700,
+  "film": 7000,
+  "repeats": 0,
+  "coverage": 500,
+  "min": 14,
+  "max": 14,
+  "positions": [
+   1752,
+   1736,
+   1816,
+   1696
+  ]
+ },
+ {
+  "tier": "expert",
+  "category": "comics",
+  "games": 700,
+  "film": 0,
+  "repeats": 0,
+  "coverage": 505,
+  "min": 13,
+  "max": 14,
+  "positions": [
+   1785,
+   1759,
+   1748,
+   1708
+  ]
+ },
+ {
+  "tier": "expert",
+  "category": "all",
+  "games": 700,
+  "film": 3500,
+  "repeats": 0,
+  "coverage": 1005,
+  "min": 6,
+  "max": 7,
+  "positions": [
+   1756,
+   1738,
+   1712,
+   1794
+  ]
+ },
+ {
+  "tier": "legendary",
+  "category": "film",
+  "games": 700,
+  "film": 7000,
+  "repeats": 0,
+  "coverage": 504,
+  "min": 13,
+  "max": 14,
+  "positions": [
+   1800,
+   1719,
+   1706,
+   1775
+  ]
+ },
+ {
+  "tier": "legendary",
+  "category": "comics",
+  "games": 700,
+  "film": 0,
+  "repeats": 0,
+  "coverage": 514,
+  "min": 13,
+  "max": 14,
+  "positions": [
+   1675,
+   1749,
+   1750,
+   1826
+  ]
+ },
+ {
+  "tier": "legendary",
+  "category": "all",
+  "games": 700,
+  "film": 3500,
+  "repeats": 0,
+  "coverage": 1018,
+  "min": 6,
+  "max": 7,
+  "positions": [
+   1820,
+   1692,
+   1794,
+   1694
+  ]
+ }
+]
