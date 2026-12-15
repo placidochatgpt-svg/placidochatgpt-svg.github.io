@@ -28,6 +28,33 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
  }
  // Editorially confirmed duplicate facts with different wording or inverted question direction.
  const explicit=[
+  // R71: confirmed inverse questions and paraphrases.
+  ["q2500_01_113", "q_new_d_019"],
+  ["q2500_06_081", "q_new_d_080"],
+  ["q2500_06_090", "q_new_d_087"],
+  ["q2500_11_036", "c1"],
+  ["q2500_05_175", "q2500_02_083"],
+  ["q2500_08_130", "q2500_08_115"],
+  ["q_mif_mcu_077", "q_mif_film_egg_059"],
+  ["q2500_02_007", "q_new_d_101"],
+  ["q_rec_12", "f22"],
+  ["q_696_021", "q_qzd_ven_milano"],
+  ["q2500_01_048", "q_new_d_040"],
+  ["q2500_02_172", "exf34"],
+  ["q2500_05_087", "q2500_02_080"],
+  ["q_mif_mcu_087", "q_mif_film_egg_067"],
+  ["q2500_06_033", "q_new_d_056"],
+  ["q_mif_mcu_009", "q_mif_film_egg_008"],
+  ["q_v3_072", "f24"],
+  ["q2500_02_013", "q2500_02_012"],
+  ["q2500_02_129", "q_new_d_042"],
+  ["q2500_08_107", "q2500_03_070"],
+  ["q_696_264", "q_tr2_097"],
+  ["q2500_05_094", "q2500_02_106"],
+  ["f5", "q_696_021"],
+  ["q_mif_film_egg_067", "q_mif_film_balance_20261215_026"],
+
+  ["exf19","q_696_097"],
   ["exf19","q_b1_05"],["q_tr2_090","q_696_221"],["q_mif_film_egg_084","q_mif_mcu_035"],["q_mif_film_egg_064","q_mif_mcu_082"],["q_mif_film_egg_030","q_mif_mcu_031"],["q_mif_film_egg_074","q_mif_mcu_095"],["q_mif_comics_core_016","q_mif_comics_core_037"],["q_mif_film_egg_132","q_mif_film_details_056"],["q_mif_film_egg_069","q_mif_mcu_089"],["q_mif_film_egg_017","q_mif_mcu_018"],["q_mif_film_egg_093","q_mif_mcu_038"],["q_mif_film_egg_117","q_mif_film_details_019"],["q_mif_film_egg_011","q_mif_mcu_012"],["q_mif_film_egg_062","q_mif_mcu_080"],["q_mif_film_egg_066","q_mif_mcu_086"],["q_mif_film_egg_082","q_mif_film_details_024"],["q_mif_film_egg_094","q_mif_mcu_040"],["q_mif_film_egg_021","q_mif_mcu_022"],["q_mif_film_egg_108","q_mif_film_details_009"],["q_mif_film_egg_057","q_mif_mcu_075"],["q_mif_film_egg_115","q_mif_film_details_017"],["q_mif_film_egg_121","q_mif_film_details_025"],["q_mif_film_egg_126","q_mif_film_details_037"],["q_mif_film_egg_090","q_mif_mcu_090"],["q_mif_film_details_100","q_mif_film_details_458"],["q_mif_comics_core_042","q_mif_comics_core_092"],["q_mif_comics_core_072","q_mif_comics_core_093"],["q_mif_comics_lore_p21_004","q_mif_comics_lore_p17_008"],["q_mif_comics_lore_p4_021","q_mif_comics_lore_p16_013"],["q_new_c_047","q2500_12_178"],
   ["c2","q_b1_10"],["c13","q_b1_11"],["c6","q_b1_16"],["exc7","q_b1_15"],["c10","q_com_civ_2"],["c4","q_com_ven_1"],["c9","q_v3_030"],["c19","q_v3_013"],["q_new_b_015","q_v3_097"],
   ['q_mif_mcu_001','q_mif_film_egg_001'],['q_mif_mcu_002','q_mif_film_egg_002'],['q_mif_mcu_003','q_mif_film_egg_003'],['q_mif_mcu_004','q_mif_film_egg_004'],['q_mif_mcu_007','q_mif_film_egg_006'],['q_mif_mcu_008','q_mif_film_egg_007'],
@@ -41,28 +68,72 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
  ];
  for(const [a,b] of explicit)if(parent.has(a)&&parent.has(b))unite(a,b);
  const groups=new Map(entries.map(q=>[q.id,root(q.id)]));
- let history=Array.isArray(initialHistory)?[...new Set(initialHistory.filter(x=>typeof x==='string'&&groups.has(x)))].slice(-6000):[];
- const mark=q=>{if(!q||!groups.has(q.id))return;const g=groups.get(q.id);history=history.filter(id=>groups.get(id)!==g);history.push(q.id);history=history.slice(-6000);};
- const merge=ids=>{if(!Array.isArray(ids))return;for(const id of ids)if(typeof id==='string'&&groups.has(id)&&!history.includes(id))mark({id});};
- const snapshot=()=>history.slice();
+ // Keep one entry per fact, ordered by the last actual display.
+ const history=new Map();
+ function mark(q){
+  const key=groups.get(q?.id);
+  if(!key)return;
+  history.delete(key);
+  history.set(key,q.id);
+ }
+ function merge(ids){
+  if(!Array.isArray(ids))return;
+  for(const id of ids)if(groups.has(id)&&!history.has(groups.get(id)))mark({id});
+ }
+ if(Array.isArray(initialHistory))for(const id of initialHistory)mark({id});
+ const snapshot=()=>Array.from(history.values());
+ const pools=new Map();
+ for(const q of entries){
+  const key=q.category+'|'+q.difficulty;
+  if(!pools.has(key))pools.set(key,[]);
+  pools.get(key).push(q);
+ }
+ function mix(list){
+  for(let i=list.length-1;i>0;i--){
+   const j=Math.floor(random()*(i+1));
+   [list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
+ }
  function select(category,tier,count){
   if(!['all','film','comics'].includes(category)||!['easy','normal','hard','expert','legendary'].includes(tier)||!Number.isInteger(count)||count<=0)return [];
-  const age=new Map();history.forEach((id,i)=>age.set(groups.get(id),i));
-  const candidates=entries.filter(q=>q.difficulty===tier&&(category==='all'?['film','comics'].includes(q.category):q.category===category));
-  for(let i=candidates.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
-  candidates.sort((a,b)=>(age.get(groups.get(a.id))??-1)-(age.get(groups.get(b.id))??-1));
-  const seen=new Set(), chosen=[], totals={film:0,comics:0};
-  const take=q=>{chosen.push(q);seen.add(groups.get(q.id));totals[q.category]++;};
-  if(category!=='all'){for(const q of candidates){if(!seen.has(groups.get(q.id)))take(q);if(chosen.length>=count)break;}return chosen;}
-  const first=random()<.5?'film':'comics';const other=first==='film'?'comics':'film';
-  while(chosen.length<count){
-   const available=candidates.filter(q=>!seen.has(groups.get(q.id)));
-   if(!available.length)break;
-   const fresh=available.filter(q=>!age.has(groups.get(q.id)));const pool=fresh.length?fresh:available;
-   const preferred=totals[first]<=totals[other]?first:other;
-   const q=pool.find(x=>x.category===preferred)||pool[0];take(q);
+  const age=new Map();
+  for(const key of history.keys())age.set(key,age.size);
+  const chosen=[], seen=new Set(), topics=new Set();
+  function draw(kind,limit){
+   const fresh=[], used=[];
+   for(const q of pools.get(kind+'|'+tier)||[]){
+    (age.has(groups.get(q.id))?used:fresh).push(q);
+   }
+   function take(q){
+    const key=groups.get(q.id);
+    if(seen.has(key))return;
+    seen.add(key);
+    chosen.push(q);
+    if(q.project||q.production)topics.add(q.project||q.production);
+    topics.add(norm(q.a[q.correct]));
+    limit--;
+   }
+   // Defer repeated subjects only within the unseen pool.
+   const deferred=[];
+   for(const q of mix(fresh)){
+    if(!limit)return;
+    if((topics.has(q.project||q.production))||topics.has(norm(q.a[q.correct])))deferred.push(q);
+    else take(q);
+   }
+   for(const q of deferred){if(!limit)return;take(q);}
+   if(!limit)return;
+   used.sort((a,b)=>age.get(groups.get(a.id))-age.get(groups.get(b.id)));
+   for(const q of used){if(!limit)return;take(q);}
   }
-  return chosen;
+  if(category==='all'){
+   const first=random()<.5?'film':'comics', second=first==='film'?'comics':'film';
+   draw(first,Math.ceil(count/2));
+   draw(second,count-chosen.length);
+   if(chosen.length<count)draw(first,count-chosen.length);
+  }else draw(category,count);
+  // Randomize presentation even when the entire pool has already been seen.
+  return mix(chosen);
  }
  return {select,mark,merge,snapshot,groups};
 }

@@ -1,8 +1,9 @@
 import {
- CHARACTERS,QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
+ CHARACTERS,QUESTIONS,RETIRED_QUESTIONS,PRODUCTIONS,BOSS_ROSTER,normalise,shuffle,getCharacterPool,
  findCharacter,getDistance,getQuestionPool,getMixedQuestionPool,getProductionPool,getConnectionSets,getBossPool,timelineCorrectCount
-} from './engine.js?v=38';
-import {createQuestionRotation} from './quiz-rotation.js?v=6';
+} from './engine.js?v=39';
+import {prepareQuestion} from './quiz-options.js?v=1';
+import {createQuestionRotation} from './quiz-rotation.js?v=7';
 import {readSiteXP,GAME_REWARDS,DAILY_XP_CAP,ACTIVE_SECONDS,XP_PER_CREDIT} from '../account/site-progression.js?v=9';
 import {BONUS_MODES,bonusAnchor,requiredGameLevel,canPlay,achievementStatus,newAchievements,countMissionTransitions} from './rewards.js?v=2';
 import {arenaStatsKey,readArenaStats,guestImportCandidate} from './profile-progress.js?v=5';
@@ -29,7 +30,7 @@ const arenaScope=window.MIFProgress?window.MIFProgress.current():'unavailable';
 const STATS_KEY=arenaStatsKey(arenaScope),DIFFICULTY_KEY='mif-gioca-difficulty-v1';
 const scopeCurrent=()=>!!STATS_KEY&&window.MIFProgress?.current()===arenaScope;
 const QUIZ_HISTORY_KEY=STATS_KEY?STATS_KEY+':quiz-seen-v1':null;
-function readQuizHistory(){try{return QUIZ_HISTORY_KEY&&scopeCurrent()?JSON.parse(localStorage.getItem(QUIZ_HISTORY_KEY)||'[]'):[];}catch{return [];}}
+function readQuizHistory(){try{const ids=QUIZ_HISTORY_KEY&&scopeCurrent()?JSON.parse(localStorage.getItem(QUIZ_HISTORY_KEY)||'[]'):[];return Array.isArray(ids)?ids.map(id=>Object.hasOwn(RETIRED_QUESTIONS,id)?RETIRED_QUESTIONS[id]:id):[];}catch{return [];}}
 const quizRotation=createQuestionRotation(QUESTIONS,readQuizHistory());
 function rememberQuizQuestion(q){if(!q?.id)return;quizRotation.merge(readQuizHistory());quizRotation.mark(q);try{if(QUIZ_HISTORY_KEY&&scopeCurrent())localStorage.setItem(QUIZ_HISTORY_KEY,JSON.stringify(quizRotation.snapshot()));}catch{/* In-memory rotation remains active. */}}
 const missionRenderChanged=createRenderGuard(),recordsRenderChanged=createRenderGuard(),achievementRenderChanged=createRenderGuard(),passRenderChanged=createRenderGuard(),eventRenderChanged=createRenderGuard();
@@ -521,17 +522,13 @@ function questionPoolOrWarn(category,min){
  }
  return pool;
 }
-function prepareQuestion(q){
- const options=shuffle(q.a.map((text,index)=>({text,correct:index===q.correct})));
- return {id:q.id,q:q.q,options:options.map(x=>x.text),correct:options.findIndex(x=>x.correct),why:q.why||''};
-}
 function startQuizFlow(id,count,lives,category,timeSec,mult,variant,extra){
  const rotating=!extra?.questions&&['quiz','survival','hardcore','prestige'].includes(id);
  if(rotating)quizRotation.merge(readQuizHistory());
  const pool=extra?.questions||(rotating?quizRotation.select(category,matchTier,count):(category==='all'?getMixedQuestionPool(matchTier,count):shuffle(questions(category))));
  const chosen=pool.slice(0,count);
  if(chosen.length<count){showMessage('Catalogo non sufficiente','Sono disponibili '+chosen.length+' domande, ma questa modalità ne richiede '+count+'.');return;}
- state={id:id,variant:variant||'',questions:chosen.map(prepareQuestion),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false,review:[],rotating,shownIndex:-1};
+ state={id:id,variant:variant||'',questions:chosen.map(q=>prepareQuestion(q)),index:0,score:0,lives:lives,initialLives:lives,answered:0,correct:0,timePerQuestion:timeSec,remaining:timeSec,multiplier:mult||getDifficulty().mult,locked:false,bosses:extra?.bosses||null,localPlayers:extra?.localPlayers||null,localMode:extra?.localMode||'timed',localCategory:category,localReady:false,review:[],rotating,shownIndex:-1};
  renderQuizQuestion();
 }
 function renderQuizQuestion(){

@@ -9,6 +9,7 @@ import {FILM_DETAILS_QUESTIONS} from './question-bank/film-details-expansion.js?
 import {COMICS_EXPANSION_QUESTIONS} from './question-bank/comics-expansion.js?v=2';
 import {COMICS_CORE_QUESTIONS} from './question-bank/comics-core.js?v=3';
 import {COMICS_CHARACTER_QUESTIONS} from './question-bank/comics-character-data.js?v=26';
+import {PRODUCTION_QUESTIONS} from './question-bank/film-production.js?v=1';
 import {FILM_TIER_BALANCE_QUESTIONS} from './question-bank/film-tier-balance.js?v=2';
 export const CHARACTERS = [
 {id:"tony",name:"Iron Man",aliases:["Tony Stark","Iron Man"],first:"im",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/3/3e/Anthony_Stark_%28Earth-199999%29_from_Iron_Man_%28film%29_013.jpg/revision/latest/scale-to-width-down/450",clue:"Un inventore geniale che combatte con un'armatura tecnologica."},
@@ -127,6 +128,12 @@ const BASE_QUESTIONS = [
 const QUESTION_DIFFICULTIES = new Set(["easy","normal","hard","expert","legendary"]);
 // Editorial corrections applied at the canonical catalog boundary; preserve stable IDs and saved history.
 const QUESTION_EDITORIAL_CORRECTIONS = {
+ exf15:{q:"In quale Paese immaginario si svolge lo scontro finale di Avengers: Age of Ultron?"},
+ exf27:{q:"Quale città europea ospita la battaglia finale di Spider-Man: Far From Home?"},
+ exf3:{q:"In Iron Man 2, qual è il nome civile dell’avversario che usa fruste energetiche?"},
+ exf20:{q:"In Spider-Man: Homecoming, quale amico scopre l’identità segreta di Peter a casa sua?"},
+ exf41:{q:"Quale scienziato è l’antagonista principale di Spider-Man 2 (2004)?"},
+
  "q_v3_011": {
   "difficulty": "easy",
   "a": [
@@ -1078,7 +1085,14 @@ const QUESTION_EDITORIAL_CORRECTIONS = {
   "difficulty": "legendary"
  }
 };
-export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS].map(q => {
+// Keep source records intact and reserve retired IDs for saved histories.
+export const RETIRED_QUESTIONS={
+ q2500_04_157:'continuity',q2500_05_143:'premise',
+ q2500_09_101:'q_new_e_003',q2500_10_079:'f1',q_mif_film_egg_044:'q_mif_mcu_060',
+ q2500_03_002:'q_new_a_020',q2500_03_050:'c9',q2500_03_097:'q_new_a_007',
+ q_new_c_076:'q2500_12_215'
+};
+export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS, ...PRODUCTION_QUESTIONS].filter(q=>!Object.hasOwn(RETIRED_QUESTIONS,q.id)).map(q => {
  if (!QUESTION_DIFFICULTIES.has(q.difficulty)) {
   throw new Error("Domanda "+(q.id||"(senza ID)")+": difficoltà mancante o non valida.");
  }

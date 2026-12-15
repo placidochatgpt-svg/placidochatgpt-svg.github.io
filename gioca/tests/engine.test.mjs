@@ -65,20 +65,20 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 5.120 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,5120);
+test('il catalogo Quiz contiene 5.172 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,5172);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1030,normal:1016,hard:1043,expert:1010,legendary:1015});
+  assert.deepEqual(counts,{easy:1031,normal:1028,hard:1061,expert:1027,legendary:1025});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[511,507,505,504,502]);
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[519,513,539,506,514]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[515,516,522,521,512]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,512,539,506,513]);
 });
 
-test('espansione editoriale Film aggiunge 23 quesiti verificati e bilancia i livelli',()=>{
+test('espansione editoriale Film aggiunge 29 quesiti verificati e bilancia i livelli',()=>{
  assert.equal(FILM_TIER_BALANCE_QUESTIONS.length,29);
  const distribution=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(t=>[t,FILM_TIER_BALANCE_QUESTIONS.filter(q=>q.difficulty===t).length]));
  assert.deepEqual(distribution,{easy:11,normal:2,hard:5,expert:3,legendary:8});
@@ -133,7 +133,7 @@ test('catalogo editoriale Fumetti: 566 domande originali con fonti e revisioni t
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool?.startsWith('editorial-comics-lore-20261215')&&q.source?.startsWith('https://')&&q.why));
  assert.ok(new Set(COMICS_CHARACTER_QUESTIONS.map(q=>q.sourcePool)).size>=20);
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
- assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[519,514,538,507,513]);
+ assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,512,539,506,513]);
 });
 test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
@@ -237,7 +237,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q_mif_film_details_086": "expert",
   "q_mif_film_details_088": "hard",
   "q_mif_film_details_091": "hard",
-  "q_mif_film_details_110": "expert",
+  "q_mif_film_details_110": "legendary",
   "q_mif_film_details_116": "expert",
   "q_mif_film_details_158": "legendary",
   "q_mif_film_details_159": "legendary",
@@ -252,7 +252,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q_mif_film_details_176": "legendary",
   "q_mif_film_details_177": "hard",
   "q_mif_film_details_178": "expert",
-  "q_mif_film_details_183": "expert",
+  "q_mif_film_details_183": "legendary",
   "q_mif_film_details_190": "hard",
   "q_mif_film_details_192": "expert",
   "q_mif_film_details_197": "legendary",
@@ -260,7 +260,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q_mif_film_details_204": "hard",
   "q_mif_film_details_210": "legendary",
   "q_mif_film_details_214": "normal",
-  "q_mif_film_details_216": "expert",
+  "q_mif_film_details_216": "legendary",
   "q_mif_film_details_217": "hard",
   "q_mif_film_details_220": "expert",
   "q_mif_film_details_223": "legendary",
@@ -527,7 +527,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q2500_10_052": "normal",
   "q2500_10_056": "easy",
   "q2500_10_112": "easy",
-  "q2500_10_113": "normal",
+  "q2500_10_113": "expert",
   "q2500_10_114": "expert",
   "q2500_10_115": "hard",
   "q2500_10_116": "hard",
@@ -734,4 +734,29 @@ test('R70 consolidates confirmed duplicate question facts and preserves minimum 
 test('R70 adds six source-backed Film deep-cut questions to Legendary',()=>{
  const ids=['q_mif_film_balance_20261215_024','q_mif_film_balance_20261215_025','q_mif_film_balance_20261215_026','q_mif_film_balance_20261215_027','q_mif_film_balance_20261215_028','q_mif_film_balance_20261215_029'];
  for(const id of ids){const q=QUESTIONS.find(x=>x.id===id);assert.ok(q,id);assert.equal(q.category,'film');assert.equal(q.difficulty,'legendary');assert.ok(q.source?.startsWith('https://'));assert.ok(q.why);}
+});
+
+test('Misto dopo esaurimento di una sola categoria e refresh',()=>{
+ const film=getQuestionPool('film','normal');
+ const r=createQuestionRotation(QUESTIONS,film.map(q=>q.id));
+ const played=r.select('all','normal',10);
+ assert.equal(played.filter(q=>q.category==='film').length,5);
+ played.forEach(q=>r.mark(q));
+ const restored=createQuestionRotation(QUESTIONS,r.snapshot());
+ for(const category of ['film','comics','all']){
+  const next=restored.select(category,'normal',10);
+  const old=new Set(played.map(q=>r.groups.get(q.id)));
+  assert.ok(next.every(q=>!old.has(restored.groups.get(q.id))));
+ }
+});
+
+test('R71 conta ogni fatto una sola volta tra tutti i livelli della categoria',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ for(const category of ['film','comics']){
+  const unique=new Set(getQuestionPool(category).map(q=>groups.get(q.id)));
+  assert.ok(unique.size>=2500,category+' '+unique.size);
+ }
+ assert.equal(groups.get('q2500_01_113'),groups.get('q_new_d_019'));
+ assert.equal(groups.get('q2500_11_036'),groups.get('c1'));
+ assert.notEqual(groups.get('q2500_11_064'),groups.get('q2500_11_063'));
 });
