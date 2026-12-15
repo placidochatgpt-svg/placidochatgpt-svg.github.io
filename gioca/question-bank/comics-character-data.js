@@ -325,72 +325,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_020",
+    "id": "q_mif_comics_lore_p3_009",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Johnathon Blaze (Earth-616), Sif (Earth-616), Red Hulk (Thaddeus Ross) e Jubilation Lee (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale legame familiare unisce i quattro membri originali del Power Pack?",
     "a": [
-      "Red Hulk (Thaddeus Ross)",
-      "Jubilation Lee (Earth-616)",
-      "Sif (Earth-616)",
-      "Johnathon Blaze (Earth-616)"
+      "Sono fratelli e sorelle",
+      "Sono cugini",
+      "Sono gemelli di due famiglie",
+      "Sono padre, madre e figli"
     ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Johnathon Blaze (Earth-616) risulta con 426 apparizioni, il conteggio più alto tra le quattro opzioni (Johnathon Blaze (Earth-616): 426; Sif (Earth-616): 422; Red Hulk (Thaddeus Ross): 415; Jubilation Lee (Earth-616): 408). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Johnathon_Blaze_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Alex, Julie, Jack e Katie appartengono tutti alla famiglia Power.",
+    "source": "https://marvel.fandom.com/wiki/Power_Pack_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_easy_021",
+    "id": "q_mif_comics_lore_p3_010",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Volstagg (Earth-616), Balder Odinson (Earth-616), Galactus (Earth-616) e Danielle Moonstar (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale delle sorelle Power è conosciuta come Energizer?",
     "a": [
-      "Galactus (Earth-616)",
-      "Danielle Moonstar (Earth-616)",
-      "Balder Odinson (Earth-616)",
-      "Volstagg (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Volstagg (Earth-616) risulta con 406 apparizioni, il conteggio più alto tra le quattro opzioni (Volstagg (Earth-616): 406; Balder Odinson (Earth-616): 403; Galactus (Earth-616): 390; Danielle Moonstar (Earth-616): 388). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Volstagg_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_022",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Marc Spector (Earth-616), Gwendolyne Stacy (Earth-616), Medusalith Amaquelin (Earth-616) e Sabretooth (Victor Creed), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Medusalith Amaquelin (Earth-616)",
-      "Sabretooth (Victor Creed)",
-      "Marc Spector (Earth-616)",
-      "Gwendolyne Stacy (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Marc Spector (Earth-616) risulta con 387 apparizioni, il conteggio più alto tra le quattro opzioni (Marc Spector (Earth-616): 387; Gwendolyne Stacy (Earth-616): 384; Medusalith Amaquelin (Earth-616): 382; Sabretooth (Victor Creed): 382). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Marc_Spector_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_023",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Illyana Rasputina (Earth-616), Johann Shmidt (Earth-616), Fandral (Earth-616) e Sean Cassidy (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Johann Shmidt (Earth-616)",
-      "Illyana Rasputina (Earth-616)",
-      "Sean Cassidy (Earth-616)",
-      "Fandral (Earth-616)"
+      "Julie Power",
+      "Katie Power",
+      "Valeria Richards",
+      "Molly Hayes"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Illyana Rasputina (Earth-616) risulta con 380 apparizioni, il conteggio più alto tra le quattro opzioni (Illyana Rasputina (Earth-616): 380; Johann Shmidt (Earth-616): 376; Fandral (Earth-616): 375; Sean Cassidy (Earth-616): 374). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Illyana_Rasputina_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Katie Power assume il nome Energizer.",
+    "source": "https://marvel.fandom.com/wiki/Power_Pack_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
+  },
+  {
+    "id": "q_mif_comics_lore_p3_011",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "In quale città americana cresce Gambit, legato a una gilda di ladri?",
+    "a": [
+      "Chicago",
+      "Detroit",
+      "New Orleans",
+      "Boston"
+    ],
+    "correct": 2,
+    "why": "Remy LeBeau cresce nell'ambiente della gilda dei ladri di New Orleans.",
+    "source": "https://share.marvel.com/comics/discover/520/gambit",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
+  },
+  {
+    "id": "q_mif_comics_lore_p3_012",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale eroe dei fumetti gestisce un rifugio chiamato Midnight Mission?",
+    "a": [
+      "Daredevil",
+      "Blade",
+      "Ghost Rider",
+      "Moon Knight"
+    ],
+    "correct": 3,
+    "why": "Moon Knight fonda la Midnight Mission per offrire aiuto a chi ne ha bisogno.",
+    "source": "https://marvel.fandom.com/wiki/Midnight_Mission_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
     "id": "q_mif_538_comics_easy_024",
@@ -2382,89 +2382,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_normal_010",
+    "id": "q_mif_comics_lore_p3_013",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Christopher Muse (Earth-616)?",
+    "q": "Con quale pseudonimo è conosciuto Wolverine durante le avventure a Madripoor?",
     "a": [
-      "2013",
-      "2002",
-      "2010",
-      "2009"
+      "Patch",
+      "Maverick",
+      "Weapon Alpha",
+      "Wild Child"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Christopher Muse (Earth-616) con una prima apparizione nel 2013. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Christopher_Muse_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Logan usa l'identità di Patch a Madripoor.",
+    "source": "https://share.marvel.com/comics/discover/2285/wolverines-madripoor-adventures",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_normal_011",
+    "id": "q_mif_comics_lore_p3_014",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Hank Kelly (Earth-616)?",
+    "q": "Qual è il nome della gilda di New Orleans in cui viene cresciuto Gambit?",
     "a": [
-      "1949",
-      "1947",
-      "1956",
-      "1951"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Hank Kelly (Earth-616) con una prima apparizione nel 1951. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Hank_Kelly_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_012",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Cookie Novak (Earth-616)?",
-    "a": [
-      "1950",
-      "1951",
-      "1949",
-      "1947"
+      "La Gilda degli Assassini",
+      "La Gilda dei Ladri",
+      "Il Club Infernale",
+      "La Società dei Serpenti"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Cookie Novak (Earth-616) con una prima apparizione nel 1951. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Cookie_Novak_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Gambit è cresciuto nella Thieves Guild di New Orleans.",
+    "source": "https://share.marvel.com/comics/discover/520/gambit",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_normal_013",
+    "id": "q_mif_comics_lore_p3_015",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Eric Payne (Earth-616)?",
+    "q": "Quale nome in codice usa Shuri nelle storie a fumetti del 2018 dopo il suo percorso spirituale?",
     "a": [
-      "1974",
-      "1976",
-      "1977",
-      "1975"
+      "White Tiger",
+      "Midnight Angel",
+      "Aja-Adanna",
+      "Queen Divine Justice"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Eric Payne (Earth-616) con una prima apparizione nel 1977. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Eric_Payne_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Shuri assume il nome di Aja-Adanna.",
+    "source": "https://marvel.fandom.com/wiki/Shuri_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_normal_014",
+    "id": "q_mif_comics_lore_p3_016",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Umar (Earth-616)?",
+    "q": "Quale identità alata assume Betty Ross oltre a quella di Red She-Hulk?",
     "a": [
-      "1970",
-      "1965",
-      "1966",
-      "1963"
+      "Red Raven",
+      "Songbird",
+      "Darkstar",
+      "Red Harpy"
     ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Umar (Earth-616) con una prima apparizione nel 1966. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Umar_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Betty si manifesta anche nella forma di Red Harpy.",
+    "source": "https://marvel.fandom.com/wiki/Elizabeth_Ross_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
+  },
+  {
+    "id": "q_mif_comics_lore_p3_017",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale nome in codice usa Julie Power nella formazione classica del Power Pack?",
+    "a": [
+      "Lightspeed",
+      "Energizer",
+      "Mass Master",
+      "Zero-G"
+    ],
+    "correct": 0,
+    "why": "Julie usa il nome Lightspeed con i suoi poteri di accelerazione.",
+    "source": "https://marvel.fandom.com/wiki/Power_Pack_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
     "id": "q_mif_538_comics_normal_015",
@@ -2484,55 +2484,55 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_normal_016",
+    "id": "q_mif_comics_lore_p3_018",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Lorelei (Asgardian) (Earth-616)?",
+    "q": "Quale abilità possiede Jack Power quando agisce come Mass Master?",
     "a": [
-      "1983",
-      "1980",
-      "1986",
-      "1979"
+      "Manipolare la gravità",
+      "Modificare la propria densità",
+      "Assorbire la luce",
+      "Generare portali"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Lorelei (Asgardian) (Earth-616) con una prima apparizione nel 1983. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Lorelei_(Asgardian)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Jack, come Mass Master, varia la propria densità.",
+    "source": "https://marvel.fandom.com/wiki/Power_Pack_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_normal_017",
+    "id": "q_mif_comics_lore_p3_019",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Manta (Earth-616)?",
+    "q": "Quale nuovo Falcon succede a Sam Wilson quando questi assume il ruolo di Captain America?",
     "a": [
-      "1984",
-      "1985",
-      "1980",
-      "1975"
+      "Isaiah Bradley",
+      "Elijah Bradley",
+      "Joaquín Torres",
+      "Rayshaun Lucas"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Manta (Earth-616) con una prima apparizione nel 1980. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Manta_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Joaquín Torres assume il mantello di Falcon.",
+    "source": "https://marvel.fandom.com/wiki/Falcon",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_normal_018",
+    "id": "q_mif_comics_lore_p3_020",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Mentor (Imperial Guard) (Earth-616)?",
+    "q": "Qual è la professione civile originaria di Sam Wilson nei fumetti Marvel?",
     "a": [
-      "1972",
-      "1976",
-      "1974",
-      "1977"
+      "Avvocato",
+      "Giornalista",
+      "Insegnante",
+      "Assistente sociale"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Mentor (Imperial Guard) (Earth-616) con una prima apparizione nel 1977. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Mentor_(Imperial_Guard)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Sam Wilson è inizialmente presentato come assistente sociale.",
+    "source": "https://marvel.fandom.com/wiki/Falcon",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
     "id": "q_mif_538_comics_normal_019",
@@ -4456,72 +4456,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_expert_001",
+    "id": "q_mif_comics_lore_p3_021",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Kuan-Yin Xorn (Earth-616) nel catalogo storico?",
+    "q": "Quale membro della Midnight Mission è una vampira che aiuta Marc Spector?",
     "a": [
-      "Settembre 2001",
-      "Settembre 1964",
-      "Marzo 1941",
-      "Maggio 1962"
+      "Reese",
+      "Marlene Alraune",
+      "Tigra",
+      "Layla Miller"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Settembre 2001 come data della prima apparizione di Kuan-Yin Xorn (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Kuan-Yin_Xorn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Reese è una vampira e collaboratrice della Midnight Mission.",
+    "source": "https://marvel.fandom.com/wiki/Midnight_Mission_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_expert_002",
+    "id": "q_mif_comics_lore_p3_022",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Phineas Horton (Earth-616) nel catalogo storico?",
+    "q": "Quale medico assume l'identità di Hunter's Moon nei fumetti di Moon Knight?",
     "a": [
-      "Luglio 1963",
-      "Marzo 1941",
-      "Ottobre 1939",
-      "Aprile 1964"
+      "Robert Plesko",
+      "Yehya Badr",
+      "Leonard Hawley",
+      "Arthur Harrow"
+    ],
+    "correct": 1,
+    "why": "Il dottor Badr opera come Hunter's Moon, un altro Pugno di Khonshu.",
+    "source": "https://marvel.fandom.com/wiki/Marc_Spector%3A_Moon_Knight_Vol_2_4",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
+  },
+  {
+    "id": "q_mif_comics_lore_p3_023",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "In quale locale di Madripoor si ritrova Logan nelle avventure della miniserie Wolverine: Patch?",
+    "a": [
+      "Hellfire Club",
+      "Bar With No Name",
+      "Princess Bar",
+      "Josie's Bar"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Ottobre 1939 come data della prima apparizione di Phineas Horton (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Phineas_Horton_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il Princess Bar è il punto di ritrovo di Logan a Madripoor.",
+    "source": "https://share.marvel.com/comics/discover/2285/wolverines-madripoor-adventures",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
-    "id": "q_mif_538_comics_expert_003",
+    "id": "q_mif_comics_lore_p3_024",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Nick Katzenberg (Earth-616) nel catalogo storico?",
+    "q": "Quali fratelli del Power Pack guidano la Future Foundation nella serie del 2019?",
     "a": [
-      "Maggio 1989",
-      "Maggio 1962",
-      "Agosto 1962",
-      "Luglio 1963"
+      "Jack e Katie",
+      "Alex e Jack",
+      "Julie e Katie",
+      "Alex e Julie"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Maggio 1989 come data della prima apparizione di Nick Katzenberg (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Nick_Katzenberg_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_004",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Sally Floyd (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1963",
-      "Maggio 1962",
-      "Gennaio 2006",
-      "Ottobre 1974"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Gennaio 2006 come data della prima apparizione di Sally Floyd (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Sally_Floyd_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Alex e Julie Power hanno un ruolo di guida nella Future Foundation del 2019.",
+    "source": "https://share.marvel.com/comics/discover/2508/the-future-foundation",
+    "sourcePool": "editorial-comics-lore-20261215-pass3"
   },
   {
     "id": "q_mif_538_comics_expert_005",
