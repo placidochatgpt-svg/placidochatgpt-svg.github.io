@@ -40,3 +40,8 @@ Il file `film-details-expansion.js` contiene 427 domande originali in italiano, 
 ## Riequilibrio difficoltà del catalogo Film
 
 94 domande del catalogo importato in `film.js`, precedentemente concentrate nel livello Difficile, sono state riclassificate in base alla complessità effettiva: 23 Facile, 13 Medio, 15 Esperto e 43 Leggendario. Le domande e le relative fonti non sono state modificate. Il catalogo Film raggiunge così 500 domande per ciascuno dei cinque livelli.
+
+
+## Revisione editoriale delle difficoltà — 15 dicembre 2026
+
+Prima passata mirata: 85 riclassificazioni e sei correzioni di formulazione o chiave. Identità, poteri e personaggi noti ai livelli iniziali; dettagli di scena, albi, date e dati statistici ai livelli superiori. Il totale per categoria e livello non cambia. Le 566 domande del censimento storico 2014 rimangono attribuite al dataset originale; la loro pertinenza ludica, soprattutto i conteggi esatti, resta da rivedere e sostituire progressivamente con lore autentica. Questa revisione non equivale a una validazione semantica integrale di tutte le 5.091 domande.
