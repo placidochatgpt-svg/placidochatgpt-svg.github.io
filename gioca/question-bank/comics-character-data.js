@@ -886,55 +886,55 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_easy_053",
+    "id": "q_mif_comics_lore_p10_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Celeste Cuckoo (Earth-616), Valentina Allegra de Fontaine (Earth-616), Colleen Wing (Earth-616) e Ophelia Sarkissian (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Da quale fonte Sunspot ricava principalmente l'energia che alimenta i suoi poteri?",
     "a": [
-      "Celeste Cuckoo (Earth-616)",
-      "Colleen Wing (Earth-616)",
-      "Valentina Allegra de Fontaine (Earth-616)",
-      "Ophelia Sarkissian (Earth-616)"
+      "Radiazione solare",
+      "Elettricità atmosferica",
+      "Energia nucleare",
+      "Campi magnetici"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Celeste Cuckoo (Earth-616) risulta con 177 apparizioni, il conteggio più alto tra le quattro opzioni (Celeste Cuckoo (Earth-616): 177; Valentina Allegra de Fontaine (Earth-616): 176; Colleen Wing (Earth-616): 175; Ophelia Sarkissian (Earth-616): 175). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Celeste_Cuckoo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Roberto da Costa converte l'energia del Sole in forza e altre capacità sovrumane.",
+    "source": "https://share.marvel.com/comics/discover/2394/sunspot",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_easy_054",
+    "id": "q_mif_comics_lore_p10_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Irma Cuckoo (Earth-616), Sebastian Shaw (Earth-616), Phoebe Cuckoo (Earth-616) e Sage (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale fenomeno naturale può provocare la mutante Magma utilizzando i propri poteri?",
     "a": [
-      "Sage (Earth-616)",
-      "Irma Cuckoo (Earth-616)",
-      "Sebastian Shaw (Earth-616)",
-      "Phoebe Cuckoo (Earth-616)"
+      "Tempeste di neve",
+      "Eruzioni vulcaniche",
+      "Maree",
+      "Eclissi"
     ],
     "correct": 1,
-    "why": "Nel censimento storico del 2014, Irma Cuckoo (Earth-616) risulta con 175 apparizioni, il conteggio più alto tra le quattro opzioni (Irma Cuckoo (Earth-616): 175; Sebastian Shaw (Earth-616): 174; Phoebe Cuckoo (Earth-616): 174; Sage (Earth-616): 172). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Irma_Cuckoo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il potere geotermico di Magma le permette di mobilitare la roccia fusa e provocare eruzioni.",
+    "source": "https://uncannyxmen.net/groups/new-mutants-i",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_easy_055",
+    "id": "q_mif_comics_lore_p10_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Valeria Richards (Earth-616), Henry Gyrich (Earth-616), Hela (Earth-616) e Lilandra Neramani (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Come riesce Cannonball a proteggersi quando si lancia ad alta velocità?",
     "a": [
-      "Valeria Richards (Earth-616)",
-      "Lilandra Neramani (Earth-616)",
-      "Hela (Earth-616)",
-      "Henry Gyrich (Earth-616)"
+      "Con una corazza di adamantio",
+      "Con una barriera telepatica",
+      "Con un campo di energia attorno al corpo",
+      "Con un mantello magico"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Valeria Richards (Earth-616) risulta con 171 apparizioni, il conteggio più alto tra le quattro opzioni (Valeria Richards (Earth-616): 171; Henry Gyrich (Earth-616): 170; Hela (Earth-616): 170; Lilandra Neramani (Earth-616): 170). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Valeria_Richards_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "La scarica termochimica di Sam produce un campo protettivo durante il suo volo.",
+    "source": "https://uncannyxmen.net/characters/cannonball",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
     "id": "q_mif_538_comics_easy_056",
@@ -3334,89 +3334,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_normal_066",
+    "id": "q_mif_comics_lore_p10_004",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jonathan Powell (Earth-616)?",
+    "q": "Quale mestiere svolge Sam Guthrie prima di manifestare i suoi poteri mutanti?",
     "a": [
-      "1993",
-      "1991",
-      "1990",
-      "1988"
+      "Meccanico",
+      "Pescatore",
+      "Fabbro",
+      "Minatore"
+    ],
+    "correct": 3,
+    "why": "Sam lavora in miniera e sviluppa i suoi poteri mentre cerca di salvarsi da un crollo.",
+    "source": "https://uncannyxmen.net/characters/cannonball/biography",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
+  },
+  {
+    "id": "q_mif_comics_lore_p10_005",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale componente della famiglia Guthrie usa il nome in codice Husk?",
+    "a": [
+      "Paige",
+      "Lewis",
+      "Samuel",
+      "Joshua"
+    ],
+    "correct": 0,
+    "why": "Paige Guthrie, sorella di Sam, è la mutante nota come Husk.",
+    "source": "https://uncannyxmen.net/characters/cannonball",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
+  },
+  {
+    "id": "q_mif_comics_lore_p10_006",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale sport pratica Roberto da Costa a livello agonistico prima di entrare nei New Mutants?",
+    "a": [
+      "Basket",
+      "Calcio",
+      "Baseball",
+      "Pallavolo"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jonathan Powell (Earth-616) con una prima apparizione nel 1991. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jonathan_Powell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Roberto è un giovane calciatore brasiliano prima di diventare un supereroe.",
+    "source": "https://uncannyxmen.net/characters/sunspot/biography",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_normal_067",
+    "id": "q_mif_comics_lore_p10_007",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Elihas Starr (Earth-616)?",
+    "q": "In quale parte del Regno Unito cresce Rahne Sinclair prima di conoscere Xavier?",
     "a": [
-      "1962",
-      "1961",
-      "1960",
-      "1959"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Elihas Starr (Earth-616) con una prima apparizione nel 1962. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Elihas_Starr_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_068",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Eon (Earth-616)?",
-    "a": [
-      "1973",
-      "1967",
-      "1975",
-      "1971"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Eon (Earth-616) con una prima apparizione nel 1973. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Eon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_069",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Laurie Collins (Earth-616)?",
-    "a": [
-      "2005",
-      "2001",
-      "2003",
-      "2008"
+      "Galles",
+      "Irlanda del Nord",
+      "Scozia",
+      "Inghilterra"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Laurie Collins (Earth-616) con una prima apparizione nel 2003. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Laurie_Collins_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Rahne cresce nelle Highlands scozzesi, nella zona di Kinross.",
+    "source": "https://uncannyxmen.net/characters/wolfsbane/biography",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_normal_070",
+    "id": "q_mif_comics_lore_p10_008",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Malekith (Earth-616)?",
+    "q": "Quale scienziata accoglie Rahne Sinclair nella propria famiglia come figlia adottiva?",
     "a": [
-      "1984",
-      "1990",
-      "1979",
-      "1987"
+      "Cecilia Reyes",
+      "Valerie Cooper",
+      "Kavita Rao",
+      "Moira MacTaggert"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Malekith (Earth-616) con una prima apparizione nel 1984. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Malekith_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Moira diviene la madre adottiva di Rahne e la accompagna alla scuola di Xavier.",
+    "source": "https://uncannyxmen.net/characters/wolfsbane",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
     "id": "q_mif_comics_lore_p7_019",
@@ -3436,21 +3436,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_normal_072",
+    "id": "q_mif_comics_lore_p10_009",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Stuart Clarke (Earth-616)?",
+    "q": "Quale personaggio è il padre di Warlock, l'alieno dei New Mutants?",
     "a": [
-      "1970",
-      "1973",
-      "1974",
-      "1976"
+      "Magus",
+      "Arize",
+      "Annihilus",
+      "Blastaar"
     ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Stuart Clarke (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Stuart_Clarke_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Warlock fugge per evitare il combattimento rituale con suo padre Magus.",
+    "source": "https://uncannyxmen.net/node/34937",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
     "id": "q_mif_538_comics_normal_073",
@@ -4966,123 +4966,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_expert_031",
+    "id": "q_mif_comics_lore_p10_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Paul Stacy (Earth-616) nel catalogo storico?",
+    "q": "Quale denominazione usa Danielle Moonstar nella formazione iniziale dei New Mutants prima di chiamarsi Mirage?",
     "a": [
-      "Ottobre 1974",
-      "Agosto 1962",
-      "Marzo 1941",
-      "Marzo 1997"
+      "Moonstar",
+      "Psyche",
+      "Daytripper",
+      "Valkyrie"
     ],
-    "correct": 3,
-    "why": "Il dataset storico indica Marzo 1997 come data della prima apparizione di Paul Stacy (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Paul_Stacy_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "All'esordio della squadra Danielle adotta il nome Psyche, poi Mirage.",
+    "source": "https://uncannyxmen.net/comics/issue/new-mutants-1st-series-1",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_expert_032",
+    "id": "q_mif_comics_lore_p10_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Mendel Stromm (Earth-616) nel catalogo storico?",
+    "q": "Quale membro dei New Mutants viene aiutato a scoprire la sua mutazione quando il gruppo deve comunicare con Warlock?",
     "a": [
-      "Marzo 1963",
-      "Ottobre 1974",
-      "Giugno 1966",
-      "Maggio 1975"
+      "Roberto da Costa",
+      "Sam Guthrie",
+      "Doug Ramsey",
+      "Amara Aquilla"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Giugno 1966 come data della prima apparizione di Mendel Stromm (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Mendel_Stromm_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Doug interpreta la lingua di Warlock grazie alla propria capacità mutante.",
+    "source": "https://uncannyxmen.net/comics/issue/new-mutants-1st-series-21",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_expert_033",
+    "id": "q_mif_comics_lore_p10_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Yon-Rogg (Earth-616) nel catalogo storico?",
+    "q": "Quale personaggio si innamora della mutante Rahne Sinclair durante le avventure asgardiane dei New Mutants?",
     "a": [
-      "Dicembre 1967",
-      "Maggio 1962",
-      "Novembre 1961",
-      "Settembre 1964"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Dicembre 1967 come data della prima apparizione di Yon-Rogg (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Yon-Rogg_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_034",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Araki (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1941",
-      "Ottobre 1974",
-      "Agosto 1962",
-      "Febbraio 1978"
+      "Balder",
+      "Fandral",
+      "Hogun",
+      "Hrimhari"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Febbraio 1978 come data della prima apparizione di Araki (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Araki_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Hrimhari è un principe dei lupi di Asgard legato sentimentalmente a Rahne.",
+    "source": "https://uncannyxmen.net/characters/wolfsbane/biography/page/0/1",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_expert_035",
+    "id": "q_mif_comics_lore_p10_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Abigail Boylen (Earth-616) nel catalogo storico?",
+    "q": "Quale eroina dei New Mutants promette a Mephisto un appuntamento in cambio dell'aiuto per salvare la squadra?",
     "a": [
-      "Maggio 2007",
-      "Luglio 1963",
-      "Maggio 1975",
-      "Marzo 1941"
+      "Magma",
+      "Magik",
+      "Karma",
+      "Wolfsbane"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Maggio 2007 come data della prima apparizione di Abigail Boylen (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Abigail_Boylen_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Nella serie del 2009, Amara accetta un accordo con Mephisto.",
+    "source": "https://share.marvel.com/comics/discover/2110/mephisto",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_expert_036",
+    "id": "q_mif_comics_lore_p10_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di James Santini (Earth-616) nel catalogo storico?",
+    "q": "Quale personaggio del Club Infernale fa rapire Juliana Sandoval nella storia d'origine di Sunspot?",
     "a": [
-      "Ottobre 1995",
-      "Marzo 1963",
-      "Ottobre 1974",
-      "Marzo 1941"
+      "Sebastian Shaw",
+      "Donald Pierce",
+      "Harry Leland",
+      "Mastermind"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Ottobre 1995 come data della prima apparizione di James Santini (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/James_Santini_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Gli uomini di Donald Pierce sequestrano Juliana dopo la manifestazione dei poteri di Roberto.",
+    "source": "https://uncannyxmen.net/characters/sunspot/biography",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_expert_037",
+    "id": "q_mif_comics_lore_p10_015",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Julius Mullarkey (Earth-616) nel catalogo storico?",
+    "q": "Quale cantante mutante ha una relazione con Sam Guthrie durante la serie originale dei New Mutants?",
     "a": [
-      "Giugno 1992",
-      "Settembre 1964",
-      "Marzo 1941",
-      "Marzo 1963"
+      "Alison Blaire",
+      "Ruth Aldine",
+      "Lila Cheney",
+      "Joanna Cargill"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Giugno 1992 come data della prima apparizione di Julius Mullarkey (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Julius_Mullarkey_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "La relazione fra Sam e Lila è discussa anche nel numero 43 della serie.",
+    "source": "https://uncannyxmen.net/comics/issue/new-mutants-1st-series-43",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
+  },
+  {
+    "id": "q_mif_comics_lore_p10_016",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale nemica viene gettata nella lava da Roberto durante il conflitto di Nova Roma narrato in New Mutants #11?",
+    "a": [
+      "Emma Frost",
+      "Madelyne Pryor",
+      "Spiral",
+      "Selene"
+    ],
+    "correct": 3,
+    "why": "Sunspot interviene contro Selene durante lo scontro presso Nova Roma.",
+    "source": "https://uncannyxmen.net/comics/issue/new-mutants-1st-series-11",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
     "id": "q_mif_538_comics_expert_038",
@@ -7448,123 +7448,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_legendary_021",
+    "id": "q_mif_comics_lore_p10_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Mangog (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della serie originale New Mutants avviene il debutto di Warlock?",
     "a": [
-      "33",
-      "32",
-      "34",
-      "36"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Mangog (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Mangog_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_022",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Kathleen Neville (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "36",
-      "33",
-      "39",
-      "37"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Kathleen Neville (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Kathleen_Neville_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_023",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Sergei Krylov (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "28",
-      "32",
-      "33",
+      "18",
+      "21",
+      "26",
       "34"
     ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Sergei Krylov (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sergei_Krylov_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "La guida Marvel identifica New Mutants #18 come prima apparizione dell'alieno.",
+    "source": "https://latency.marvel.com/comics/discover/690/al-ewings-recommended-reads",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_legendary_024",
+    "id": "q_mif_comics_lore_p10_018",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Julia Koenig (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale albo del 1980 introduce Karma prima della formazione dei New Mutants?",
     "a": [
-      "37",
-      "34",
-      "33",
-      "35"
+      "Marvel Two-in-One #50",
+      "Marvel Team-Up #100",
+      "Uncanny X-Men #141",
+      "The Defenders #75"
+    ],
+    "correct": 1,
+    "why": "Karma esordisce in Marvel Team-Up #100, con Spider-Man e i Fantastici Quattro.",
+    "source": "https://kapowhq.com/comics/marvel-team-up-1972/100",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
+  },
+  {
+    "id": "q_mif_comics_lore_p10_019",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Come si chiama il padre di Amara, presentato come primo senatore di Nova Roma in New Mutants #9?",
+    "a": [
+      "Marcus Aquilla",
+      "Gaius Aquilla",
+      "Lucius Aquilla",
+      "Julius Aquilla"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Julia Koenig (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Julia_Koenig_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Nel numero 9 Amara è identificata come figlia del senatore Lucius Aquilla.",
+    "source": "https://uncannyxmen.net/node/12490",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_legendary_025",
+    "id": "q_mif_comics_lore_p10_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Victoria Montesi (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In New Mutants #34 del 1985, quale avversario vedono affrontare Xavier nel passato Illyana e Warlock?",
     "a": [
-      "38",
-      "27",
-      "33",
-      "28"
+      "Proteus",
+      "Mesmero",
+      "Mastermind",
+      "Amahl Farouk"
     ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Victoria Montesi (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Victoria_Montesi_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "I due assistono a uno scontro psichico fra Xavier e Amahl Farouk.",
+    "source": "https://uncannyxmen.net/comics/issue/new-mutants-1st-series-34",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_legendary_026",
+    "id": "q_mif_comics_lore_p10_021",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Joseph Hogan (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale mezzo di trasporto imita Warlock per riportare a casa i giovani mutanti in New Mutants #40?",
     "a": [
-      "33",
-      "30",
-      "31",
-      "32"
+      "Blackbird",
+      "Fantasti-Car",
+      "Quinjet",
+      "Starjammer"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Joseph Hogan (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Joseph_Hogan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Warlock tenta di riprodurre la forma del velivolo degli X-Men.",
+    "source": "https://uncannyxmen.net/comics/issue/new-mutants-1st-series-40",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_legendary_027",
+    "id": "q_mif_comics_lore_p10_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Vincent Stegron (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In New Mutants #83, quale fabbro è costretto da Hela a costruirle un'arma?",
     "a": [
-      "33",
-      "38",
-      "31",
-      "32"
+      "Brokk",
+      "Sindri",
+      "Eitri",
+      "Dvalin"
     ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Vincent Stegron (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Vincent_Stegron_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Hela obbliga il signore dei nani Eitri a lavorare per lei.",
+    "source": "https://uncannyxmen.net/comics/issue/new-mutants-1st-series-83",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
+  },
+  {
+    "id": "q_mif_comics_lore_p10_023",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale numerazione identifica la graphic novel Marvel del 1982 in cui debutta il gruppo originale dei New Mutants?",
+    "a": [
+      "1",
+      "3",
+      "5",
+      "4"
+    ],
+    "correct": 3,
+    "why": "Il debutto della squadra avviene in Marvel Graphic Novel #4.",
+    "source": "https://uncannyxmen.net/continuity/x-men-primer",
+    "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
     "id": "q_mif_538_comics_legendary_028",

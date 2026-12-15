@@ -85,3 +85,8 @@ Sostituite 22 domande statistiche con quesiti su Excalibur, Mojoworld e Technet.
 ## Nona revisione editoriale — 15 dicembre 2026
 
 Sostituite 22 domande statistiche con quesiti su Quasar, Jack of Hearts, Blue Marvel, Darkstar, Winter Guard e Red Guardian. Fonti consultate tramite pagine e/o estratti indicizzati: Marvel Comics, Marvel Database, Grand Comics Database, MarvelDirectory e schede specialistiche. Evitate prime apparizioni con fonti discordanti (Jack of Hearts, Ursa Major). Controllati ID, unicità testuale normalizzata nella banca e nei quesiti importati, quattro alternative distinte, indici di risposta e distribuzione dei livelli. Avanzamento sostituzione del censimento storico: 178/566 (31.45%), 388 rimanenti. Non equivale a verifica semantica integrale del catalogo né a collaudo browser.
+
+
+## Decima revisione editoriale — 15 dicembre 2026
+
+Sostituite 23 domande statistiche con quesiti sui New Mutants. Fonti puntuali riscontrate tramite ricerca web: catalogo ufficiale Marvel Comics e schede di personaggi e albi di UncannyXMen.net; per il debutto di Karma anche Kapow. Evitati quesiti quasi duplicati nel nuovo blocco. Controllati ID, unicità testuale normalizzata rispetto alla banca e ai cataloghi importati/core/expansion, quattro alternative distinte, indici di risposta e distribuzione dei livelli. Avanzamento sostituzione del censimento storico: 201/566 (35.51%), 365 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
