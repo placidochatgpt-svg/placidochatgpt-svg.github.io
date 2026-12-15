@@ -112,3 +112,8 @@ Sostituite 22 domande statistiche con quesiti originali sulle diverse formazioni
 Sostituite 22 domande statistiche con quesiti originali su Inumani, NuHumans, serie Black Bolt e vicende della famiglia reale. Riscontri tramite risultati di ricerca di Marvel Comics, Marvel Database, ComicBook.com, Den of Geek, ComicsBox e altre fonti; alcune pagine Fandom non accessibili integralmente, utilizzati estratti indicizzati. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 288/566 (50.88%), 278 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
 
 Nota di ricontrollo: Blinky è una telepate aliena, non una Inumana; corretta la formulazione del quesito p14_019 senza alterare risposta o livello.
+
+
+## Quindicesima revisione editoriale — 15 dicembre 2026
+
+Sostituite 24 domande statistiche con quesiti sui New Warriors, Firestar, Justice, Rage, Microbe, Debrii, Psionex e Folding Circle. Riscontri mediante ricerca web: New Warriors Dot Com (anche pagine complete), UncannyXMen.net, Grand Comics Database, Kapow, Mighty Avengers e Marvel Database; alcuni siti accessibili soltanto tramite estratti indicizzati. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 312/566 (55.12%), 254 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.

@@ -1022,21 +1022,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_easy_061",
+    "id": "q_mif_comics_lore_p15_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Veranke (Earth-616), Nathaniel Essex (Earth-616), Beta Ray Bill (Earth-616) e Anthony Druid (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Qual è il principale potere mutante di Vance Astrovik, noto come Justice?",
     "a": [
-      "Nathaniel Essex (Earth-616)",
-      "Beta Ray Bill (Earth-616)",
-      "Anthony Druid (Earth-616)",
-      "Veranke (Earth-616)"
+      "Telecinesi",
+      "Magnetismo",
+      "Controllo della gravità",
+      "Teletrasporto"
     ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Veranke (Earth-616) risulta con 156 apparizioni, il conteggio più alto tra le quattro opzioni (Veranke (Earth-616): 156; Nathaniel Essex (Earth-616): 155; Beta Ray Bill (Earth-616): 153; Anthony Druid (Earth-616): 153). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Veranke_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Justice può esercitare una forza mentale su oggetti e persone.",
+    "source": "https://uncannyxmen.net/characters/firestar/biography/page/0/1",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
     "id": "q_mif_538_comics_easy_062",
@@ -3878,21 +3878,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_normal_098",
+    "id": "q_mif_comics_lore_p15_002",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Rafael Scarfe (Earth-616)?",
+    "q": "Che cosa riesce a fare il mutante Microbe attraverso il suo potere?",
     "a": [
-      "1972",
-      "1979",
-      "1977",
-      "1975"
+      "Controllare i metalli",
+      "Comunicare con i microrganismi",
+      "Assorbire la luce",
+      "Trasformare le rocce"
     ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Rafael Scarfe (Earth-616) con una prima apparizione nel 1975. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Rafael_Scarfe_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Microbe può influenzare il comportamento di batteri e altri microrganismi.",
+    "source": "https://newwarriors.com/team_roster/team_members_i-2/microbe",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
     "id": "q_mif_comics_lore_p8_016",
@@ -3912,55 +3912,55 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_normal_100",
+    "id": "q_mif_comics_lore_p15_003",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Blind Al (Althea) (Earth-616)?",
+    "q": "Quale insegnante addestra inizialmente Angelica Jones alla Massachusetts Academy?",
     "a": [
-      "1997",
-      "1994",
-      "2000",
-      "1996"
+      "Moira MacTaggert",
+      "Jean Grey",
+      "Emma Frost",
+      "Kitty Pryde"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Blind Al (Althea) (Earth-616) con una prima apparizione nel 1997. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Blind_Al_(Althea)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Emma Frost accoglie Firestar nella propria accademia per manipolarne lo sviluppo.",
+    "source": "https://uncannyxmen.net/comics/issue/young-allies-6",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_normal_101",
+    "id": "q_mif_comics_lore_p15_004",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Belasco (Earth-616)?",
+    "q": "Quale causa conferisce a Elvin Haliday le capacità sovrumane di Rage?",
     "a": [
-      "1981",
-      "1982",
-      "1986",
-      "1980"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Belasco (Earth-616) con una prima apparizione nel 1982. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Belasco_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_102",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jackson Day (Earth-616)?",
-    "a": [
-      "1980",
-      "1971",
-      "1977",
-      "1976"
+      "Un rituale mistico",
+      "Il morso di un insetto mutato",
+      "Un siero militare",
+      "L'esposizione a rifiuti tossici"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jackson Day (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jackson_Day_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Elvin viene contaminato da sostanze chimiche mentre cerca rifugio da un gruppo di aggressori.",
+    "source": "https://marvel.fandom.com/wiki/Elvin_Haliday_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
+  },
+  {
+    "id": "q_mif_comics_lore_p15_006",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale legame di parentela esiste tra Donyell Taylor e il primo Night Thrasher?",
+    "a": [
+      "Sono cugini",
+      "Sono fratellastri",
+      "Sono padre e figlio",
+      "Sono zio e nipote"
+    ],
+    "correct": 1,
+    "why": "Donyell condivide il padre Daryl Taylor con Dwayne.",
+    "source": "https://newwarriors.com/team_roster/team_members_i/bandit",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
     "id": "q_mif_538_comics_normal_103",
@@ -5561,208 +5561,208 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_expert_066",
+    "id": "q_mif_comics_lore_p15_005",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Jarella (Earth-616) nel catalogo storico?",
+    "q": "Quale potere possiede Debrii, membro dei New Warriors del 2005?",
     "a": [
-      "Ottobre 1974",
-      "Maggio 1962",
-      "Giugno 1971",
-      "Luglio 1963"
+      "Telecinesi",
+      "Magnetismo",
+      "Criocinesi",
+      "Manipolazione della densità"
     ],
-    "correct": 2,
-    "why": "Il dataset storico indica Giugno 1971 come data della prima apparizione di Jarella (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jarella_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Debrii esercita una telecinesi sugli oggetti nelle sue vicinanze.",
+    "source": "https://newwarriors.com/team_roster/team_members_i/debrii",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_067",
+    "id": "q_mif_comics_lore_p15_007",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Jonathan Powers (Earth-616) nel catalogo storico?",
+    "q": "Quale criminale del Club Infernale Emma Frost intende far eliminare da Firestar?",
     "a": [
-      "Marzo 1963",
-      "Settembre 1964",
-      "Luglio 1968",
-      "Maggio 1975"
+      "Donald Pierce",
+      "Harry Leland",
+      "Selene",
+      "Sebastian Shaw"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Luglio 1968 come data della prima apparizione di Jonathan Powers (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jonathan_Powers_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Frost vuole trasformare Angelica in uno strumento contro la rivale Selene.",
+    "source": "https://uncannyxmen.net/characters/firestar/biography",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_068",
+    "id": "q_mif_comics_lore_p15_008",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Karkas (Earth-616) nel catalogo storico?",
+    "q": "Quale scienziato sviluppa la microcircuiteria della tuta che protegge Firestar dagli effetti delle sue emissioni?",
     "a": [
-      "Maggio 1962",
-      "Novembre 1950",
-      "Agosto 1962",
-      "Febbraio 1977"
+      "Reed Richards",
+      "Tony Stark",
+      "Bruce Banner",
+      "Hank Pym"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Febbraio 1977 come data della prima apparizione di Karkas (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Karkas_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La tecnologia di Pym aiuta a regolare l'effetto interno delle radiazioni emesse da Angelica.",
+    "source": "https://uncannyxmen.net/characters/firestar/costume-gallery",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_069",
+    "id": "q_mif_comics_lore_p15_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Paul Cartier (Earth-616) nel catalogo storico?",
+    "q": "Quale personaggio dei New Warriors è il tutore legale di Microbe dopo la morte di suo padre?",
     "a": [
-      "Marzo 1941",
-      "Novembre 1961",
-      "Aprile 1973",
-      "Marzo 1963"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Aprile 1973 come data della prima apparizione di Paul Cartier (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Paul_Cartier_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_070",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di William Stryker (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1950",
-      "Gennaio 1983",
-      "Maggio 1962",
-      "Marzo 1963"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Gennaio 1983 come data della prima apparizione di William Stryker (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/William_Stryker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_071",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di William Taurens (Earth-616) nel catalogo storico?",
-    "a": [
-      "Ottobre 1974",
-      "Marzo 1963",
-      "Luglio 1971",
-      "Agosto 1962"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Luglio 1971 come data della prima apparizione di William Taurens (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/William_Taurens_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_072",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Marie-Ange Colbert (Earth-616) nel catalogo storico?",
-    "a": [
-      "Giugno 1984",
-      "Agosto 1962",
-      "Marzo 1963",
-      "Luglio 1963"
+      "Dwayne Taylor",
+      "Richard Rider",
+      "Vance Astrovik",
+      "Robbie Baldwin"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Giugno 1984 come data della prima apparizione di Marie-Ange Colbert (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Marie-Ange_Colbert_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Dwayne accoglie il giovane rimasto orfano e lo addestra a utilizzare i poteri.",
+    "source": "https://newwarriors.com/team_roster/team_members_i-2/microbe",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_073",
+    "id": "q_mif_comics_lore_p15_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Melody Jacobs (Earth-616) nel catalogo storico?",
+    "q": "Quale membro dei Psionex altera i processi metabolici delle vittime con capacità psichiche?",
     "a": [
-      "Agosto 1962",
-      "Aprile 1964",
-      "Marzo 1941",
-      "Gennaio 1993"
+      "Impulse",
+      "Coronary",
+      "Mathemanic",
+      "Asylum"
+    ],
+    "correct": 1,
+    "why": "Coronary interferisce mentalmente con le funzioni biologiche degli avversari.",
+    "source": "https://newwarriors.com/synopsis/new-warriors/new-warriors-volume-1/volume-one-p1/new-warriors-4",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
+  },
+  {
+    "id": "q_mif_comics_lore_p15_011",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale società finanzia il programma sperimentale che crea i Psionex nella serie originale New Warriors?",
+    "a": [
+      "Roxxon",
+      "Oscorp",
+      "Genetech",
+      "A.I.M."
+    ],
+    "correct": 2,
+    "why": "Genetech è l'organizzazione che presenta il gruppo sperimentale nel numero 4.",
+    "source": "https://www.comics.org/issue/48608/?issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
+  },
+  {
+    "id": "q_mif_comics_lore_p15_012",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale avversario recluta Midnight's Fire nel Folding Circle?",
+    "a": [
+      "Master Khan",
+      "Mister Sinister",
+      "The Sphinx",
+      "Left Hand"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Gennaio 1993 come data della prima apparizione di Melody Jacobs (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Melody_Jacobs_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Left Hand promette ad Aaron di rivelargli la sua vera origine.",
+    "source": "https://newwarriors.com/enemies/d-f/folding-circle/midnights-fire",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_074",
+    "id": "q_mif_comics_lore_p15_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Victoria Bentley (Earth-616) nel catalogo storico?",
+    "q": "Quale membro dei Psionex attacca la mente proiettando informazioni matematiche astratte?",
     "a": [
-      "Agosto 1962",
-      "Novembre 1963",
-      "Maggio 1962",
-      "Ottobre 1974"
+      "Mathemanic",
+      "Impulse",
+      "Asylum",
+      "Coronary"
+    ],
+    "correct": 0,
+    "why": "Il potere di Mathemanic sovraccarica la mente avversaria con concetti matematici.",
+    "source": "https://newwarriors.com/enemies/n-r/psionex/mathemanic",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
+  },
+  {
+    "id": "q_mif_comics_lore_p15_014",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale animale è particolarmente caro a Firestar durante il suo addestramento alla Massachusetts Academy?",
+    "a": [
+      "Un cane",
+      "Un cavallo",
+      "Un falco",
+      "Un gatto"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Novembre 1963 come data della prima apparizione di Victoria Bentley (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Victoria_Bentley_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Angelica trova conforto nel cavallo che cavalca nelle scuderie dell'accademia.",
+    "source": "https://uncannyxmen.net/comics/issue/firestar-2",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_075",
+    "id": "q_mif_comics_lore_p15_015",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Marianne Rodgers (Earth-616) nel catalogo storico?",
+    "q": "Quale ex membro dei New Warriors assume l'incarico di istruttore dell'Initiative Camp nel periodo successivo a Civil War?",
     "a": [
-      "Aprile 1963",
-      "Ottobre 1974",
-      "Marzo 1963",
-      "Novembre 1950"
+      "Speedball",
+      "Firestar",
+      "Justice",
+      "Namorita"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Aprile 1963 come data della prima apparizione di Marianne Rodgers (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Marianne_Rodgers_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Vance Astrovik lavora come istruttore nel programma dell'Iniziativa.",
+    "source": "https://uncannyxmen.net/comics/issue/new-warriors-4th-series-2",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_076",
+    "id": "q_mif_comics_lore_p15_019",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Harrington Byrd (Earth-616) nel catalogo storico?",
+    "q": "Quale nuovo membro degli Hellions affronta Firestar durante uno dei primi scontri tra gli Hellions e i New Warriors?",
     "a": [
-      "Ottobre 1963",
-      "Luglio 1963",
-      "Marzo 1941",
-      "Maggio 1975"
+      "Empath",
+      "Catseye",
+      "Bevatron",
+      "Jetstream"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Ottobre 1963 come data della prima apparizione di Harrington Byrd (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Harrington_Byrd_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Angelica combatte Bevatron, una nuova recluta degli Hellions.",
+    "source": "https://uncannyxmen.net/characters/firestar/biography/page/0/1",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_expert_077",
+    "id": "q_mif_comics_lore_p15_022",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Kevin Ford (Earth-616) nel catalogo storico?",
+    "q": "Quale gruppo viene infiltrato da Justice su incarico di Night Thrasher durante l'arco narrativo del Child's Play?",
     "a": [
-      "Settembre 2003",
-      "Marzo 1963",
-      "Agosto 1962",
-      "Marzo 1941"
+      "Purificatori",
+      "Upstarts",
+      "Acolytes",
+      "Mutant Liberation Front"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Settembre 2003 come data della prima apparizione di Kevin Ford (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Kevin_Ford_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Vance si avvicina a Shinobi Shaw per scoprire i piani degli Upstarts.",
+    "source": "https://uncannyxmen.net/groups/upstarts",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
     "id": "q_mif_538_comics_expert_078",
@@ -8094,123 +8094,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_legendary_059",
+    "id": "q_mif_comics_lore_p15_016",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Dee Milo (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della serie originale New Warriors debutta il gruppo Psionex?",
     "a": [
-      "30",
-      "36",
-      "32",
-      "31"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Dee Milo (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Dee_Milo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_060",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per James Jaspers (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "32",
-      "30",
-      "35"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per James Jaspers (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/James_Jaspers_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_061",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Carter Slade (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "35",
-      "30",
-      "28"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Carter Slade (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Carter_Slade_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_062",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Integral Synaptic Anti-Anionic Computer (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "37",
-      "35",
-      "36",
-      "32"
+      "Numero 1",
+      "Numero 2",
+      "Numero 7",
+      "Numero 4"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Integral Synaptic Anti-Anionic Computer (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Integral_Synaptic_Anti-Anionic_Computer_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il Grand Comics Database registra il debutto del gruppo nel numero 4 del 1990.",
+    "source": "https://kapowhq.com/teams/psionex",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_legendary_063",
+    "id": "q_mif_comics_lore_p15_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Brent Jackson (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero di Avengers debutta Rage secondo la scheda editoriale del personaggio?",
     "a": [
-      "31",
-      "28",
-      "32",
-      "30"
+      "Numero 326",
+      "Numero 316",
+      "Numero 336",
+      "Numero 346"
+    ],
+    "correct": 0,
+    "why": "La prima apparizione di Elvin è registrata in Avengers #326.",
+    "source": "https://mightyavengers.net/node/47917",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
+  },
+  {
+    "id": "q_mif_comics_lore_p15_018",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale numero della serie originale New Warriors Vance Astrovik assume il nome Justice?",
+    "a": [
+      "Numero 33",
+      "Numero 43",
+      "Numero 53",
+      "Numero 63"
+    ],
+    "correct": 1,
+    "why": "Il cambiamento di nome avviene nel numero 43, secondo la cronologia del personaggio.",
+    "source": "https://uncannyxmen.net/glossary/characters/justice",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
+  },
+  {
+    "id": "q_mif_comics_lore_p15_020",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo della terza serie New Warriors debutta Debrii durante uno scontro con un avversario robotico?",
+    "a": [
+      "Numero 1",
+      "Numero 2",
+      "Numero 5",
+      "Numero 4"
+    ],
+    "correct": 3,
+    "why": "Debrii viene introdotta nel quarto albo della serie del 2005.",
+    "source": "https://newwarriors.com/synopsis/new-warriors/volume-three/new-warriors-4-v3",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
+  },
+  {
+    "id": "q_mif_comics_lore_p15_021",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Come si chiama la guardia del corpo assegnata a Firestar durante il periodo trascorso con Emma Frost?",
+    "a": [
+      "Randall Chase",
+      "Andrew Chord",
+      "David Cannon",
+      "Richard Sheridan"
+    ],
+    "correct": 0,
+    "why": "Randall Chase assiste Angelica e inizia a sospettare delle intenzioni di Frost.",
+    "source": "https://uncannyxmen.net/comics/issue/firestar-4",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
+  },
+  {
+    "id": "q_mif_comics_lore_p15_023",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale membro dei New Warriors racconta ai propri compagni di scuola la storia della squadra nel numero zero della seconda serie?",
+    "a": [
+      "Robbie Baldwin",
+      "Dwayne Taylor",
+      "Elvin Haliday",
+      "Richard Rider"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Brent Jackson (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Brent_Jackson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il racconto retrospettivo è affidato a Rage, appena arrivato nella nuova scuola.",
+    "source": "https://uncannyxmen.net/comics/issue/new-warriors-2nd-series-0",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
-    "id": "q_mif_538_comics_legendary_064",
+    "id": "q_mif_comics_lore_p15_024",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Mickey Fondozzi (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale località insulare raggiunge il Folding Circle dopo lo schianto del Quinjet sottratto agli Avengers?",
     "a": [
-      "32",
-      "26",
-      "31",
-      "29"
+      "Genosha",
+      "Krakoa",
+      "Muir Island",
+      "Madripoor"
     ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Mickey Fondozzi (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Mickey_Fondozzi_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_065",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Network Nina (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "34",
-      "31",
-      "37"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Network Nina (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Network_Nina_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Il gruppo precipita a Madripoor e cerca di inserirsi nel mondo criminale locale.",
+    "source": "https://newwarriors.com/enemies/d-f/folding-circle/midnights-fire",
+    "sourcePool": "editorial-comics-lore-20261215-pass15"
   },
   {
     "id": "q_mif_538_comics_legendary_066",
