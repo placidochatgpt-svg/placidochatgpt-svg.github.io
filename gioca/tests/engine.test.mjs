@@ -117,7 +117,7 @@ test('catalogo Comics storico e sostituzioni editoriali: 566 domande con fonti',
  assert.deepEqual(distribution,{easy:122,normal:121,expert:163,legendary:160});
  const historical=COMICS_CHARACTER_QUESTIONS.filter(q=>q.sourcePool==='fivethirtyeight-marvel-wikia-2014');
  const lore=COMICS_CHARACTER_QUESTIONS.filter(q=>q.sourcePool==='editorial-comics-lore-20261215');
- assert.equal(historical.length,524);
+ assert.equal(historical.length,498);
  assert.equal(lore.length,26);
  assert.equal(lore.filter(q=>q.difficulty==='easy').length,18);
  assert.equal(lore.filter(q=>q.difficulty==='normal').length,8);
@@ -125,7 +125,7 @@ test('catalogo Comics storico e sostituzioni editoriali: 566 domande con fonti',
  const lore3=COMICS_CHARACTER_QUESTIONS.filter(q=>q.sourcePool==='editorial-comics-lore-20261215-pass3');
  assert.equal(lore3.length,16);
  assert.ok(lore3.every(q=>q.why&&q.source?.startsWith('https://')&&!/censimento|catalogo storico/i.test(q.q)));
- assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&['fivethirtyeight-marvel-wikia-2014','editorial-comics-lore-20261215','editorial-comics-lore-20261215-pass3'].includes(q.sourcePool)&&q.source?.startsWith('https://')));
+ assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&['fivethirtyeight-marvel-wikia-2014','editorial-comics-lore-20261215','editorial-comics-lore-20261215-pass3','editorial-comics-lore-20261215-pass4'].includes(q.sourcePool)&&q.source?.startsWith('https://')));
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
 });
@@ -289,4 +289,12 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
  const ids=[["q_mif_comics_lore_p3_001","easy"],["q_mif_comics_lore_p3_002","easy"],["q_mif_comics_lore_p3_003","easy"],["q_mif_comics_lore_p3_004","easy"],["q_mif_comics_lore_p3_005","easy"],["q_mif_comics_lore_p3_006","easy"],["q_mif_comics_lore_p3_007","easy"],["q_mif_comics_lore_p3_008","easy"],["q_mif_comics_lore_p3_009","easy"],["q_mif_comics_lore_p3_010","easy"],["q_mif_comics_lore_p3_011","easy"],["q_mif_comics_lore_p3_012","easy"],["q_mif_comics_lore_p3_013","normal"],["q_mif_comics_lore_p3_014","normal"],["q_mif_comics_lore_p3_015","normal"],["q_mif_comics_lore_p3_016","normal"],["q_mif_comics_lore_p3_017","normal"],["q_mif_comics_lore_p3_018","normal"],["q_mif_comics_lore_p3_019","normal"],["q_mif_comics_lore_p3_020","normal"],["q_mif_comics_lore_p3_021","expert"],["q_mif_comics_lore_p3_022","expert"],["q_mif_comics_lore_p3_023","expert"],["q_mif_comics_lore_p3_024","expert"]];
  for(const [id,tier] of ids){assert.equal(byId.get(id)?.difficulty,tier,id);assert.ok(byId.get(id)?.source?.startsWith('https://'));}
  assert.equal(byId.get('q2500_04_092').a[byId.get('q2500_04_092').correct],"L'Orbe di Agamotto");
+ });
+
+ test('quarta revisione editoriale: nuove domande e fonti verificate',()=>{
+ const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+ assert.ok(["q_mif_538_comics_easy_024","q_mif_538_comics_easy_025","q_mif_538_comics_easy_026","q_mif_538_comics_easy_027","q_mif_538_comics_easy_028","q_mif_538_comics_easy_030","q_mif_538_comics_easy_031","q_mif_538_comics_easy_032","q_mif_538_comics_normal_019","q_mif_538_comics_normal_020","q_mif_538_comics_normal_021","q_mif_538_comics_normal_022","q_mif_538_comics_normal_023","q_mif_538_comics_normal_024","q_mif_538_comics_normal_025","q_mif_538_comics_normal_026","q_mif_538_comics_normal_027","q_mif_538_comics_normal_028","q_mif_538_comics_expert_005","q_mif_538_comics_expert_006","q_mif_538_comics_expert_007","q_mif_538_comics_expert_008","q_mif_538_comics_legendary_001","q_mif_538_comics_legendary_002","q_mif_538_comics_legendary_003","q_mif_538_comics_legendary_004","q2500_03_096","q2500_04_144","q2500_03_194","q2500_07_198","q2500_07_197","q2500_07_203"].every(id=>!byId.has(id)));
+ for(const [id,tier] of [["q_mif_comics_lore_p4_001","easy"],["q_mif_comics_lore_p4_002","easy"],["q_mif_comics_lore_p4_003","easy"],["q_mif_comics_lore_p4_004","easy"],["q_mif_comics_lore_p4_005","easy"],["q_mif_comics_lore_p4_006","easy"],["q_mif_comics_lore_p4_007","easy"],["q_mif_comics_lore_p4_008","easy"],["q_mif_comics_lore_p4_009","normal"],["q_mif_comics_lore_p4_010","normal"],["q_mif_comics_lore_p4_011","normal"],["q_mif_comics_lore_p4_012","normal"],["q_mif_comics_lore_p4_013","normal"],["q_mif_comics_lore_p4_014","normal"],["q_mif_comics_lore_p4_015","normal"],["q_mif_comics_lore_p4_016","normal"],["q_mif_comics_lore_p4_017","normal"],["q_mif_comics_lore_p4_018","normal"],["q_mif_comics_lore_p4_019","expert"],["q_mif_comics_lore_p4_020","expert"],["q_mif_comics_lore_p4_021","expert"],["q_mif_comics_lore_p4_022","expert"],["q_mif_comics_lore_p4_023","legendary"],["q_mif_comics_lore_p4_024","legendary"],["q_mif_comics_lore_p4_025","legendary"],["q_mif_comics_lore_p4_026","legendary"],["q_mif_comics_lore_p4_027","easy"],["q_mif_comics_lore_p4_028","normal"],["q_mif_comics_lore_p4_029","normal"],["q_mif_comics_lore_p4_030","hard"],["q_mif_comics_lore_p4_031","hard"],["q_mif_comics_lore_p4_032","hard"]]){assert.equal(byId.get(id)?.difficulty,tier,id);assert.ok(byId.get(id)?.source?.startsWith('https://'));}
+ assert.ok(byId.get('q2500_03_213').q.includes('fratello'));
+ assert.equal(byId.get('q2500_03_053').a[byId.get('q2500_03_053').correct],'Scultrice');
  });
