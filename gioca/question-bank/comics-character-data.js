@@ -1243,89 +1243,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_easy_074",
+    "id": "q_mif_comics_lore_p18_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Supreme Intelligence (Earth-616), Caliban (Earth-616), Isaac Christians (Earth-616) e Karnilla (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale supereroina sposa Luke Cage nella continuity principale dei fumetti Marvel?",
     "a": [
-      "Caliban (Earth-616)",
-      "Karnilla (Earth-616)",
-      "Isaac Christians (Earth-616)",
-      "Supreme Intelligence (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Supreme Intelligence (Earth-616) risulta con 128 apparizioni, il conteggio più alto tra le quattro opzioni (Supreme Intelligence (Earth-616): 128; Caliban (Earth-616): 127; Isaac Christians (Earth-616): 127; Karnilla (Earth-616): 127). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Supreme_Intelligence_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_075",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Betty Dean (Earth-616), Brock Rumlow (Earth-616), Annihilus (Earth-616) e Sooraya Qadir (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Annihilus (Earth-616)",
-      "Brock Rumlow (Earth-616)",
-      "Betty Dean (Earth-616)",
-      "Sooraya Qadir (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Betty Dean (Earth-616) risulta con 127 apparizioni, il conteggio più alto tra le quattro opzioni (Betty Dean (Earth-616): 127; Brock Rumlow (Earth-616): 126; Annihilus (Earth-616): 125; Sooraya Qadir (Earth-616): 125). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Betty_Dean_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_076",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Red Sonja (Earth-616), Zeus Panhellenios (Earth-616), Randolph Robertson (Earth-616) e Agatha Harkness (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Agatha Harkness (Earth-616)",
-      "Red Sonja (Earth-616)",
-      "Zeus Panhellenios (Earth-616)",
-      "Randolph Robertson (Earth-616)"
-    ],
-    "correct": 1,
-    "why": "Nel censimento storico del 2014, Red Sonja (Earth-616) risulta con 125 apparizioni, il conteggio più alto tra le quattro opzioni (Red Sonja (Earth-616): 125; Zeus Panhellenios (Earth-616): 124; Randolph Robertson (Earth-616): 124; Agatha Harkness (Earth-616): 122). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Red_Sonja_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_077",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Katherine Bishop (Earth-616), Jason Wyngarde (Earth-616), Walter Newell (Earth-616) e Joanna Cargill (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Katherine Bishop (Earth-616)",
-      "Walter Newell (Earth-616)",
-      "Joanna Cargill (Earth-616)",
-      "Jason Wyngarde (Earth-616)"
+      "Jessica Jones",
+      "Misty Knight",
+      "Elektra",
+      "She-Hulk"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Katherine Bishop (Earth-616) risulta con 122 apparizioni, il conteggio più alto tra le quattro opzioni (Katherine Bishop (Earth-616): 122; Jason Wyngarde (Earth-616): 121; Walter Newell (Earth-616): 121; Joanna Cargill (Earth-616): 121). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Katherine_Bishop_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Luke e Jessica si sposano in New Avengers Annual #1.",
+    "source": "https://www.thewrap.com/creative-content/tv-shows/jessica-jones-daughter-danielle-cage-powers/",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_easy_078",
+    "id": "q_mif_comics_lore_p18_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Parker Robbins (Earth-616), Rocket Raccoon (Earth-616), Lyja (Earth-616) e Georges Batroc (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale inventore costruisce il braccio bionico originale di Misty Knight?",
     "a": [
-      "Rocket Raccoon (Earth-616)",
-      "Georges Batroc (Earth-616)",
-      "Lyja (Earth-616)",
-      "Parker Robbins (Earth-616)"
+      "Reed Richards",
+      "Tony Stark",
+      "Hank Pym",
+      "Bruce Banner"
+    ],
+    "correct": 1,
+    "why": "Tony Stark fornisce a Misty la protesi dopo la perdita del braccio.",
+    "source": "https://en.wikipedia.org/wiki/Misty_Knight",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_003",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale creatura mistica deve affrontare Danny Rand per diventare Iron Fist?",
+    "a": [
+      "Una fenice",
+      "Un minotauro",
+      "Un drago",
+      "Un grifone"
+    ],
+    "correct": 2,
+    "why": "Danny conquista il potere affrontando il drago Shou-Lao.",
+    "source": "https://www.wired.com/story/iron-fist-netflix-primer",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_004",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale lavoro svolge Misty Knight prima di diventare investigatrice privata?",
+    "a": [
+      "Avvocata",
+      "Giornalista",
+      "Medico",
+      "Poliziotta"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Parker Robbins (Earth-616) risulta con 121 apparizioni, il conteggio più alto tra le quattro opzioni (Parker Robbins (Earth-616): 121; Rocket Raccoon (Earth-616): 120; Lyja (Earth-616): 120; Georges Batroc (Earth-616): 119). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Parker_Robbins_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Misty presta servizio nella polizia di New York.",
+    "source": "https://en.wikipedia.org/wiki/Misty_Knight",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_006",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale attività svolgono Luke Cage e Danny Rand come Heroes for Hire?",
+    "a": [
+      "Addestrano astronauti",
+      "Offrono servizi da supereroi su incarico",
+      "Gestiscono una scuola per mutanti",
+      "Sorvegliano la Zona Negativa"
+    ],
+    "correct": 1,
+    "why": "I due operano come eroi professionisti che accettano incarichi.",
+    "source": "https://share.marvel.com/comics/discover/433/luke-cage",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
     "id": "q_mif_538_comics_easy_079",
@@ -4167,89 +4167,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_normal_115",
+    "id": "q_mif_comics_lore_p18_005",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Tomi Shishido (Earth-616)?",
+    "q": "Quale coppia di eroine è conosciuta come le Figlie del Drago nei fumetti?",
     "a": [
-      "2004",
-      "1998",
-      "2007",
-      "2006"
+      "Misty Knight e Colleen Wing",
+      "Jessica Jones e Elektra",
+      "Black Widow e Yelena Belova",
+      "Dagger e White Tiger"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Tomi Shishido (Earth-616) con una prima apparizione nel 2004. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Tomi_Shishido_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Misty e Colleen formano il duo Daughters of the Dragon.",
+    "source": "https://en.wikipedia.org/wiki/Daughters_of_the_Dragon",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_normal_116",
+    "id": "q_mif_comics_lore_p18_007",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Carlos LaMuerto (Earth-616)?",
+    "q": "Come si chiama il carcere nel quale Luke Cage ottiene le sue capacità?",
     "a": [
-      "1998",
-      "2000",
-      "1997",
-      "1991"
+      "The Raft",
+      "The Vault",
+      "Seagate",
+      "Ravencroft"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Carlos LaMuerto (Earth-616) con una prima apparizione nel 1997. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Carlos_LaMuerto_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "L'esperimento viene condotto durante la detenzione di Carl Lucas a Seagate.",
+    "source": "https://share.marvel.com/comics/discover/2495/super-prisons-of-the-marvel-universe",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_normal_117",
+    "id": "q_mif_comics_lore_p18_008",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Milla Donovan (Earth-616)?",
+    "q": "Quale scienziato dirige l'esperimento che conferisce a Luke Cage i suoi poteri?",
     "a": [
-      "2003",
-      "2002",
-      "2001",
-      "1998"
+      "Curt Connors",
+      "Karl Malus",
+      "Miles Warren",
+      "Noah Burstein"
+    ],
+    "correct": 3,
+    "why": "Burstein conduce il trattamento a cui viene sottoposto Carl Lucas.",
+    "source": "https://share.marvel.com/comics/discover/433/luke-cage",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_009",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale identità criminale assume Willis Stryker, amico d'infanzia di Luke Cage?",
+    "a": [
+      "Diamondback",
+      "Cottonmouth",
+      "Bushmaster",
+      "Tombstone"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Milla Donovan (Earth-616) con una prima apparizione nel 2003. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Milla_Donovan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Stryker diventa il criminale Diamondback.",
+    "source": "https://comicsbox.it/albo/LUKC_001",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_normal_118",
+    "id": "q_mif_comics_lore_p18_011",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Martine Bancroft (Earth-616)?",
+    "q": "Con quale nome da combattimento è conosciuto Davos, storico rivale di Danny Rand?",
     "a": [
-      "1968",
-      "1970",
-      "1971",
-      "1973"
+      "Steel Spider",
+      "Iron Lad",
+      "Steel Serpent",
+      "Iron Patriot"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Martine Bancroft (Earth-616) con una prima apparizione nel 1971. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Martine_Bancroft_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_119",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Charles Barton (Earth-616)?",
-    "a": [
-      "1967",
-      "1969",
-      "1965",
-      "1968"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Charles Barton (Earth-616) con una prima apparizione nel 1969. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Charles_Barton_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Davos è il nemico di Iron Fist noto come Steel Serpent.",
+    "source": "https://marvel.fandom.com/wiki/Davos_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
     "id": "q_mif_538_comics_normal_120",
@@ -5969,123 +5969,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_expert_090",
+    "id": "q_mif_comics_lore_p18_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Brainchild (Earth-616) nel catalogo storico?",
+    "q": "Come si chiama il maestro di arti marziali di Danny Rand a K'un-Lun, noto come il Tonante?",
     "a": [
-      "Novembre 1950",
-      "Novembre 1969",
-      "Maggio 1975",
-      "Ottobre 1974"
+      "Yu-Ti",
+      "Lei Kung",
+      "Davos",
+      "Orson Randall"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Novembre 1969 come data della prima apparizione di Brainchild (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Brainchild_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Lei Kung il Tonante addestra Danny nelle arti marziali.",
+    "source": "https://www.wired.com/story/iron-fist-netflix-primer",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_expert_091",
+    "id": "q_mif_comics_lore_p18_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Elias Wirtham (Earth-616) nel catalogo storico?",
+    "q": "Come si chiama l'agenzia investigativa fondata da Misty Knight e Colleen Wing?",
     "a": [
-      "Maggio 1962",
-      "Agosto 1962",
-      "Dicembre 1990",
-      "Marzo 1941"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Dicembre 1990 come data della prima apparizione di Elias Wirtham (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Elias_Wirtham_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_092",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Simon Garth (Earth-616) nel catalogo storico?",
-    "a": [
-      "Settembre 1963",
-      "Luglio 1953",
-      "Agosto 1962",
-      "Maggio 1962"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Luglio 1953 come data della prima apparizione di Simon Garth (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Simon_Garth_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_093",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Goblyn (Earth-616) nel catalogo storico?",
-    "a": [
-      "Ottobre 1974",
-      "Agosto 1962",
-      "Marzo 1941",
-      "Luglio 1987"
+      "Nelson & Murdock",
+      "Alias Investigations",
+      "Damage Control",
+      "Nightwing Restorations"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Luglio 1987 come data della prima apparizione di Goblyn (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Goblyn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Le due fondano Nightwing Restorations, Ltd.",
+    "source": "https://marveldirectory.com/individuals/m/mistyknight.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_expert_094",
+    "id": "q_mif_comics_lore_p18_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Hermod (Earth-616) nel catalogo storico?",
+    "q": "Quale precedente Pugno d'Acciaio incontra Danny Rand nella serie The Immortal Iron Fist?",
     "a": [
-      "Novembre 1950",
-      "Agosto 1978",
-      "Maggio 1975",
-      "Agosto 1962"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Agosto 1978 come data della prima apparizione di Hermod (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Hermod_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_095",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Khan (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1963",
-      "Maggio 1975",
-      "Ottobre 1960",
-      "Maggio 1962"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Ottobre 1960 come data della prima apparizione di Khan (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Khan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_096",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di William Robert Reilly (Earth-616) nel catalogo storico?",
-    "a": [
-      "Agosto 2001",
-      "Aprile 1964",
-      "Luglio 1963",
-      "Settembre 1964"
+      "Orson Randall",
+      "Wendell Rand",
+      "Lei Kung",
+      "John Aman"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Agosto 2001 come data della prima apparizione di William Robert Reilly (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/William_Robert_Reilly_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Orson è il predecessore che consegna a Danny il libro della tradizione di Iron Fist.",
+    "source": "https://en.wikipedia.org/wiki/The_Immortal_Iron_Fist",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_014",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale persona amano sia Carl Lucas sia Willis Stryker prima della rottura della loro amicizia?",
+    "a": [
+      "Claire Temple",
+      "Reva Connors",
+      "Jessica Jones",
+      "Harmony Young"
+    ],
+    "correct": 1,
+    "why": "La rivalità per Reva contribuisce alla rottura fra i due amici.",
+    "source": "https://it.wikipedia.org/wiki/Luke_Cage",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_015",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale ruolo ricopre il padre di Colleen Wing, Lee Wing, presso la Columbia University?",
+    "a": [
+      "Direttore della sicurezza",
+      "Ricercatore di fisica nucleare",
+      "Professore di studi asiatici",
+      "Chirurgo universitario"
+    ],
+    "correct": 2,
+    "why": "Lee Wing insegna studi orientali alla Columbia.",
+    "source": "https://marvel.fandom.com/wiki/Colleen_Wing_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_016",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale nuovo nome da combattimento assume Davos dopo aver ricevuto poteri dalla Madre Gru?",
+    "a": [
+      "Golden Dragon",
+      "Crane Emperor",
+      "Iron Serpent",
+      "Steel Phoenix"
+    ],
+    "correct": 3,
+    "why": "In rappresentanza di K'un-Zi, Davos assume il nome Steel Phoenix.",
+    "source": "https://marvel.fandom.com/wiki/Tournament_of_the_Heavenly_Cities",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_017",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale campione delle città celesti è noto come il Principe degli Orfani?",
+    "a": [
+      "John Aman",
+      "Quan Yaozu",
+      "Lei Kung",
+      "Wendell Rand"
+    ],
+    "correct": 0,
+    "why": "John Aman rappresenta Z'Gambo come Prince of Orphans.",
+    "source": "https://en.wikipedia.org/wiki/Immortal_Weapons",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
     "id": "q_mif_538_comics_expert_097",
@@ -8366,123 +8366,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_legendary_075",
+    "id": "q_mif_comics_lore_p18_018",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Gunnhild (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Ogni quanti anni si svolge il torneo tradizionale delle Sette Capitali del Paradiso in The Immortal Iron Fist?",
     "a": [
-      "29",
-      "30",
-      "32",
-      "28"
+      "33",
+      "88",
+      "99",
+      "144"
+    ],
+    "correct": 1,
+    "why": "La convergenza delle città avviene ogni 88 anni.",
+    "source": "https://marvel.fandom.com/wiki/Tournament_of_the_Heavenly_Cities",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_019",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale campione rappresenta l'isola mistica di Peng Lai nel torneo delle città celesti?",
+    "a": [
+      "Dog Brother #1",
+      "Prince of Orphans",
+      "Fat Cobra",
+      "Steel Phoenix"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Gunnhild (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Gunnhild_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Fat Cobra è il rappresentante di Peng Lai.",
+    "source": "https://marvel.fandom.com/wiki/Immortal_Weapons_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_legendary_076",
+    "id": "q_mif_comics_lore_p18_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Hiro-Kala (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero di The Immortal Iron Fist fa il suo esordio la Madre Gru?",
     "a": [
-      "32",
-      "33",
-      "30",
-      "31"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Hiro-Kala (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Hiro-Kala_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_077",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jay Little Bear (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "29",
-      "36",
-      "27"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Jay Little Bear (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jay_Little_Bear_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_078",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Sasha Hammer (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "29",
-      "36",
-      "35",
-      "32"
+      "2",
+      "6",
+      "8",
+      "4"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Sasha Hammer (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sasha_Hammer_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "K'un-Zi e la sua sovrana vengono introdotte nel numero 4.",
+    "source": "https://comicbook.com/marvel/news/iron-fist-could-we-see-more-immortal-weapons/",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
-    "id": "q_mif_538_comics_legendary_079",
+    "id": "q_mif_comics_lore_p18_021",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per June Covington (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale antico Iron Fist resta nell'Ottava Città dopo aver contribuito a sigillarne il passaggio?",
     "a": [
-      "32",
-      "30",
-      "27",
-      "31"
+      "Orson Randall",
+      "Wendell Rand",
+      "Quan Yaozu",
+      "Davos"
+    ],
+    "correct": 2,
+    "why": "Quan Yaozu resta imprigionato dopo aver chiuso il varco.",
+    "source": "https://marvel.fandom.com/wiki/Immortal_Weapons_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_022",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale avversario rintraccia Orson Randall il giorno del suo trentatreesimo compleanno nel 1934?",
+    "a": [
+      "Chiantang",
+      "Zhou Cheng",
+      "Junzo Muto",
+      "Master Khan"
+    ],
+    "correct": 1,
+    "why": "Zhou Cheng, il cacciatore di Iron Fist, percepisce il chi di Shou-Lao in Orson.",
+    "source": "https://marvel.fandom.com/wiki/Orson_Randall_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_023",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale numero della serie The Immortal Iron Fist del 2006-2009 debuttano come gruppo le Armi Immortali?",
+    "a": [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    "correct": 2,
+    "why": "Il numero 8 introduce la squadra e diversi campioni delle città celesti.",
+    "source": "https://marvel.fandom.com/wiki/Immortal_Iron_Fist_Vol_1_8",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
+  },
+  {
+    "id": "q_mif_comics_lore_p18_024",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale avversario affronta il Principe degli Orfani dopo aver chiesto di cambiare l'abbinamento del torneo nel numero 12 di The Immortal Iron Fist?",
+    "a": [
+      "Davos",
+      "Dog Brother #1",
+      "Iron Fist",
+      "Fat Cobra"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per June Covington (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/June_Covington_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_080",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Uatu Jackson (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "33",
-      "34",
-      "32"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Uatu Jackson (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Uatu_Jackson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_081",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Cloud (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "34",
-      "35",
-      "33",
-      "31"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Cloud (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Cloud_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "John Aman chiede di sfidare Davos dopo la violenza di quest'ultimo contro la Bella Figlia della Tigre.",
+    "source": "https://comicsbox.it/albo/IMM_IF_012",
+    "sourcePool": "editorial-comics-lore-20261215-pass18"
   },
   {
     "id": "q_mif_538_comics_legendary_082",
