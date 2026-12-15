@@ -1,3 +1,14 @@
+# Quiz a tempo — checkpoint incrementale R76 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa da R75 `49c16fcca8e8627053699a71157f999bfea22187`. Completato il lotto 008, ID q2500_01_085–q2500_01_115: 31 schede confrontate con fonti secondarie consultate e registrate individualmente (trame/cast, intervista 2014 a Sebastian Stan, articolo ComicBook sulla scena del martello). 28 schede riformulate/corrette; 1 riclassificazione (Normale → Facile, protesi di Bucky); 5 risposte testuali modificate, 1 indice di risposta modificato. Due quesiti ripetitivi sulla creazione di Ultron sono stati sostituiti con domande sull'attacco a J.A.R.V.I.S. e sull'obiettivo di Ultron. Corretta l'ambiguità fra Gamora e Nebula, la cronologia della fuga di Fury e la premessa della prova di Mjolnir. Nessuna aggiunta o eliminazione di schede. Le fonti secondarie non equivalgono a certificazione primaria completa.
+
+- Copertura documentata: 978 / 5.277 (18,53% arrotondato); restano 4.299 schede. Lotto 008: 100/100 registrate. Ripresa: lotto 009, ID q2500_01_116.
+- Confrontati i 31 hash di partenza con il registro R75, ricalcolati dopo le modifiche, verificati stem, quattro opzioni distinte, indice valido e spiegazione. Controllato che i 31 stem non coincidano con altri stem normalizzati nel file Film importato; non è una verifica globale dei duplicati.
+- Delta nominale di difficoltà Film R76: {"normal":-1,"easy":1}. Recuperato nominalmente un quesito Facile senza aggiunte. Restano da ricalcolare gruppi effettivi e soglie, incluse eventuali equivalenze semantiche delle due sostituzioni. Nessuna suite Node/Chromium eseguita in questa sessione; i test R71/R72 sono storici. Restano suite completa, simulazioni, duplicati semantici, XP/classifiche/account/prestazioni e collaudo finale.
+- Nessuna modifica a main, al database di produzione, agli account o allo staging.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R75 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa da R74 `476a3c10daacebfb5d4bb2bec08f8126467c2154`. Lotto 008, ID q2500_01_055–q2500_01_084: 30 schede sottoposte a revisione con evidenza individuale (trame/cast, Disney D23, TIME, IMDb e wiki specialistica). 21 schede riformulate/corrette; 3 riclassificate; 1 chiave di risposta modificata (q2500_01_073: Steve Rogers, non Natasha Romanoff, per il colpo al fianco mentre combatte accanto a Thor). Corretti anche il falso presupposto del jet pilotato da Stark, il controllo mentale attribuito al Tesseract, il titolo di dio attribuito a Thanos, il ruolo di Fury e i distrattori geografici sovrapposti. Nessuna aggiunta o eliminazione di schede. Le fonti secondarie non equivalgono a certificazione primaria completa; il caso 073 richiede incrocio ulteriore prima del rilascio.
