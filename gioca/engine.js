@@ -1,5 +1,6 @@
 // Marvel Italia Fans · Gioca offline engine R24
 // Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
+import {REVIEW_R72} from "./question-bank/review-r72.js?v=1";
 import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expansion.js';
 import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js?v=9';
 import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js?v=9';
@@ -1097,7 +1098,7 @@ export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPO
  if (!QUESTION_DIFFICULTIES.has(q.difficulty)) {
   throw new Error("Domanda "+(q.id||"(senza ID)")+": difficoltà mancante o non valida.");
  }
- return {...q,...(QUESTION_EDITORIAL_CORRECTIONS[q.id]||{})};
+ return {...q,...(QUESTION_EDITORIAL_CORRECTIONS[q.id]||{}),...REVIEW_R72[q.id]};
 });
 
 export const PRODUCTIONS = [
