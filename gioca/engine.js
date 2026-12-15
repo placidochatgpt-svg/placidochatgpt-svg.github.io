@@ -197,6 +197,126 @@ const QUESTION_EDITORIAL_CORRECTIONS = {
  },
  "q_mif_film_balance_20261215_022": {
   "q": "Che cosa significa per esteso la sigla N.A.T.A.L.I.E. nella serie Ironheart?"
+ },
+ "q_tr2_085": {
+  "q": "Qual è il nome di nascita di Wolverine nei fumetti di Terra-616?",
+  "a": [
+   "James Howlett",
+   "Victor Creed",
+   "James Rhodes",
+   "Scott Summers"
+  ],
+  "why": "Wolverine nasce con il nome James Howlett; Logan è il nome con cui è comunemente conosciuto.",
+  "acceptedKeywords": [
+   "james howlett",
+   "howlett"
+  ],
+  "source": "https://www.comics.org/character/914/"
+ },
+ "q_v3_160": {
+  "q": "Quale avversario degli X-Men assorbe energia cosmica e aumenta enormemente di dimensioni?",
+  "a": [
+   "Sauron",
+   "Living Monolith",
+   "Mister Sinister",
+   "Proteus"
+  ],
+  "why": "Ahmet Abdol, il Monolito Vivente, assorbe radiazione cosmica, accrescendo massa e potenza.",
+  "source": "https://uncannyxmen.net/glossary/characters/living-monolith"
+ },
+ "q_new_c_004": {
+  "q": "In quale albo viene introdotto per la prima volta Adam Warlock, allora noto come Him?",
+  "why": "Il personaggio viene introdotto nel numero 66 di Fantastic Four del 1967; la sua storia continua nel numero successivo."
+ },
+ "q_v3_097": {
+  "q": "In Secret Wars (1984), quale criminale riesce a sottrarre temporaneamente i poteri dell'Arcano?",
+  "why": "Dottor Destino riesce a impadronirsi del potere dell'Arcano nel corso della miniserie."
+ },
+ "q_v3_013": {
+  "difficulty": "easy"
+ },
+ "q_v3_022": {
+  "difficulty": "easy"
+ },
+ "q_tr2_101": {
+  "difficulty": "easy"
+ },
+ "q_v3_030": {
+  "difficulty": "easy"
+ },
+ "q_tr2_106": {
+  "difficulty": "normal",
+  "q": "Quale personaggio altera la realtà in House of M (2005), creando un mondo in cui dominano i mutanti?",
+  "why": "Wanda Maximoff altera la realtà della Terra-616; la domanda non presuppone che sia geneticamente mutante."
+ },
+ "q_v3_019": {
+  "difficulty": "easy",
+  "q": "Quale nemico di Spider-Man usa quattro braccia meccaniche?",
+  "why": "Otto Octavius usa quattro appendici meccaniche come Doctor Octopus."
+ },
+ "q_v3_062": {
+  "difficulty": "normal"
+ },
+ "q_v3_031": {
+  "difficulty": "easy"
+ },
+ "q_v3_119": {
+  "difficulty": "easy"
+ },
+ "q_v3_017": {
+  "difficulty": "easy"
+ },
+ "q_v3_156": {
+  "q": "Nei fumetti di Terra-616, chi è il padre di Shang-Chi?",
+  "a": [
+   "Zheng Zu",
+   "Lei Kung",
+   "Wenwu",
+   "Zheng Bao Yu"
+  ],
+  "correct": 0,
+  "why": "Zheng Zu è il padre di Shang-Chi nei fumetti di Terra-616; Wenwu appartiene invece al MCU.",
+  "acceptedKeywords": [
+   "zheng zu"
+  ]
+ },
+ "q_new_b_012": {
+  "q": "In Infinity Gauntlet (1991), per quante ore Nebula riporta indietro gli eventi per annullare gli effetti dello schiocco di Thanos?",
+  "a": [
+   "12 ore",
+   "48 ore",
+   "24 ore",
+   "72 ore"
+  ],
+  "correct": 2,
+  "why": "Nel sesto albo Nebula ripristina lo stato dell'universo di 24 ore prima.",
+  "source": "https://www.comics.org/issue/50496/"
+ },
+ "q_qzd_str_loki": {
+  "q": "Nella serie a fumetti Loki: Agent of Asgard, per conto di quale autorità asgardiana Loki accetta inizialmente di svolgere missioni?",
+  "a": [
+   "Le Madri di Tutti",
+   "Il Consiglio dei Kree",
+   "Il Club Infernale",
+   "Il Tribunale Vivente"
+  ],
+  "correct": 0,
+  "why": "Loki svolge missioni per la All-Mother in cambio della cancellazione delle sue colpe passate.",
+  "acceptedKeywords": [
+   "all mother",
+   "madri di tutti"
+  ],
+  "source": "https://marvel.fandom.com/wiki/Loki:_Agent_of_Asgard_Vol_1_1"
+ },
+ "c17": {
+  "q": "Quale personaggio degli X-Men usa un visore per controllare i propri raggi ottici?",
+  "a": [
+   "Ciclope",
+   "Magneto",
+   "Bestia",
+   "Angelo"
+  ],
+  "why": "Il visore di Ciclope gli permette di controllare l'emissione dei raggi ottici."
  }
 };
 export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS].map(q => {
