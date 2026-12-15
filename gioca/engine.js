@@ -2,7 +2,7 @@
 // Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
 import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expansion.js';
 import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js?v=9';
-import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js?v=8';
+import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js?v=9';
 import {FILM_EXPANSION_QUESTIONS} from './question-bank/film-expansion.js?v=2';
 import {FILM_TRIVIA_QUESTIONS} from './question-bank/film-trivia-bank.js?v=4';
 import {FILM_DETAILS_QUESTIONS} from './question-bank/film-details-expansion.js?v=15';
