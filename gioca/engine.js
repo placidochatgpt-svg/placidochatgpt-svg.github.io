@@ -1,14 +1,14 @@
 // Marvel Italia Fans · Gioca offline engine R24
 // Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
 import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expansion.js';
-import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js?v=5';
-import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js';
+import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js?v=6';
+import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js?v=2';
 import {FILM_EXPANSION_QUESTIONS} from './question-bank/film-expansion.js';
-import {FILM_TRIVIA_QUESTIONS} from './question-bank/film-trivia-bank.js?v=2';
-import {FILM_DETAILS_QUESTIONS} from './question-bank/film-details-expansion.js?v=11';
+import {FILM_TRIVIA_QUESTIONS} from './question-bank/film-trivia-bank.js?v=3';
+import {FILM_DETAILS_QUESTIONS} from './question-bank/film-details-expansion.js?v=12';
 import {COMICS_EXPANSION_QUESTIONS} from './question-bank/comics-expansion.js';
-import {COMICS_CORE_QUESTIONS} from './question-bank/comics-core.js';
-import {COMICS_CHARACTER_QUESTIONS} from './question-bank/comics-character-data.js';
+import {COMICS_CORE_QUESTIONS} from './question-bank/comics-core.js?v=2';
+import {COMICS_CHARACTER_QUESTIONS} from './question-bank/comics-character-data.js?v=2';
 export const CHARACTERS = [
 {id:"tony",name:"Iron Man",aliases:["Tony Stark","Iron Man"],first:"im",team:"Avengers",species:"umano",role:"eroe",power:"tecnologia",origin:"Terra",era:"moderno",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/3/3e/Anthony_Stark_%28Earth-199999%29_from_Iron_Man_%28film%29_013.jpg/revision/latest/scale-to-width-down/450",clue:"Un inventore geniale che combatte con un'armatura tecnologica."},
 {id:"steve",name:"Captain America",aliases:["Steve Rogers","Capitan America"],first:"cap",team:"Avengers",species:"umano",role:"eroe",power:"forza",origin:"Terra",era:"classico",portrait:"https://static.wikia.nocookie.net/marveldatabase/images/f/fd/Steven_Rogers_%28Earth-199999%29_from_Captain_America_The_First_Avenger_0003.jpg/revision/latest/scale-to-width-down/450",clue:"Un soldato simbolo di coraggio, disciplina e senso del dovere."},
