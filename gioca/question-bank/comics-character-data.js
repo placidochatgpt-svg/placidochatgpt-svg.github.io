@@ -869,21 +869,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_easy_052",
+    "id": "q_mif_comics_lore_p9_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Quentin Beck (Earth-616), Herbert Wyndham (Earth-616), Julian Keller (Earth-616) e Jack Russell (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale animale può trasformarsi il mutante Ursa Major nei fumetti Marvel?",
     "a": [
-      "Herbert Wyndham (Earth-616)",
-      "Julian Keller (Earth-616)",
-      "Jack Russell (Earth-616)",
-      "Quentin Beck (Earth-616)"
+      "Lupo",
+      "Orso",
+      "Tigre",
+      "Rinoceronte"
     ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Quentin Beck (Earth-616) risulta con 180 apparizioni, il conteggio più alto tra le quattro opzioni (Quentin Beck (Earth-616): 180; Herbert Wyndham (Earth-616): 179; Julian Keller (Earth-616): 179; Jack Russell (Earth-616): 178). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Quentin_Beck_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Ursa Major può assumere la forma di un enorme orso.",
+    "source": "https://comic.collector.life/character/21b5659a-00c7-48f1-92a9-cfeed1b91991/ursa-major",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
     "id": "q_mif_538_comics_easy_053",
@@ -3232,106 +3232,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_normal_060",
+    "id": "q_mif_comics_lore_p9_002",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Lissa Russell (Earth-616)?",
+    "q": "Quale fonte di energia manipola la mutante Darkstar (Laynia Petrovna)?",
     "a": [
-      "1970",
-      "1972",
-      "1974",
-      "1967"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Lissa Russell (Earth-616) con una prima apparizione nel 1972. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Lissa_Russell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_061",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Bertrand Crawley (Earth-616)?",
-    "a": [
-      "1973",
-      "1977",
-      "1976",
-      "1982"
+      "Potere Cosmico",
+      "Energia Uni-Power",
+      "Darkforce",
+      "Energia Enigma"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Bertrand Crawley (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Bertrand_Crawley_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Darkstar attinge all'energia della Dimensione Darkforce.",
+    "source": "https://uncannyxmen.net/characters/darkstar",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_normal_062",
+    "id": "q_mif_comics_lore_p9_003",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jonathan Murdock (Earth-616)?",
+    "q": "Quale tipo di materia è centrale nell'origine dei poteri di Blue Marvel?",
     "a": [
-      "1962",
-      "1964",
-      "1970",
-      "1963"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jonathan Murdock (Earth-616) con una prima apparizione nel 1964. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jonathan_Murdock_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_063",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jake Olson (Duplicate) (Earth-616)?",
-    "a": [
-      "1992",
-      "1997",
-      "2000",
-      "1998"
+      "Vibranio",
+      "Adamantio",
+      "Materia oscura",
+      "Antimateria"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jake Olson (Duplicate) (Earth-616) con una prima apparizione nel 1998. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jake_Olson_(Duplicate)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Un esperimento rende Adam Brashear capace di generare energia di antimateria.",
+    "source": "https://share.marvel.com/comics/discover/1781/adam-legend-of-the-blue-marvel",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_normal_064",
+    "id": "q_mif_comics_lore_p9_004",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Nicholas Bromwell (Earth-616)?",
+    "q": "Quale personaggio dei fumetti è stato scelto da Eon come Protettore dell'Universo dopo Mar-Vell?",
     "a": [
-      "1968",
-      "1964",
-      "1958",
-      "1962"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Nicholas Bromwell (Earth-616) con una prima apparizione nel 1964. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Nicholas_Bromwell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_065",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Kubark (Earth-616)?",
-    "a": [
-      "2011",
-      "2003",
-      "2012",
-      "2009"
+      "Wendell Vaughn",
+      "Richard Rider",
+      "Norrin Radd",
+      "Adam Brashear"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Kubark (Earth-616) con una prima apparizione nel 2011. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Kubark_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Eon affida a Wendell il compito di succedere a Captain Marvel.",
+    "source": "https://kapowhq.com/characters/wendell-vaughn",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_005",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale funzione svolge l'armatura indossata da Jack of Hearts?",
+    "a": [
+      "Aumenta la sua densità",
+      "Contiene la sua energia",
+      "Lo rende invisibile",
+      "Gli consente di respirare sott'acqua"
+    ],
+    "correct": 1,
+    "why": "L'armatura serve a regolare l'energia che il corpo produce continuamente.",
+    "source": "https://mightyavengers.net/node/30839",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_006",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale rapporto lega Darkstar e Vanguard nei fumetti?",
+    "a": [
+      "Sono coniugi",
+      "Sono cugini",
+      "Sono gemelli",
+      "Sono padre e figlia"
+    ],
+    "correct": 2,
+    "why": "Laynia e Nikolai sono sorella e fratello gemelli.",
+    "source": "https://www.marvel-world.com/encyclopedie-1161-fiche-darkstar-biographie.html",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_007",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale nome da supereroina assume Tania Belinsky oltre a Red Guardian?",
+    "a": [
+      "Darkstar",
+      "Spitfire",
+      "Firestar",
+      "Starlight"
+    ],
+    "correct": 3,
+    "why": "Tania è conosciuta anche come Starlight.",
+    "source": "https://en.wikipedia.org/wiki/Starlight_%28Marvel_Comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
     "id": "q_mif_538_comics_normal_066",
@@ -4847,123 +4847,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_expert_024",
+    "id": "q_mif_comics_lore_p9_008",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Phoebus Apollo (Earth-616) nel catalogo storico?",
+    "q": "Per quale struttura di ricerca lavora Wendell Vaughn come responsabile della sicurezza prima di diventare Protettore dell'Universo?",
     "a": [
-      "Agosto 1948",
-      "Novembre 1961",
-      "Marzo 1963",
-      "Marzo 1941"
+      "Project P.E.G.A.S.U.S.",
+      "Project Wideawake",
+      "Project Rebirth",
+      "Project: Gladiator"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Agosto 1948 come data della prima apparizione di Phoebus Apollo (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Phoebus_Apollo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Vaughn dirige la sicurezza del centro di ricerca energetica P.E.G.A.S.U.S.",
+    "source": "https://marvel.fandom.com/wiki/Wendell_Vaughn_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_expert_025",
+    "id": "q_mif_comics_lore_p9_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Raymond Bloch (Earth-616) nel catalogo storico?",
+    "q": "Quale pianeta è la patria della madre extraterrestre di Jack of Hearts?",
     "a": [
-      "Marzo 1964",
-      "Marzo 1963",
-      "Marzo 1941",
-      "Novembre 1961"
+      "Sakaar",
+      "Contraxia",
+      "Xandar",
+      "Hala"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Marzo 1964 come data della prima apparizione di Raymond Bloch (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Raymond_Bloch_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "La madre di Jack appartiene alla popolazione di Contraxia.",
+    "source": "https://www.comics.org/issue/951933/",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_expert_026",
+    "id": "q_mif_comics_lore_p9_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Andrew Chord (Earth-616) nel catalogo storico?",
+    "q": "Quale identità assume Conner Sims dopo l'esperimento che coinvolge anche Adam Brashear?",
     "a": [
-      "Dicembre 1989",
-      "Marzo 1963",
-      "Marzo 1941",
-      "Novembre 1961"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Dicembre 1989 come data della prima apparizione di Andrew Chord (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Andrew_Chord_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_027",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Recorder 211 (Earth-616) nel catalogo storico?",
-    "a": [
-      "Settembre 1966",
-      "Settembre 1964",
-      "Marzo 1963",
-      "Marzo 1941"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Settembre 1966 come data della prima apparizione di Recorder 211 (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Recorder_211_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_028",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Shevaun Haldane (Earth-616) nel catalogo storico?",
-    "a": [
-      "Luglio 1992",
-      "Settembre 1963",
-      "Agosto 1962",
-      "Aprile 1964"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Luglio 1992 come data della prima apparizione di Shevaun Haldane (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Shevaun_Haldane_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_029",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Sarah Ryall (Earth-616) nel catalogo storico?",
-    "a": [
-      "Agosto 1962",
-      "Marzo 1941",
-      "Dicembre 1992",
-      "Settembre 1964"
+      "Graviton",
+      "Count Nefaria",
+      "Anti-Man",
+      "Radioactive Man"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Dicembre 1992 come data della prima apparizione di Sarah Ryall (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Sarah_Ryall_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Conner Sims diventa Anti-Man, avversario legato all'origine di Blue Marvel.",
+    "source": "https://marvel.fandom.com/wiki/Adam%3A_Legend_of_the_Blue_Marvel_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_expert_030",
+    "id": "q_mif_comics_lore_p9_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Daniel Leighton (Earth-616) nel catalogo storico?",
+    "q": "Quale divinità del tuono è legata misticamente a un membro della Winter Guard?",
     "a": [
-      "Novembre 1961",
-      "Agosto 1962",
-      "Maggio 1962",
-      "Gennaio 1980"
+      "Indra",
+      "Zeus",
+      "Taranis",
+      "Perun"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Gennaio 1980 come data della prima apparizione di Daniel Leighton (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Daniel_Leighton_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il personaggio di Perun incarna il legame della squadra con il dio slavo delle tempeste.",
+    "source": "https://uncannyxmen.net/groups/winter-guard",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_012",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale criminale riesce a impossessarsi delle Bande Quantiche nella lotta contro Wendell Vaughn?",
+    "a": [
+      "Maelstrom",
+      "Blastaar",
+      "Molecule Man",
+      "Psycho-Man"
+    ],
+    "correct": 0,
+    "why": "Maelstrom sottrae a Quasar le bande nel corso del loro scontro cosmico.",
+    "source": "https://marvel.fandom.com/wiki/Wendell_Vaughn_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_013",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale occupazione aveva Alexei Shostakov prima di diventare Red Guardian nei fumetti?",
+    "a": [
+      "Medico militare",
+      "Pilota collaudatore",
+      "Ingegnere nucleare",
+      "Diplomatico"
+    ],
+    "correct": 1,
+    "why": "Shostakov era un pilota di collaudo prima del reclutamento come eroe sovietico.",
+    "source": "https://marvel.fandom.com/wiki/Alexei_Shostakov_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_014",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale personaggio della saga Quasar succede a Eon nel ruolo di guida di Wendell?",
+    "a": [
+      "Origin",
+      "Oblivion",
+      "Epoch",
+      "Eternity"
+    ],
+    "correct": 2,
+    "why": "Dopo la morte di Eon, Epoch assume il ruolo di mentore di Quasar.",
+    "source": "https://marvel.fandom.com/wiki/Wendell_Vaughn_(Earth-616)",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
     "id": "q_mif_538_comics_expert_031",
@@ -7312,140 +7312,140 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_legendary_013",
+    "id": "q_mif_comics_lore_p9_015",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jack Harrison (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale pianeta del Sistema solare raggiunge Quasar durante la missione sulle origini delle Bande Quantiche?",
     "a": [
-      "31",
-      "34",
-      "33",
-      "32"
+      "Mercurio",
+      "Saturno",
+      "Nettuno",
+      "Urano"
+    ],
+    "correct": 3,
+    "why": "Il viaggio verso Urano è parte della ricostruzione delle origini di Quasar.",
+    "source": "https://my.comics.org/issue/1099275/",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_016",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo fa il suo esordio Laynia Petrovna come Darkstar?",
+    "a": [
+      "The Champions #7",
+      "The Avengers #43",
+      "The Defenders #35",
+      "X-Men #104"
+    ],
+    "correct": 0,
+    "why": "Il debutto di Darkstar è in The Champions numero 7.",
+    "source": "https://kapowhq.com/characters/laynia-petrovna",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_017",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale personaggio svela a Jack of Hearts le origini extraterrestri di sua madre?",
+    "a": [
+      "Ganymede",
+      "Marcy Kane",
+      "Heather Douglas",
+      "Alicia Masters"
+    ],
+    "correct": 1,
+    "why": "Marcy Kane rivela a Jack il suo legame con Contraxia.",
+    "source": "https://www.comics.org/issue/951933/",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
+  },
+  {
+    "id": "q_mif_comics_lore_p9_018",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Come si chiama la nave usata dagli Ultimates nella Zona Neutrale in Ultimates (2015) #4?",
+    "a": [
+      "Skuttlebutt",
+      "Starjammer",
+      "Abeona",
+      "Sanctuary II"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Jack Harrison (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jack_Harrison_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La nave con cui il gruppo cerca di uscire dai confini della realtà si chiama Abeona.",
+    "source": "https://marvel.fandom.com/wiki/Ultimates_Vol_2_4",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_legendary_014",
+    "id": "q_mif_comics_lore_p9_019",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Colin McKay (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale figlio di Adam Brashear è rimasto intrappolato nella Zona Neutrale?",
     "a": [
-      "33",
-      "32",
-      "30",
-      "29"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Colin McKay (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Colin_McKay_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_015",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jackson Arvad (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "37",
-      "36",
-      "34",
-      "33"
+      "Max",
+      "Conner",
+      "Philip",
+      "Kevin"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Jackson Arvad (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jackson_Arvad_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Max Brashear cerca di raggiungere suo fratello Kevin nella Zona Neutrale.",
+    "source": "https://marvel.fandom.com/wiki/Adam_Brashear_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_legendary_016",
+    "id": "q_mif_comics_lore_p9_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Master Mold (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale creatore scrive la miniserie Adam: Legend of the Blue Marvel del 2008?",
     "a": [
-      "33",
-      "31",
-      "34",
-      "32"
+      "Kevin Grevioux",
+      "Al Ewing",
+      "Christopher Priest",
+      "Greg Pak"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Master Mold (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Master_Mold_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Kevin Grevioux è lo sceneggiatore della miniserie d'origine.",
+    "source": "https://share.marvel.com/comics/discover/1781/adam-legend-of-the-blue-marvel",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_legendary_017",
+    "id": "q_mif_comics_lore_p9_021",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Morg (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Come si chiama il padre di Laynia Petrovna, noto anche come la Presenza?",
     "a": [
-      "33",
-      "38",
-      "28",
-      "32"
+      "Nikolai Krylenko",
+      "Sergei Krylov",
+      "Mikhail Ursus",
+      "Alexei Shostakov"
     ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Morg (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Morg_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Il padre di Darkstar è lo scienziato Sergei Krylov.",
+    "source": "https://www.marvel-world.com/encyclopedie-1161-fiche-darkstar-biographie.html",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
-    "id": "q_mif_538_comics_legendary_018",
+    "id": "q_mif_comics_lore_p9_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jennifer Stavros (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale personaggio assiste Jack of Hearts durante la sua convalescenza dopo lo scontro con Tyrant?",
     "a": [
-      "31",
-      "28",
-      "33",
-      "32"
+      "Marcy Kane",
+      "Nova (Frankie Raye)",
+      "Ganymede",
+      "Hepzibah"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Jennifer Stavros (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jennifer_Stavros_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_019",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Drew Daniels (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "37",
-      "34",
-      "35",
-      "33"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Drew Daniels (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Drew_Daniels_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_020",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jonas Harrow (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "36",
-      "37",
-      "35",
-      "33"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Jonas Harrow (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jonas_Harrow_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Ganymede si prende cura di Jack dopo la battaglia contro Tyrant.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=jack-hart-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass9"
   },
   {
     "id": "q_mif_538_comics_legendary_021",
