@@ -988,38 +988,38 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_easy_059",
+    "id": "q_mif_comics_lore_p14_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Miles Warren (Earth-616), Silver Sablinova (Earth-616), Shiro Yoshida (Earth-616) e Elvin Haliday (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quali forze naturali controlla Crystal, membro della famiglia reale degli Inumani?",
     "a": [
-      "Miles Warren (Earth-616)",
-      "Elvin Haliday (Earth-616)",
-      "Shiro Yoshida (Earth-616)",
-      "Silver Sablinova (Earth-616)"
+      "Terra, acqua, aria e fuoco",
+      "Gravità, magnetismo e luce",
+      "Tempo, spazio e massa",
+      "Suono, elettricità e radiazioni"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Miles Warren (Earth-616) risulta con 160 apparizioni, il conteggio più alto tra le quattro opzioni (Miles Warren (Earth-616): 160; Silver Sablinova (Earth-616): 158; Shiro Yoshida (Earth-616): 158; Elvin Haliday (Earth-616): 158). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Miles_Warren_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Crystal manipola i quattro elementi classici.",
+    "source": "https://comicbook.com/marvel/news/marvels-the-inhumans-who-is-the-inhuman-royal-family/",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_easy_060",
+    "id": "q_mif_comics_lore_p14_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Calvin Zabo (Earth-616), Marlene Alraune (Earth-616), Rachel Leighton (Earth-616) e Mantis (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale effetto produce Gorgon quando colpisce violentemente il terreno con gli zoccoli?",
     "a": [
-      "Marlene Alraune (Earth-616)",
-      "Rachel Leighton (Earth-616)",
-      "Mantis (Earth-616)",
-      "Calvin Zabo (Earth-616)"
+      "Nebbia tossica",
+      "Onde sismiche",
+      "Campi magnetici",
+      "Ghiaccio"
     ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Calvin Zabo (Earth-616) risulta con 157 apparizioni, il conteggio più alto tra le quattro opzioni (Calvin Zabo (Earth-616): 157; Marlene Alraune (Earth-616): 156; Rachel Leighton (Earth-616): 156; Mantis (Earth-616): 156). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Calvin_Zabo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Gorgon genera scosse e onde cinetiche attraverso gli arti inferiori.",
+    "source": "https://marvel.fandom.com/wiki/Gorgon_Petragon_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
     "id": "q_mif_538_comics_easy_061",
@@ -3793,89 +3793,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_normal_093",
+    "id": "q_mif_comics_lore_p14_003",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Mark Todd (Earth-616)?",
+    "q": "In che cosa può trasformarsi il corpo di Dante Pertuz, alias Inferno, quando attiva i poteri?",
     "a": [
-      "1941",
-      "1950",
-      "1945",
-      "1944"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Mark Todd (Earth-616) con una prima apparizione nel 1941. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Mark_Todd_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_094",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Void (Dark Sentry) (Earth-616)?",
-    "a": [
-      "1998",
-      "2004",
-      "2000",
-      "2005"
+      "Vetro trasparente",
+      "Metallo liquido",
+      "Roccia incandescente",
+      "Ghiaccio cristallino"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Void (Dark Sentry) (Earth-616) con una prima apparizione nel 2000. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Void_(Dark_Sentry)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Inferno può assumere una forma rocciosa ardente e controllare il fuoco.",
+    "source": "https://marvel.fandom.com/wiki/Dante_Pertuz_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_normal_095",
+    "id": "q_mif_comics_lore_p14_004",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Mordred (Earth-616)?",
+    "q": "Quale materiale manipola il giovane Inumano Flint grazie alla Terrigenesi?",
     "a": [
-      "1955",
-      "1961",
-      "1960",
-      "1952"
+      "Vetro",
+      "Metallo",
+      "Acqua",
+      "Roccia"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Mordred (Earth-616) con una prima apparizione nel 1955. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Mordred_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Flint controlla la materia terrestre e rocciosa che lo circonda.",
+    "source": "https://marvel.fandom.com/wiki/Jaycen_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_normal_096",
+    "id": "q_mif_comics_lore_p14_005",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Whitman Knapp (Earth-616)?",
+    "q": "Quale capacità permette a Naja di confondersi con l'ambiente circostante?",
     "a": [
-      "1987",
-      "1982",
-      "1992",
-      "1988"
+      "Invisibilità",
+      "Telepatia",
+      "Controllo della gravità",
+      "Teletrasporto"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Whitman Knapp (Earth-616) con una prima apparizione nel 1987. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Whitman_Knapp_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Naja può rendere invisibile il proprio corpo per mimetizzarsi.",
+    "source": "https://marvel.fandom.com/wiki/Naja_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_normal_097",
+    "id": "q_mif_comics_lore_p14_006",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Abraham Zimmer (Earth-616)?",
+    "q": "Quale grandezza fisica riesce a modificare Iso, la giovane Inumana Xiaoyi Chen?",
     "a": [
-      "1987",
-      "1988",
-      "1981",
-      "1992"
+      "Temperatura",
+      "Pressione",
+      "Magnetismo",
+      "Massa"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Abraham Zimmer (Earth-616) con una prima apparizione nel 1987. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Abraham_Zimmer_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Iso usa i suoi poteri per alterare la pressione.",
+    "source": "https://marvel.fandom.com/wiki/Xiaoyi_Chen_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
+  },
+  {
+    "id": "q_mif_comics_lore_p14_007",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale metodo consente a Reader di attivare i suoi poteri dopo essere stato accecato?",
+    "a": [
+      "Disegni proiettati",
+      "Comandi vocali",
+      "Lettura del Braille",
+      "Segnali radio"
+    ],
+    "correct": 2,
+    "why": "Reader riesce a usare la sua abilità leggendo parole in Braille.",
+    "source": "https://marvel.fandom.com/wiki/Reader_%28Inhuman%29_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
     "id": "q_mif_538_comics_normal_098",
@@ -5442,123 +5442,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_expert_059",
+    "id": "q_mif_comics_lore_p14_008",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Cosmo (Dog) (Earth-616) nel catalogo storico?",
+    "q": "Quale città nascosta degli Inumani, situata in Groenlandia, è il luogo d'origine di Lash?",
     "a": [
-      "Agosto 1962",
-      "Gennaio 2008",
-      "Ottobre 1974",
-      "Luglio 1963"
+      "Utolan",
+      "Attilan",
+      "New Arctilan",
+      "Orollan"
     ],
-    "correct": 1,
-    "why": "Il dataset storico indica Gennaio 2008 come data della prima apparizione di Cosmo (Dog) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Cosmo_(Dog)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Lash proviene da Orollan, dove la Terrigenesi è riservata a pochi individui.",
+    "source": "https://en.wikipedia.org/wiki/Lash_%28comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_expert_060",
+    "id": "q_mif_comics_lore_p14_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Mary Parker (Simulcrum) (Earth-616) nel catalogo storico?",
+    "q": "Da chi trae le proprie conoscenze sovrumane Lineage, alias Gordon Nobili?",
     "a": [
-      "Maggio 1975",
-      "Marzo 1963",
-      "Giugno 1992",
-      "Marzo 1941"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Giugno 1992 come data della prima apparizione di Mary Parker (Simulcrum) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Mary_Parker_(Simulcrum)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_061",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Rebecca Barnes (Onslaught Reborn) (Earth-616) nel catalogo storico?",
-    "a": [
-      "Gennaio 2007",
-      "Aprile 1964",
-      "Settembre 1963",
-      "Agosto 1962"
+      "Dai suoi antenati",
+      "Dai Celestiali",
+      "Dagli Osservatori",
+      "Dai simbionti"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Gennaio 2007 come data della prima apparizione di Rebecca Barnes (Onslaught Reborn) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Rebecca_Barnes_(Onslaught_Reborn)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Lineage accede al sapere dei propri antenati inumani.",
+    "source": "https://marvel.fandom.com/wiki/Gordon_Nobili_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_expert_062",
+    "id": "q_mif_comics_lore_p14_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Fabio Medina (Earth-616) nel catalogo storico?",
+    "q": "In quale corpo di polizia lavorava Frank McGee prima di diventare Nur?",
     "a": [
-      "Luglio 1963",
-      "Aprile 2013",
-      "Ottobre 1974",
-      "Agosto 1962"
+      "Polizia di Chicago",
+      "Polizia di New York",
+      "Polizia di Los Angeles",
+      "Polizia di Boston"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Aprile 2013 come data della prima apparizione di Fabio Medina (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Fabio_Medina_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "McGee era un agente del NYPD da ventisei anni prima della Terrigenesi.",
+    "source": "https://marvel.fandom.com/wiki/Frank_McGee_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_expert_063",
+    "id": "q_mif_comics_lore_p14_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Amphibius (Earth-616) nel catalogo storico?",
+    "q": "Quale parte del corpo di Eldrac costituisce il passaggio interdimensionale?",
     "a": [
-      "Marzo 1963",
-      "Marzo 1941",
-      "Novembre 1969",
-      "Novembre 1961"
+      "Le mani",
+      "Gli occhi",
+      "La bocca",
+      "Il petto"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Novembre 1969 come data della prima apparizione di Amphibius (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Amphibius_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La bocca di Eldrac funziona come un varco verso altre destinazioni.",
+    "source": "https://marvel.fandom.com/wiki/Eldrac_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_expert_064",
+    "id": "q_mif_comics_lore_p14_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Jackie Lukus (Earth-616) nel catalogo storico?",
+    "q": "Chi è il primo avversario con cui Freccia Nera deve battersi nella prigione cosmica della serie Black Bolt del 2017?",
     "a": [
-      "Marzo 1963",
-      "Novembre 1950",
-      "Giugno 1988",
-      "Marzo 1941"
+      "Titania",
+      "Klaw",
+      "Metal Master",
+      "Absorbing Man"
     ],
-    "correct": 2,
-    "why": "Il dataset storico indica Giugno 1988 come data della prima apparizione di Jackie Lukus (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jackie_Lukus_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "La sinossi Marvel del primo numero presenta lo scontro tra Freccia Nera e Crusher Creel.",
+    "source": "https://share.marvel.com/comics/discover/1444/self-contained-stories",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_expert_065",
+    "id": "q_mif_comics_lore_p14_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Electron (Imperial Guard) (Earth-616) nel catalogo storico?",
+    "q": "Quale nome porta il cane guida che accompagna Reader nei fumetti?",
     "a": [
-      "Ottobre 1977",
-      "Marzo 1941",
-      "Marzo 1963",
-      "Maggio 1975"
+      "Forey",
+      "Lockjaw",
+      "Lucky",
+      "Redwing"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Ottobre 1977 come data della prima apparizione di Electron (Imperial Guard) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Electron_(Imperial_Guard)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Forey accompagna Reader, anche quando il suo padrone soccorre Iso.",
+    "source": "https://marvel.fandom.com/wiki/Xiaoyi_Chen_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
+  },
+  {
+    "id": "q_mif_comics_lore_p14_014",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale sostanza sottrae Quicksilver agli Inumani nella miniserie Son of M?",
+    "a": [
+      "Primagen",
+      "Terrigen",
+      "Vibranio",
+      "Isotopo-8"
+    ],
+    "correct": 1,
+    "why": "Il furto del Terrigen da parte di Pietro precede il conflitto narrato in Silent War.",
+    "source": "https://share.marvel.com/comics/discover/622/prelude-to-inhumans-vs-x-men",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
     "id": "q_mif_538_comics_expert_066",
@@ -7958,140 +7958,140 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass13"
   },
   {
-    "id": "q_mif_538_comics_legendary_051",
+    "id": "q_mif_comics_lore_p14_015",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Zzzax (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della serie Fantastic Four fa il suo esordio Eldrac?",
     "a": [
-      "31",
-      "34",
-      "37",
-      "32"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Zzzax (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Zzzax_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_052",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per James Montgomery Falsworth (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "35",
-      "34",
-      "33",
-      "32"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per James Montgomery Falsworth (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/James_Montgomery_Falsworth_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_053",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Erik Killmonger (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "29",
-      "31",
-      "32",
-      "27"
+      "570",
+      "572",
+      "577",
+      "600"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Erik Killmonger (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Erik_Killmonger_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Eldrac viene introdotto in Fantastic Four #577 del 2010.",
+    "source": "https://www.denofgeek.com/comics/marvels-inhumans-complete-marvel-universe-easter-eggs-and-reference-guide/",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_legendary_054",
+    "id": "q_mif_comics_lore_p14_016",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Titan (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale città italiana si trova la sede della società Ennilux dove Reader conduce Iso?",
     "a": [
-      "38",
-      "37",
-      "32",
-      "30"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Titan (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Titan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_055",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Lawrence Cranston (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "36",
-      "32",
-      "33",
-      "26"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Lawrence Cranston (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Lawrence_Cranston_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_056",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Living Brain (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "35",
-      "27",
-      "36",
-      "32"
+      "Roma",
+      "Firenze",
+      "Milano",
+      "Venezia"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Living Brain (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Living_Brain_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "L'organizzazione Ennilux ha sede a Venezia, dove prepara il trasferimento del Capo nel corpo di Iso.",
+    "source": "https://marvel.fandom.com/wiki/Venice_%28Italy%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
-    "id": "q_mif_538_comics_legendary_057",
+    "id": "q_mif_comics_lore_p14_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Morlun (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale artista disegna la serie solista Black Bolt lanciata nel 2017 con Saladin Ahmed ai testi?",
     "a": [
-      "35",
-      "32",
-      "37",
-      "33"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Morlun (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Morlun_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_058",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Ho Yinsen (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "29",
-      "31",
-      "36"
+      "Christian Ward",
+      "Javier Garrón",
+      "Ryan Stegman",
+      "Steve McNiven"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Ho Yinsen (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ho_Yinsen_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Christian Ward è accreditato da Marvel come artista della serie.",
+    "source": "https://share.marvel.com/comics/discover/1444/self-contained-stories",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
+  },
+  {
+    "id": "q_mif_comics_lore_p14_018",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale oggetto utilizza Maximus per scambiarsi di posto con Freccia Nera prima della sua detenzione nella serie Black Bolt del 2017?",
+    "a": [
+      "Una Gemma dell'Infinito",
+      "Un dispositivo di alterazione dell'immagine",
+      "Una sfera di Terrigen",
+      "Un amuleto temporale"
+    ],
+    "correct": 1,
+    "why": "Maximus usa un induttore d'immagine per ingannare gli altri e sostituirsi al fratello.",
+    "source": "https://marvel.fandom.com/wiki/Black_Bolt_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
+  },
+  {
+    "id": "q_mif_comics_lore_p14_019",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale giovane Inumana viene liberata dalla possessione del Jailer nel dodicesimo numero di Black Bolt?",
+    "a": [
+      "Naja",
+      "Iso",
+      "Blinky",
+      "Auran"
+    ],
+    "correct": 2,
+    "why": "Nel finale Blinky viene liberata dal controllo esercitato dal Jailer.",
+    "source": "https://marvel.fandom.com/wiki/Black_Bolt_Vol_1_12",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
+  },
+  {
+    "id": "q_mif_comics_lore_p14_020",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale dimensione Lockjaw confina Trikon durante la lotta contro Maximus?",
+    "a": [
+      "Limbo",
+      "Dimensione Oscura",
+      "Microverso",
+      "Zona Negativa"
+    ],
+    "correct": 3,
+    "why": "Lockjaw usa il teletrasporto per esiliare Trikon nell'universo di antimateria.",
+    "source": "https://marvel.fandom.com/wiki/Lockjaw_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
+  },
+  {
+    "id": "q_mif_comics_lore_p14_021",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale guerriero collabora con Maximus in Inhumans #5 della serie del 1975, quando Crystal e Quicksilver sono prigionieri?",
+    "a": [
+      "Shatterstar",
+      "Korath",
+      "Ronan",
+      "Gladiator"
+    ],
+    "correct": 0,
+    "why": "La sinossi del quinto numero identifica Shatterstar come complice di Maximus.",
+    "source": "https://marvel.fandom.com/wiki/Inhumans_Vol_1_5",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
+  },
+  {
+    "id": "q_mif_comics_lore_p14_022",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale Inumana si sacrifica per salvare Nur durante la missione riportata in Inhuman #8 del 2015?",
+    "a": [
+      "Naja",
+      "Auran",
+      "Iso",
+      "Crystal"
+    ],
+    "correct": 1,
+    "why": "Nur riferisce a Medusa che Auran si è sacrificata per salvarlo.",
+    "source": "https://www.comicsbox.it/albo/INHUMAN_008",
+    "sourcePool": "editorial-comics-lore-20261215-pass14"
   },
   {
     "id": "q_mif_538_comics_legendary_059",

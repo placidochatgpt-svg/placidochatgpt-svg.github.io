@@ -105,3 +105,8 @@ Sostituite 21 domande statistiche con quesiti originali su Generation X, Chamber
 ## Tredicesima revisione editoriale — 15 dicembre 2026
 
 Sostituite 22 domande statistiche con quesiti originali sulle diverse formazioni dei Thunderbolts e sui loro membri. Fonti: catalogo ufficiale Marvel e ComicBook.com consultati direttamente, Grand Comics Database e Marvel Database tramite estratti indicizzati quando l'apertura integrale non era disponibile. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 266/566 (47.00%), 300 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
+
+
+## Quattordicesima revisione editoriale — 15 dicembre 2026
+
+Sostituite 22 domande statistiche con quesiti originali su Inumani, NuHumans, serie Black Bolt e vicende della famiglia reale. Riscontri tramite risultati di ricerca di Marvel Comics, Marvel Database, ComicBook.com, Den of Geek, ComicsBox e altre fonti; alcune pagine Fandom non accessibili integralmente, utilizzati estratti indicizzati. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 288/566 (50.88%), 278 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
