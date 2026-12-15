@@ -1,4 +1,21 @@
-# Quiz a tempo — checkpoint R71 del 15 dicembre 2026
+# Quiz a tempo — checkpoint R72 del 15 dicembre 2026
+
+**In revisione sul ramo `quiz/r71`.** Completati i lotti 001–007 fino a `q2500_01_015`. Ripresa nel secondo macrolotto, lotto 008, ID **`q2500_01_016`**. Dalla radice, `node tools/quiz-review.mjs` controlla gli hash, riapre le schede modificate e indica il primo ID in attesa. I 53 file di registro comprendono anche verifiche mirate oltre il lotto 007.
+
+- 878 su 5.277 schede con fonte (16,64%). Alle 62 di R71 si aggiungono 711 esistenti e 105 nuove sui dettagli di produzione. Restano 4.399 schede. Le 151 pagine di riferimento principali di R72 sono fonti secondarie di Wikipedia in inglese. La copertura misura le schede registrate, senza certificare ogni dettaglio con fonti primarie.
+- 305 riclassificazioni. Testo, opzioni o spiegazione modificati su 368 schede preesistenti, di cui 100 con testo della risposta corretta diverso. Il conteggio include riformulazioni e sostituzioni.
+- 163 coppie R71 esaminate in `.quiz-review/pairs-r72.jsonl`. 51 accorpate nella rotazione e 112 distinte. Altri 67 collegamenti fra lotti. I 5.047 gruppi riconosciuti possono includere ulteriori equivalenze da scoprire.
+
+| Gruppi distinti | Facile | Normale | Difficile | Esperto | Leggendario | Intera categoria |
+|---|---:|---:|---:|---:|---:|---:|
+| Film | 502 | 563 | 516 | 500 | 504 | 2.504 |
+| Fumetti | 505 | 510 | 536 | 505 | 514 | 2.543 |
+
+Un gruppo può comparire a più livelli. I totali lo contano una volta sola. Conservare la soglia anche durante le prossime riclassificazioni, in particolare per Film Esperto.
+
+**Verifica R72** — 56/56 test mirati superati con `node --test gioca/tests/engine.test.mjs gioca/tests/arena-ui.test.mjs`. Le 10.500 simulazioni e i 151 test sotto riportati appartengono a R71. Prima del rilascio restano la revisione residua, la suite completa, le simulazioni e i controlli su XP, classifiche, account, prestazioni e regressioni. Nessuna pubblicazione su main o attivazione dello staging.
+
+## Archivio R71 del 15 dicembre 2026
 
 **Pubblicazione sospesa.** Il completamento complessivo non è misurabile con una percentuale attendibile. La copertura strutturale è del 100%. La revisione con fonte registrata in questa sessione copre 62 domande attive su 5.172 (1,20%). Restano 5.110 domande da verificare integralmente. Le correzioni precedenti non equivalgono a una certificazione completa.
 
