@@ -1,3 +1,14 @@
+# Quiz a tempo — checkpoint incrementale R85 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ramo di lavoro `quiz/r85`, derivato dal commit R84 `ed455161b5d580590994068853e66e038a64d75d`. Ripresa del lotto 011: verificata e registrata `q2500_05_001`. La trama di Iron Man (2008) conferma Raza come capo dei Dieci Anelli che cattura Tony Stark e gli chiede di costruire il missile Jericho. Stem, risposta corretta e livello Difficile sono coerenti; nessuna modifica al testo della domanda o alla chiave. Evidenza registrata da fonte secondaria, da integrare con fonte primaria prima della certificazione editoriale definitiva.
+
+- Copertura documentata: 1.243 / 5.277 (23,55% arrotondato); restano 4.034 schede.
+- Lotto 011: 65/100 registrate. Prossima ripresa: `q2500_05_002`.
+- Aggiornato `.quiz-review/batch-011.jsonl` con hash SHA-256 della scheda e fonte; controllo strutturale indicato pass. Non è stata eseguita la suite completa, la simulazione o la verifica globale dei duplicati in questa ripresa.
+- Nessuna modifica a `main`, al database di produzione, agli account o allo staging. Il sito pubblico resta alla R70.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R84 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa da R83 `30b56aabbcf1ecbab684f7a2de61471b1412c392`. Revisionate 24 nuove schede del lotto 011, q2500_02_166–q2500_02_189, e rettificata una scheda R83 (164). Fonti individuali registrate nel lotto: D23, Disney+, The Walt Disney Company, Wikipedia e recap specialistici. Rettifica del lavoro di Steven (nome del museo non verificato); eliminati/errori corretti su Nikki (paralegale), Leap-Frog (controversia sulla tuta) e Rhodey (sostituito da Raava). Sostituiti quesiti ripetuti su casting, residenza e ruoli con fatti differenti. Trasformate due domande troppo semplici etichettate Esperto in dettagli specifici (porte di Osiride e Boston) senza ridurre il bacino. 22 schede modificate, 19 risposte testuali modificate (conteggio comprensivo di riformulazioni e della rettifica retroattiva), nessun cambio nominale di livello o di numero di schede. Tre alias espliciti rimossi (171/099, 172/exf34, 186/124), ora fatti distinti; non è una certificazione di assenza di tutti i duplicati semantici. Le fonti secondarie non equivalgono a certificazione primaria completa.
