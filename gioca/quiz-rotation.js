@@ -28,6 +28,7 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
  }
  // Editorially confirmed duplicate facts with different wording or inverted question direction.
  const explicit=[
+  ["c2","q_b1_10"],["c13","q_b1_11"],["c6","q_b1_16"],["exc7","q_b1_15"],["c10","q_com_civ_2"],["c4","q_com_ven_1"],["c9","q_v3_030"],["c19","q_v3_013"],["q_new_b_015","q_v3_097"],
   ['q_mif_mcu_001','q_mif_film_egg_001'],['q_mif_mcu_002','q_mif_film_egg_002'],['q_mif_mcu_003','q_mif_film_egg_003'],['q_mif_mcu_004','q_mif_film_egg_004'],['q_mif_mcu_007','q_mif_film_egg_006'],['q_mif_mcu_008','q_mif_film_egg_007'],
   ['q_mif_comics_core_010','q_mif_comics_core_082'],['q_mif_comics_core_011','q_mif_comics_core_084'],['q_mif_comics_core_012','q_mif_comics_core_085'],['q_mif_comics_core_013','q_mif_comics_core_083'],
   ['q_civ_8','q_b1_02'],['q_civ_6','q_b1_03'],['q_civ_15','q_b1_17'],['q_ref_ironman_name','q_696_001'],['q_b1_18','q_696_026'],['q_b1_17','q_696_058'],['q_b1_17','q2500_06_102'],
