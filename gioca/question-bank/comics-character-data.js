@@ -1141,55 +1141,55 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_easy_068",
+    "id": "q_mif_comics_lore_p17_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra George Tarleton (Earth-616), Dragon Man (Earth-616), Jeffrey Mace (Earth-616) e Aquaria Neptunia (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale supereroina è la rivale storica di Titania nei fumetti?",
     "a": [
-      "Jeffrey Mace (Earth-616)",
-      "Dragon Man (Earth-616)",
-      "George Tarleton (Earth-616)",
-      "Aquaria Neptunia (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, George Tarleton (Earth-616) risulta con 140 apparizioni, il conteggio più alto tra le quattro opzioni (George Tarleton (Earth-616): 140; Dragon Man (Earth-616): 139; Jeffrey Mace (Earth-616): 139; Aquaria Neptunia (Earth-616): 139). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/George_Tarleton_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_069",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Narya (Earth-616), Peter Parker (Kaine) (Earth-616), Burglar (Earth-616) e Dino Manelli (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Peter Parker (Kaine) (Earth-616)",
-      "Burglar (Earth-616)",
-      "Dino Manelli (Earth-616)",
-      "Narya (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Narya (Earth-616) risulta con 138 apparizioni, il conteggio più alto tra le quattro opzioni (Narya (Earth-616): 138; Peter Parker (Kaine) (Earth-616): 137; Burglar (Earth-616): 137; Dino Manelli (Earth-616): 137). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Narya_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_070",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Ronan (Earth-616), Thomas Halloway (Earth-616), Frank Payne (Earth-616) e Paladin (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Ronan (Earth-616)",
-      "Paladin (Earth-616)",
-      "Frank Payne (Earth-616)",
-      "Thomas Halloway (Earth-616)"
+      "She-Hulk",
+      "Wasp",
+      "Storm",
+      "Invisible Woman"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Ronan (Earth-616) risulta con 136 apparizioni, il conteggio più alto tra le quattro opzioni (Ronan (Earth-616): 136; Thomas Halloway (Earth-616): 135; Frank Payne (Earth-616): 134; Paladin (Earth-616): 134). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ronan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La rivalità fra Mary MacPherran e Jennifer Walters inizia durante Secret Wars.",
+    "source": "https://nerdist.com/article/she-hulk-titania-marvel-comics-history-mcu-future/",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
+  },
+  {
+    "id": "q_mif_comics_lore_p17_002",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale capacità fisica acquisisce Mary MacPherran diventando Titania?",
+    "a": [
+      "Invisibilità",
+      "Forza sovrumana",
+      "Teletrasporto",
+      "Telepatia"
+    ],
+    "correct": 1,
+    "why": "La trasformazione di Mary le conferisce una forza eccezionale.",
+    "source": "https://marvel.fandom.com/wiki/Mary_MacPherran_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
+  },
+  {
+    "id": "q_mif_comics_lore_p17_003",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale tipo di potere usa principalmente Amora, l'Incantatrice di Asgard?",
+    "a": [
+      "Controllo tecnologico",
+      "Manipolazione magnetica",
+      "Magia",
+      "Controllo delle radiazioni"
+    ],
+    "correct": 2,
+    "why": "Amora ricorre a incantesimi e manipolazione mistica.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=amora-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
     "id": "q_mif_comics_lore_p7_016",
@@ -1209,38 +1209,38 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_easy_072",
+    "id": "q_mif_comics_lore_p17_004",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Hedy Wolfe (Earth-616), Makkari (Earth-616), Marlo Chandler (Earth-616) e Quintavius Quire (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "A quale popolo appartiene Malekith nei fumetti di Thor?",
     "a": [
-      "Quintavius Quire (Earth-616)",
-      "Hedy Wolfe (Earth-616)",
-      "Makkari (Earth-616)",
-      "Marlo Chandler (Earth-616)"
+      "Giganti di ghiaccio",
+      "Kree",
+      "Skrull",
+      "Elfi Oscuri"
     ],
-    "correct": 1,
-    "why": "Nel censimento storico del 2014, Hedy Wolfe (Earth-616) risulta con 132 apparizioni, il conteggio più alto tra le quattro opzioni (Hedy Wolfe (Earth-616): 132; Makkari (Earth-616): 131; Marlo Chandler (Earth-616): 131; Quintavius Quire (Earth-616): 130). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Hedy_Wolfe_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Malekith è uno dei sovrani degli Elfi Oscuri.",
+    "source": "https://share.marvel.com/comics/discover/991/thor-vs-malekith",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_easy_073",
+    "id": "q_mif_comics_lore_p17_005",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Percival Pinkerton (Earth-616), Marla Madison (Earth-616), Cletus Kasady (Earth-616) e Aragorn (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale animale viene trasformato Thor durante il ciclo a fumetti di Walt Simonson?",
     "a": [
-      "Percival Pinkerton (Earth-616)",
-      "Aragorn (Earth-616)",
-      "Cletus Kasady (Earth-616)",
-      "Marla Madison (Earth-616)"
+      "Una rana",
+      "Un corvo",
+      "Un lupo",
+      "Un serpente"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Percival Pinkerton (Earth-616) risulta con 130 apparizioni, il conteggio più alto tra le quattro opzioni (Percival Pinkerton (Earth-616): 130; Marla Madison (Earth-616): 129; Cletus Kasady (Earth-616): 129; Aragorn (Earth-616): 128). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Percival_Pinkerton_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "In Thor #364 il protagonista affronta il pericolo sotto forma di rana.",
+    "source": "https://share.marvel.com/comics/discover/1479/8-best-stories-of-walt-simonsons-thor",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
     "id": "q_mif_538_comics_easy_074",
@@ -4048,89 +4048,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_normal_108",
+    "id": "q_mif_comics_lore_p17_006",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Red Raven (Liberty Legion) (Earth-616)?",
+    "q": "Quale nome identifica il guerriero asgardiano Skurge?",
     "a": [
-      "1944",
-      "1940",
-      "1948",
-      "1946"
+      "Destroyer",
+      "Executioner",
+      "Hogun",
+      "Kurse"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Red Raven (Liberty Legion) (Earth-616) con una prima apparizione nel 1940. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Red_Raven_(Liberty_Legion)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Skurge è il personaggio conosciuto come Executioner, il Boia.",
+    "source": "https://www.nickperon.com/thor-1980s/thor-362",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_normal_109",
+    "id": "q_mif_comics_lore_p17_007",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Thursday Rubinstein (Earth-616)?",
+    "q": "Quale oggetto magico impugna abitualmente Wrecker, il capo della Squadra Distruttrice?",
     "a": [
-      "1979",
-      "1980",
-      "1975",
-      "1976"
+      "Un martello",
+      "Una lancia",
+      "Un piede di porco",
+      "Un'ascia"
+    ],
+    "correct": 2,
+    "why": "Wrecker possiede un piede di porco potenziato dalla magia asgardiana.",
+    "source": "https://en.wikipedia.org/wiki/Wrecking_Crew_%28comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
+  },
+  {
+    "id": "q_mif_comics_lore_p17_008",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale membro della Squadra Distruttrice utilizza una sfera da demolizione con catena?",
+    "a": [
+      "Piledriver",
+      "Bulldozer",
+      "Wrecker",
+      "Thunderball"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Thursday Rubinstein (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Thursday_Rubinstein_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La sfera di Thunderball ha acquisito resistenza grazie all'energia mistica di Wrecker.",
+    "source": "https://marvel.fandom.com/wiki/Eliot_Franklin_%28Thunderball%29_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_normal_110",
+    "id": "q_mif_comics_lore_p17_009",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Carolyn Trainer (Earth-616)?",
+    "q": "Quale dio asgardiano conferisce a Crusher Creel i suoi poteri mentre questi è in prigione?",
     "a": [
-      "1994",
-      "1995",
-      "1997",
-      "1990"
+      "Loki",
+      "Thor",
+      "Odino",
+      "Tyr"
+    ],
+    "correct": 0,
+    "why": "Loki dona a Creel capacità sovrumane per servirsene contro Thor.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=carl-creel-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
+  },
+  {
+    "id": "q_mif_comics_lore_p17_010",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale strega asgardiana è la sorella minore dell'Incantatrice Amora?",
+    "a": [
+      "Karnilla",
+      "Lorelei",
+      "Frigga",
+      "Gaea"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Carolyn Trainer (Earth-616) con una prima apparizione nel 1995. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Carolyn_Trainer_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_111",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Hildegarde (Earth-616)?",
-    "a": [
-      "1967",
-      "1972",
-      "1975",
-      "1978"
-    ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Hildegarde (Earth-616) con una prima apparizione nel 1972. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Hildegarde_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_112",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Wilhelm Lohmer (Earth-616)?",
-    "a": [
-      "1974",
-      "1979",
-      "1977",
-      "1975"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Wilhelm Lohmer (Earth-616) con una prima apparizione nel 1975. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Wilhelm_Lohmer_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Lorelei è la sorella di Amora e possiede a sua volta capacità magiche.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=amora-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
     "id": "q_mif_comics_lore_p8_017",
@@ -4150,21 +4150,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass8"
   },
   {
-    "id": "q_mif_538_comics_normal_114",
+    "id": "q_mif_comics_lore_p17_011",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Vera Cantor (Earth-616)?",
+    "q": "Quale nemico di Thor è un potente guerriero dei Troll delle Rocce?",
     "a": [
-      "1961",
-      "1966",
-      "1962",
-      "1965"
+      "Kurse",
+      "Mangog",
+      "Ulik",
+      "Malekith"
     ],
-    "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Vera Cantor (Earth-616) con una prima apparizione nel 1966. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Vera_Cantor_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Ulik è un combattente della stirpe dei Troll delle Rocce.",
+    "source": "https://share.marvel.com/comics/discover/1072/warriors-three",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
     "id": "q_mif_538_comics_normal_115",
@@ -5867,106 +5867,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_expert_084",
+    "id": "q_mif_comics_lore_p17_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Diane Arliss (Earth-616) nel catalogo storico?",
+    "q": "Quale evento atmosferico trasferisce ai compagni di Wrecker una parte del suo potere durante la nascita della squadra?",
     "a": [
-      "Marzo 1963",
-      "Maggio 1975",
-      "Settembre 1968",
-      "Agosto 1962"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Settembre 1968 come data della prima apparizione di Diane Arliss (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Diane_Arliss_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_085",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Niels (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1950",
-      "Agosto 1962",
-      "Ottobre 1974",
-      "Settembre 1988"
+      "Un terremoto",
+      "Una tempesta di sabbia",
+      "Un'eclissi",
+      "Un fulmine"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Settembre 1988 come data della prima apparizione di Niels (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Niels_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Un fulmine colpisce il piede di porco impugnato insieme dai quattro criminali.",
+    "source": "https://comicvine.gamespot.com/wrecking-crew/4060-18519/",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_expert_086",
+    "id": "q_mif_comics_lore_p17_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ernst (Earth-616) nel catalogo storico?",
+    "q": "Quale regina asgardiana scambia Wrecker per Loki e gli conferisce poteri mistici?",
     "a": [
-      "Febbraio 2003",
-      "Agosto 1962",
-      "Maggio 1962",
-      "Marzo 1941"
+      "Karnilla",
+      "Frigga",
+      "Hela",
+      "Amora"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Febbraio 2003 come data della prima apparizione di Ernst (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ernst_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La regina delle Norne attribuisce per errore a Garthwaite un potere destinato a Loki.",
+    "source": "https://en.wikipedia.org/wiki/Wrecking_Crew_%28comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_expert_087",
+    "id": "q_mif_comics_lore_p17_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Henry Casey (Earth-616) nel catalogo storico?",
+    "q": "Quale membro della Squadra Distruttrice è il padre del criminale Excavator?",
     "a": [
-      "Aprile 1964",
-      "Agosto 1962",
-      "Novembre 1952",
-      "Maggio 1962"
+      "Thunderball",
+      "Piledriver",
+      "Bulldozer",
+      "Wrecker"
+    ],
+    "correct": 1,
+    "why": "Excavator è il figlio di Piledriver e usa una pala incantata.",
+    "source": "https://comicvine.gamespot.com/wrecking-crew/4060-18519/",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
+  },
+  {
+    "id": "q_mif_comics_lore_p17_015",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale entità trasforma Algrim nel potentissimo Kurse dopo il tradimento di Malekith?",
+    "a": [
+      "Mephisto",
+      "Galactus",
+      "L'Arcano",
+      "Il Tribunale Vivente"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Novembre 1952 come data della prima apparizione di Henry Casey (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Henry_Casey_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "L'Arcano, noto come Beyonder, restituisce la vita ad Algrim e ne accresce la forza.",
+    "source": "https://marveldirectory.com/individuals/k/kurse.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_expert_088",
+    "id": "q_mif_comics_lore_p17_016",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di David Angar (Earth-616) nel catalogo storico?",
+    "q": "Quale troll libera Mangog dalla sua prigionia sotto Asgard?",
     "a": [
-      "Giugno 1973",
-      "Novembre 1950",
-      "Luglio 1963",
-      "Marzo 1941"
+      "Geirrodur",
+      "Kurse",
+      "Surtur",
+      "Ulik"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Giugno 1973 come data della prima apparizione di David Angar (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/David_Angar_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Nel numero 154 di Thor Ulik libera Mangog nel tentativo di ottenere un alleato.",
+    "source": "https://www.comics.org/issue/22025/?display=grid",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_expert_089",
+    "id": "q_mif_comics_lore_p17_017",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Yelena Belova (Earth-616) nel catalogo storico?",
+    "q": "Quale nome porta la nave dei morti che Skurge distrugge con la sua ascia in Thor #362?",
     "a": [
-      "Marzo 1999",
-      "Settembre 1964",
-      "Maggio 1975",
-      "Ottobre 1974"
+      "Naglfar",
+      "Skuttlebutt",
+      "Starjammer",
+      "Abeona"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Marzo 1999 come data della prima apparizione di Yelena Belova (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Yelena_Belova_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Skurge usa la sua arma contro Naglfar durante la fuga dal regno di Hela.",
+    "source": "https://marvel.fandom.com/wiki/Thor_Vol_1_362",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
     "id": "q_mif_538_comics_expert_090",
@@ -8264,106 +8264,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass16"
   },
   {
-    "id": "q_mif_538_comics_legendary_069",
+    "id": "q_mif_comics_lore_p17_018",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Steve Jackson (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo debutta la Squadra Distruttrice nella sua formazione originale?",
     "a": [
-      "34",
-      "32",
-      "37",
-      "33"
+      "The Avengers #83",
+      "The Defenders #17",
+      "Thor #154",
+      "Fantastic Four #112"
     ],
     "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Steve Jackson (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Steve_Jackson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Wrecker e i suoi tre complici esordiscono come squadra in The Defenders #17.",
+    "source": "https://en.wikipedia.org/wiki/Wrecking_Crew_%28comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_legendary_070",
+    "id": "q_mif_comics_lore_p17_019",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Kelda (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della serie Thor iniziata nel 1966 debutta Ulik?",
     "a": [
-      "32",
-      "26",
-      "29",
-      "31"
+      "119",
+      "154",
+      "137",
+      "189"
     ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Kelda (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Kelda_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "La guida ufficiale Marvel indica Thor #137 come esordio di Ulik.",
+    "source": "https://share.marvel.com/comics/discover/1072/warriors-three",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_legendary_071",
+    "id": "q_mif_comics_lore_p17_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Bronwen Gryffn (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo esordisce Titania nella saga Secret Wars del 1984?",
     "a": [
-      "27",
-      "38",
-      "33",
-      "32"
+      "Numero 1",
+      "Numero 2",
+      "Numero 5",
+      "Numero 3"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Bronwen Gryffn (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bronwen_Gryffn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Mary MacPherran debutta nel terzo numero della miniserie.",
+    "source": "https://en.wikipedia.org/wiki/Titania_%28Marvel_Comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_legendary_072",
+    "id": "q_mif_comics_lore_p17_021",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Alice Hayes (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale mutante degli X-Men viene imprigionato da Loki nel numero 378 della serie Thor del 1966?",
     "a": [
-      "32",
-      "33",
-      "37",
-      "26"
+      "Iceman",
+      "Colosso",
+      "Nightcrawler",
+      "Banshee"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Alice Hayes (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Alice_Hayes_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La sinossi Marvel del numero 378 identifica Iceman come prigioniero di Loki.",
+    "source": "https://share.marvel.com/comics/discover/1479/8-best-stories-of-walt-simonsons-thor",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_legendary_073",
+    "id": "q_mif_comics_lore_p17_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Sebastian Druid (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Come si chiama il ponte del regno di Hel difeso da Skurge durante il suo sacrificio in Thor #362?",
     "a": [
-      "27",
-      "28",
-      "32",
-      "31"
+      "Bifrost",
+      "Gjallerbrú",
+      "Ginnungagap",
+      "Nornkeep"
     ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Sebastian Druid (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sebastian_Druid_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Skurge rimane a difendere Gjallerbrú per consentire agli altri di fuggire.",
+    "source": "https://www.nickperon.com/thor-1980s/thor-362",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
-    "id": "q_mif_538_comics_legendary_074",
+    "id": "q_mif_comics_lore_p17_023",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Hugin (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo Algrim appare per la prima volta con il nome Kurse, distinto dal suo debutto come Elfo Oscuro?",
     "a": [
-      "28",
-      "30",
-      "32",
-      "35"
+      "Thor #344",
+      "Thor #347",
+      "Secret Wars II #4",
+      "Secret Wars #3"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 32 apparizioni per Hugin (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Hugin_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La scheda distingue l'esordio come Algrim in Thor #347 da quello come Kurse in Secret Wars II #4.",
+    "source": "https://marveldirectory.com/individuals/k/kurse.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass17"
   },
   {
     "id": "q_mif_538_comics_legendary_075",
