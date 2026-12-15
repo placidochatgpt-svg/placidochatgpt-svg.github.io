@@ -15,14 +15,24 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   const tokens=words(q.q), options=q.a.map(norm).sort().join('|'), why=norm(q.why);
   for(const other of group){
    const common=[...tokens].filter(w=>other.tokens.has(w)).length;
-   const overlap=common/Math.max(1,Math.min(tokens.size,other.tokens.size));
    const jac=common/Math.max(1,tokens.size+other.tokens.size-common);
-   if((why.length>=45&&why===other.why)||(common>=3&&jac>=0.62)||(options===other.options&&common>=2&&overlap>=0.6))unite(q.id,other.id);
+   // A shared answer is not enough: distinct films can share the same director,
+   // actor, character or object. Auto-merge only near-identical fact wording.
+   if((why.length>=45&&why===other.why&&jac>=0.8)||(options===other.options&&common>=3&&jac>=0.8))unite(q.id,other.id);
   }
   group.push({id:q.id,tokens,options,why});buckets.set(a,group);
  }
  // Editorially confirmed duplicate facts with different wording or inverted question direction.
- const explicit=[['q_mif_mcu_001','q_mif_film_egg_001'],['q_mif_mcu_002','q_mif_film_egg_002'],['q_mif_mcu_003','q_mif_film_egg_003'],['q_mif_mcu_004','q_mif_film_egg_004'],['q_mif_mcu_007','q_mif_film_egg_006'],['q_mif_mcu_008','q_mif_film_egg_007'],['q_mif_comics_core_010','q_mif_comics_core_082'],['q_mif_comics_core_011','q_mif_comics_core_084'],['q_mif_comics_core_012','q_mif_comics_core_085'],['q_mif_comics_core_013','q_mif_comics_core_083']];
+ const explicit=[
+  ['q_mif_mcu_001','q_mif_film_egg_001'],['q_mif_mcu_002','q_mif_film_egg_002'],['q_mif_mcu_003','q_mif_film_egg_003'],['q_mif_mcu_004','q_mif_film_egg_004'],['q_mif_mcu_007','q_mif_film_egg_006'],['q_mif_mcu_008','q_mif_film_egg_007'],
+  ['q_mif_comics_core_010','q_mif_comics_core_082'],['q_mif_comics_core_011','q_mif_comics_core_084'],['q_mif_comics_core_012','q_mif_comics_core_085'],['q_mif_comics_core_013','q_mif_comics_core_083'],
+  ['q_civ_8','q_b1_02'],['q_civ_6','q_b1_03'],['q_civ_15','q_b1_17'],['q_ref_ironman_name','q_696_001'],['q_b1_18','q_696_026'],['q_b1_17','q_696_058'],['q_b1_17','q2500_06_102'],
+  ['q_tr2_117','q_696_080'],['q_b1_19','q_696_083'],['q_tr2_039','q_696_143'],['q_tr2_111','q_696_157'],['q_v3_068','q_696_158'],['q_civ_11','q_696_163'],['q_tr2_010','q_696_193'],['q_tr2_113','q_696_228'],
+  ['q_696_037','q2500_01_088'],['q_new_d_016','q2500_01_102'],['q_new_d_031','q2500_01_114'],['q_v3_021','q2500_01_133'],['q_696_097','q2500_01_137'],['q_qzd_rec_shuri','q2500_02_077'],
+  ['q2500_02_047','q2500_02_122'],['q2500_02_114','q2500_02_133'],['q2500_02_099','q2500_02_171'],['q2500_01_027','q2500_05_011'],['q_696_015','q2500_05_066'],
+  ['q_tr2_031','q2500_01_117'],['q_696_046','q2500_06_053'],['q_new_e_060','q2500_06_127'],['q_new_e_060','q2500_09_087'],['q_v3_085','q2500_10_039'],
+  ['q2500_06_196','q2500_10_064'],['q2500_10_096','q2500_10_144'],['q_696_180','q2500_10_167']
+ ];
  for(const [a,b] of explicit)if(parent.has(a)&&parent.has(b))unite(a,b);
  const groups=new Map(entries.map(q=>[q.id,root(q.id)]));
  let history=Array.isArray(initialHistory)?[...new Set(initialHistory.filter(x=>typeof x==='string'&&groups.has(x)))].slice(-6000):[];
