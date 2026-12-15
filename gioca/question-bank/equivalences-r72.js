@@ -58,5 +58,15 @@ export const CROSS_BATCH_R72 = [
  ['q_civ_2','f3'],['q_civ_3','exf8'],['q_civ_4','exf9'],
  ['q_civ_11','f9'],['q_civ_12','f2'],['q_rec_13','exf30'],
  ['q_rec_15','f16'],['q_mul_civ_1','exf43'],['q_qzd_civ_chitauri','f18'],
- ['q_qzd_civ_coulson','exf10']
+ ['q_qzd_civ_coulson','exf10'],
+ // Lotto 003
+ ["q_qzd_ven_hydra", "f28"],
+ ["q_b1_08", "f13"],
+ ["q_b1_19", "exf40"],
+ ["q_b1_21", "exf43"],
+ ["q_tr2_015", "f25"],
+ ["q_tr2_019", "exf33"],
+ ["q_tr2_023", "f6"],
+ ["q_tr2_038", "q_ref_agamotto"],
+ ["q_tr2_070", "f23"],
 ];

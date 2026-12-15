@@ -65,16 +65,16 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 5.225 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,5225);
+test('il catalogo Quiz contiene 5.247 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,5247);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1044,normal:1040,hard:1083,expert:1036,legendary:1022});
+  assert.deepEqual(counts,{easy:1051,normal:1050,hard:1091,expert:1031,legendary:1024});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[528,527,545,531,508]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[535,537,553,526,510]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -427,19 +427,19 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q_qzd_rec_shuri": "easy",
   "q_qzd_str_modok": "normal",
   "q_qzd_ven_hydra": "easy",
-  "q_qzd_ven_milano": "easy",
-  "q_tr2_037": "easy",
+  "q_qzd_ven_milano": "normal",
+  "q_tr2_037": "normal",
   "q_tr2_045": "easy",
   "q_tr2_049": "normal",
-  "q_tr2_050": "normal",
-  "q_tr2_051": "normal",
+  "q_tr2_050": "hard",
+  "q_tr2_051": "hard",
   "q_tr2_054": "normal",
   "q_tr2_055": "normal",
   "q_tr2_059": "normal",
-  "q_tr2_060": "normal",
-  "q_tr2_062": "normal",
+  "q_tr2_060": "hard",
+  "q_tr2_062": "hard",
   "q_tr2_065": "normal",
-  "q_tr2_072": "easy",
+  "q_tr2_072": "normal",
   "q_tr2_074": "normal",
   "q_tr2_081": "easy",
   "q_tr2_118": "normal",
@@ -711,7 +711,7 @@ test('R66 film editorial fixes use correct answers and retain tiers',()=>{
 
 test('R67 legendary editorial fixes preserve answers and metadata',()=>{
  const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
- for(const [id,answer] of [['q_ven_10','Jackson Norriss'],['q_oss_10','Clint Barton'],['q_tr2_079','Gemma della Mente'],['q_tr2_083','Journey Into Mystery'],['q_tr2_121','Oscar Isaac'],['q_v3_014','Henry Cavill'],['q2500_06_016','Classic Loki'],['q2500_06_021','Estrattore di aura temporale'],['q2500_06_062','Taweret'],['q2500_06_088','William Kaplan']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);assert.equal(q.difficulty,id==='q_oss_10'?'hard':'legendary',id);assert.ok(q.acceptedKeywords.includes(answer),id);}
+ for(const [id,answer] of [['q_ven_10','Jackson Norriss'],['q_oss_10','Clint Barton'],['q_tr2_079','Gemma della Mente'],['q_tr2_083','Journey Into Mystery'],['q_tr2_121','Oscar Isaac'],['q_v3_014','Henry Cavill'],['q2500_06_016','Classic Loki'],['q2500_06_021','Estrattore di aura temporale'],['q2500_06_062','Taweret'],['q2500_06_088','William Kaplan']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);assert.equal(q.difficulty,({q_oss_10:'hard',q_tr2_079:'expert'})[id]||'legendary',id);assert.ok(q.acceptedKeywords.includes(answer),id);}
 });
 
 test('R68 balances real difficulty across Film and Comics without changing tier coverage',()=>{
