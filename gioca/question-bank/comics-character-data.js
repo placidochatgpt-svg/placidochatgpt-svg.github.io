@@ -1413,21 +1413,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass19"
   },
   {
-    "id": "q_mif_538_comics_easy_084",
+    "id": "q_mif_comics_lore_p21_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Prosh (Earth-616), Dominikos Petrakis (Earth-616), Roderick Kingsley (Earth-616) e St. John Allerdyce (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale membro degli U-Foes può trasformare il proprio corpo in gas?",
     "a": [
-      "Prosh (Earth-616)",
-      "Roderick Kingsley (Earth-616)",
-      "St. John Allerdyce (Earth-616)",
-      "Dominikos Petrakis (Earth-616)"
+      "Vector",
+      "Ironclad",
+      "Vapor",
+      "X-Ray"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Prosh (Earth-616) risulta con 109 apparizioni, il conteggio più alto tra le quattro opzioni (Prosh (Earth-616): 109; Dominikos Petrakis (Earth-616): 108; Roderick Kingsley (Earth-616): 108; St. John Allerdyce (Earth-616): 108). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Prosh_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Vapor, alias Ann Darnell, può assumere una forma gassosa.",
+    "source": "https://marvel.fandom.com/wiki/U-Foes_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
     "id": "q_mif_comics_lore_p7_017",
@@ -1447,157 +1447,157 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass7"
   },
   {
-    "id": "q_mif_538_comics_easy_086",
+    "id": "q_mif_comics_lore_p21_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Clay Harder (Earth-616), Sharon Ventura (Earth-616), Nico Minoru (Earth-616) e Clive Reston (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale membro degli U-Foes possiede un corpo di metallo organico?",
     "a": [
-      "Nico Minoru (Earth-616)",
-      "Sharon Ventura (Earth-616)",
-      "Clay Harder (Earth-616)",
-      "Clive Reston (Earth-616)"
+      "Vapor",
+      "Ironclad",
+      "X-Ray",
+      "Vector"
     ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Clay Harder (Earth-616) risulta con 106 apparizioni, il conteggio più alto tra le quattro opzioni (Clay Harder (Earth-616): 106; Sharon Ventura (Earth-616): 105; Nico Minoru (Earth-616): 105; Clive Reston (Earth-616): 104). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Clay_Harder_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Ironclad ha subito una trasformazione fisica permanente.",
+    "source": "https://marvel.fandom.com/wiki/U-Foes_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_easy_087",
+    "id": "q_mif_comics_lore_p21_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Idie Okonkwo (Earth-616), Robert Frank (Earth-616), Everett Thomas (Earth-616) e Elizabeth Twoyoungmen (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale membro degli U-Foes emette radiazioni dal proprio corpo?",
     "a": [
-      "Robert Frank (Earth-616)",
-      "Elizabeth Twoyoungmen (Earth-616)",
-      "Everett Thomas (Earth-616)",
-      "Idie Okonkwo (Earth-616)"
+      "X-Ray",
+      "Vapor",
+      "Ironclad",
+      "Vector"
+    ],
+    "correct": 0,
+    "why": "X-Ray può proiettare diverse forme di radiazione.",
+    "source": "https://marvel.fandom.com/wiki/U-Foes_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_004",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale membro della Squadra Distruttrice combatte con una grande sfera da demolizione?",
+    "a": [
+      "Piledriver",
+      "Bulldozer",
+      "Wrecker",
+      "Thunderball"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Idie Okonkwo (Earth-616) risulta con 104 apparizioni, il conteggio più alto tra le quattro opzioni (Idie Okonkwo (Earth-616): 104; Robert Frank (Earth-616): 103; Everett Thomas (Earth-616): 103; Elizabeth Twoyoungmen (Earth-616): 103). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Idie_Okonkwo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Thunderball usa una sfera metallica fissata a una catena.",
+    "source": "https://marvel.fandom.com/wiki/Wrecking_Crew_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_easy_088",
+    "id": "q_mif_comics_lore_p21_005",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Danger (Earth-616), Phillip Masters (Earth-616), Joshua Foley (Earth-616) e Karl Mordo (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale membro della Squadra Distruttrice usa un elmetto rinforzato per colpire di testa?",
     "a": [
-      "Danger (Earth-616)",
-      "Karl Mordo (Earth-616)",
-      "Joshua Foley (Earth-616)",
-      "Phillip Masters (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Danger (Earth-616) risulta con 103 apparizioni, il conteggio più alto tra le quattro opzioni (Danger (Earth-616): 103; Phillip Masters (Earth-616): 102; Joshua Foley (Earth-616): 101; Karl Mordo (Earth-616): 100). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Danger_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_089",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Leiko Wu (Earth-616), Pyreus Kril (Earth-616), Yuriko Oyama (Earth-616) e Louise Grant (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Pyreus Kril (Earth-616)",
-      "Louise Grant (Earth-616)",
-      "Leiko Wu (Earth-616)",
-      "Yuriko Oyama (Earth-616)"
+      "Piledriver",
+      "Thunderball",
+      "Bulldozer",
+      "Wrecker"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Leiko Wu (Earth-616) risulta con 100 apparizioni, il conteggio più alto tra le quattro opzioni (Leiko Wu (Earth-616): 100; Pyreus Kril (Earth-616): 99; Yuriko Oyama (Earth-616): 99; Louise Grant (Earth-616): 99). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Leiko_Wu_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Bulldozer usa una protezione per la testa durante le cariche.",
+    "source": "https://nerdist.com/article/who-is-the-wrecking-crew-in-she-hulk-series-marvel-comics-history-secret-wars-connection/",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_easy_090",
+    "id": "q_mif_comics_lore_p21_006",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Grand Vizier (Asgard) (Earth-616), Bethany Cabe (Earth-616), Jimaine Szardos (Earth-616) e Frankie Raye (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale membro della Squadra Distruttrice è caratterizzato da pugni giganteschi?",
     "a": [
-      "Grand Vizier (Asgard) (Earth-616)",
-      "Bethany Cabe (Earth-616)",
-      "Jimaine Szardos (Earth-616)",
-      "Frankie Raye (Earth-616)"
+      "Wrecker",
+      "Piledriver",
+      "Thunderball",
+      "Bulldozer"
+    ],
+    "correct": 1,
+    "why": "Piledriver combatte soprattutto con i suoi enormi pugni.",
+    "source": "https://nerdist.com/article/who-is-the-wrecking-crew-in-she-hulk-series-marvel-comics-history-secret-wars-connection/",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_007",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale nemico dei Fantastici Quattro usa pupazzi per controllare le persone?",
+    "a": [
+      "Puppet Master",
+      "Mad Thinker",
+      "Wizard",
+      "Trapster"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Grand Vizier (Asgard) (Earth-616) risulta con 99 apparizioni, il conteggio più alto tra le quattro opzioni (Grand Vizier (Asgard) (Earth-616): 99; Bethany Cabe (Earth-616): 98; Jimaine Szardos (Earth-616): 98; Frankie Raye (Earth-616): 98). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Grand_Vizier_(Asgard)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il Burattinaio controlla le vittime attraverso effigi modellate in argilla radioattiva.",
+    "source": "https://www.comics.org/issue/25841/?issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_easy_091",
+    "id": "q_mif_comics_lore_p21_008",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Victoria Hand (Earth-616), Margaret Carter (Earth-616), Ghost (Earth-616) e Clay Quartermain (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale capacità permette all'Uomo Impossibile di assumere l'aspetto di oggetti e persone?",
     "a": [
-      "Victoria Hand (Earth-616)",
-      "Ghost (Earth-616)",
-      "Clay Quartermain (Earth-616)",
-      "Margaret Carter (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Victoria Hand (Earth-616) risulta con 98 apparizioni, il conteggio più alto tra le quattro opzioni (Victoria Hand (Earth-616): 98; Margaret Carter (Earth-616): 97; Ghost (Earth-616): 97; Clay Quartermain (Earth-616): 97). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Victoria_Hand_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_092",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Carlie Cooper (Earth-616), Blastaar (Earth-616), Jericho Drumm (Earth-616) e Paul Duval (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Blastaar (Earth-616)",
-      "Paul Duval (Earth-616)",
-      "Jericho Drumm (Earth-616)",
-      "Carlie Cooper (Earth-616)"
+      "Diventare invisibile",
+      "Leggere la mente",
+      "Controllare il tempo",
+      "Mutare forma"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Carlie Cooper (Earth-616) risulta con 97 apparizioni, il conteggio più alto tra le quattro opzioni (Carlie Cooper (Earth-616): 97; Blastaar (Earth-616): 96; Jericho Drumm (Earth-616): 96; Paul Duval (Earth-616): 96). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Carlie_Cooper_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "L'alieno modifica la struttura molecolare del proprio corpo.",
+    "source": "https://www.marveldirectory.com/individuals/i/impossiblemanandwoman.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_easy_093",
+    "id": "q_mif_comics_lore_p21_009",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Ruth Aldine (Earth-616), Luna Maximoff (Earth-616), Silhouette Chord (Earth-616) e Azura (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Che tipo di essere è Dragon Man nei fumetti dei Fantastici Quattro?",
     "a": [
-      "Ruth Aldine (Earth-616)",
-      "Luna Maximoff (Earth-616)",
-      "Silhouette Chord (Earth-616)",
-      "Azura (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Ruth Aldine (Earth-616) risulta con 96 apparizioni, il conteggio più alto tra le quattro opzioni (Ruth Aldine (Earth-616): 96; Luna Maximoff (Earth-616): 95; Silhouette Chord (Earth-616): 95; Azura (Earth-616): 95). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ruth_Aldine_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_094",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Cyclone (Horse) (Earth-616), Attuma (Earth-616), Sally Blevins (Earth-616) e Patricia Tilby (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Attuma (Earth-616)",
-      "Patricia Tilby (Earth-616)",
-      "Cyclone (Horse) (Earth-616)",
-      "Sally Blevins (Earth-616)"
+      "Un mutante",
+      "Un simbionte",
+      "Un androide",
+      "Un Inumano"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Cyclone (Horse) (Earth-616) risulta con 95 apparizioni, il conteggio più alto tra le quattro opzioni (Cyclone (Horse) (Earth-616): 95; Attuma (Earth-616): 94; Sally Blevins (Earth-616): 94; Patricia Tilby (Earth-616): 93). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Cyclone_(Horse)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Dragon Man è una creatura artificiale costruita in laboratorio.",
+    "source": "https://www.comics.org/issue/18970/",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_010",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale criminale dei Fantastici Quattro manipola le emozioni con un dispositivo tecnologico?",
+    "a": [
+      "Diablo",
+      "Psycho-Man",
+      "Trapster",
+      "Blastaar"
+    ],
+    "correct": 1,
+    "why": "Psycho-Man utilizza il Control-Box per indurre emozioni.",
+    "source": "https://marvel.fandom.com/wiki/Psycho-Man_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
     "id": "q_mif_538_comics_easy_095",
@@ -6309,191 +6309,191 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_expert_110",
+    "id": "q_mif_comics_lore_p21_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Penny Pennington (Earth-616) nel catalogo storico?",
+    "q": "Quale membro degli U-Foes organizza la spedizione spaziale che conferisce i poteri al gruppo?",
     "a": [
-      "Novembre 1952",
-      "Settembre 1964",
-      "Aprile 1964",
-      "Marzo 1941"
+      "Simon Utrecht",
+      "Jimmy Darnell",
+      "Michael Steel",
+      "Ann Darnell"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Novembre 1952 come data della prima apparizione di Penny Pennington (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Penny_Pennington_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Utrecht finanzia e organizza la missione che trasforma i quattro.",
+    "source": "https://marvel.fandom.com/wiki/Incredible_Hulk_Vol_1_254",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_expert_111",
+    "id": "q_mif_comics_lore_p21_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Tryco Slatterus (Earth-616) nel catalogo storico?",
+    "q": "A quale squadra di eroi si ispira l'esperimento spaziale degli U-Foes?",
     "a": [
-      "Ottobre 1982",
-      "Novembre 1961",
-      "Marzo 1963",
-      "Maggio 1975"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Ottobre 1982 come data della prima apparizione di Tryco Slatterus (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Tryco_Slatterus_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_112",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Changeling (Earth-616) nel catalogo storico?",
-    "a": [
-      "Agosto 1967",
-      "Maggio 1975",
-      "Aprile 1964",
-      "Novembre 1950"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Agosto 1967 come data della prima apparizione di Changeling (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Changeling_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_113",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Carmella Unuscione (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1963",
-      "Marzo 1993",
-      "Maggio 1975",
-      "Novembre 1950"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Marzo 1993 come data della prima apparizione di Carmella Unuscione (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Carmella_Unuscione_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_114",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ozymandias (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1941",
-      "Maggio 1975",
-      "Agosto 1962",
-      "Maggio 1996"
+      "Alpha Flight",
+      "Avengers",
+      "X-Men",
+      "Fantastici Quattro"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Maggio 1996 come data della prima apparizione di Ozymandias (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ozymandias_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Utrecht cerca di replicare l'esposizione ai raggi cosmici dei Fantastici Quattro.",
+    "source": "https://marvel.fandom.com/wiki/James_Darnell_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_expert_115",
+    "id": "q_mif_comics_lore_p21_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Harold Harold (Earth-616) nel catalogo storico?",
+    "q": "In quale albo debuttano gli U-Foes della Terra-616?",
     "a": [
-      "Novembre 1950",
-      "Ottobre 1975",
-      "Ottobre 1974",
-      "Agosto 1962"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Ottobre 1975 come data della prima apparizione di Harold Harold (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Harold_Harold_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_116",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Madcap (Earth-616) nel catalogo storico?",
-    "a": [
-      "Settembre 1964",
-      "Agosto 1962",
-      "Aprile 1964",
-      "Luglio 1985"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Luglio 1985 come data della prima apparizione di Madcap (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Madcap_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_117",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Master Order (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1961",
-      "Settembre 1963",
-      "Dicembre 1977",
-      "Marzo 1941"
+      "Incredible Hulk #180",
+      "Incredible Hulk #271",
+      "Incredible Hulk #254",
+      "Incredible Hulk #340"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Dicembre 1977 come data della prima apparizione di Master Order (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Master_Order_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il gruppo debutta nel numero 254 della serie The Incredible Hulk.",
+    "source": "https://www.comics.org/issue/34919/",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_expert_118",
+    "id": "q_mif_comics_lore_p21_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Inez Temple (Earth-616) nel catalogo storico?",
+    "q": "Quale legame di parentela unisce Vapor e X-Ray degli U-Foes?",
     "a": [
-      "Novembre 1950",
-      "Maggio 1962",
-      "Novembre 1961",
-      "Maggio 2002"
+      "Sono padre e figlia",
+      "Sono fratello e sorella",
+      "Sono cugini",
+      "Sono madre e figlio"
     ],
-    "correct": 3,
-    "why": "Il dataset storico indica Maggio 2002 come data della prima apparizione di Inez Temple (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Inez_Temple_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Ann Darnell è la sorella maggiore di Jimmy.",
+    "source": "https://marvel.fandom.com/wiki/U-Foes_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_expert_119",
+    "id": "q_mif_comics_lore_p21_015",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Peotor (Earth-616) nel catalogo storico?",
+    "q": "Quale membro della Squadra Distruttrice è il fisico Eliot Franklin?",
     "a": [
-      "Marzo 1963",
-      "Marzo 1941",
-      "Aprile 1963",
-      "Novembre 1961"
-    ],
-    "correct": 2,
-    "why": "Il dataset storico indica Aprile 1963 come data della prima apparizione di Peotor (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Peotor_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_120",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Goddess (Earth-616) nel catalogo storico?",
-    "a": [
-      "Luglio 1992",
-      "Marzo 1941",
-      "Settembre 1964",
-      "Marzo 1963"
+      "Thunderball",
+      "Wrecker",
+      "Piledriver",
+      "Bulldozer"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Luglio 1992 come data della prima apparizione di Goddess (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Goddess_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Franklin è lo scienziato che assume il nome Thunderball.",
+    "source": "https://marvel.fandom.com/wiki/Eliot_Franklin_%28Thunderball%29_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_016",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale squadra di eroi affronta la Squadra Distruttrice quando quest'ultima cerca di recuperare l'ordigno smarrito da Eliot Franklin?",
+    "a": [
+      "Gli X-Men",
+      "I Vendicatori della Costa Ovest",
+      "I Fantastici Quattro",
+      "I Difensori"
+    ],
+    "correct": 3,
+    "why": "La prima storia del gruppo lo contrappone ai Difensori.",
+    "source": "https://marvel.fandom.com/wiki/Wrecking_Crew_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_017",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale pianeta è il mondo natale dell'Uomo Impossibile?",
+    "a": [
+      "Sakaar",
+      "Klyntar",
+      "Poppup",
+      "Hala"
+    ],
+    "correct": 2,
+    "why": "L'Uomo Impossibile appartiene alla popolazione di Poppup.",
+    "source": "https://www.marveldirectory.com/individuals/i/impossiblemanandwoman.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_018",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale antagonista dà vita a Dragon Man nel suo albo di esordio?",
+    "a": [
+      "Psycho-Man",
+      "Diablo",
+      "Mad Thinker",
+      "Wizard"
+    ],
+    "correct": 1,
+    "why": "L'alchimista Diablo anima la creatura artificiale.",
+    "source": "https://sites.lsa.umich.edu/bcoppola/2018/05/10/fantastic-four-35-p-8-february-1965/",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_019",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale parentela lega Puppet Master ad Alicia Masters?",
+    "a": [
+      "È il suo patrigno",
+      "È suo fratello",
+      "È suo zio",
+      "È suo nonno"
+    ],
+    "correct": 0,
+    "why": "Phillip Masters è il patrigno di Alicia.",
+    "source": "https://www.comics.org/issue/25841/?issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_020",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Da quale realtà in miniatura proviene Psycho-Man?",
+    "a": [
+      "La Dimensione Oscura",
+      "La Zona Negativa",
+      "Il Limbo",
+      "Il Microverso"
+    ],
+    "correct": 3,
+    "why": "Psycho-Man governa mondi di dimensioni microscopiche.",
+    "source": "https://marvel.fandom.com/wiki/Psycho-Man_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_021",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale identità civile corrisponde a Uomo Molecola?",
+    "a": [
+      "Bentley Wittman",
+      "Phillip Masters",
+      "Owen Reece",
+      "Simon Utrecht"
+    ],
+    "correct": 2,
+    "why": "Owen Reece assume l'identità di Molecule Man dopo un incidente.",
+    "source": "https://marvel.fandom.com/wiki/Owen_Reece_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
     "id": "q_mif_538_comics_expert_121",
@@ -8706,191 +8706,191 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass20"
   },
   {
-    "id": "q_mif_538_comics_legendary_095",
+    "id": "q_mif_comics_lore_p21_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Peter van Zante (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale numero di Defenders racconta l'origine della Squadra Distruttrice dopo il cameo del numero 17?",
     "a": [
-      "31",
-      "28",
-      "30",
-      "36"
+      "Numero 20",
+      "Numero 18",
+      "Numero 25",
+      "Numero 32"
+    ],
+    "correct": 1,
+    "why": "Defenders #18 ricostruisce la nascita del gruppo e la condivisione dei poteri.",
+    "source": "https://marvel.fandom.com/wiki/Defenders_Vol_1_18",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_023",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale oggetto tenta di recuperare la Squadra Distruttrice nella sua storia d'esordio?",
+    "a": [
+      "Una bomba gamma",
+      "Un Cubo Cosmico",
+      "Una gemma dell'Infinito",
+      "Una bomba alla nega-energia"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Peter van Zante (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Peter_van_Zante_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La prima missione del gruppo è legata a un ordigno progettato da Franklin.",
+    "source": "https://marvel.fandom.com/wiki/Defenders_Vol_1_18",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_legendary_096",
+    "id": "q_mif_comics_lore_p21_024",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jeff Wilde (Earth-616) nel censimento Marvel del 2014?",
+    "q": "A quale impresa appartengono gli edifici presi di mira dalla Squadra Distruttrice alla sua prima apparizione?",
     "a": [
-      "36",
-      "25",
-      "31",
-      "32"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Jeff Wilde (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jeff_Wilde_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_097",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Charles Little Sky (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "32",
-      "36",
-      "31"
+      "Stark International",
+      "Roxxon",
+      "Rand-Meachum",
+      "Richmond Enterprises"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Charles Little Sky (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Charles_Little_Sky_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il gruppo danneggia gli immobili di Richmond Enterprises mentre cerca l'ordigno.",
+    "source": "https://marvel.fandom.com/wiki/Wrecking_Crew_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_legendary_098",
+    "id": "q_mif_comics_lore_p21_025",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Stellaris (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale forma di radiazione permette a X-Ray di riportare Hulk allo stato di Bruce Banner?",
     "a": [
-      "31",
-      "26",
-      "29",
-      "34"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Stellaris (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Stellaris_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_099",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Doris Evans (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "37",
-      "26",
-      "31",
-      "30"
+      "Raggi cosmici",
+      "Raggi ultravioletti",
+      "Raggi gamma negativi",
+      "Radiazione infrarossa"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Doris Evans (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Doris_Evans_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "X-Ray può annullare temporaneamente la trasformazione di Hulk mediante raggi gamma negativi.",
+    "source": "https://marvel.fandom.com/wiki/U-Foes_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_legendary_100",
+    "id": "q_mif_comics_lore_p21_026",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Bennett Brant (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo di Incredible Hulk del 1982 viene spiegata la sopravvivenza degli U-Foes dopo la loro apparente morte all'esordio?",
     "a": [
-      "31",
-      "29",
-      "37",
-      "30"
+      "Numero 281",
+      "Numero 277",
+      "Numero 289",
+      "Numero 295"
+    ],
+    "correct": 1,
+    "why": "Il numero 277 ricostruisce il ritorno degli U-Foes.",
+    "source": "https://marvel.fandom.com/wiki/Incredible_Hulk_Vol_1_277",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_027",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale altro criminale si allea con il Pensatore Pazzo per mettere gli X-Men contro i Fantastici Quattro?",
+    "a": [
+      "Puppet Master",
+      "Diablo",
+      "Mole Man",
+      "Blastaar"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Bennett Brant (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bennett_Brant_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il Burattinaio collabora con il Pensatore nell'avventura dei due gruppi.",
+    "source": "https://marvel.fandom.com/wiki/Awesome_Android_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_legendary_101",
+    "id": "q_mif_comics_lore_p21_028",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jared Corbo (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo esordisce Dragon Man, nell'avventura in cui Diablo semina il caos all'Empire State University?",
     "a": [
-      "36",
-      "29",
-      "31",
-      "32"
+      "Fantastic Four #24",
+      "Fantastic Four #42",
+      "Fantastic Four #53",
+      "Fantastic Four #35"
+    ],
+    "correct": 3,
+    "why": "Il debutto dell'androide avviene nel numero 35 della serie classica.",
+    "source": "https://www.comics.org/issue/18970/",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_029",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale entità cosmica si nutre del pianeta natale dell'Uomo Impossibile?",
+    "a": [
+      "Ego",
+      "Abraxas",
+      "Galactus",
+      "Amatsu-Mikaboshi"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Jared Corbo (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jared_Corbo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "I Poppupiani indirizzano il divoratore di mondi verso Poppup.",
+    "source": "https://www.marveldirectory.com/individuals/i/impossiblemanandwoman.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_legendary_102",
+    "id": "q_mif_comics_lore_p21_030",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Maris Morlak (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo l'Uomo Impossibile si presenta negli uffici Marvel per chiedere una serie a fumetti tutta sua?",
     "a": [
-      "31",
-      "35",
-      "33",
-      "28"
+      "Fantastic Four #150",
+      "Fantastic Four #176",
+      "Fantastic Four #198",
+      "Fantastic Four #210"
+    ],
+    "correct": 1,
+    "why": "Il numero 176 contiene la visita agli uffici della casa editrice.",
+    "source": "https://collection.id/catalog/series/fantastic-four-1961/176",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
+  },
+  {
+    "id": "q_mif_comics_lore_p21_031",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale nome adotta Sue Richards sotto l'influsso di Hate-Monger e Psycho-Man in Fantastic Four #280?",
+    "a": [
+      "Malice",
+      "Dreadknight",
+      "Dark Phoenix",
+      "Madame Masque"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Maris Morlak (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Maris_Morlak_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Sue appare come Malice dopo essere stata manipolata emotivamente.",
+    "source": "https://comicsbox.it/albo/F41_280",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_legendary_103",
+    "id": "q_mif_comics_lore_p21_032",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Electro (Robot) (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale alleato esterno compare in Fantastic Four #281 durante lo scontro del gruppo con Sue Richards nei panni di Malice?",
     "a": [
-      "36",
-      "32",
-      "37",
-      "31"
+      "Spider-Man",
+      "Luke Cage",
+      "Iron Fist",
+      "Daredevil"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Electro (Robot) (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Electro_(Robot)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_104",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Samantha Parrington (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "34",
-      "28",
-      "30"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Samantha Parrington (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Samantha_Parrington_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_105",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Slaymaster (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "35",
-      "32",
-      "33",
-      "31"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Slaymaster (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Slaymaster_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Matt Murdock interviene nell'avventura del numero 281.",
+    "source": "https://www.comics.org/issue/40329/",
+    "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
     "id": "q_mif_538_comics_legendary_106",
