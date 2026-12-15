@@ -240,21 +240,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215"
   },
   {
-    "id": "q_mif_538_comics_easy_015",
+    "id": "q_mif_comics_lore_p6_010",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Tra Patricia Walker (Earth-616), Human Torch (Android) (Earth-616), Loki Laufeyson (Earth-616) e Brian Braddock (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale albo appare per la prima volta Trikon, l'entità legata a Maximus e agli Alpha Primitives?",
     "a": [
-      "Loki Laufeyson (Earth-616)",
-      "Brian Braddock (Earth-616)",
-      "Patricia Walker (Earth-616)",
-      "Human Torch (Android) (Earth-616)"
+      "Fantastic Four #45",
+      "Inhumans (1975) #1",
+      "Amazing Adventures (seconda serie) #9",
+      "Fantastic Four #59"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Patricia Walker (Earth-616) risulta con 550 apparizioni, il conteggio più alto tra le quattro opzioni (Patricia Walker (Earth-616): 550; Human Torch (Android) (Earth-616): 548; Loki Laufeyson (Earth-616): 532; Brian Braddock (Earth-616): 528). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Patricia_Walker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Trikon debutta in Amazing Adventures (vol. 2) #9 del 1971.",
+    "source": "https://marvel.fandom.com/wiki/Trikon_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
     "id": "q_mif_comics_lore_20261215_015",
@@ -478,21 +478,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass4"
   },
   {
-    "id": "q_mif_538_comics_easy_029",
+    "id": "q_mif_comics_lore_p6_011",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Tra Edward Brock (Earth-616), MacDonald Gargan (Earth-616), Mephisto (Earth-616) e Tabitha Smith (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Dopo lo scambio dei poteri causato dalla macchina di Jakal, quale identità assume Katie Power quando acquisisce il volo di Julie?",
     "a": [
-      "MacDonald Gargan (Earth-616)",
-      "Mephisto (Earth-616)",
-      "Tabitha Smith (Earth-616)",
-      "Edward Brock (Earth-616)"
+      "Counterweight",
+      "Molecula",
+      "Destroyer",
+      "Starstreak"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Edward Brock (Earth-616) risulta con 318 apparizioni, il conteggio più alto tra le quattro opzioni (Edward Brock (Earth-616): 318; MacDonald Gargan (Earth-616): 317; Mephisto (Earth-616): 316; Tabitha Smith (Earth-616): 316). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Edward_Brock_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "In quel preciso scambio Katie eredita il potere di volare e usa il nome Starstreak.",
+    "source": "https://www.marveldirectory.com/group.php?slug=power-pack-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
     "id": "q_mif_comics_lore_p4_006",
@@ -699,106 +699,106 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_easy_042",
+    "id": "q_mif_comics_lore_p6_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Megan Gwynn (Earth-616), Kyle Richmond (Earth-616), Tyrone Johnson (Earth-616) e Karen Page (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Nei fumetti degli Inumani, quale abilità contraddistingue Karnak?",
     "a": [
-      "Megan Gwynn (Earth-616)",
-      "Tyrone Johnson (Earth-616)",
-      "Kyle Richmond (Earth-616)",
-      "Karen Page (Earth-616)"
+      "Individuare i punti deboli",
+      "Assorbire l'elettricità",
+      "Generare campi di forza",
+      "Manipolare il metallo"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Megan Gwynn (Earth-616) risulta con 229 apparizioni, il conteggio più alto tra le quattro opzioni (Megan Gwynn (Earth-616): 229; Kyle Richmond (Earth-616): 227; Tyrone Johnson (Earth-616): 226; Karen Page (Earth-616): 226). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Megan_Gwynn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Karnak è addestrato a riconoscere e sfruttare le debolezze di oggetti, avversari e strategie.",
+    "source": "https://comicbook.com/marvel/news/marvels-the-inhumans-who-is-the-inhuman-royal-family/",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
-    "id": "q_mif_538_comics_easy_043",
+    "id": "q_mif_comics_lore_p6_012",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Tra Maxwell Dillon (Earth-616), Anna May (Earth-616), Vlad Dracula (Earth-616) e Tandy Bowen (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Durante la spedizione dei reali Inumani alla ricerca del Primagen, quale membro si sacrifica per permettere agli altri di fuggire dai Progenitori?",
     "a": [
-      "Vlad Dracula (Earth-616)",
-      "Tandy Bowen (Earth-616)",
-      "Anna May (Earth-616)",
-      "Maxwell Dillon (Earth-616)"
-    ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Maxwell Dillon (Earth-616) risulta con 225 apparizioni, il conteggio più alto tra le quattro opzioni (Maxwell Dillon (Earth-616): 225; Anna May (Earth-616): 224; Vlad Dracula (Earth-616): 223; Tandy Bowen (Earth-616): 222). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Maxwell_Dillon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_044",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Monet St. Croix (Earth-616), Gamora (Earth-616), Amara Aquilla (Earth-616) e Julia Carpenter (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Amara Aquilla (Earth-616)",
-      "Julia Carpenter (Earth-616)",
-      "Monet St. Croix (Earth-616)",
-      "Gamora (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Monet St. Croix (Earth-616) risulta con 221 apparizioni, il conteggio più alto tra le quattro opzioni (Monet St. Croix (Earth-616): 221; Gamora (Earth-616): 218; Amara Aquilla (Earth-616): 217; Julia Carpenter (Earth-616): 212). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Monet_St._Croix_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_045",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Jane Foster (Earth-616), Mortimer Toynbee (Earth-616), Scott Lang (Earth-616) e Paige Guthrie (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Mortimer Toynbee (Earth-616)",
-      "Jane Foster (Earth-616)",
-      "Paige Guthrie (Earth-616)",
-      "Scott Lang (Earth-616)"
-    ],
-    "correct": 1,
-    "why": "Nel censimento storico del 2014, Jane Foster (Earth-616) risulta con 211 apparizioni, il conteggio più alto tra le quattro opzioni (Jane Foster (Earth-616): 211; Mortimer Toynbee (Earth-616): 210; Scott Lang (Earth-616): 209; Paige Guthrie (Earth-616): 207). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jane_Foster_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_046",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Benjamin Parker (Earth-616), Erik Josten (Earth-616), Jeanne-Marie Beaubier (Earth-616) e Carl Creel (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Benjamin Parker (Earth-616)",
-      "Jeanne-Marie Beaubier (Earth-616)",
-      "Erik Josten (Earth-616)",
-      "Carl Creel (Earth-616)"
+      "Gorgon",
+      "Karnak",
+      "Triton",
+      "Maximus"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Benjamin Parker (Earth-616) risulta con 205 apparizioni, il conteggio più alto tra le quattro opzioni (Benjamin Parker (Earth-616): 205; Erik Josten (Earth-616): 204; Jeanne-Marie Beaubier (Earth-616): 203; Carl Creel (Earth-616): 202). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Benjamin_Parker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Gorgon rimane indietro per consentire agli altri di allontanarsi con i campioni di Primagen.",
+    "source": "https://marvel.fandom.com/wiki/Maximus_Boltagon_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
-    "id": "q_mif_538_comics_easy_047",
+    "id": "q_mif_comics_lore_p6_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Gloria Grant (Earth-616), Michael Twoyoungmen (Earth-616), Hope Summers (Earth-616) e Eric Masterson (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale membro della famiglia reale degli Inumani è adattato alla vita sott'acqua?",
     "a": [
-      "Michael Twoyoungmen (Earth-616)",
-      "Hope Summers (Earth-616)",
-      "Eric Masterson (Earth-616)",
-      "Gloria Grant (Earth-616)"
+      "Maximus",
+      "Gorgon",
+      "Triton",
+      "Karnak"
+    ],
+    "correct": 2,
+    "why": "La trasformazione di Triton gli consente di respirare e sopravvivere nelle profondità marine.",
+    "source": "https://comicbook.com/marvel/news/marvels-the-inhumans-who-is-the-inhuman-royal-family/",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
+  },
+  {
+    "id": "q_mif_comics_lore_p6_003",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale membro del Power Pack riceve originariamente il controllo della gravità?",
+    "a": [
+      "Katie Power",
+      "Alex Power",
+      "Julie Power",
+      "Jack Power"
+    ],
+    "correct": 1,
+    "why": "Alla nascita del gruppo Alex ottiene la capacità di modificare la gravità.",
+    "source": "https://marvel.fandom.com/wiki/Power_Pack_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
+  },
+  {
+    "id": "q_mif_comics_lore_p6_004",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale abilità riceve originariamente Katie Power, detta Energizer?",
+    "a": [
+      "Controllo della gravità",
+      "Volo accelerato",
+      "Variazione della densità",
+      "Assorbimento e rilascio di energia"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Gloria Grant (Earth-616) risulta con 202 apparizioni, il conteggio più alto tra le quattro opzioni (Gloria Grant (Earth-616): 202; Michael Twoyoungmen (Earth-616): 200; Hope Summers (Earth-616): 200; Eric Masterson (Earth-616): 198). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Gloria_Grant_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Katie può accumulare energia e liberarla sotto forma di scariche.",
+    "source": "https://www.marveldirectory.com/group.php?slug=power-pack-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
+  },
+  {
+    "id": "q_mif_comics_lore_p6_005",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale capacità caratterizza Jack Power quando assume per la prima volta il nome Mass Master?",
+    "a": [
+      "Modificare la propria densità",
+      "Controllare la gravità",
+      "Assorbire l'energia",
+      "Volare a velocità supersonica"
+    ],
+    "correct": 0,
+    "why": "Jack può alterare la densità del proprio corpo, anche assumendo una forma gassosa.",
+    "source": "https://marvel.fandom.com/wiki/Power_Pack_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
     "id": "q_mif_538_comics_easy_048",
@@ -1668,21 +1668,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_easy_099",
+    "id": "q_mif_comics_lore_p6_008",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Tra Karolina Dean (Earth-616), Bastion (Earth-616), Laynia Petrovna (Earth-616) e Satana Hellstrom (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale luogo di Los Angeles i Runaways si riuniscono per organizzare la ricerca delle prove contro i genitori?",
     "a": [
-      "Karolina Dean (Earth-616)",
-      "Laynia Petrovna (Earth-616)",
-      "Satana Hellstrom (Earth-616)",
-      "Bastion (Earth-616)"
+      "Griffith Observatory",
+      "Bradbury Building",
+      "Hollywood Bowl",
+      "Union Station"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Karolina Dean (Earth-616) risulta con 86 apparizioni, il conteggio più alto tra le quattro opzioni (Karolina Dean (Earth-616): 86; Bastion (Earth-616): 85; Laynia Petrovna (Earth-616): 84; Satana Hellstrom (Earth-616): 84). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Karolina_Dean_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "I ragazzi si incontrano all'osservatorio Griffith prima di cercare prove nelle abitazioni delle famiglie.",
+    "source": "https://marvel.fandom.com/wiki/Runaways_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
     "id": "q_mif_538_comics_easy_100",
@@ -1906,21 +1906,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "fivethirtyeight-marvel-wikia-2014"
   },
   {
-    "id": "q_mif_538_comics_easy_113",
+    "id": "q_mif_comics_lore_p6_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Tra Criti Noll (Clone) (Earth-616), Basil Sandhurst (Earth-616), Rita DeMara (Earth-616) e Calvin Rankin (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Con quale creatura Maximus provoca una rivolta degli Alpha Primitives ad Attilan?",
     "a": [
-      "Basil Sandhurst (Earth-616)",
-      "Calvin Rankin (Earth-616)",
-      "Rita DeMara (Earth-616)",
-      "Criti Noll (Clone) (Earth-616)"
+      "The Unspoken",
+      "Trikon",
+      "Korath",
+      "Plex Intelligence"
     ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Criti Noll (Clone) (Earth-616) risulta con 68 apparizioni, il conteggio più alto tra le quattro opzioni (Criti Noll (Clone) (Earth-616): 68; Basil Sandhurst (Earth-616): 67; Rita DeMara (Earth-616): 67; Calvin Rankin (Earth-616): 67). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Criti_Noll_(Clone)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Maximus manipola tre Alpha Primitives che, dopo la Terrigenesi, assumono la forma collettiva di Trikon.",
+    "source": "https://marvel.fandom.com/wiki/Trikon_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
     "id": "q_mif_538_comics_easy_114",
@@ -2994,38 +2994,38 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass5"
   },
   {
-    "id": "q_mif_538_comics_normal_046",
+    "id": "q_mif_comics_lore_p6_006",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jerry Sledge (Earth-616)?",
+    "q": "Come si chiama l'astronave senziente che aiuta i fratelli del Power Pack?",
     "a": [
-      "2008",
-      "2011",
-      "2005",
-      "2007"
+      "Ship",
+      "Friday",
+      "Kymellia",
+      "Skuttlebutt"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jerry Sledge (Earth-616) con una prima apparizione nel 2008. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jerry_Sledge_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Friday è l'astronave intelligente del Kymelliano Aelfyre Whitemane, alleata del gruppo.",
+    "source": "https://www.marveldirectory.com/group.php?slug=power-pack-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
-    "id": "q_mif_538_comics_normal_047",
+    "id": "q_mif_comics_lore_p6_007",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jason Powell (Earth-616)?",
+    "q": "Quale tecnologia sviluppa James Power, padre dei quattro fratelli del Power Pack?",
     "a": [
-      "1991",
-      "1996",
-      "1993",
-      "1992"
+      "Un generatore di portali temporali",
+      "Un reattore ad arco",
+      "Un dispositivo di conversione materia-antimateria",
+      "Un acceleratore di mutazioni"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jason Powell (Earth-616) con una prima apparizione nel 1991. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jason_Powell_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "L'invenzione di James può convertire materia in antimateria e mette in moto gli eventi dell'origine del gruppo.",
+    "source": "https://marvel.fandom.com/wiki/Power_Pack_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
     "id": "q_mif_538_comics_normal_048",

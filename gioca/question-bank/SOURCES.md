@@ -65,3 +65,8 @@ Sostituite 26 domande del censimento storico e 6 domande importate ripetitive o 
 ## Quinta revisione editoriale — 15 dicembre 2026
 
 Sostituite 34 domande del censimento storico e 4 domande importate ripetitive o poco informative. 38 nuove voci su Spider-Man 2099, le Spider-Woman, Alpha Flight, New Warriors e Guardiani originari, con fonti puntuali consultate (Marvel Database, Marvel Comics, GCD, schede di continuity e albi). Conteggi per livello invariati. Le domande su fonti secondarie rimangono soggette alla revisione semantica integrale.
+
+
+## Sesta revisione editoriale — 15 dicembre 2026
+
+Sostituite 12 domande statistiche con quesiti originali su Power Pack, Inumani e Runaways, conservando il livello di ciascun record sostituito. Fonti puntuali consultate: Marvel Database, MarvelDirectory e ComicBook.com. Avanzamento sostituzione del censimento storico: 114/566 (20.14%), 452 rimanenti. Verifiche locali della banca: ID e testi normalizzati univoci, quattro opzioni distinte, indici validi; nessuna attestazione di revisione integrale o di collaudo browser.
