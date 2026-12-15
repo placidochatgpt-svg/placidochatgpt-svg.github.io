@@ -1,3 +1,14 @@
+# Quiz a tempo — checkpoint incrementale R78 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa da R77 `73e0e3c42abe63dfc3e96ff9b9e5e2ec279f1431`. Lotto 009: 40 schede, q2500_01_156–q2500_01_190 e q2500_02_001–q2500_02_005. Confrontate con fonti narrative e cast effettivamente consultati (Wikipedia, Marvel Database, wiki MCU, TheWrap e altre fonti editoriali); riferimenti registrati per ID. 31 schede riformulate/corrette; 1 riclassificazione; 5 risposte testuali modificate; 0 indici di risposta modificati. Corretti i quesiti ambigui su Heimdall/Loki, Corvus Glaive/Proxima Midnight, Bifrost/Stormbreaker; la confusione fra telecinesi e controllo mentale, Hulk e Banner in Hulkbuster, la cronologia della battuta finale di Strange, e la famiglia sotto copertura di Black Widow. Sostituito un quesito ripetitivo su Sakaar con il ruolo della registrazione di Natasha. Nessuna aggiunta o eliminazione. Le fonti secondarie non equivalgono a certificazione primaria completa.
+
+- Copertura documentata: 1058 / 5.277 (20,05% arrotondato); restano 4.219 schede. Lotto 009: 80/100 registrate. Ripresa: q2500_02_006.
+- Confrontati i 40 hash di partenza con il registro R77, ricalcolati dopo le modifiche, verificati stem, quattro opzioni distinte, indice valido e spiegazione. Controllato che i 40 stem non coincidano fra loro o con altri stem normalizzati nel file Film importato; non è una verifica globale dei duplicati.
+- Delta nominale di difficoltà Film R78: {"normal":-1,"hard":1}. Nessuna uscita dal livello Facile in questo segmento. Resta necessario riequilibrare e verificare globalmente gruppi effettivi, soglie ed equivalenze. Nessuna suite Node/Chromium eseguita in questa sessione. Restano suite completa, simulazioni, duplicati semantici, XP/classifiche/account/prestazioni e collaudo finale.
+- Nessuna modifica a main, al database di produzione, agli account o allo staging.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R77 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa da R76 `943d1464f34b290acc14c65be7283b6fb2e1fb3e`. Lotto 009, ID q2500_01_116–q2500_01_155: 40 schede confrontate con fonti individualmente registrate (trame/cast, ILM per lo scontro all'aeroporto, CinemaBlend con dichiarazione di James Gunn, wiki specialistiche). 37 schede riformulate/corrette; 3 riclassificate; 13 risposte testuali modificate; 1 indice di risposta modificato. Corrette le premesse su T'Challa, Ayesha, Kraglin, il decathlon di Peter, la provenienza del nucleo Chitauri e l'arrivo di Thor su Sakaar. Sostituiti tre quesiti ripetitivi (132,136,154) con altri fatti della trama; eliminata la doppia risposta valida nel quesito su Dormammu. Nessuna aggiunta o eliminazione di schede. Le fonti secondarie non equivalgono a certificazione primaria completa.
