@@ -3572,89 +3572,89 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_normal_080",
+    "id": "q_mif_comics_lore_p12_001",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di James Wilson (Earth-616)?",
+    "q": "Quale coppia dirige l'accademia di Generation X all'inizio della serie del 1994?",
     "a": [
-      "1969",
-      "1975",
-      "1970",
-      "1965"
-    ],
-    "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra James Wilson (Earth-616) con una prima apparizione nel 1970. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/James_Wilson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_081",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Maki Matsumoto (Earth-616)?",
-    "a": [
-      "2010",
-      "2008",
-      "2003",
-      "2004"
+      "Ciclope e Jean Grey",
+      "Banshee ed Emma Frost",
+      "Tempesta e Wolverine",
+      "Xavier e Magneto"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Maki Matsumoto (Earth-616) con una prima apparizione nel 2008. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Maki_Matsumoto_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Sean Cassidy ed Emma Frost sono i due insegnanti responsabili del gruppo.",
+    "source": "https://uncannyxmen.net/comics/issue/generation-x-1st-series-1",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_normal_082",
+    "id": "q_mif_comics_lore_p12_002",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Arishem (Earth-616)?",
+    "q": "Quale capacità permette a Husk di assumere una forma più resistente nei fumetti?",
     "a": [
-      "1970",
-      "1977",
-      "1976",
-      "1973"
+      "Assorbire minerali dall'ambiente",
+      "Creare un rivestimento psichico",
+      "Mutare la composizione del corpo sotto la pelle",
+      "Solidificare l'aria circostante"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Arishem (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Arishem_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Paige può cambiare la composizione del proprio corpo e liberarsi del rivestimento superficiale.",
+    "source": "https://uncannyxmen.net/characters/husk",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_normal_083",
+    "id": "q_mif_comics_lore_p12_003",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di John Falsworth (Earth-616)?",
+    "q": "Quale mutante di Generation X può riprodurre le abilità sovrumane degli altri mediante la propria aura?",
     "a": [
-      "1970",
-      "1971",
-      "1980",
-      "1976"
+      "Chamber",
+      "Skin",
+      "M",
+      "Synch"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra John Falsworth (Earth-616) con una prima apparizione nel 1976. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/John_Falsworth_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Everett Thomas sincronizza la propria aura con quella di altri mutanti per copiarne i poteri.",
+    "source": "https://uncannyxmen.net/glossary/characters/synch",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_normal_084",
+    "id": "q_mif_comics_lore_p12_004",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Idunn (Earth-616)?",
+    "q": "Quale parte del corpo può allungare Angelo Espinosa quando usa i suoi poteri?",
     "a": [
-      "1965",
-      "1964",
-      "1966",
-      "1968"
+      "La pelle",
+      "Le ossa",
+      "I capelli",
+      "Le unghie"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Idunn (Earth-616) con una prima apparizione nel 1965. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Idunn_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La mutazione di Angelo gli consente di estendere la pelle in modo anomalo.",
+    "source": "https://uncannyxmen.net/characters/skin/biography",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_005",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Come comunica abitualmente Chamber con i compagni dopo che i suoi poteri hanno danneggiato la mandibola?",
+    "a": [
+      "Attraverso un interprete",
+      "Per telepatia",
+      "Con segnali luminosi",
+      "Con un sintetizzatore vocale"
+    ],
+    "correct": 1,
+    "why": "Jono ricorre alla comunicazione mentale dopo la perdita di una parte del volto.",
+    "source": "https://uncannyxmen.net/characters/chamber/biography",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
     "id": "q_mif_comics_lore_p7_020",
@@ -5204,140 +5204,140 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_expert_045",
+    "id": "q_mif_comics_lore_p12_006",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ghaur (Earth-616) nel catalogo storico?",
+    "q": "Con quale mezzo Emplate si nutre dell'energia contenuta nel midollo dei mutanti?",
     "a": [
-      "Novembre 1985",
-      "Agosto 1962",
-      "Marzo 1941",
-      "Maggio 1975"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Novembre 1985 come data della prima apparizione di Ghaur (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ghaur_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_046",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Silverfox (Canadian) (Earth-616) nel catalogo storico?",
-    "a": [
-      "Aprile 1964",
-      "Ottobre 1974",
-      "Settembre 1964",
-      "Agosto 1989"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Agosto 1989 come data della prima apparizione di Silverfox (Canadian) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Silverfox_(Canadian)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_047",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ananym (Earth-616) nel catalogo storico?",
-    "a": [
-      "Aprile 1964",
-      "Marzo 1941",
-      "Novembre 1989",
-      "Novembre 1961"
+      "Un bastone rituale",
+      "Zanne nella bocca",
+      "Aperture simili a bocche nei palmi delle mani",
+      "Un collare tecnologico"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Novembre 1989 come data della prima apparizione di Ananym (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ananym_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Le strutture sui palmi gli permettono di estrarre e assimilare l'energia delle vittime.",
+    "source": "https://uncannyxmen.net/characters/emplate",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_expert_048",
+    "id": "q_mif_comics_lore_p12_007",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ulysses Lugman (Earth-616) nel catalogo storico?",
+    "q": "Quale alias assume Jonothon Starsmore durante la sua storia editoriale oltre a Chamber?",
     "a": [
-      "Ottobre 1974",
-      "Gennaio 1987",
-      "Maggio 1962",
-      "Novembre 1950"
+      "Thunderbird",
+      "Vulcan",
+      "Hellion",
+      "Decibel"
+    ],
+    "correct": 3,
+    "why": "Decibel è un'identità successiva utilizzata da Jonothon.",
+    "source": "https://uncannyxmen.net/characters/chamber",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_008",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale mutante pronuncia il nome Penance mentre presenta la misteriosa ragazza ferita alla scuola nel primo numero di Generation X?",
+    "a": [
+      "Gateway",
+      "Blink",
+      "Forge",
+      "Sage"
+    ],
+    "correct": 0,
+    "why": "Gateway accompagna la ragazza e pronuncia il nome con cui viene identificata.",
+    "source": "https://uncannyxmen.net/comics/issue/generation-x-1st-series-1",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_009",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale organizzazione religiosa è responsabile della morte di Skin nella storia pubblicata nel 2003?",
+    "a": [
+      "Purificatori",
+      "Church of Humanity",
+      "Friends of Humanity",
+      "Clan Akkaba"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Gennaio 1987 come data della prima apparizione di Ulysses Lugman (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ulysses_Lugman_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La Church of Humanity crocifigge Angelo Espinosa presso la scuola degli X-Men.",
+    "source": "https://uncannyxmen.net/glossary/characters/skin",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_expert_049",
+    "id": "q_mif_comics_lore_p12_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Carlton LaFroyge (Earth-616) nel catalogo storico?",
+    "q": "Quale gruppo di esseri postumani viene infiltrato da Synch per secoli di tempo relativo durante l'era di Krakoa?",
     "a": [
-      "Settembre 1964",
-      "Novembre 1961",
-      "Maggio 1993",
-      "Marzo 1941"
+      "The Eternals",
+      "The Phalanx",
+      "Children of the Vault",
+      "The Neo"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Maggio 1993 come data della prima apparizione di Carlton LaFroyge (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Carlton_LaFroyge_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Everett vive una lunghissima missione nella Vault per studiare la società dei Children.",
+    "source": "https://uncannyxmen.net/glossary/characters/synch",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_expert_050",
+    "id": "q_mif_comics_lore_p12_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Aaron Nicholson (Earth-616) nel catalogo storico?",
+    "q": "Quale cacciatore di mutanti attacca Skin credendolo responsabile dell'omicidio di Angelo Espinosa?",
     "a": [
-      "Giugno 1984",
-      "Marzo 1963",
-      "Ottobre 1974",
-      "Marzo 1941"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Giugno 1984 come data della prima apparizione di Aaron Nicholson (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Aaron_Nicholson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_051",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Amiko Kobayashi (Earth-616) nel catalogo storico?",
-    "a": [
-      "Maggio 1984",
-      "Settembre 1964",
-      "Novembre 1961",
-      "Marzo 1941"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Maggio 1984 come data della prima apparizione di Amiko Kobayashi (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Amiko_Kobayashi_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_052",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Richard Parker (Earth-616) nel catalogo storico?",
-    "a": [
-      "Aprile 1964",
-      "Novembre 1950",
-      "Maggio 1962",
-      "Novembre 1968"
+      "Bastion",
+      "Trevor Fitzroy",
+      "Stryfe",
+      "X-Cutioner"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Novembre 1968 come data della prima apparizione di Richard Parker (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Richard_Parker_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "X-Cutioner non comprende che Skin è lo stesso Angelo Espinosa e lo considera un assassino.",
+    "source": "https://uncannyxmen.net/characters/skin/checklist",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_012",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale costo fisico può avere per Synch il richiamo di poteri copiati in passato senza il loro proprietario nelle vicinanze?",
+    "a": [
+      "Invecchiamento accelerato",
+      "Perdita temporanea della vista",
+      "Perdita dei ricordi personali",
+      "Cristallizzazione della pelle"
+    ],
+    "correct": 0,
+    "why": "Richiamare abilità senza il soggetto originale può accelerare l'invecchiamento di Everett.",
+    "source": "https://uncannyxmen.net/characters/synch",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_013",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale avversario altera Synch inducendolo ad aggredire i compagni, nel corso delle prime avventure di Generation X?",
+    "a": [
+      "Onslaught",
+      "Emplate",
+      "Proteus",
+      "Mister Sinister"
+    ],
+    "correct": 1,
+    "why": "Emplate usa le proprie capacità per trasformare Everett in un essere simile a sé.",
+    "source": "https://uncannyxmen.net/characters/emplate/biography",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
     "id": "q_mif_538_comics_expert_053",
@@ -7686,140 +7686,140 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_legendary_035",
+    "id": "q_mif_comics_lore_p12_014",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Julius Rassitano (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della serie originale Generation X viene rivelato il legame di parentela tra Emplate e la famiglia St. Croix?",
     "a": [
-      "32",
-      "34",
-      "33",
-      "27"
+      "7",
+      "9",
+      "12",
+      "24"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Julius Rassitano (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Julius_Rassitano_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il numero 12 svela che Emplate è il fratello di M.",
+    "source": "https://uncannyxmen.net/comics/issue/generation-x-1st-series-12",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
-    "id": "q_mif_538_comics_legendary_036",
+    "id": "q_mif_comics_lore_p12_015",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Carmilla Black (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale coppia di personaggi firma la creazione della serie Generation X del 1994?",
     "a": [
-      "33",
-      "32",
-      "30",
-      "34"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Carmilla Black (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Carmilla_Black_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_037",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Predator X (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "38",
-      "34",
-      "33",
-      "27"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Predator X (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Predator_X_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_038",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Godzilla (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "34",
-      "38",
-      "29"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Godzilla (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Godzilla_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_039",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Malcolm Colcord (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "28",
-      "37",
-      "31"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Malcolm Colcord (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Malcolm_Colcord_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_040",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Atalanta (Pantheon) (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "38",
-      "33",
-      "36",
-      "35"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Atalanta (Pantheon) (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Atalanta_(Pantheon)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_041",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Ebony (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "37",
-      "32",
-      "31"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Ebony (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ebony_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_042",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Ezekiel Stane (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "34",
-      "35",
-      "30",
-      "33"
+      "Chris Claremont e Jim Lee",
+      "Fabian Nicieza e Rob Liefeld",
+      "Grant Morrison e Frank Quitely",
+      "Scott Lobdell e Chris Bachalo"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Ezekiel Stane (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ezekiel_Stane_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Lobdell e Bachalo sono accreditati come creatori nel primo numero.",
+    "source": "https://uncannyxmen.net/comics/issue/generation-x-1st-series-1",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_016",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale personaggio crea un mondo di desideri apparentemente realizzati su una nave in Generation X #28?",
+    "a": [
+      "Glorian",
+      "Mastermind",
+      "Arcade",
+      "Mojo"
+    ],
+    "correct": 0,
+    "why": "Glorian sottopone gli studenti a un'esperienza costruita attorno ai loro desideri.",
+    "source": "https://uncannyxmen.net/comics/issue/generation-x-1st-series-28",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_017",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo della serie originale Generation X muore Everett Thomas in un'esplosione?",
+    "a": [
+      "Numero 52",
+      "Numero 70",
+      "Numero 58",
+      "Numero 75"
+    ],
+    "correct": 1,
+    "why": "La prima morte di Synch avviene nel numero 70.",
+    "source": "https://uncannyxmen.net/glossary/characters/synch",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_018",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale sostanza preziosa ricavata dal proprio corpo consegna Husk ai troll in X-Men Unlimited #20?",
+    "a": [
+      "Argento",
+      "Platino",
+      "Oro",
+      "Diamanti"
+    ],
+    "correct": 2,
+    "why": "Paige dona loro parte del rivestimento d'oro che ha prodotto con i suoi poteri.",
+    "source": "https://uncannyxmen.net/characters/husk/biography/page/0/1",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_019",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale membro di Generation X viene attaccato all'aeroporto durante gli eventi del numero inaugurale della serie?",
+    "a": [
+      "Skin",
+      "Synch",
+      "Husk",
+      "Chamber"
+    ],
+    "correct": 3,
+    "why": "Emplate sorprende Chamber all'aeroporto mentre Jono si dirige verso la scuola.",
+    "source": "https://uncannyxmen.net/comics/issue/generation-x-1st-series-1",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_020",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale numero della seconda serie X-Men compare per la prima volta Synch secondo la scheda del personaggio?",
+    "a": [
+      "36",
+      "38",
+      "41",
+      "45"
+    ],
+    "correct": 0,
+    "why": "La prima apparizione di Everett è registrata in X-Men (seconda serie) #36.",
+    "source": "https://uncannyxmen.net/characters/synch",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
+  },
+  {
+    "id": "q_mif_comics_lore_p12_021",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale mutante copia Synch mentre è in coma, preoccupando Sean Cassidy e la direzione dell'accademia in Generation X #40?",
+    "a": [
+      "Jubilee",
+      "Emma Frost",
+      "Mondo",
+      "Skin"
+    ],
+    "correct": 1,
+    "why": "Everett manifesta le capacità psichiche di Emma mentre è ancora incosciente.",
+    "source": "https://uncannyxmen.net/comics/issue/generation-x-1st-series-40",
+    "sourcePool": "editorial-comics-lore-20261215-pass12"
   },
   {
     "id": "q_mif_538_comics_legendary_043",

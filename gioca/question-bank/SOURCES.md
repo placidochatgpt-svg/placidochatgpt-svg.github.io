@@ -95,3 +95,8 @@ Sostituite 23 domande statistiche con quesiti sui New Mutants. Fonti puntuali ri
 ## Undicesima revisione editoriale — 15 dicembre 2026
 
 Sostituite 22 domande statistiche con quesiti sui West Coast Avengers, Wonder Man, Tigra, Mockingbird, U.S.Agent, Firebird e Living Lightning. Riscontri puntuali tramite risultati della ricerca web su Marvel Comics, Grand Comics Database, Marvel Database e fonti specialistiche; non tutte le pagine sono state lette integralmente. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici di risposta e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 223/566 (39.40%), 343 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
+
+
+## Dodicesima revisione editoriale — 15 dicembre 2026
+
+Sostituite 21 domande statistiche con quesiti originali su Generation X, Chamber, Husk, Synch, Skin ed Emplate. Fonti puntuali riscontrate tramite estratti indicizzati di UncannyXMen.net (schede e sinossi di albi); apertura integrale non disponibile. Quesiti formulati in italiano, con spiegazioni e riferimenti specifici. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici validi e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 244/566 (43.11%), 322 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
