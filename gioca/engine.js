@@ -128,6 +128,7 @@ const BASE_QUESTIONS = [
 const QUESTION_DIFFICULTIES = new Set(["easy","normal","hard","expert","legendary"]);
 // Editorial corrections applied at the canonical catalog boundary; preserve stable IDs and saved history.
 const QUESTION_EDITORIAL_CORRECTIONS = {
+ f1:{why:"Jon Favreau curò la regia di Iron Man (2008). Kevin Feige figura invece come produttore e Mark Fergus è tra gli sceneggiatori.",source:"https://www.rottentomatoes.com/m/iron_man"},
  exf15:{q:"In quale Paese immaginario si svolge lo scontro finale di Avengers: Age of Ultron?"},
  exf27:{q:"Quale città europea ospita la battaglia finale di Spider-Man: Far From Home?"},
  exf3:{q:"In Iron Man 2, qual è il nome civile dell’avversario che usa fruste energetiche?"},

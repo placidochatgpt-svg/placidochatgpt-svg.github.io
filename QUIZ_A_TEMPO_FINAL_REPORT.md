@@ -1,6 +1,6 @@
 # Quiz a tempo — checkpoint R71 del 15 dicembre 2026
 
-**Pubblicazione sospesa.** Il completamento complessivo non è misurabile con una percentuale attendibile. La copertura strutturale è del 100%. La revisione con fonte registrata in questa sessione copre 61 domande attive su 5.172 (1,18%). Restano 5.111 domande da verificare integralmente. Le correzioni precedenti non equivalgono a una certificazione completa.
+**Pubblicazione sospesa.** Il completamento complessivo non è misurabile con una percentuale attendibile. La copertura strutturale è del 100%. La revisione con fonte registrata in questa sessione copre 62 domande attive su 5.172 (1,20%). Restano 5.110 domande da verificare integralmente. Le correzioni precedenti non equivalgono a una certificazione completa.
 
 ## Base e ripristino
 
@@ -30,6 +30,8 @@ Ogni cella indica voci attive e gruppi di fatti riconosciuti. Misto usa dinamica
 - 7 varianti duplicate escluse dal catalogo attivo, con rimappatura della cronologia. 25 ulteriori collegamenti di equivalenza nella rotazione, compreso quello fra exf19 e q_696_097. Il registro .quiz-review/duplicates.json riporta gli ID ritirati e le 112 varianti attive collegate. Nessuna rimozione fisica dai file sorgente. Nessun duplicato di testo normalizzato.
 - 163 coppie candidate in .quiz-review/candidates.json. La similarità lessicale può includere falsi positivi e omettere riformulazioni. Verificare anche i casi inversi e i modelli ripetitivi. Film ha un margine di un solo gruppo globale. Le soglie editoriali restano da certificare.
 
+La scheda di Iron Man su Marvel.com ha restituito HTTP 403 anche al secondo tentativo. La pagina di Peter Quill sul Marvel Database ha negato l’accesso. Nel lotto 001 nessuna delle 100 voci originali aveva un URL individuale. Per f1 ho verificato i [crediti di Iron Man](https://www.rottentomatoes.com/m/iron_man), mantenuto il livello Medio ed esteso la spiegazione. La modifica successiva alle prove Chromium e alle simulazioni riguarda solo spiegazione e fonte di f1. La suite da 151 test è passata anche dopo tale modifica.
+
 ## Prove riproducibili
 
 - Da gioca eseguire npm test. Superati 151 test. Superati anche il contratto statico GIOCA del workflow e python tools/check_seo.py dalla radice. Il sito è statico e non prevede una compilazione separata nel workflow Pages.
@@ -41,6 +43,6 @@ Ogni cella indica voci attive e gruppi di fatti riconosciuti. Misto usa dinamica
 
 Eseguire node tools/quiz-review.mjs dalla radice. I 52 file .quiz-review/batch-NNN.jsonl contengono 51 lotti da 100 e uno da 72. Ogni riga è legata all’hash SHA-256 della domanda effettiva. Una modifica riapre la verifica dell’ID. I vincoli globali sono ricalcolati e i lotti invariati restano intatti. L’ultima ripresa ha trovato zero voci da ricontrollare strutturalmente.
 
-Ripartire dal lotto 001, ID f1. Per 95 voci è stata esaminata la formulazione con la risposta e per 5 è stato precisato il contesto. Completare il confronto con le fonti e la verifica di tutte le alternative, difficoltà e spiegazioni. Altre 5.011 voci sono in attesa. Registrare per ogni ID le evidenze e lo stato editoriale nel JSONL. Le 61 nuove voci hanno stato source-reviewed. Per rigenerare la lista dei candidati usare node tools/quiz-pairs.mjs e confrontare il risultato con il registro prima di aggiornarlo.
+Ripartire dal lotto 001, ID f2. Per 94 voci è stata esaminata la formulazione con la risposta e per 5 è stato precisato il contesto. Completare il confronto con le fonti e la verifica di tutte le alternative, difficoltà e spiegazioni. Altre 5.011 voci sono in attesa. Registrare per ogni ID le evidenze e lo stato editoriale nel JSONL. Le 61 nuove voci e f1 hanno stato source-reviewed. Per rigenerare la lista dei candidati usare node tools/quiz-pairs.mjs e confrontare il risultato con il registro prima di aggiornarlo.
 
 La rotazione diversifica le produzioni con metadati disponibili e le risposte corrette nel bacino inedito. Il riconoscimento di personaggi e produzioni citati solo nel testo resta parziale. Nessuna attivazione dello staging o degli eventi settimanali. Prima del rilascio completare la revisione, le prove residue e la verifica della versione pubblicata. Il sito pubblico resta alla R70.
