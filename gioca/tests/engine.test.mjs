@@ -114,7 +114,7 @@ test('catalogo editoriale Fumetti mantiene domande originali complete',()=>{
 test('catalogo storico Comics aggiunge 566 domande con quattro opzioni e fonti',()=>{
  assert.equal(COMICS_CHARACTER_QUESTIONS.length,566);
  const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,COMICS_CHARACTER_QUESTIONS.filter(q=>q.difficulty===t).length]));
- assert.deepEqual(distribution,{easy:131,normal:131,expert:156,legendary:148});
+ assert.deepEqual(distribution,{easy:122,normal:121,expert:163,legendary:160});
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool==='fivethirtyeight-marvel-wikia-2014'&&q.source?.startsWith('https://marvel.fandom.com/wiki/')));
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[500,500,591,500,500]);
@@ -122,7 +122,7 @@ test('catalogo storico Comics aggiunge 566 domande con quattro opzioni e fonti',
 test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
  const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,FILM_TRIVIA_QUESTIONS.filter(q=>q.difficulty===t).length]));
- assert.deepEqual(distribution,{easy:35,normal:25,expert:9,legendary:31});
+ assert.deepEqual(distribution,{easy:32,normal:22,expert:12,legendary:34});
  assert.ok(FILM_TRIVIA_QUESTIONS.every(q=>q.category==='film'&&q.sourcePool==='marvel-details-trivia'&&q.source?.startsWith('https://marvelcinematicuniverse.fandom.com/wiki/')));
  assert.ok(FILM_TRIVIA_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
 });
@@ -130,7 +130,7 @@ test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
 test('espansione dettagli Film contiene 427 domande italiane con fonti puntuali',()=>{
  assert.equal(FILM_DETAILS_QUESTIONS.length,427);
  const distribution=Object.fromEntries(['easy','normal','expert','legendary'].map(t=>[t,FILM_DETAILS_QUESTIONS.filter(q=>q.difficulty===t).length]));
- assert.deepEqual(distribution,{easy:140,normal:103,expert:35,legendary:149});
+ assert.deepEqual(distribution,{easy:134,normal:101,expert:39,legendary:153});
  assert.ok(FILM_DETAILS_QUESTIONS.every(q=>q.category==='film'&&q.sourcePool==='marvel-details-trivia-adaptation'&&q.source?.startsWith('https://')&&q.wikiSource?.startsWith('https://marvelcinematicuniverse.fandom.com/wiki/')));
  assert.ok(FILM_DETAILS_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.why));
 });
@@ -165,4 +165,100 @@ test('Timeline accepts either order within equal release years',()=>{
 test('Connections genera gruppi unici usando il catalogo completo dei personaggi',()=>{
   const names=new Set(getCharacterPool(new Set(),false).map(c=>c.name));
   for(let i=0;i<20;i++){const groups=getConnectionSets(new Set(),false);assert.equal(groups.length,4);const items=groups.flatMap(g=>g.items);assert.equal(new Set(items).size,16);assert.ok(items.every(n=>names.has(n)));}
+});
+
+// Editorial difficulty review: preserve manually reviewed assignments.
+test('la revisione editoriale rispetta la difficoltà assegnata e corregge le risposte errate',()=>{
+ const expected={
+  "q_mif_mcu_019": "legendary",
+  "q_tr2_081": "easy",
+  "q_mif_film_details_061": "legendary",
+  "q_v3_021": "easy",
+  "q_mif_film_details_158": "legendary",
+  "q_tr2_072": "easy",
+  "q_mif_film_details_003": "expert",
+  "q_696_097": "easy",
+  "q_mif_film_details_004": "expert",
+  "q2500_09_200": "easy",
+  "q_mif_mcu_013": "expert",
+  "q2500_09_036": "easy",
+  "q_mif_film_details_078": "expert",
+  "q2500_09_018": "easy",
+  "q_mif_mcu_014": "legendary",
+  "q_new_e_055": "normal",
+  "q_mif_film_details_283": "legendary",
+  "q2500_09_189": "normal",
+  "q_mif_film_details_280": "legendary",
+  "q_new_e_060": "normal",
+  "q_mif_mcu_002": "legendary",
+  "q2500_09_057": "normal",
+  "q2500_01_072": "hard",
+  "q2500_05_018": "normal",
+  "q_mif_mcu_009": "expert",
+  "q_new_e_005": "normal",
+  "q_mif_film_details_197": "expert",
+  "q_new_e_010": "normal",
+  "q_mif_mcu_025": "expert",
+  "q2500_09_175": "normal",
+  "q_mif_mcu_070": "normal",
+  "q2500_02_008": "easy",
+  "q_mif_film_details_062": "normal",
+  "q_qzd_rec_shuri": "easy",
+  "q_mif_538_comics_easy_015": "legendary",
+  "q2500_12_172": "normal",
+  "q2500_03_184": "easy",
+  "q_mif_538_comics_easy_057": "legendary",
+  "q2500_12_208": "normal",
+  "q_new_a_095": "easy",
+  "q_mif_538_comics_easy_071": "legendary",
+  "q_new_c_056": "normal",
+  "q_696_148": "easy",
+  "q_mif_538_comics_easy_085": "legendary",
+  "q2500_12_159": "normal",
+  "q2500_04_143": "easy",
+  "q_mif_538_comics_easy_099": "expert",
+  "q2500_12_152": "easy",
+  "q_mif_538_comics_easy_113": "expert",
+  "q2500_12_130": "easy",
+  "q_mif_comics_core_065": "expert",
+  "q_696_019": "easy",
+  "q_mif_comics_core_067": "expert",
+  "q_696_034": "easy",
+  "q_mif_comics_core_069": "expert",
+  "q2500_12_219": "easy",
+  "q_mif_538_comics_normal_001": "expert",
+  "q_v3_063": "normal",
+  "q_mif_538_comics_normal_015": "expert",
+  "q_qzd_str_modok": "normal",
+  "q_mif_538_comics_normal_029": "expert",
+  "q2500_12_116": "normal",
+  "q_mif_538_comics_normal_043": "expert",
+  "q_com_str_1": "normal",
+  "q_mif_538_comics_normal_057": "expert",
+  "q2500_12_114": "normal",
+  "q_mif_538_comics_normal_071": "legendary",
+  "q_com_oss_dormammu": "normal",
+  "q_mif_538_comics_normal_085": "legendary",
+  "q_com_oss_1": "normal",
+  "q_mif_538_comics_normal_099": "legendary",
+  "q2500_12_154": "normal",
+  "q_mif_538_comics_normal_113": "legendary",
+  "q2500_12_155": "normal",
+  "q_mif_538_comics_normal_127": "legendary",
+  "q2500_12_165": "normal",
+  "q_mif_538_comics_easy_127": "legendary",
+  "q_new_c_046": "hard",
+  "q_com_ven_1": "easy",
+  "q_mif_538_comics_easy_043": "legendary",
+  "q_new_c_052": "hard",
+  "q_696_221": "easy",
+  "q_mif_538_comics_easy_029": "legendary",
+  "q_com_oss_secretwars84": "hard",
+  "q_new_b_011": "easy"
+};
+ const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+ for(const [id,tier] of Object.entries(expected))assert.equal(byId.get(id)?.difficulty,tier,id);
+ assert.equal(byId.get('q_tr2_100').a[byId.get('q_tr2_100').correct],'Scott Summers');
+ assert.ok(!byId.get('q_new_b_102').q.includes('Havok'));
+ assert.ok(!byId.get('q_rec_8').q.includes('hot-dog'));
 });
