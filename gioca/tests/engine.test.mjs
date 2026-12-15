@@ -65,16 +65,16 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 5.254 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,5254);
+test('il catalogo Quiz contiene 5.270 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,5270);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1062,normal:1073,hard:1071,expert:1023,legendary:1025});
+  assert.deepEqual(counts,{easy:1060,normal:1105,hard:1069,expert:1014,legendary:1022});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[546,560,533,518,511]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[544,592,531,509,508]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -410,16 +410,16 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q_new_d_060": "easy",
   "q_new_d_063": "easy",
   "q_new_d_070": "easy",
-  "q_new_d_076": "easy",
+  "q_new_d_076": "normal",
   "q_new_d_082": "easy",
   "q_new_d_085": "normal",
-  "q_new_d_095": "easy",
+  "q_new_d_095": "normal",
   "q_new_d_097": "easy",
   "q_new_d_099": "easy",
   "q_new_d_102": "easy",
-  "q_new_d_106": "easy",
+  "q_new_d_106": "normal",
   "q_new_e_005": "normal",
-  "q_new_e_007": "easy",
+  "q_new_e_007": "normal",
   "q_new_e_010": "normal",
   "q_new_e_038": "normal",
   "q_new_e_055": "normal",
@@ -717,7 +717,7 @@ test('R67 legendary editorial fixes preserve answers and metadata',()=>{
 test('R68 balances real difficulty across Film and Comics without changing tier coverage',()=>{
  const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
  const tiers={
- film:{normal:['q_tr2_070','q_tr2_076','q_new_e_032','q_new_e_033','q_new_e_034','q_new_e_039','q_new_e_041','q_new_e_048','q_new_e_050','q_new_e_053','q_new_e_058'],expert:['q_tr2_122','q_mif_film_details_308','q_mif_film_details_430','q_mif_film_details_039','q_mif_film_details_248','q_mif_film_details_362','q_mif_mcu_065','q2500_10_113','q2500_05_101','q2500_02_187','q2500_02_086','q2500_02_018','q2500_02_166'],legendary:['q_mif_film_details_216','q_mif_film_egg_026','q_mif_mcu_057','q_mif_film_details_083','q_mif_film_details_447','q_mif_film_egg_062','q_mif_film_details_110','q_mif_film_details_183','q_mif_film_details_267','q_mif_film_details_404','q_mif_film_details_097','q_mif_film_details_038']},
+ film:{hard:['q_new_e_032','q_new_e_033','q_new_e_034','q_new_e_041','q_new_e_048'],normal:['q_tr2_070','q_tr2_076','q_new_e_039','q_new_e_050','q_new_e_053','q_new_e_058'],expert:['q_tr2_122','q_mif_film_details_308','q_mif_film_details_430','q_mif_film_details_039','q_mif_film_details_248','q_mif_film_details_362','q_mif_mcu_065','q2500_10_113','q2500_05_101','q2500_02_187','q2500_02_086','q2500_02_018','q2500_02_166'],legendary:['q_mif_film_details_216','q_mif_film_egg_026','q_mif_mcu_057','q_mif_film_details_083','q_mif_film_details_447','q_mif_film_egg_062','q_mif_film_details_110','q_mif_film_details_183','q_mif_film_details_267','q_mif_film_details_404','q_mif_film_details_097','q_mif_film_details_038']},
  comics:{normal:['q_com_oss_2','q_qzd_oss_immortus','q_qzd_oss_living_tribunal','q_tr2_103','q_tr2_105','q_tr2_123','q_tr2_120','q_v3_034','q_v3_168','q_new_c_047','q_new_c_048','q_tr2_124'],expert:['q_mif_comics_lore_p20_005','q_mif_comics_lore_p9_004','q_mif_comics_lore_p4_017','q_mif_comics_lore_p5_028','q_mif_comics_lore_p11_008','q_mif_comics_lore_p4_009','q_mif_comics_lore_p5_020','q_mif_comics_lore_p17_011','q_mif_comics_core_030','q_mif_comics_core_046','q_mif_comics_core_087','q_mif_comics_lore_20261215_019'],legendary:['q_mif_comics_lore_p10_014','q_mif_comics_lore_p19_014','q_mif_comics_lore_p3_023','q_mif_comics_lore_p15_007','q_mif_comics_lore_p12_012','q_mif_comics_lore_p16_019','q_mif_comics_ref_056','q_mif_comics_lore_p8_011','q_mif_comics_lore_p23_011','q_mif_comics_lore_p9_012','q_mif_comics_lore_p13_010','q_mif_comics_lore_p13_012']}
  };
  for(const [category,levels] of Object.entries(tiers))for(const [difficulty,ids] of Object.entries(levels))for(const id of ids){const q=byId.get(id);assert.ok(q,id);assert.equal(q.category,category,id);assert.equal(q.difficulty,difficulty,id);}

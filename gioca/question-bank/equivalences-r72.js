@@ -87,4 +87,7 @@ export const CROSS_BATCH_R72 = [
  ["q_new_d_063", "q_b1_01"],
  ["q_new_d_048", "exf31"],
  ["q_tr2_118", "exf40"],
+ ["q_new_d_097", "exf29"],
+ ["q_new_d_099", "exf28"],
+ ["q_new_d_109", "q2500_05_093"],
 ];
