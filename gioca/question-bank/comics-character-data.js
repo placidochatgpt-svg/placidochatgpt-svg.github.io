@@ -1753,157 +1753,157 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_easy_104",
+    "id": "q_mif_comics_lore_p23_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Ichabod (Earth-616), Maria Callasantos (Earth-616), Dai Thomas (Earth-616) e Arnim Zola (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale vampiro è responsabile della trasformazione di Hannibal King nei fumetti?",
     "a": [
-      "Maria Callasantos (Earth-616)",
-      "Arnim Zola (Earth-616)",
-      "Ichabod (Earth-616)",
-      "Dai Thomas (Earth-616)"
+      "Dracula",
+      "Deacon Frost",
+      "Varnae",
+      "Morbius"
     ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Ichabod (Earth-616) risulta con 78 apparizioni, il conteggio più alto tra le quattro opzioni (Ichabod (Earth-616): 78; Maria Callasantos (Earth-616): 77; Dai Thomas (Earth-616): 77; Arnim Zola (Earth-616): 76). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ichabod_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "King viene morso da Deacon Frost mentre svolge un'indagine a Londra.",
+    "source": "https://marvel.fandom.com/wiki/Hannibal_King_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_easy_105",
+    "id": "q_mif_comics_lore_p23_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Pluto (Olympian) (Earth-616), Thomas Cassidy (Earth-616), Hannibal King (Earth-616) e Kara Killgrave (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale professione svolge Hannibal King?",
     "a": [
-      "Pluto (Olympian) (Earth-616)",
-      "Hannibal King (Earth-616)",
-      "Kara Killgrave (Earth-616)",
-      "Thomas Cassidy (Earth-616)"
+      "Investigatore privato",
+      "Medico legale",
+      "Giornalista",
+      "Avvocato"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Pluto (Olympian) (Earth-616) risulta con 76 apparizioni, il conteggio più alto tra le quattro opzioni (Pluto (Olympian) (Earth-616): 76; Thomas Cassidy (Earth-616): 75; Hannibal King (Earth-616): 75; Kara Killgrave (Earth-616): 75). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Pluto_(Olympian)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Hannibal continua a lavorare come detective anche dopo essere diventato un vampiro.",
+    "source": "https://marvel.fandom.com/wiki/Hannibal_King_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_easy_106",
+    "id": "q_mif_comics_lore_p23_003",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Daisy Johnson (Earth-616), Barnell Bohusk (Earth-616), Cecilia Reyes (Earth-616) e John Horton (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale legame di sangue unisce Frank Drake al conte Dracula?",
     "a": [
-      "Barnell Bohusk (Earth-616)",
-      "John Horton (Earth-616)",
-      "Cecilia Reyes (Earth-616)",
-      "Daisy Johnson (Earth-616)"
+      "È suo fratello",
+      "È suo padre",
+      "È suo zio",
+      "È un suo discendente"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Daisy Johnson (Earth-616) risulta con 75 apparizioni, il conteggio più alto tra le quattro opzioni (Daisy Johnson (Earth-616): 75; Barnell Bohusk (Earth-616): 74; Cecilia Reyes (Earth-616): 74; John Horton (Earth-616): 74). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Daisy_Johnson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Frank Drake discende dalla famiglia del conte.",
+    "source": "https://marvel.fandom.com/wiki/Vlad_Dracula_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_easy_107",
+    "id": "q_mif_comics_lore_p23_004",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Victor Mancha (Earth-616), Donald Gill (Earth-616), Richard Fisk (Earth-616) e Edward Whelan (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale nome distingue la figlia vampira del conte Dracula dalla Madre dei Demoni dei Midnight Sons?",
     "a": [
-      "Victor Mancha (Earth-616)",
-      "Donald Gill (Earth-616)",
-      "Richard Fisk (Earth-616)",
-      "Edward Whelan (Earth-616)"
+      "Satana Hellstrom",
+      "Selene Gallio",
+      "Lilith Drake",
+      "Lissa Russell"
+    ],
+    "correct": 2,
+    "why": "Lilith Drake è la figlia del conte Dracula; non è la Lilith che guida i Lilin.",
+    "source": "https://marvel.fandom.com/wiki/Vlad_Dracula_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
+  },
+  {
+    "id": "q_mif_comics_lore_p23_005",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale fenomeno celeste scatena originariamente la maledizione di Jack Russell?",
+    "a": [
+      "Un'eclissi solare",
+      "La luna piena",
+      "Il solstizio d'inverno",
+      "La luna nuova"
+    ],
+    "correct": 1,
+    "why": "All'inizio delle sue avventure Jack è soggetto alle trasformazioni nelle notti di plenilunio.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=jack-russell-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
+  },
+  {
+    "id": "q_mif_comics_lore_p23_006",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Come si chiama la sorella minore di Jack Russell?",
+    "a": [
+      "Lissa",
+      "Laura",
+      "Topaz",
+      "Elsa"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Victor Mancha (Earth-616) risulta con 74 apparizioni, il conteggio più alto tra le quattro opzioni (Victor Mancha (Earth-616): 74; Donald Gill (Earth-616): 73; Richard Fisk (Earth-616): 73; Edward Whelan (Earth-616): 73). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Victor_Mancha_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Lissa Russell è la sorella di Jack e condivide la storia della maledizione familiare.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=jack-russell-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_easy_108",
+    "id": "q_mif_comics_lore_p23_007",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Alani Ryan (Earth-616), Cameron Hodge (Earth-616), Esteban Coraz\\u00f3n de Ablo (Earth-616) e Marvin Flumm (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale gruppo forma Blade insieme a Hannibal King e Frank Drake?",
     "a": [
-      "Cameron Hodge (Earth-616)",
-      "Marvin Flumm (Earth-616)",
-      "Alani Ryan (Earth-616)",
-      "Esteban Coraz\\u00f3n de Ablo (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Alani Ryan (Earth-616) risulta con 73 apparizioni, il conteggio più alto tra le quattro opzioni (Alani Ryan (Earth-616): 73; Cameron Hodge (Earth-616): 72; Esteban Coraz\\u00f3n de Ablo (Earth-616): 72; Marvin Flumm (Earth-616): 72). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Alani_Ryan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_109",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Kathryn Cushing (Earth-616), Ivan Kragoff (Earth-616), Marco Scarlotti (Earth-616) e Jennifer Takeda (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Marco Scarlotti (Earth-616)",
-      "Jennifer Takeda (Earth-616)",
-      "Kathryn Cushing (Earth-616)",
-      "Ivan Kragoff (Earth-616)"
-    ],
-    "correct": 2,
-    "why": "Nel censimento storico del 2014, Kathryn Cushing (Earth-616) risulta con 72 apparizioni, il conteggio più alto tra le quattro opzioni (Kathryn Cushing (Earth-616): 72; Ivan Kragoff (Earth-616): 71; Marco Scarlotti (Earth-616): 71; Jennifer Takeda (Earth-616): 71). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Kathryn_Cushing_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_110",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Broo (Earth-616), Robert Grayson (Earth-616), Boris Bullski (Earth-616) e Maximillian Coleridge (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Boris Bullski (Earth-616)",
-      "Maximillian Coleridge (Earth-616)",
-      "Robert Grayson (Earth-616)",
-      "Broo (Earth-616)"
+      "Darkhold Redeemers",
+      "Howling Commandos",
+      "Legion of Monsters",
+      "Nightstalkers"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Broo (Earth-616) risulta con 71 apparizioni, il conteggio più alto tra le quattro opzioni (Broo (Earth-616): 71; Robert Grayson (Earth-616): 70; Boris Bullski (Earth-616): 70; Maximillian Coleridge (Earth-616): 70). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Broo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "I tre protagonisti costituiscono il nucleo dei Nightstalkers.",
+    "source": "https://marvel.fandom.com/wiki/Nightstalkers_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_easy_111",
+    "id": "q_mif_comics_lore_p23_008",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Nicholas Fury, Jr. (Earth-616), Blanche Sitznski (Earth-616), Tanya Sealy (Earth-616) e Jean DeWolff (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale organizzazione tenta di impossessarsi del siero sviluppato da Ted Sallis?",
     "a": [
-      "Blanche Sitznski (Earth-616)",
-      "Jean DeWolff (Earth-616)",
-      "Nicholas Fury, Jr. (Earth-616)",
-      "Tanya Sealy (Earth-616)"
+      "S.H.I.E.L.D.",
+      "S.W.O.R.D.",
+      "A.I.M.",
+      "Damage Control"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Nicholas Fury, Jr. (Earth-616) risulta con 70 apparizioni, il conteggio più alto tra le quattro opzioni (Nicholas Fury, Jr. (Earth-616): 70; Blanche Sitznski (Earth-616): 69; Tanya Sealy (Earth-616): 69; Jean DeWolff (Earth-616): 69). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Nicholas_Fury,_Jr._(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Gli agenti dell'A.I.M. inseguono Sallis prima della trasformazione in Man-Thing.",
+    "source": "https://comicvine.gamespot.com/man-thing/4005-4988/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_easy_112",
+    "id": "q_mif_comics_lore_p23_009",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Bentley Wittman (Clone) (Earth-616), Lila Cheney (Earth-616), Yukio (Earth-616) e Jerome Beechman (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale rapporto familiare unisce Satana Hellstrom e Daimon Hellstrom?",
     "a": [
-      "Bentley Wittman (Clone) (Earth-616)",
-      "Lila Cheney (Earth-616)",
-      "Yukio (Earth-616)",
-      "Jerome Beechman (Earth-616)"
+      "Sono madre e figlio",
+      "Sono fratello e sorella",
+      "Sono padre e figlia",
+      "Sono nonno e nipote"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Bentley Wittman (Clone) (Earth-616) risulta con 69 apparizioni, il conteggio più alto tra le quattro opzioni (Bentley Wittman (Clone) (Earth-616): 69; Lila Cheney (Earth-616): 68; Yukio (Earth-616): 68; Jerome Beechman (Earth-616): 68). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bentley_Wittman_(Clone)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Satana è la sorella di Daimon, noto come Son of Satan.",
+    "source": "https://www.keycollectorcomics.com/character/satana-hellstrom%2C7983/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
     "id": "q_mif_comics_lore_p6_009",
@@ -1923,21 +1923,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
-    "id": "q_mif_538_comics_easy_114",
+    "id": "q_mif_comics_lore_p23_010",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Tong (Moloid) (Earth-616), Christoph Nord (Earth-616), John Proudstar (Earth-616) e Romulus Augustulus (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale creatura dei fumetti Marvel è nota con il nome N'Kantu?",
     "a": [
-      "Tong (Moloid) (Earth-616)",
-      "John Proudstar (Earth-616)",
-      "Romulus Augustulus (Earth-616)",
-      "Christoph Nord (Earth-616)"
+      "La Mummia Vivente",
+      "Il Mostro di Frankenstein",
+      "Il Lupo Mannaro",
+      "Il Vampiro Vivente"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Tong (Moloid) (Earth-616) risulta con 67 apparizioni, il conteggio più alto tra le quattro opzioni (Tong (Moloid) (Earth-616): 67; Christoph Nord (Earth-616): 66; John Proudstar (Earth-616): 66; Romulus Augustulus (Earth-616): 66). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Tong_(Moloid)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "N'Kantu è il protagonista delle storie di Living Mummy.",
+    "source": "https://www.comics.org/issue/27661/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
     "id": "q_mif_538_comics_easy_115",
@@ -6666,174 +6666,174 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_expert_131",
+    "id": "q_mif_comics_lore_p23_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ramonda (Earth-616) nel catalogo storico?",
+    "q": "Chi è il mentore del gruppo di cacciatori di vampiri con Rachel Van Helsing e Taj Nital nella serie Tomb of Dracula?",
     "a": [
-      "Aprile 1964",
-      "Novembre 1961",
-      "Ottobre 1974",
-      "Marzo 1989"
+      "Hannibal King",
+      "Clifton Graves",
+      "Harold H. Harold",
+      "Quincy Harker"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Marzo 1989 come data della prima apparizione di Ramonda (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ramonda_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Quincy guida la squadra nella lotta contro Dracula.",
+    "source": "https://www.blackgate.com/2011/05/20/blogging-marvels-the-tomb-of-dracula-part-two/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_expert_132",
+    "id": "q_mif_comics_lore_p23_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Alisa Tager (Earth-616) nel catalogo storico?",
+    "q": "Quale nome porta il figlio di Dracula e Domini nei fumetti?",
     "a": [
-      "Gennaio 2009",
-      "Settembre 1963",
-      "Settembre 1964",
-      "Maggio 1975"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Gennaio 2009 come data della prima apparizione di Alisa Tager (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Alisa_Tager_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_133",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Solomon Kane (Earth-616) nel catalogo storico?",
-    "a": [
-      "Maggio 1975",
-      "Agosto 1973",
-      "Settembre 1963",
-      "Ottobre 1974"
-    ],
-    "correct": 1,
-    "why": "Il dataset storico indica Agosto 1973 come data della prima apparizione di Solomon Kane (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Solomon_Kane_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_134",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ava Ayala (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1950",
-      "Maggio 1975",
-      "Dicembre 2011",
-      "Ottobre 1974"
+      "Xarus",
+      "Varnae",
+      "Janus",
+      "Torgo"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Dicembre 2011 come data della prima apparizione di Ava Ayala (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ava_Ayala_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Janus Tepes nasce dall'unione di Dracula e Domini.",
+    "source": "https://marvel.fandom.com/wiki/Janus_Tepes_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_expert_135",
+    "id": "q_mif_comics_lore_p23_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Night-Wind (Earth-616) nel catalogo storico?",
+    "q": "Quale uomo rimuove il paletto dal corpo di Dracula, riportandolo in vita all'inizio della serie Tomb of Dracula?",
     "a": [
-      "Maggio 1962",
-      "Dicembre 1950",
-      "Aprile 1964",
-      "Agosto 1962"
+      "Frank Drake",
+      "Clifton Graves",
+      "Quincy Harker",
+      "Taj Nital"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Dicembre 1950 come data della prima apparizione di Night-Wind (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Night-Wind_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Clifton, amico di Frank, libera involontariamente Dracula dal suo stato di morte apparente.",
+    "source": "https://marvel.fandom.com/wiki/Vlad_Dracula_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_expert_136",
+    "id": "q_mif_comics_lore_p23_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Carl Burbank (Earth-616) nel catalogo storico?",
+    "q": "Quale organizzazione ingaggia Marc Spector per catturare Jack Russell in Werewolf by Night #32?",
     "a": [
-      "Dicembre 1987",
-      "Novembre 1950",
-      "Marzo 1963",
-      "Marzo 1941"
+      "The Committee",
+      "The Enclave",
+      "The Hand",
+      "Secret Empire"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Dicembre 1987 come data della prima apparizione di Carl Burbank (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Carl_Burbank_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il gruppo criminale incarica Marc Spector, che assume l'identità di Moon Knight.",
+    "source": "https://www.comics.org/issue/28920/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_expert_137",
+    "id": "q_mif_comics_lore_p23_015",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Frank Bohannan (Earth-616) nel catalogo storico?",
+    "q": "Quale libro di magia cerca Jack Russell nella speranza di spezzare la maledizione dei Russoff?",
     "a": [
-      "Aprile 1964",
-      "Agosto 1962",
-      "Marzo 1941",
-      "Marzo 1987"
+      "Libro dei Vishanti",
+      "Libro di Cagliostro",
+      "Libro di Eibon",
+      "Darkhold"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Marzo 1987 come data della prima apparizione di Frank Bohannan (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Frank_Bohannan_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La ricerca del Darkhold è legata alla speranza di liberare anche Lissa dalla maledizione.",
+    "source": "https://omniversecomics.guide/2023/10/10/werewolf-by-night-reading-order-1972-present-jack-russell/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_expert_138",
+    "id": "q_mif_comics_lore_p23_016",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Tiamut (Earth-616) nel catalogo storico?",
+    "q": "Quale stregone è il padre adottivo di Topaz nelle prime storie di Werewolf by Night?",
     "a": [
-      "Ottobre 1974",
-      "Marzo 1963",
-      "Dicembre 1977",
-      "Marzo 1941"
+      "Kaluu",
+      "Mordo",
+      "Taboo",
+      "Dakimh"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Dicembre 1977 come data della prima apparizione di Tiamut (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Tiamut_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Topaz è allevata e istruita da Taboo prima di aiutare Jack.",
+    "source": "https://marvel.fandom.com/wiki/Topaz_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_expert_139",
+    "id": "q_mif_comics_lore_p23_017",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Foreigner (Earth-616) nel catalogo storico?",
+    "q": "Quale donna tradisce Ted Sallis poco prima della sua trasformazione in Man-Thing?",
     "a": [
-      "Luglio 1963",
-      "Marzo 1941",
-      "Giugno 1986",
-      "Marzo 1963"
+      "Jennifer Kale",
+      "Ellen Brandt",
+      "Ruth Hart",
+      "Barbara Norris"
     ],
-    "correct": 2,
-    "why": "Il dataset storico indica Giugno 1986 come data della prima apparizione di Foreigner (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Foreigner_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Ellen rivela la posizione di Sallis agli agenti che vogliono il suo siero.",
+    "source": "https://comicvine.gamespot.com/man-thing/4005-4988/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_expert_140",
+    "id": "q_mif_comics_lore_p23_018",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Charlotte Jones (Earth-616) nel catalogo storico?",
+    "q": "Quale maga stabilisce un legame psichico con Man-Thing nelle storie di Fear scritte da Steve Gerber?",
     "a": [
-      "Ottobre 1974",
-      "Marzo 1963",
-      "Febbraio 1990",
-      "Novembre 1950"
+      "Jennifer Kale",
+      "Topaz",
+      "Clea",
+      "Satana"
+    ],
+    "correct": 0,
+    "why": "Jennifer entra in contatto con la creatura durante il ciclo di storie di Fear.",
+    "source": "https://en.wikipedia.org/wiki/Man-Thing",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
+  },
+  {
+    "id": "q_mif_comics_lore_p23_019",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale nome usa come copertura l'agenzia investigativa dei Nightstalkers?",
+    "a": [
+      "Alias Investigations",
+      "Nelson and Murdock",
+      "Heroes for Hire",
+      "Borderline Investigative Services"
+    ],
+    "correct": 3,
+    "why": "I Nightstalkers operano pubblicamente sotto il nome Borderline Investigative Services.",
+    "source": "https://www.comics.org/issue/211865/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
+  },
+  {
+    "id": "q_mif_comics_lore_p23_020",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale formula mistica viene usata da Doctor Strange per eliminare i vampiri della Terra nella saga classica?",
+    "a": [
+      "Formula di Watoomb",
+      "Formula di Cyttorak",
+      "Formula Montesi",
+      "Formula di Ikonn"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Febbraio 1990 come data della prima apparizione di Charlotte Jones (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Charlotte_Jones_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La formula Montesi annienta i vampiri prima del loro successivo ritorno nelle storie Marvel.",
+    "source": "https://en.wikipedia.org/wiki/Dracula_%28Marvel_Comics%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
     "id": "q_mif_538_comics_expert_141",
@@ -9097,174 +9097,174 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_legendary_118",
+    "id": "q_mif_comics_lore_p23_021",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Philip Chang (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale cane accompagna Quincy Harker durante le prime avventure della serie Tomb of Dracula?",
     "a": [
-      "31",
-      "35",
-      "30",
-      "28"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Philip Chang (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Philip_Chang_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_119",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per David Rand (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "26",
-      "32",
-      "29"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per David Rand (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/David_Rand_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_120",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Ridondo (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "27",
-      "31",
-      "37",
-      "32"
+      "Bats",
+      "Saint",
+      "Redwing",
+      "Lockjaw"
     ],
     "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Ridondo (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ridondo_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il cane di Harker si chiama Saint.",
+    "source": "https://www.blackgate.com/2011/05/20/blogging-marvels-the-tomb-of-dracula-part-two/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_legendary_121",
+    "id": "q_mif_comics_lore_p23_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Mar\\u00eda Aracely Penalba (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale ispettore indaga sul coinvolgimento di Dracula con Lord Singleton in Tomb of Dracula #31?",
     "a": [
-      "27",
-      "28",
-      "31",
-      "30"
+      "Chelm",
+      "Lamont",
+      "MacDonald",
+      "Dum Dum Dugan"
+    ],
+    "correct": 0,
+    "why": "L'ispettore Chelm collabora con Quincy Harker nella vicenda del ministro.",
+    "source": "https://www.blackgate.com/2011/06/17/blogging-marvels-the-tomb-of-dracula-part-six/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
+  },
+  {
+    "id": "q_mif_comics_lore_p23_023",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale personaggio salva Frank Drake dagli zombie in Brasile in Tomb of Dracula #34?",
+    "a": [
+      "Blade",
+      "Hannibal King",
+      "Werewolf by Night",
+      "Brother Voodoo"
+    ],
+    "correct": 3,
+    "why": "Jericho Drumm interviene nella storia brasiliana di Frank Drake.",
+    "source": "https://www.blackgate.com/2011/06/24/blogging-marvels-the-tomb-of-dracula-part-seven/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
+  },
+  {
+    "id": "q_mif_comics_lore_p23_024",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale stilista offre a Dracula informazioni sul Dottor Sun in Tomb of Dracula #35?",
+    "a": [
+      "Aurora Rabinowitz",
+      "Rachel Van Helsing",
+      "Daphne Von Wilkinson",
+      "Domini"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Mar\\u00eda Aracely Penalba (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Mar%C3%ADa_Aracely_Penalba_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Daphne sfrutta i contatti del suo lavoro per localizzare il Dottor Sun.",
+    "source": "https://www.blackgate.com/2011/06/24/blogging-marvels-the-tomb-of-dracula-part-seven/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_legendary_122",
+    "id": "q_mif_comics_lore_p23_025",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Isabel Kane (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Da quale aeroporto Dracula tenta di partire per gli Stati Uniti in Tomb of Dracula #36?",
     "a": [
-      "36",
-      "31",
-      "33",
-      "32"
+      "Gatwick",
+      "Heathrow",
+      "Orly",
+      "Schiphol"
     ],
     "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Isabel Kane (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Isabel_Kane_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Quincy Harker, Rachel e Chelm cercano di fermare Dracula a Heathrow.",
+    "source": "https://www.blackgate.com/2011/06/24/blogging-marvels-the-tomb-of-dracula-part-seven/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_legendary_123",
+    "id": "q_mif_comics_lore_p23_026",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Chthon (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Con quale uomo avviene lo scambio mentale di Algon nel ciclo di Werewolf by Night #13-14?",
     "a": [
-      "30",
-      "33",
-      "29",
-      "25"
+      "Philip Russell",
+      "Buck Cowan",
+      "Raymond Coker",
+      "Gregor Russoff"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Chthon (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Chthon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "L'incantesimo di Topaz coinvolge il patrigno di Jack, Philip.",
+    "source": "https://www.comicsbox.it/albo/MAROMNIB_127",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_legendary_124",
+    "id": "q_mif_comics_lore_p23_027",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Ymir (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale incantatore controlla Werewolf by Night a San Francisco in Marvel Team-Up #12?",
     "a": [
-      "27",
-      "30",
-      "32",
-      "34"
+      "Taboo",
+      "Doctor Glitternight",
+      "Kaluu",
+      "Moondark"
     ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Ymir (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ymir_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Spider-Man interviene per interrompere l'influsso di Moondark sul licantropo.",
+    "source": "https://www.comicsbox.it/albo/MAROMNIB_127",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
-    "id": "q_mif_538_comics_legendary_125",
+    "id": "q_mif_comics_lore_p23_028",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Aleytys Forrester (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale oggetto fa da passaggio dimensionale al barbaro Korrek in Fear #19?",
     "a": [
-      "36",
-      "30",
-      "34",
-      "35"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Aleytys Forrester (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Aleytys_Forrester_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_126",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Ord Zyonz (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "34",
-      "30",
-      "35",
-      "31"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Ord Zyonz (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Ord_Zyonz_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_127",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Adolf Hitler (Clone) (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "24",
-      "31",
-      "30",
-      "29"
+      "Uno specchio antico",
+      "Un libro di incantesimi",
+      "Un barattolo di burro di arachidi",
+      "Una sfera di cristallo"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 30 apparizioni per Adolf Hitler (Clone) (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Adolf_Hitler_(Clone)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Korrek raggiunge la dimensione terrestre tramite un insolito barattolo.",
+    "source": "https://www.mycomicshop.com/search?ItemID=61720163",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
+  },
+  {
+    "id": "q_mif_comics_lore_p23_029",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale artista disegna la storia The Enchanter's Apprentice! pubblicata in Fear #19?",
+    "a": [
+      "Mike Ploog",
+      "Val Mayerik",
+      "Gene Colan",
+      "John Buscema"
+    ],
+    "correct": 1,
+    "why": "Val Mayerik firma le matite della storia scritta da Steve Gerber.",
+    "source": "https://www.mycomicshop.com/search?ItemID=61720163",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
+  },
+  {
+    "id": "q_mif_comics_lore_p23_030",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale oggetto compare nella storia d'esordio degli Elementals in Supernatural Thrillers #8?",
+    "a": [
+      "Lo Scarabeo Scarlatto",
+      "L'Occhio di Agamotto",
+      "La Pietra del Sangue",
+      "Il Cubo Cosmico"
+    ],
+    "correct": 0,
+    "why": "La storia della Mummia Vivente introduce gli Elementals e ruota intorno allo Scarabeo Scarlatto.",
+    "source": "https://www.comics.org/issue/27661/",
+    "sourcePool": "editorial-comics-lore-20261215-pass23"
   },
   {
     "id": "q_mif_538_comics_legendary_128",
