@@ -199,3 +199,9 @@ Il file `film-tier-balance.js` aggiunge 23 quesiti editoriali originali per port
 ## Deduplicazione della rotazione
 
 La somiglianza lessicale è stata resa conservativa: una risposta condivisa non basta più a fondere due quesiti. L'accorpamento automatico richiede spiegazione identica e alta somiglianza della domanda, oppure opzioni identiche e somiglianza molto alta. Le equivalenze con formulazioni diverse sono gestite da una lista editoriale esplicita di fatti verificati. In questo modo, per esempio, domande sullo stesso regista riferite a film diversi restano distinte. La regressione verifica sia l'assenza di doppioni equivalenti nelle estrazioni sia la disponibilità di almeno 500 fatti distinti in ciascuna delle dieci sezioni Film/Fumetti × difficoltà.
+
+## Revisione editoriale mirata — 15 dicembre 2026
+
+Il catalogo effettivo in `engine.js` applica 13 correzioni mantenendo gli ID: otto spostamenti di difficoltà (quattro fatti centrali verso Facile, quattro dettagli di localizzazione/cast/episodio verso livelli superiori), più cinque rettifiche di formulazione o risposta. Corrette in particolare la responsabilità di Kurse nella morte di Frigga, la stagione di Victor Timely, la designazione di Mumbattan, l'incantesimo congiunto contro Alioth e il riferimento alla serie Ironheart. Le fonti puntuali sono conservate nelle voci ove disponibili.
+
+La rotazione riconosce l'equivalenza Peter Quill / Star-Lord e protegge le differenze di numero, negazione e ordine temporale prima di fondere automaticamente due domande. Verifica del catalogo risultante: 5.114 record, almeno 500 gruppi selezionabili per ciascuna delle dieci sezioni; prova di due estrazioni consecutive da 20 domande per ogni livello Misto, senza gruppi ripetuti. Le correzioni non costituiscono una certificazione editoriale integrale di tutte le domande.
