@@ -1,0 +1,46 @@
+# Quiz a tempo — checkpoint R71 del 15 dicembre 2026
+
+**Pubblicazione sospesa.** Il completamento complessivo non è misurabile con una percentuale attendibile. La copertura strutturale è del 100%. La revisione con fonte registrata in questa sessione copre 61 domande attive su 5.172 (1,18%). Restano 5.111 domande da verificare integralmente. Le correzioni precedenti non equivalgono a una certificazione completa.
+
+## Base e ripristino
+
+Il 15 dicembre il ramo principale di GitHub puntava a c39e4309d905d474082597d1f42876355e9bba17 (R70). La pagina [GIOCA](https://marvelitaliafans.it/gioca/) e i 13 moduli controllati coincidevano byte per byte con quel commit. Inclusi games v71, engine v38, rotazione v6, content-expansion e i nove moduli della banca. Ripristino locale con il tag restore-before-r71. Nessuna modifica a main, al database di produzione o agli account.
+
+Letture di riferimento in REVIEW-CHECKPOINT.md e gioca/question-bank/SOURCES.md. Dalle 5.114 voci di R66 si è arrivati alle 5.120 di R70. Le 30 coppie R70 e le precedenti restano nel codice. Il registro conserva i campi modificati per i 160 ID delle correzioni presenti nel motore R70. I gruppi globali R70 erano 2.465 Film e 2.568 Fumetti.
+
+Il ramo quiz/r71 contiene il codice 4a8cc6a e il registro 9f1a5c5. La cache locale della nuova versione usa games v72, engine v39, rotazione v7 e i due nuovi moduli v1.
+
+## Disponibilità misurata
+
+Ogni cella indica voci attive e gruppi di fatti riconosciuti. Misto usa dinamicamente entrambi i bacini. Una stessa informazione può essere presente in livelli diversi, quindi la riga globale riconta i gruppi una sola volta.
+
+| Livello | Film | Fumetti | Misto |
+|---|---:|---:|---:|
+| Facile | 515 / 501 | 516 / 508 | 1.031 / 1.009 |
+| Medio | 516 / 511 | 512 / 512 | 1.028 / 1.023 |
+| Difficile | 522 / 516 | 539 / 537 | 1.061 / 1.053 |
+| Esperto | 521 / 517 | 506 / 506 | 1.027 / 1.023 |
+| Leggendario | 512 / 508 | 513 / 513 | 1.025 / 1.021 |
+| Globale | 2.586 / 2.501 | 2.586 / 2.559 | 5.172 / 5.060 |
+
+## Interventi editoriali
+
+- 61 nuove domande Film, con 41 riferimenti a schede [Disney D23](https://d23.com/disney-a-to-z/) e 20 all’[Academy](https://www.oscars.org/oscars/ceremonies). URL specifici in gioca/question-bank/film-production.js. Verifiche svolte su 33 pagine distinte. I nuovi ID mantengono separata la cronologia.
+- 5 testi contestualizzati nel primo lotto. 0 riclassificazioni di ID esistenti e 0 chiavi di risposta modificate. Escluse due premesse errate, q2500_04_157 per confusione fra fumetto e film e q2500_05_143 per errata attribuzione dei poteri.
+- 7 varianti duplicate escluse dal catalogo attivo, con rimappatura della cronologia. 25 ulteriori collegamenti di equivalenza nella rotazione, compreso quello fra exf19 e q_696_097. Il registro .quiz-review/duplicates.json riporta gli ID ritirati e le 112 varianti attive collegate. Nessuna rimozione fisica dai file sorgente. Nessun duplicato di testo normalizzato.
+- 163 coppie candidate in .quiz-review/candidates.json. La similarità lessicale può includere falsi positivi e omettere riformulazioni. Verificare anche i casi inversi e i modelli ripetitivi. Film ha un margine di un solo gruppo globale. Le soglie editoriali restano da certificare.
+
+## Prove riproducibili
+
+- Da gioca eseguire npm test. Superati 151 test. Superati anche il contratto statico GIOCA del workflow e python tools/check_seo.py dalla radice. Il sito è statico e non prevede una compilazione separata nel workflow Pages.
+- Da gioca eseguire node tests/quiz-sim.mjs. Risultati in .quiz-review/simulation.json. Seme 71, 700 partite complete per ciascuna delle 15 combinazioni, 10.500 partite e 105.000 estrazioni. Nessun errore di filtro, associazione delle opzioni o duplicato interno. Copertura del 100% dei gruppi riconosciuti di ogni bacino. Zero ripetizioni su 104.850 confronti con la partita immediatamente precedente nella stessa combinazione. Le ripetizioni dopo esaurimento sono previste. Misto sempre 5+5, 17.500 estrazioni per categoria. Posizioni corrette A 26.345, B 26.395, C 26.152, D 26.108.
+- La simulazione esercita selezione, ripristino dello storico ogni 100 partite, opzioni e formule di tempo e punteggio. Il browser verifica il flusso di gioco. Avviare python -m http.server 8765 --bind 127.0.0.1 dalla radice, quindi da gioca con Playwright disponibile eseguire CHROMIUM=/usr/bin/chromium node tests/quiz-browser.mjs.
+- Chromium locale superato a 1440×900, 768×1024 e 390×844. Per ogni viewport avviate le 15 combinazioni, conclusa una partita per esaurimento vite e una con dieci risposte corrette. Verificati tre cuori e stabilità dimensionale, doppio clic, scadenza reale, avanzamento automatico, somma punti, revisione chiusa e apertura manuale, cronologia dopo refresh e isolamento con account simulato. Nessun errore JavaScript o console applicativo rilevato. Le richieste esterne erano bloccate. Non sono stati verificati con un account reale il salvataggio XP, la progressione o le classifiche online. Restano da misurare le prestazioni su dispositivi fisici e da completare l’ispezione visiva.
+
+## Ripresa incrementale
+
+Eseguire node tools/quiz-review.mjs dalla radice. I 52 file .quiz-review/batch-NNN.jsonl contengono 51 lotti da 100 e uno da 72. Ogni riga è legata all’hash SHA-256 della domanda effettiva. Una modifica riapre la verifica dell’ID. I vincoli globali sono ricalcolati e i lotti invariati restano intatti. L’ultima ripresa ha trovato zero voci da ricontrollare strutturalmente.
+
+Ripartire dal lotto 001, ID f1. Per 95 voci è stata esaminata la formulazione con la risposta e per 5 è stato precisato il contesto. Completare il confronto con le fonti e la verifica di tutte le alternative, difficoltà e spiegazioni. Altre 5.011 voci sono in attesa. Registrare per ogni ID le evidenze e lo stato editoriale nel JSONL. Le 61 nuove voci hanno stato source-reviewed. Per rigenerare la lista dei candidati usare node tools/quiz-pairs.mjs e confrontare il risultato con il registro prima di aggiornarlo.
+
+La rotazione diversifica le produzioni con metadati disponibili e le risposte corrette nel bacino inedito. Il riconoscimento di personaggi e produzioni citati solo nel testo resta parziale. Nessuna attivazione dello staging o degli eventi settimanali. Prima del rilascio completare la revisione, le prove residue e la verifica della versione pubblicata. Il sito pubblico resta alla R70.
