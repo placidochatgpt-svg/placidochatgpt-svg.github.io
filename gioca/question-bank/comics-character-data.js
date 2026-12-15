@@ -1600,72 +1600,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_easy_095",
+    "id": "q_mif_comics_lore_p22_001",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Denis Nayland Smith (Earth-616), Gaea (Earth-616), Eric Williams (Earth-616) e Raza Longknife (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale avversario di Doctor Strange è il signore della Dimensione dei Sogni?",
     "a": [
-      "Denis Nayland Smith (Earth-616)",
-      "Eric Williams (Earth-616)",
-      "Raza Longknife (Earth-616)",
-      "Gaea (Earth-616)"
+      "Barone Mordo",
+      "Nightmare",
+      "Mephisto",
+      "Shuma-Gorath"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Denis Nayland Smith (Earth-616) risulta con 93 apparizioni, il conteggio più alto tra le quattro opzioni (Denis Nayland Smith (Earth-616): 93; Gaea (Earth-616): 92; Eric Williams (Earth-616): 92; Raza Longknife (Earth-616): 92). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Denis_Nayland_Smith_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Nightmare governa il regno onirico e minaccia chi sogna.",
+    "source": "https://marvel.fandom.com/wiki/Nightmare_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_easy_096",
+    "id": "q_mif_comics_lore_p22_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Skaar (Earth-616), George Washington Bridge (Earth-616), Ulik (Earth-616) e Roxanne Simpson (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Che tipo di animale è Bats, il compagno di Doctor Strange?",
     "a": [
-      "George Washington Bridge (Earth-616)",
-      "Roxanne Simpson (Earth-616)",
-      "Ulik (Earth-616)",
-      "Skaar (Earth-616)"
+      "Un cane",
+      "Un gatto",
+      "Un corvo",
+      "Un gufo"
+    ],
+    "correct": 0,
+    "why": "Bats è un cane che in seguito diventa un fantasma.",
+    "source": "https://kapowhq.com/characters/bats",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_003",
+    "category": "comics",
+    "difficulty": "easy",
+    "project": null,
+    "q": "Quale delle entità mistiche legate a Doctor Strange appartiene ai Vishanti?",
+    "a": [
+      "Cyttorak",
+      "Dormammu",
+      "Chthon",
+      "Agamotto"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Skaar (Earth-616) risulta con 92 apparizioni, il conteggio più alto tra le quattro opzioni (Skaar (Earth-616): 92; George Washington Bridge (Earth-616): 91; Ulik (Earth-616): 91; Roxanne Simpson (Earth-616): 91). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Skaar_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Agamotto è uno dei tre Vishanti.",
+    "source": "https://www.marveldirectory.com/group.php?slug=vishanti",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_easy_097",
+    "id": "q_mif_comics_lore_p22_004",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Sinthea Shmidt (Earth-616), Molly Hayes (Earth-616), Klaus Voorhees (Earth-616) e Vanisher (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Che ruolo svolge Zelma Stanton per Doctor Strange dopo il loro primo incontro?",
     "a": [
-      "Sinthea Shmidt (Earth-616)",
-      "Molly Hayes (Earth-616)",
-      "Klaus Voorhees (Earth-616)",
-      "Vanisher (Earth-616)"
-    ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Sinthea Shmidt (Earth-616) risulta con 91 apparizioni, il conteggio più alto tra le quattro opzioni (Sinthea Shmidt (Earth-616): 91; Molly Hayes (Earth-616): 90; Klaus Voorhees (Earth-616): 89; Vanisher (Earth-616): 89). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Sinthea_Shmidt_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_easy_098",
-    "category": "comics",
-    "difficulty": "easy",
-    "project": null,
-    "q": "Tra Bernadette Rosenthal (Earth-616), Lemar Hoskins (Earth-616), David Haller (Earth-616) e Nathan Lubensky (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
-    "a": [
-      "Lemar Hoskins (Earth-616)",
-      "Nathan Lubensky (Earth-616)",
-      "Bernadette Rosenthal (Earth-616)",
-      "David Haller (Earth-616)"
+      "Medico",
+      "Avvocata",
+      "Bibliotecaria",
+      "Agente di polizia"
     ],
     "correct": 2,
-    "why": "Nel censimento storico del 2014, Bernadette Rosenthal (Earth-616) risulta con 88 apparizioni, il conteggio più alto tra le quattro opzioni (Bernadette Rosenthal (Earth-616): 88; Lemar Hoskins (Earth-616): 87; David Haller (Earth-616): 87; Nathan Lubensky (Earth-616): 87). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bernadette_Rosenthal_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Zelma si occupa dei suoi libri magici e diventa sua apprendista.",
+    "source": "https://share.marvel.com/comics/discover/2502/zelma-stanton",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
     "id": "q_mif_comics_lore_p6_008",
@@ -1685,72 +1685,72 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass6"
   },
   {
-    "id": "q_mif_538_comics_easy_100",
+    "id": "q_mif_comics_lore_p22_005",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Danielle Cage (Earth-616), John Greycrow (Earth-616), Frederick Foswell (Earth-616) e Irene Adler (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale avversaria di Doctor Strange è la sorella di Dormammu?",
     "a": [
-      "John Greycrow (Earth-616)",
-      "Irene Adler (Earth-616)",
-      "Frederick Foswell (Earth-616)",
-      "Danielle Cage (Earth-616)"
+      "Clea",
+      "Umar",
+      "Morgan le Fay",
+      "Enchantress"
     ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Danielle Cage (Earth-616) risulta con 84 apparizioni, il conteggio più alto tra le quattro opzioni (Danielle Cage (Earth-616): 84; John Greycrow (Earth-616): 83; Frederick Foswell (Earth-616): 83; Irene Adler (Earth-616): 82). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Danielle_Cage_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Umar e Dormammu sono gemelli.",
+    "source": "https://thecosmiccircus.com/clea-reading-guide/",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_easy_101",
+    "id": "q_mif_comics_lore_p22_006",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Michael Duffy (Earth-616), Beyonder (Earth-616), Fred Davis Jr. (Earth-616) e Zelda DuBois (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale nemico di Doctor Strange gestisce l'Hotel Inferno durante la saga Damnation?",
     "a": [
-      "Michael Duffy (Earth-616)",
-      "Fred Davis Jr. (Earth-616)",
-      "Zelda DuBois (Earth-616)",
-      "Beyonder (Earth-616)"
+      "Mephisto",
+      "Blackheart",
+      "Nightmare",
+      "Dormammu"
     ],
     "correct": 0,
-    "why": "Nel censimento storico del 2014, Michael Duffy (Earth-616) risulta con 82 apparizioni, il conteggio più alto tra le quattro opzioni (Michael Duffy (Earth-616): 82; Beyonder (Earth-616): 81; Fred Davis Jr. (Earth-616): 81; Zelda DuBois (Earth-616): 81). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Michael_Duffy_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il casinò infernale è controllato da Mephisto.",
+    "source": "https://www.comics.org/issue/1790264/",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_easy_102",
+    "id": "q_mif_comics_lore_p22_007",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Roxanne Washington (Earth-616), Bonita Juarez (Earth-616), Lillian Crawley (Earth-616) e Stranger (Cosmic Being) (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale personaggio chiede a Doctor Strange di aiutarlo a liberare l'anima di sua madre nella graphic novel Triumph and Torment?",
     "a": [
-      "Lillian Crawley (Earth-616)",
-      "Stranger (Cosmic Being) (Earth-616)",
-      "Bonita Juarez (Earth-616)",
-      "Roxanne Washington (Earth-616)"
+      "Magneto",
+      "Barone Zemo",
+      "Loki",
+      "Dottor Destino"
     ],
     "correct": 3,
-    "why": "Nel censimento storico del 2014, Roxanne Washington (Earth-616) risulta con 81 apparizioni, il conteggio più alto tra le quattro opzioni (Roxanne Washington (Earth-616): 81; Bonita Juarez (Earth-616): 80; Lillian Crawley (Earth-616): 79; Stranger (Cosmic Being) (Earth-616): 79). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Roxanne_Washington_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Victor von Doom cerca di salvare la madre dall'inferno.",
+    "source": "https://www.comics.org/issue/1136757/",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_easy_103",
+    "id": "q_mif_comics_lore_p22_008",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Brandy Clark (Earth-616), Russell Collins (Earth-616), Helen Takahama (Earth-616) e Michael Badilino (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "Quale disciplina gli studenti imparano alla Strange Academy?",
     "a": [
-      "Brandy Clark (Earth-616)",
-      "Russell Collins (Earth-616)",
-      "Helen Takahama (Earth-616)",
-      "Michael Badilino (Earth-616)"
+      "Ingegneria robotica",
+      "Tecniche di spionaggio",
+      "Arti mistiche",
+      "Pilotaggio spaziale"
     ],
-    "correct": 0,
-    "why": "Nel censimento storico del 2014, Brandy Clark (Earth-616) risulta con 79 apparizioni, il conteggio più alto tra le quattro opzioni (Brandy Clark (Earth-616): 79; Russell Collins (Earth-616): 78; Helen Takahama (Earth-616): 78; Michael Badilino (Earth-616): 78). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Brandy_Clark_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "La scuola prepara giovani utilizzatori della magia.",
+    "source": "https://share.marvel.com/comics/discover/2502/zelma-stanton",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
     "id": "q_mif_538_comics_easy_104",
@@ -6496,174 +6496,174 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_expert_121",
+    "id": "q_mif_comics_lore_p22_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Courtney Ross (Earth-616) nel catalogo storico?",
+    "q": "Quale libro contiene l'incantesimo con cui Doctor Strange entra nella Dimensione dei Sogni in Strange Tales #116?",
     "a": [
-      "Ottobre 1976",
-      "Marzo 1963",
-      "Luglio 1963",
-      "Aprile 1964"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Ottobre 1976 come data della prima apparizione di Courtney Ross (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Courtney_Ross_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_122",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Bolivar Trask (Earth-616) nel catalogo storico?",
-    "a": [
-      "Agosto 1962",
-      "Novembre 1950",
-      "Maggio 1975",
-      "Novembre 1965"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Novembre 1965 come data della prima apparizione di Bolivar Trask (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Bolivar_Trask_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_123",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Ashley Crawford (Earth-616) nel catalogo storico?",
-    "a": [
-      "Ottobre 1974",
-      "Luglio 1989",
-      "Maggio 1975",
-      "Marzo 1963"
+      "Darkhold",
+      "Libro dei Vishanti",
+      "Libro di Eibon",
+      "Libro di Cagliostro"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Luglio 1989 come data della prima apparizione di Ashley Crawford (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Ashley_Crawford_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Strange usa una formula tratta dal Libro dei Vishanti.",
+    "source": "https://marvel.fandom.com/wiki/Strange_Tales_Vol_1_116",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_expert_124",
+    "id": "q_mif_comics_lore_p22_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Mary Fitzpatrick (Earth-616) nel catalogo storico?",
+    "q": "Quale mago ha Rintrah come apprendista prima che questi inizi a studiare con Doctor Strange?",
     "a": [
-      "Maggio 1962",
-      "Ottobre 1974",
-      "Novembre 1968",
-      "Marzo 1941"
+      "Enitharmon il Tessitore",
+      "Barone Mordo",
+      "Kaluu",
+      "L'Antico"
     ],
-    "correct": 2,
-    "why": "Il dataset storico indica Novembre 1968 come data della prima apparizione di Mary Fitzpatrick (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Mary_Fitzpatrick_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 0,
+    "why": "Rintrah si forma presso Enitharmon prima di raggiungere la Terra.",
+    "source": "https://marvel.fandom.com/wiki/Rintrah_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_expert_125",
+    "id": "q_mif_comics_lore_p22_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Steven Hudak (Earth-616) nel catalogo storico?",
+    "q": "Quale oggetto magico danneggiato porta Doctor Strange a chiedere aiuto a Enitharmon il Tessitore?",
     "a": [
-      "Ottobre 1974",
-      "Agosto 1962",
-      "Settembre 1964",
-      "Settembre 1995"
+      "Occhio di Agamotto",
+      "Bacchetta di Watoomb",
+      "Libro dei Vishanti",
+      "Mantello della Levitazione"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Settembre 1995 come data della prima apparizione di Steven Hudak (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Steven_Hudak_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il mantello necessita di una riparazione dopo lo scontro con i Khats.",
+    "source": "https://marvel.fandom.com/wiki/Cloak_of_Levitation",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_expert_126",
+    "id": "q_mif_comics_lore_p22_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Spymaster (Ted Calloway) (Earth-616) nel catalogo storico?",
+    "q": "Quale avversario sferra l'attacco che costringe Strange a entrare nella mente dell'Antico in Marvel Premiere #10?",
     "a": [
-      "Gennaio 1971",
-      "Novembre 1961",
-      "Marzo 1963",
-      "Maggio 1975"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Gennaio 1971 come data della prima apparizione di Spymaster (Ted Calloway) (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Spymaster_(Ted_Calloway)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_127",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Peter Corbeau (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1950",
-      "Luglio 1963",
-      "Febbraio 1972",
-      "Maggio 1975"
+      "Nightmare",
+      "Dormammu",
+      "Shuma-Gorath",
+      "Satannish"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Febbraio 1972 come data della prima apparizione di Peter Corbeau (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Peter_Corbeau_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Shuma-Gorath tenta di raggiungere la Terra usando la mente dell'Antico come passaggio.",
+    "source": "https://comicsbox.it/albo/MP1_010",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_expert_128",
+    "id": "q_mif_comics_lore_p22_013",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Monica Rappaccini (Earth-616) nel catalogo storico?",
+    "q": "Qual è il nome della madre di Victor von Doom in Triumph and Torment?",
     "a": [
-      "Giugno 2005",
-      "Maggio 1962",
-      "Aprile 1964",
-      "Marzo 1963"
+      "Valeria",
+      "Cynthia",
+      "Maria",
+      "Lucia"
     ],
-    "correct": 0,
-    "why": "Il dataset storico indica Giugno 2005 come data della prima apparizione di Monica Rappaccini (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Monica_Rappaccini_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Cynthia von Doom è la madre di Victor.",
+    "source": "https://www.comics.org/issue/1136757/",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_expert_129",
+    "id": "q_mif_comics_lore_p22_014",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Monica Lynne (Earth-616) nel catalogo storico?",
+    "q": "Quale organizzazione conduce una crociata contro la magia nella saga Last Days of Magic?",
     "a": [
-      "Febbraio 1970",
-      "Ottobre 1974",
-      "Marzo 1963",
-      "Marzo 1941"
+      "Empirikul",
+      "The Hand",
+      "Darkholders",
+      "Secret Empire"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Febbraio 1970 come data della prima apparizione di Monica Lynne (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Monica_Lynne_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Gli Empirikul invadono la Terra allo scopo di eliminare la magia.",
+    "source": "https://share.marvel.com/comics/discover/2502/zelma-stanton",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_expert_130",
+    "id": "q_mif_comics_lore_p22_015",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Jacob Raven (Earth-616) nel catalogo storico?",
+    "q": "Quale nome porta il comandante degli Empirikul?",
     "a": [
-      "Dicembre 1994",
-      "Settembre 1963",
-      "Novembre 1961",
-      "Marzo 1941"
+      "Overlord",
+      "Grandmaster",
+      "High Evolutionary",
+      "Imperator"
+    ],
+    "correct": 3,
+    "why": "L'Imperator guida l'esercito contro gli stregoni della Terra.",
+    "source": "https://www.comicsbox.it/albo/MAROMNIB_151",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_016",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "In quale città si svolge la miniserie Doctor Strange: Damnation del 2018?",
+    "a": [
+      "Chicago",
+      "New Orleans",
+      "Las Vegas",
+      "Los Angeles"
+    ],
+    "correct": 2,
+    "why": "L'azione ruota intorno alla città del Nevada e alla sua trasformazione infernale.",
+    "source": "https://www.comics.org/issue/1790264/",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_017",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale coppia firma rispettivamente i testi e i disegni di Doctor Strange #1 del 2015?",
+    "a": [
+      "Brian Michael Bendis e Alex Maleev",
+      "Jason Aaron e Chris Bachalo",
+      "Donny Cates e Gabriel Hernández Walta",
+      "Mark Waid e Chris Samnee"
+    ],
+    "correct": 1,
+    "why": "Aaron e Bachalo avviano la serie del 2015.",
+    "source": "https://share.marvel.com/comics/discover/2502/zelma-stanton",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_018",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale essere mistico crea D'Spayre nei fumetti di Terra-616?",
+    "a": [
+      "Dweller-in-Darkness",
+      "Mephisto",
+      "Nightmare",
+      "Chthon"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Dicembre 1994 come data della prima apparizione di Jacob Raven (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jacob_Raven_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "D'Spayre è una creazione del Dweller-in-Darkness.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=d-spayre-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
     "id": "q_mif_538_comics_expert_131",
@@ -8893,208 +8893,208 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass21"
   },
   {
-    "id": "q_mif_538_comics_legendary_106",
+    "id": "q_mif_comics_lore_p22_019",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Beast (Demon) (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale entità ancestrale genera i gemelli Dormammu e Umar secondo Doctor Strange, Sorcerer Supreme #22?",
     "a": [
-      "34",
-      "32",
-      "37",
-      "31"
+      "Olnar",
+      "Orini",
+      "Gulgol",
+      "Sinifer"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Beast (Demon) (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Beast_(Demon)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Sinifer è il genitore dei due Faltine nella ricostruzione delle loro origini.",
+    "source": "https://www.comics.org/issue/48632/",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_legendary_107",
+    "id": "q_mif_comics_lore_p22_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Duc No Tranh (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale sovrano della Dimensione Oscura precede il dominio di Dormammu e Umar nella storia raccontata in Doctor Strange #71 del 1985?",
     "a": [
-      "31",
-      "32",
-      "29",
-      "37"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Duc No Tranh (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Duc_No_Tranh_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_108",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Jonathan Garrett (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "29",
-      "37",
-      "31",
-      "33"
+      "Orini",
+      "Kaluu",
+      "Olnar",
+      "Satannish"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Jonathan Garrett (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Jonathan_Garrett_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Olnar governa prima che l'invasione dei Mindless Ones lo conduca alla morte.",
+    "source": "https://marvel.fandom.com/wiki/Doctor_Strange_Vol_2_71",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_legendary_109",
+    "id": "q_mif_comics_lore_p22_021",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Margarita Ruiz (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale creatura spaventa Nightmare al punto da indurlo a restituire i poteri magici a Strange in Strange Tales #122?",
     "a": [
-      "37",
-      "31",
-      "29",
-      "35"
+      "Sligguth",
+      "Gulgol",
+      "Shuma-Gorath",
+      "Zom"
     ],
     "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Margarita Ruiz (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Margarita_Ruiz_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Nightmare non riesce a sconfiggere il mostro e restituisce a Strange la magia necessaria a respingerlo.",
+    "source": "https://marvel.fandom.com/wiki/Gulgol_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_legendary_110",
+    "id": "q_mif_comics_lore_p22_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Bernie Dillon (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Quale cavallo irreale cavalca Strange durante il suo viaggio verso il centro della Sfera di Agamotto in Doctor Strange #3 del 1974?",
     "a": [
-      "33",
-      "31",
-      "29",
-      "37"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Bernie Dillon (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Bernie_Dillon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_111",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Steve Hopkins (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "35",
-      "32",
-      "37",
-      "31"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Steve Hopkins (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Steve_Hopkins_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_112",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Simon Savage (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "30",
-      "31",
-      "29"
-    ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Simon Savage (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Simon_Savage_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_113",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Mortimer (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "32",
-      "35",
-      "36",
-      "31"
-    ],
-    "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Mortimer (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Mortimer_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_114",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Gammenon (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "34",
-      "31",
-      "37",
-      "32"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Gammenon (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Gammenon_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_115",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Vincent Gonzales (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "31",
-      "35",
-      "37",
-      "30"
+      "Aragorn",
+      "Valinor",
+      "Banshee",
+      "Phantom Rider"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Vincent Gonzales (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Vincent_Gonzales_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Nello spazio irreale della sfera Strange monta una versione di Aragorn.",
+    "source": "https://marvel.fandom.com/wiki/Doctor_Strange_Vol_2_3",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
-    "id": "q_mif_538_comics_legendary_116",
+    "id": "q_mif_comics_lore_p22_023",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per William Walters (Earth-616) nel censimento Marvel del 2014?",
+    "q": "Di quale alleata utilizza il corpo la forma astrale di Strange per assistere il chirurgo in Doctor Strange #80 del 1986?",
     "a": [
-      "37",
-      "31",
-      "33",
-      "32"
-    ],
-    "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per William Walters (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/William_Walters_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_117",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Yuriko Takiguchi (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "37",
-      "28",
-      "36",
-      "31"
+      "Clea",
+      "Topaz",
+      "Victoria Bentley",
+      "Sara Wolfe"
     ],
     "correct": 3,
-    "why": "Il censimento storico di FiveThirtyEight riporta 31 apparizioni per Yuriko Takiguchi (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Yuriko_Takiguchi_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La forma astrale di Strange usa il corpo di Sara Wolfe durante l'operazione.",
+    "source": "https://www.keycollectorcomics.com/issue/doctor-strange-80%2C325302/",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_024",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quali due alleati vengono trasportati nel regno di Urthona in Doctor Strange #80 del 1986?",
+    "a": [
+      "Clea e Rintrah",
+      "Sara Wolfe e Victoria Bentley",
+      "Wong e Topaz",
+      "Kaluu e Jennifer Kale"
+    ],
+    "correct": 2,
+    "why": "Wong e Topaz finiscono nel regno di Urthona e vengono catturati.",
+    "source": "https://www.keycollectorcomics.com/issue/doctor-strange-80%2C325302/",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_025",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale albo della serie Doctor Strange (1974) esordisce Enitharmon il Tessitore?",
+    "a": [
+      "Numero 71",
+      "Numero 78",
+      "Numero 75",
+      "Numero 81"
+    ],
+    "correct": 1,
+    "why": "Il debutto di Enitharmon è nel numero 78 del 1986.",
+    "source": "https://collection.id/catalog/series/doctor-strange-1974/issues/51-100",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_026",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale reggente trova Stephen Strange sul trono di Asgard quando vi si reca per ottenere potere magico in Doctor Strange #383?",
+    "a": [
+      "Cul Borson",
+      "Balder",
+      "Tyr",
+      "Heimdall"
+    ],
+    "correct": 0,
+    "why": "Cul occupa il trono invece di Odino.",
+    "source": "https://comicsbox.it/albo/DRSTRANGE3_383",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_027",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale eroe assorbe la sofferenza provocata dagli incantesimi di Strange nel tempio dei suoi discepoli in Doctor Strange #384?",
+    "a": [
+      "Hulk",
+      "Thor",
+      "Wonder Man",
+      "Sentry"
+    ],
+    "correct": 3,
+    "why": "Robert Reynolds sostiene il costo della magia di Stephen grazie ai suoi poteri.",
+    "source": "https://comicsbox.it/albo/DRSTRANGE3_384",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_028",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale mago affronta gli Empirikul nella Selva Lacandona in Messico, nello speciale Last Days of Magic del 2016?",
+    "a": [
+      "Mahatma Doom",
+      "Professor Xu",
+      "Médico Místico",
+      "Count Kaoz"
+    ],
+    "correct": 2,
+    "why": "Lo speciale mostra Médico Místico impegnato a respingere gli invasori in Messico.",
+    "source": "https://www.comicsbox.it/albo/DSTRANLDM_001",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_029",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale divinità è venerata nella dimensione d'origine dell'Imperator degli Empirikul, come narrato in Doctor Strange #7 del 2015?",
+    "a": [
+      "Chthon",
+      "Shuma-Gorath",
+      "Set",
+      "Cyttorak"
+    ],
+    "correct": 1,
+    "why": "L'Imperator proviene da una società dedita al culto di Shuma-Gorath.",
+    "source": "https://www.comicsbox.it/albo/MAROMNIB_151",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
+  },
+  {
+    "id": "q_mif_comics_lore_p22_030",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quali entità, insieme a Doctor Strange, D'Spayre cerca di sopraffare durante la saga del Grande Terrore?",
+    "a": [
+      "Nightmare e Dweller-in-Darkness",
+      "Dormammu e Umar",
+      "Agamotto e Hoggoth",
+      "Mephisto e Blackheart"
+    ],
+    "correct": 0,
+    "why": "D'Spayre sfrutta la disperazione generata dal conflitto tra Nightmare e il Dweller per ottenere maggior potere.",
+    "source": "https://www.marveldirectory.com/profile.php?slug=d-spayre-616",
+    "sourcePool": "editorial-comics-lore-20261215-pass22"
   },
   {
     "id": "q_mif_538_comics_legendary_118",
