@@ -699,3 +699,12 @@ test('reviewed comics questions retain correct facts and tiers',()=>{
  const r=createQuestionRotation(QUESTIONS,[],()=>0.5);
  for(const [a,b] of [['c2','q_b1_10'],['c13','q_b1_11'],['c6','q_b1_16'],['exc7','q_b1_15'],['c10','q_com_civ_2'],['c4','q_com_ven_1'],['c9','q_v3_030'],['c19','q_v3_013'],['q_new_b_015','q_v3_097']])assert.equal(r.groups.get(a),r.groups.get(b),a+' / '+b);
 });
+
+test('R66 film editorial fixes use correct answers and retain tiers',()=>{
+ const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+ for(const [id,answer] of [['q_str_9','Monte Wundagore'],['q_tr2_080','Jake Lockley'],['q_tr2_084','Odino'],['q_tr2_107','Miles Morales di Terra-42'],['q_v3_071','Arnim Zola'],['q_v3_127','Un hundun'],['q_v3_143','Peter Parker di Tom Holland'],['q_new_e_045','Remember It']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);}
+ assert.equal(byId.get('q_oss_4').difficulty,'legendary');
+ assert.equal(byId.get('q_str_9').difficulty,'expert');
+ assert.match(byId.get('q_tr2_082').q,/recupera/);
+ assert.match(byId.get('q_v3_145').q,/Visione/);
+});
