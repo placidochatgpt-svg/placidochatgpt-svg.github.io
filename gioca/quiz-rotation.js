@@ -2,7 +2,10 @@
 export function createQuestionRotation(catalog, initialHistory=[], random=Math.random) {
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const stop=new Set('in nei nel nella nelle dei del della delle degli di da dal dalla a al alla e o un una il lo la le gli i che quale quali chi come cosa dove quando quanto quante quanti quale personaggio fumetti marvel film serie terra universo durante dopo prima versione nome vero conosciuto noto nota potere capacita'.split(' '));
- const words=s=>new Set(norm(s).split(' ').filter(x=>x.length>1&&!stop.has(x)));
+ // Normalize a confirmed alias without merging different holders of other hero titles.
+ const aliasStem=s=>norm(s).replace(/\b(?:star lord|peter quill)\b/g,'peterquill');
+ const words=s=>new Set(aliasStem(s).split(' ').filter(x=>x.length>1&&!stop.has(x)));
+ const qualifiers=s=>norm(s).match(/\b\d+\b|\b(?:prima|dopo|seconda|secondo|terza|terzo|ultimo|ultima|non|mai|senza)\b/g)?.sort().join('|')||'';
  const entries=catalog.filter(q=>q&&q.id&&Array.isArray(q.a)&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.a.length);
  const parent=new Map(entries.map(q=>[q.id,q.id]));
  const root=id=>{let k=id;while(parent.get(k)!==k)k=parent.get(k);return k;};
@@ -12,15 +15,16 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   const key=q.category+'|'+norm(q.q);
   if(stems.has(key))unite(q.id,stems.get(key));else stems.set(key,q.id);
   const a=q.category+'|'+norm(q.a[q.correct]);const group=buckets.get(a)||[];
-  const tokens=words(q.q), options=q.a.map(norm).sort().join('|'), why=norm(q.why);
+  const tokens=words(q.q), qualifier=qualifiers(q.q), options=q.a.map(norm).sort().join('|'), why=norm(q.why);
   for(const other of group){
+   if(qualifier!==other.qualifier)continue;
    const common=[...tokens].filter(w=>other.tokens.has(w)).length;
    const jac=common/Math.max(1,tokens.size+other.tokens.size-common);
    // A shared answer is not enough: distinct films can share the same director,
    // actor, character or object. Auto-merge only near-identical fact wording.
    if((why.length>=45&&why===other.why&&jac>=0.8)||(options===other.options&&common>=3&&jac>=0.8))unite(q.id,other.id);
   }
-  group.push({id:q.id,tokens,options,why});buckets.set(a,group);
+  group.push({id:q.id,tokens,qualifier,options,why});buckets.set(a,group);
  }
  // Editorially confirmed duplicate facts with different wording or inverted question direction.
  const explicit=[
