@@ -1,7 +1,7 @@
 // Quiz rotation: per-profile seen facts, strict tiers, mixed balance, no duplicate facts within a round.
 export function createQuestionRotation(catalog, initialHistory=[], random=Math.random) {
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- const stop=new Set('in nei nel nella nelle dei del della delle degli di da dal dalla a al alla e o un una il lo la le gli i che quale quali chi come cosa dove quando quanto quante quanti quale personaggio fumetti marvel film serie terra universo durante dopo prima versione nome vero conosciuto noto nota potere capacita'.split(' '));
+ const stop=new Set('in nei nel nella nelle dei del della delle degli di da dal dalla a al alla e o un una il lo la le gli i che quale quali chi come cosa dove quando quanto quante quanti quale personaggio fumetti marvel film serie terra universo durante dopo prima versione nome vero conosciuto noto nota potere capacita qual'.split(' '));
  // Normalize a confirmed alias without merging different holders of other hero titles.
  const aliasStem=s=>norm(s).replace(/\b(?:star lord|peter quill)\b/g,'peterquill');
  const words=s=>new Set(aliasStem(s).split(' ').filter(x=>x.length>1&&!stop.has(x)));
