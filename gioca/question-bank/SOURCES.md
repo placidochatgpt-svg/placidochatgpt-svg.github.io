@@ -174,3 +174,13 @@ Sostituite le ultime 23 domande statistiche (6 Facile, 7 Esperto, 10 Leggendario
 ## Revisione funzionale — rotazione e difficoltà
 
 Il filtro per categoria e difficoltà era già esatto, ma le estrazioni ripartivano da zero a ogni partita e numerosi quesiti editoriali equivalenti avevano livelli discordanti. Introdotta rotazione per profilo/dispositivo, condivisa da Film, Fumetti, Misto e varianti singleplayer a tempo: prima i fatti non visti, esclusione dei duplicati testuali e di alcune varianti equivalenti riconosciute, bilanciamento tra categorie quando possibile, riuso quando i quesiti disponibili sono esauriti. Registrazione alla visualizzazione, non alla prenotazione della partita; fallback in memoria quando localStorage non è disponibile. Corrette 115 etichette manifestamente incongruenti (40 film importati, 31 fumetti importati, 44 trivia film). Non è una validazione semantica integrale, né garantisce ancora 500 quesiti unici effettivi per livello. Aggiornate le versioni degli import e dell'entrypoint per invalidare la cache. Regole di tempo, vite e punti invariate. Test unitari sintetici: filtro, equilibrio Misto 5/5, assenza di ripetizioni fino a esaurimento, ripristino dello storico. Collaudo browser e verifica distribuzione effettiva da completare.
+
+
+## Quiz a tempo — revisione difficoltà e rotazione (15 dicembre 2026)
+
+- Il catalogo mantiene 5.091 record: Film 500 per ciascun livello; Fumetti 511 Facile, 515 Medio, 540 Difficile, 509 Esperto e 516 Leggendario.
+- La rotazione per profilo/dispositivo conserva gli ID già visualizzati, esclude fatti duplicati o quasi duplicati dalla stessa estrazione e bilancia Misto tra Film e Fumetti quando entrambe le categorie hanno disponibilità.
+- La cronologia viene registrata quando la domanda viene mostrata, non quando viene prenotata la partita; il filtro di categoria e livello resta rigoroso.
+- Prima revisione editoriale: riclassificazione delle curiosità cinematografiche per distinguere fatti di trama, dettagli di scena, camei/riferimenti e riferimenti bibliografici; prime apparizioni a fumetti portate a Leggendario e quesiti di continuity approfondita a Esperto.
+- Le soglie 500 sono conteggi di record. La rotazione applica anche la deduplicazione semantica; in alcune sezioni Film il numero di fatti distinti giocabili resta inferiore a 500 e richiede un'espansione editoriale dedicata prima della dichiarazione di completamento.
+- Regole di difficoltà: Facile = personaggi, luoghi e fatti centrali; Medio = conoscenza di supporto e dettagli riconoscibili; Difficile = scene, oggetti e continuità specifiche; Esperto = riferimenti, personaggi e collegamenti poco comuni; Leggendario = numeri, date, prime apparizioni e dettagli nascosti molto specifici.
