@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {FILM_EXPANSION_QUESTIONS} from '../question-bank/film-expansion.js';
 import {FILM_TRIVIA_QUESTIONS} from '../question-bank/film-trivia-bank.js';
 import {FILM_DETAILS_QUESTIONS} from '../question-bank/film-details-expansion.js';
+import {FILM_TIER_BALANCE_QUESTIONS} from '../question-bank/film-tier-balance.js';
 import {COMICS_EXPANSION_QUESTIONS} from '../question-bank/comics-expansion.js';
 import {COMICS_CORE_QUESTIONS} from '../question-bank/comics-core.js';
 import {COMICS_CHARACTER_QUESTIONS} from '../question-bank/comics-character-data.js';
@@ -65,18 +66,31 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
 test('il catalogo Quiz contiene 5.091 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,5091);
+  assert.equal(QUESTIONS.length,5114);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1011,normal:1015,hard:1040,expert:1009,legendary:1016});
+  assert.deepEqual(counts,{easy:1022,normal:1017,hard:1045,expert:1012,legendary:1018});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[500,500,500,500,500]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[511,502,505,503,502]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[511,515,540,509,516]);
 });
 
+test('espansione editoriale Film aggiunge 23 quesiti verificati e bilancia i livelli',()=>{
+ assert.equal(FILM_TIER_BALANCE_QUESTIONS.length,23);
+ const distribution=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(t=>[t,FILM_TIER_BALANCE_QUESTIONS.filter(q=>q.difficulty===t).length]));
+ assert.deepEqual(distribution,{easy:11,normal:2,hard:5,expert:3,legendary:2});
+ assert.ok(FILM_TIER_BALANCE_QUESTIONS.every(q=>q.category==='film'&&q.source?.startsWith('https://')&&q.sourcePool==='editorial-film-tier-balance-20261215'));
+ assert.ok(FILM_TIER_BALANCE_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.why));
+});
+test('ogni categoria e difficoltà offre almeno 500 fatti distinti dopo la deduplicazione',()=>{
+ const rotation=createQuestionRotation(QUESTIONS,[],()=>0.5);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary']){
+  assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+ }
+});
 test('Misto riutilizza le domande dei due cataloghi senza duplicati',()=>{
  const sample=getMixedQuestionPool('all',20,()=>0.5);
  assert.equal(sample.length,20);
@@ -626,13 +640,23 @@ test('rotazione Misto: bilancia Film e Fumetti quando entrambi sono disponibili'
 });
 test('rotazione: non propone due varianti dello stesso fatto nella stessa partita',()=>{
  const bank=[
-  {id:'a',category:'film',difficulty:'easy',q:'Chi è il padre di Peter Quill?',a:['Ego','Thanos','Yondu',"J'son"],correct:0,why:'Ego è il padre biologico di Peter Quill e il Celestiale che lo cerca.'},
-  {id:'b',category:'film',difficulty:'easy',q:'Chi è il padre biologico di Star-Lord?',a:['Ego','Thanos','Yondu',"J'son"],correct:0,why:'Ego è il padre biologico di Peter Quill e il Celestiale che lo cerca.'},
+  {id:'a',category:'film',difficulty:'easy',q:'Qual è il padre biologico di Peter Quill?',a:['Ego','Thanos','Yondu',"J'son"],correct:0,why:'Ego è il padre biologico di Peter Quill e il Celestiale che lo cerca.'},
+  {id:'b',category:'film',difficulty:'easy',q:'Chi è il padre biologico di Peter Quill?',a:['Ego','Thanos','Yondu',"J'son"],correct:0,why:'Ego è il padre biologico di Peter Quill e il Celestiale che lo cerca.'},
   {id:'c',category:'film',difficulty:'easy',q:'Qual è il nome della sorella adottiva di Gamora?',a:['Nebula','Mantis','Ayesha','Carina'],correct:0,why:'Nebula è la sorella adottiva di Gamora.'}
  ];
  const rotation=createQuestionRotation(bank,[],()=>0.5),sample=rotation.select('film','easy',3);
  assert.equal(sample.length,2);
  assert.equal(new Set(sample.map(q=>rotation.groups.get(q.id))).size,2);
+});
+test('rotazione: non confonde fatti distinti solo perché condividono la risposta',()=>{
+ const bank=[
+  {id:'g1',category:'film',difficulty:'expert',q:'Chi ha diretto Guardiani della Galassia (2014)?',a:['James Gunn','Taika Waititi','Jon Watts','Peyton Reed'],correct:0,why:'James Gunn diresse i tre film dei Guardiani della Galassia.'},
+  {id:'g2',category:'film',difficulty:'expert',q:'Chi ha diretto Guardiani della Galassia Vol. 2 (2017)?',a:['James Gunn','Taika Waititi','Jon Watts','Peyton Reed'],correct:0,why:'James Gunn diresse i tre film dei Guardiani della Galassia.'},
+  {id:'g3',category:'film',difficulty:'expert',q:'Chi ha diretto Guardiani della Galassia Vol. 3 (2023)?',a:['James Gunn','Taika Waititi','Jon Watts','Peyton Reed'],correct:0,why:'James Gunn diresse i tre film dei Guardiani della Galassia.'}
+ ];
+ const rotation=createQuestionRotation(bank,[],()=>0.5),sample=rotation.select('film','expert',3);
+ assert.equal(sample.length,3);
+ assert.equal(new Set(sample.map(q=>rotation.groups.get(q.id))).size,3);
 });
 test('rotazione: conserva lo storico tra partite e lo riutilizza solo dopo le domande nuove',()=>{
  const bank=Array.from({length:4},(_,i)=>({id:'q'+i,category:'film',difficulty:'easy',q:'Domanda nuova '+i,a:['A'+i,'B','C','D'],correct:0}));
