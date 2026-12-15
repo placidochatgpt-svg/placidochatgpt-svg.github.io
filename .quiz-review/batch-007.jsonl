@@ -16,14 +16,14 @@
 {"id":"q_696_037","hash":"59c29eacd2deb87dc5eb1307b79adc8f41e1c218922b5464d6835ecba3ab6e17","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_088"}
 {"id":"q_696_038","hash":"1f569cfecc1fd52dff5867772f34c1404b976029a7bb2833a42af8455836dc7e","schema":1,"structure":"pass","editorial":"pending","group":"q_696_038"}
 {"id":"q_696_043","hash":"5476f6971f620ea37eed75831bc714278f8a0ad43bc72c6f1aa9c57206603ca0","schema":1,"structure":"pass","editorial":"pending","group":"q_696_043"}
-{"id":"q_696_046","hash":"f8b6828b2c172a58fc760d15c83d47296d8b1e628ece9595b71956275bdb24a1","schema":1,"structure":"pass","editorial":"pending","group":"q2500_06_053"}
+{"id":"q_696_046","hash":"f8b6828b2c172a58fc760d15c83d47296d8b1e628ece9595b71956275bdb24a1","schema":1,"structure":"pass","editorial":"pending","group":"exf33"}
 {"id":"q_696_055","hash":"f6e36da9f6158453b6095f44ea4caf14e632ed03b1d4f784bc030ca5d6096962","schema":1,"structure":"pass","editorial":"pending","group":"q_696_055"}
 {"id":"q_696_057","hash":"7b6edfd11426d8804200ac12d1a6203ad4044c9a7e198245c534f81f29a8d2e8","schema":1,"structure":"pass","editorial":"pending","group":"q_696_057"}
 {"id":"q_696_058","hash":"6e15d085963447a22dbcf7b5578d03063e4adff15f3446fb32623520739ed518","schema":1,"structure":"pass","editorial":"pending","group":"q2500_06_102"}
 {"id":"q_696_061","hash":"975d3390942369ed7efcc5d69aafc9464be3c3bdae46eb2cb07f2f18654748dc","schema":1,"structure":"pass","editorial":"pending","group":"q_696_061"}
 {"id":"q_696_062","hash":"b66560f4b1edd04e802b6fc11126b97e7b24719529cf16fddd15c36d76252a91","schema":1,"structure":"pass","editorial":"pending","group":"q_696_062"}
 {"id":"q_696_070","hash":"5147ea6a4e1932587a67a9139d08abeb3b9c211772947e7cb5d8e9c1fbd2b9d4","schema":1,"structure":"pass","editorial":"pending","group":"q_696_070"}
-{"id":"q_696_080","hash":"3d1929f018cc09932fc9066c2845886da7246d6e8fd87cc6f332c1088a58b628","schema":1,"structure":"pass","editorial":"pending","group":"q_696_080"}
+{"id":"q_696_080","hash":"3d1929f018cc09932fc9066c2845886da7246d6e8fd87cc6f332c1088a58b628","schema":1,"structure":"pass","editorial":"pending","group":"q2500_06_104"}
 {"id":"q_696_081","hash":"9917e23844a903552c7b337bea588982842fe70dfe220d91bb6a7917ce7bef4d","schema":1,"structure":"pass","editorial":"pending","group":"q_696_081"}
 {"id":"q_696_083","hash":"ef3c25224cf38456be8393540c601f97f60b2e2ba82e5d75b8310709aaf462b5","schema":1,"structure":"pass","editorial":"pending","group":"q_696_083"}
 {"id":"q_696_089","hash":"bd35902a495ea4b0c2df3e62a3ea0dbd15e0eba972642a88ae4d8db8d137dfc5","schema":1,"structure":"pass","editorial":"pending","group":"q_696_089"}
@@ -38,7 +38,7 @@
 {"id":"q_696_111","hash":"6246eacf6b38b2126da7876dc61108d690bb6766da85888867c9ab6083b35acb","schema":1,"structure":"pass","editorial":"pending","group":"q_696_111"}
 {"id":"q_696_113","hash":"7ea4ee6bb25cac485fe7f6b4c43ba8bedbdb4e7c0953ad87fce345ac2a33c03e","schema":1,"structure":"pass","editorial":"pending","group":"q_696_113"}
 {"id":"q_696_117","hash":"60f19b7d86a38e9845641ad817653fc3af6002790081a2356908dff8728e0442","schema":1,"structure":"pass","editorial":"pending","group":"q_696_117"}
-{"id":"q_696_118","hash":"fcb5b1cb347fdc92530dfa8ac61fdcefb4b795295fd95ae73047cb4602135b48","schema":1,"structure":"pass","editorial":"pending","group":"q_696_118"}
+{"id":"q_696_118","hash":"fcb5b1cb347fdc92530dfa8ac61fdcefb4b795295fd95ae73047cb4602135b48","schema":1,"structure":"pass","editorial":"pending","group":"q2500_02_008"}
 {"id":"q_696_121","hash":"5ff4c9484d65332331a73b80cadac8e22d08e34a856a0a21853808a72a4bb715","schema":1,"structure":"pass","editorial":"pending","group":"q_696_121"}
 {"id":"q_696_134","hash":"8ceeacfc151d346a63d412d33b4b4403326f93d284a39e60b6078b93779f8606","schema":1,"structure":"pass","editorial":"pending","group":"q_696_134"}
 {"id":"q_696_137","hash":"e3255417d0e3c7bcd59465ecf3fd4694a6fc0bf6b8a47061248c404d994b8ec0","schema":1,"structure":"pass","editorial":"pending","group":"q_696_137"}
@@ -47,7 +47,7 @@
 {"id":"q_696_143","hash":"c92ab06782f3441e44720e51f790b3eaf30032ba42694d08674dd054b0ebf06b","schema":1,"structure":"pass","editorial":"pending","group":"q_696_143"}
 {"id":"q_696_145","hash":"433ad0e669a447eb2429e09d3054b213d980cb9bfee48241266379cb17dfb9ac","schema":1,"structure":"pass","editorial":"pending","group":"q_696_145"}
 {"id":"q_696_147","hash":"07932b0977de655dc9b761ee267bb6e71a1015bd4b821f934ce4601f606868db","schema":1,"structure":"pass","editorial":"pending","group":"q_696_147"}
-{"id":"q_696_156","hash":"f99de35371c0fdb08e63a50ee7e94db3567ab120dd7596e9407703730d485c13","schema":1,"structure":"pass","editorial":"pending","group":"q_696_156"}
+{"id":"q_696_156","hash":"f99de35371c0fdb08e63a50ee7e94db3567ab120dd7596e9407703730d485c13","schema":1,"structure":"pass","editorial":"pending","group":"q2500_10_164"}
 {"id":"q_696_157","hash":"53b23189bc4980ff2300d86437da0edc0ae104b32ea389100c1c2a657fb0de50","schema":1,"structure":"pass","editorial":"pending","group":"q_696_157"}
 {"id":"q_696_158","hash":"fde20118c5541629d6798cd322d9949d208ae73666b696ccf02f06e1ec7fc219","schema":1,"structure":"pass","editorial":"pending","group":"q_696_158"}
 {"id":"q_696_163","hash":"00a47cd9440eacce2e8e60cc274c4228784816c8fdebd2667f5f06cfba98b31a","schema":1,"structure":"pass","editorial":"pending","group":"q_696_163"}
@@ -91,7 +91,7 @@
 {"id":"q2500_01_006","hash":"bd39b067ff4d609381a638263381f745e89730ce0d2b9cebce7e166911a0b2e6","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_006"}
 {"id":"q2500_01_007","hash":"24adc343653aaf0688f2e0bd4db7e654e15393e6f386c09cd98def9ac02aa477","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_007"}
 {"id":"q2500_01_008","hash":"6b7159bedbae3147ea2294ec52ab1e860c4454fd23a4baa466d2792546f3d139","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_008"}
-{"id":"q2500_01_009","hash":"957e16810a6fda638a50ad69f7c39b3cd50b316acc6345db696aba0e89478999","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_009"}
+{"id":"q2500_01_009","hash":"15522a44038bdedcc668928bb64ccf56f9780cf12f1f9fcea8d0aa2846050821","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_01_009","evidence":"https://en.wikipedia.org/wiki/Iron_Man_2","note":"Corretto il film di esordio dell’armatura","tier":"normal","previous":"normal","answer":"James Rhodes","revision":"R72"}
 {"id":"q2500_01_010","hash":"ba9d2bf257c1c14c5dc7b26faec8436201b44339a1808c73754650e91f298176","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_010"}
 {"id":"q2500_01_011","hash":"fb1326508eb07a50e48f5aa322b1ee6ebaeb35c3fafd7d9a6532c8841086bd4e","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_011"}
 {"id":"q2500_01_012","hash":"407ff559848fb0ff08784ce67079024b2dc2e690ced6a19691b32025a914796d","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_012"}

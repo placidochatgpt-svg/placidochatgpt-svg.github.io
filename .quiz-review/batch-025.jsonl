@@ -62,7 +62,7 @@
 {"id":"q2500_03_102","hash":"d72d6b4f4bdf3c35b5be6f50293f53ef0ce444339302a679a055fc5c9e05a8d9","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_102"}
 {"id":"q2500_03_103","hash":"105f1cec4deb223b5c372dce165bc09bb788e8336b31ce6f893f03ddade6d953","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_103"}
 {"id":"q2500_03_104","hash":"e6de1d2e609dc1a078317c49d07bbbd108bb372335117922d94ff0bd8c3a1edc","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_104"}
-{"id":"q2500_03_105","hash":"3cde8c5b3fd6c2238cf62825079d97fdca102c884b521eddb8962d502cdf7089","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_105"}
+{"id":"q2500_03_105","hash":"3f2b106002b4865abf8b36580eb44c7648713c898436de13cd13411d27becca9","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_03_105","evidence":"https://en.wikipedia.org/wiki/Fantastic_Four","note":"Tolto il giudizio soggettivo sull’intelligenza","tier":"easy","previous":"easy","answer":"Reed Richards","revision":"R72"}
 {"id":"q2500_03_106","hash":"c4cba25dc493c04562b002dd0f148cfa1cd4ad737ac506a2ede8546a25cb5200","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_106"}
 {"id":"q2500_03_107","hash":"b494017bd3337a62ccd21033ed54a2126d47dc996563c7904f7ef2fe492cf8cc","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_107"}
 {"id":"q2500_03_108","hash":"6fe341bbf88d9322fe74e7731f81d6798cfba46b2eba1fd374e2ac19b5d5c205","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_108"}

@@ -49,8 +49,8 @@
 {"id":"q_new_a_042","hash":"a8c472033282cd08a30c8dbf4951b60a4b6e31acf1b56802fd199b88690b6ee6","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_042"}
 {"id":"q_new_a_043","hash":"1661324006282e3bd76631ccf26b8ee0887e0cf8e564898b673d9adb3328b052","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_043"}
 {"id":"q_new_a_044","hash":"e174ec92d2c2a81813e12f20138f514449d7aaa134e4dbd46afd92464735c5e8","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_044"}
-{"id":"q_new_a_045","hash":"e4a3da50de74bc2307dcf116f5ccb912702784a91d34d816946aa0a670c5ae70","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_045"}
-{"id":"q_new_a_046","hash":"0c7bb7c20b1bcc08d5020f1d742d8457be4e26459418f2078bdd88e025d724c9","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_046"}
+{"id":"q_new_a_045","hash":"e4a3da50de74bc2307dcf116f5ccb912702784a91d34d816946aa0a670c5ae70","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_029"}
+{"id":"q_new_a_046","hash":"0da888bfcc384fc73829b6570f8087c7d723ecfbd557d2360b4ec46c02f3cbc4","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q_new_a_046","evidence":"https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(1969_team)","note":"Distinta la squadra originale da quella moderna","tier":"normal","previous":"easy","answer":"XXXI secolo","revision":"R72"}
 {"id":"q_new_a_047","hash":"d8af5ab73fb1c95f6679e5ec3e6a593c2284f5cfded355803a3115d32662cb24","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_047"}
 {"id":"q_new_a_048","hash":"8691695da32c29b587c8292107c12aa30253b1496bb795edae115a94ef0c3d4c","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_048"}
 {"id":"q_new_a_049","hash":"d46aba0bdef815f7f021c5266273bdd1c78779900b8080f60df33ce39139b805","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_049"}
@@ -60,13 +60,13 @@
 {"id":"q_new_a_053","hash":"00c048069a217dd4526c7f9dcf340c562cbb556a88f1436ca37a797a1e7ee890","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_053"}
 {"id":"q_new_a_054","hash":"4d54e9169550163b2a1a08d278fc1c209bb5af3e848dca55ed0c6087b77f882a","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_054"}
 {"id":"q_new_a_055","hash":"26f4e3693fe54fe9b1dfc2cb1164ff98ea6ae1e880302eb0fde696a43bd21d4c","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_055"}
-{"id":"q_new_a_056","hash":"f0e48698f8f2386bf7a2881700fe69a6fc088cfd984b33237c7c732c7d1688d8","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_056"}
+{"id":"q_new_a_056","hash":"f0e48698f8f2386bf7a2881700fe69a6fc088cfd984b33237c7c732c7d1688d8","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_042"}
 {"id":"q_new_a_057","hash":"8b8a4bc551d03336555c666c66580ee633040c5489c0a3f7f8809229a3533004","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_057"}
 {"id":"q_new_a_058","hash":"c17deb69d32b26b375f6494773d51e3dc4ec7030fe7b6c93869ad52748900ad2","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_058"}
 {"id":"q_new_a_059","hash":"989318cbae6b6a6555da1de7a59ec3c0ba9096128fedb34f2971fa078255ae2d","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_059"}
 {"id":"q_new_a_060","hash":"a9e62b584e912905233562f95e47de6743b9dca93ecc9e91ecbb02be3335a39a","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_060"}
 {"id":"q_new_a_061","hash":"b4394e369316479e7a5aee9fbf1b56927bd0c6e89b50144bc7f8da23be4f9753","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_061"}
-{"id":"q_new_a_062","hash":"83dd4e410c816eb3b7350abe15965f5fc9791254c3ccbd67b5665a2de9ae6bd0","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_062"}
+{"id":"q_new_a_062","hash":"f4ee8d4543624d53bfa9f5ee360d9eb7827e3d3c96d9d0f3cd324dafe7325b8d","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q_new_a_062","evidence":"https://en.wikipedia.org/wiki/Harry_Osborn","note":"Corretto il periodo scolastico e rimosse due opzioni sinonime","tier":"normal","previous":"normal","answer":"Empire State University","revision":"R72"}
 {"id":"q_new_a_063","hash":"41eebf74a5a5cbc6335d5fb37cd5e30366f6d6fb470a67aec779a066d69c69dd","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_063"}
 {"id":"q_new_a_064","hash":"a5f8025b34f3f53144c8ea37dcfc5ab2fda8d4113e97daaf8f8e7d76756dca3c","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_064"}
 {"id":"q_new_a_065","hash":"f411e66c668ea60761fc09752bb78b1e5b48c68d803500dec74da4b707c7a008","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_065"}
@@ -75,7 +75,7 @@
 {"id":"q_new_a_068","hash":"066ab359d8d3d8b7f5136468cafe7d65c5aba53c799ffab1ac121b9e8c03ea13","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_068"}
 {"id":"q_new_a_069","hash":"3d2929d3d345108d8a80437be5f06f1f2107949e5b64b4fb1451620977fd7829","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_069"}
 {"id":"q_new_a_070","hash":"02ea8be5c628a39e9cd2d080018480597a59e79311245082d3222b561b0669c1","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_070"}
-{"id":"q_new_a_071","hash":"c3864f46f3c9e868d4224169d0e46cefaeca6ec796378fbd5043b50688649602","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_071"}
+{"id":"q_new_a_071","hash":"c3864f46f3c9e868d4224169d0e46cefaeca6ec796378fbd5043b50688649602","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_007"}
 {"id":"q_new_a_072","hash":"5d072a9f720bd8f065a72cde9177e64b84834c70474ce6a26c5caf30055027cc","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_072"}
 {"id":"q_new_a_073","hash":"d68c1a38dfc07b6cd6e5faaa9325c4e66e3e9228fab28e2fccbd1087ef7c0dea","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_073"}
 {"id":"q_new_a_074","hash":"bf7f8ec0ee5265154335ee143814e0a88f6099117c80d16879e9632323f2ea30","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_074"}
@@ -93,7 +93,7 @@
 {"id":"q_new_a_086","hash":"8e9bc7cd069c4c5a89e4f2ca44c55a62f09d8f7ccde344f8b2977e4fcc16447e","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_086"}
 {"id":"q_new_a_087","hash":"8abebf67a84fbbacb52f351c9be9b57ab282f50b57ce2897009510863fb0c350","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_087"}
 {"id":"q_new_a_088","hash":"46820942ae3a3b5ce69fb16743aa195ee7e11e3e31f4a6ab120c5965996518fd","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_088"}
-{"id":"q_new_a_089","hash":"f44db99c6295a5a815e1182f2120884d31706ce3821b8c4bb4dbda7868f9d006","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_089"}
+{"id":"q_new_a_089","hash":"f44db99c6295a5a815e1182f2120884d31706ce3821b8c4bb4dbda7868f9d006","schema":1,"structure":"pass","editorial":"pending","group":"q_696_125"}
 {"id":"q_new_a_090","hash":"5631b73faec846b6bf8e95e04dde40ea92af84fd683c3d9e98a767dab6736529","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_090"}
 {"id":"q_new_a_091","hash":"b5bedcd63cc5cd27ac7aaf01fbc6d7f8526758bf8eb783dfb9572fb01f4f11da","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_091"}
 {"id":"q_new_a_092","hash":"1480fbba6ca6b835cc8361b6c07632d2859d17f331613941654143c483bb6c50","schema":1,"structure":"pass","editorial":"pending","group":"q_new_a_092"}

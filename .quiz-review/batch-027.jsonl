@@ -42,7 +42,7 @@
 {"id":"q2500_04_068","hash":"1402ba346a784571e918026836987ba800b567af361d2031a6d07ed2cdbc061f","schema":1,"structure":"pass","editorial":"pending","group":"q2500_04_068"}
 {"id":"q2500_04_069","hash":"464296a3bb05dec2f59ab7462af6fa41b1ff78a7da5581eb08a1020fd08f4ba7","schema":1,"structure":"pass","editorial":"pending","group":"q2500_04_069"}
 {"id":"q2500_04_070","hash":"f81fe977a04cb3f90e0207d0f465e187afc2cdd22dbc8b8471063aa8b5b82ab4","schema":1,"structure":"pass","editorial":"pending","group":"q2500_04_070"}
-{"id":"q2500_04_071","hash":"6f451f78967f7820335804e4d188049459c128cfc391a5128ef4fa681d22568d","schema":1,"structure":"pass","editorial":"pending","group":"q2500_04_071"}
+{"id":"q2500_04_071","hash":"6d3eb393d7b7536c47de83de7d45d4b57066e64d85f49f07e14fcb6a402e4b95","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_04_071","evidence":"https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(2008_team)","note":"Fondatore della formazione moderna","tier":"easy","previous":"easy","answer":"Star-Lord","revision":"R72"}
 {"id":"q2500_04_072","hash":"28bd14556027cd37836f52882642feda0962f69d6e6f468c11783488de7cd11e","schema":1,"structure":"pass","editorial":"pending","group":"q2500_04_072"}
 {"id":"q2500_04_073","hash":"3cc01793adc544b70f2c0e923df61783f7cb7084ff4411fcdd545c6650f990cb","schema":1,"structure":"pass","editorial":"pending","group":"q2500_04_073"}
 {"id":"q2500_04_074","hash":"aa8682633c876959724d252ff03ef941e4f2da3298619de6f6164704fa1a3003","schema":1,"structure":"pass","editorial":"pending","group":"q2500_04_074"}

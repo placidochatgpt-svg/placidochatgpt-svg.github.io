@@ -1,3 +1,4 @@
+import {EQUIVALENCES_R72} from './question-bank/equivalences-r72.js?v=1';
 // Quiz rotation: per-profile seen facts, strict tiers, mixed balance, no duplicate facts within a round.
 export function createQuestionRotation(catalog, initialHistory=[], random=Math.random) {
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -28,6 +29,7 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
  }
  // Editorially confirmed duplicate facts with different wording or inverted question direction.
  const explicit=[
+  ...EQUIVALENCES_R72,
   // R71: confirmed inverse questions and paraphrases.
   ["q2500_01_113", "q_new_d_019"],
   ["q2500_06_081", "q_new_d_080"],

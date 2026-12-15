@@ -65,17 +65,17 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 5.172 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,5172);
+test('il catalogo Quiz contiene 5.213 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,5213);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1031,normal:1029,hard:1060,expert:1027,legendary:1025});
+  assert.deepEqual(counts,{easy:1037,normal:1038,hard:1068,expert:1036,legendary:1034});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[515,516,522,521,512]);
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,506,513]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[523,523,530,531,520]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[514,515,538,505,514]);
 });
 
 test('espansione editoriale Film aggiunge 29 quesiti verificati e bilancia i livelli',()=>{
@@ -133,7 +133,7 @@ test('catalogo editoriale Fumetti: 566 domande originali con fonti e revisioni t
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool?.startsWith('editorial-comics-lore-20261215')&&q.source?.startsWith('https://')&&q.why));
  assert.ok(new Set(COMICS_CHARACTER_QUESTIONS.map(q=>q.sourcePool)).size>=20);
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
- assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,506,513]);
+ assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[514,515,538,505,514]);
 });
 test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
@@ -574,7 +574,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q2500_12_206": "hard",
   "q2500_12_208": "normal",
   "q2500_12_217": "normal",
-  "q2500_12_218": "easy",
+  "q2500_12_218": "legendary",
   "q2500_12_219": "easy",
   "q2500_12_223": "normal"
 };
@@ -759,4 +759,17 @@ test('R71 conta ogni fatto una sola volta tra tutti i livelli della categoria',(
  assert.equal(groups.get('q2500_01_113'),groups.get('q_new_d_019'));
  assert.equal(groups.get('q2500_11_036'),groups.get('c1'));
  assert.notEqual(groups.get('q2500_11_064'),groups.get('q2500_11_063'));
+});
+
+test('R72 conserva le decisioni sulle coppie R71 e distingue esordi nello stesso albo',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const read=file=>readFileSync(new URL('../../.quiz-review/'+file,import.meta.url),'utf8');
+ const pairs=read('pairs-r72.jsonl').trim().split('\n').map(line=>JSON.parse(line));
+ assert.equal(pairs.length,163);
+ assert.deepEqual(pairs.map(p=>p.slice(0,2)),JSON.parse(read('candidates.json')).map(p=>p.slice(0,2)));
+ const {groups}=createQuestionRotation(QUESTIONS);
+ for(const [a,b,decision,reason] of pairs){
+  assert.ok(groups.has(a)&&groups.has(b)&&reason);
+  assert.equal(groups.get(a)===groups.get(b),decision==='merge',a+' '+b);
+ }
 });

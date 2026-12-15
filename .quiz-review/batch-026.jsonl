@@ -2,7 +2,7 @@
 {"id":"q2500_03_142","hash":"dce8dd19f1a1c3fda46d69bd330092569aa6b761a61ad710a3cc9d50d034619b","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_142"}
 {"id":"q2500_03_143","hash":"f26996c5e1f659daf948d66624befff478bbef9e25d5e8d5b96b93a00e670ee6","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_143"}
 {"id":"q2500_03_144","hash":"35cc5385bc5d1f1189d6684f980757018efb7473247d856097ff40153220ff87","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_144"}
-{"id":"q2500_03_145","hash":"e7f6d8a9537c1959d3d6bdac7787d8167416ed68de5927fd0762d7503755f669","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_145"}
+{"id":"q2500_03_145","hash":"6ecf8342c8cd1dca28e4e3c847eadc295865a8f1ff7de90d48c292377c3b22e8","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_03_145","evidence":"https://en.wikipedia.org/wiki/Fantastic_Four","note":"Distinguere progettazione e pilotaggio","tier":"normal","previous":"normal","answer":"Reed Richards","revision":"R72"}
 {"id":"q2500_03_146","hash":"101367023302001d814680641e710da8ec0bcaf6534c8a57bb57db4b59cadb45","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_146"}
 {"id":"q2500_03_147","hash":"bb6b34495d33d1478f607c5f21b9eac2fc2aa576a07d530a0fa744f2b52f3bb1","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_147"}
 {"id":"q2500_03_148","hash":"43e9737bf797f33952d9af9c83750094157fc8c2f3abdc9f41db3a02e60fa201","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_148"}
@@ -18,7 +18,7 @@
 {"id":"q2500_03_158","hash":"148235a97d5fe376aaf558b6a13a29cf933a0ca63628e70c45585484d2c0a877","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_158"}
 {"id":"q2500_03_159","hash":"4bc860768285ce15e05858be7bd855fd7560e675cfd38e9346fd45303b04d1a8","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_159"}
 {"id":"q2500_03_160","hash":"145f6ec3d4e150fd2582cf866abd3c2243cf648a8c2adb18df42637c26522c74","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_160"}
-{"id":"q2500_03_161","hash":"b49ff5d76fdf9cfa5172f1c88d4ab5f5c716ddc6495e18fafc582cd8e1ee6e3d","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_161"}
+{"id":"q2500_03_161","hash":"a0005df47af3b32f7b58e2ba1e9ac0ea9bc342afb36add6616c05c49d771087b","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_03_161","evidence":"https://en.wikipedia.org/wiki/Harry_Osborn","note":"Due alternative erano lo stesso individuo","tier":"normal","previous":"normal","answer":"Harry Osborn","revision":"R72"}
 {"id":"q2500_03_162","hash":"c0ec0ad237263b785c3f4a8e492feb3d6771f45ed6d22393e8107d259c4c1136","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_162"}
 {"id":"q2500_03_163","hash":"a508ecf37124bb5c9a3708779b32e3db21fc8f4080a628dd7904fd4915902806","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_163"}
 {"id":"q2500_03_164","hash":"6f7297ddf8ee7944965ee1613397c54ffedc2f8992c396ac4a98d2d2aa8819ba","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_164"}

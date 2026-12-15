@@ -13,7 +13,7 @@
 {"id":"q_mif_comics_core_099","hash":"48229d57dc5b1e3ed058d31e2702efa7100a25abb08ed78d586fce07862a5754","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_core_099"}
 {"id":"q_mif_comics_core_100","hash":"08eecd15fa36f747420c17dad0c9d6a444e008bbfc4bbabce73a12bfbc248e05","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_core_100"}
 {"id":"q_mif_comics_core_101","hash":"5c1b4dc39818b7ab30a268bcd463d662d528e168f19ad291e6ee87816e917888","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_core_101"}
-{"id":"q_mif_comics_core_102","hash":"fee785d168596c8a43a464458d74c689a306cebad138fe0b9e2e5dbca5654e2f","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_core_102"}
+{"id":"q_mif_comics_core_102","hash":"fee785d168596c8a43a464458d74c689a306cebad138fe0b9e2e5dbca5654e2f","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_core_006"}
 {"id":"q_mif_comics_lore_20261215_001","hash":"ef1248fca21024937c7f462a3fd8a7622b0564130b17912acedc608f23a59fda","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_20261215_001"}
 {"id":"q_mif_comics_lore_20261215_002","hash":"3b214d050ea48c71536d982f4b850bea3f71c6ae3e4e5c0c2513d48bddfb1326","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_20261215_002"}
 {"id":"q_mif_comics_lore_20261215_003","hash":"46249bf64702a0980fd5c4c92767e0f96a406e49e6c6772d273bbdefb93be558","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_20261215_003"}
@@ -37,7 +37,7 @@
 {"id":"q_mif_comics_lore_p3_010","hash":"693989abcea0f8456eaaedc8cbeb3bae993ebd2a8c56ba5fa3832cf1e4224650","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p3_010"}
 {"id":"q_mif_comics_lore_p3_011","hash":"779afd832a39e3e08feebb7e45b42d5e933738f9ceac64b5d754d3d1efe13455","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p3_011"}
 {"id":"q_mif_comics_lore_p3_012","hash":"3c2b37f932b4bc197f255b4d77de1b53faff18e46c410b1ba26c2ff2f4664043","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p3_012"}
-{"id":"q_mif_comics_lore_p4_001","hash":"a5fbe48f3f9e7223828a36c63a8eefb8faa444ad075579960753ef31d0dd314d","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p4_001"}
+{"id":"q_mif_comics_lore_p4_001","hash":"a5fbe48f3f9e7223828a36c63a8eefb8faa444ad075579960753ef31d0dd314d","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p16_004"}
 {"id":"q_mif_comics_lore_p4_002","hash":"2c55be88a63a383c0d64564529d02f61891b3b2e19780d0fbec041d046dac241","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p4_002"}
 {"id":"q_mif_comics_lore_p4_003","hash":"2a0990cf03e5744424e1de29143b3ef92c9086b91e3e878796d86497b94b8fd9","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p4_003"}
 {"id":"q_mif_comics_lore_p4_004","hash":"3bbf05c8a11fadc642f38bd6e11c4619c902255d24a9ac0446397ba86ca8a3e3","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p4_004"}

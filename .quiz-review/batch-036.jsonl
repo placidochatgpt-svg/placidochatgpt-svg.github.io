@@ -3,7 +3,7 @@
 {"id":"q2500_12_071","hash":"5133ca1af9d03ed214d84a19f85829977b78813f36a15bdb10fbe56c7f1396ba","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_071"}
 {"id":"q2500_12_072","hash":"62809e8ee6263e00a40dfd040c784cc8a0338e0a37a53ccd5dacfb9638c9df89","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_072"}
 {"id":"q2500_12_073","hash":"09685bf825e4a597b1b15523454054f48e21a823d5ca00dee200b5ac03121d4e","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_073"}
-{"id":"q2500_12_074","hash":"ca3b0880586efca34ba7c23a99dbbd0cc93a1dcc0896dfc8f116faba1eac6ee1","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_074"}
+{"id":"q2500_12_074","hash":"11f2098a386767be34401b1b4e5832f9d0c52a02dc522026591fd874f0c8b093","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_12_074","evidence":"https://en.wikipedia.org/wiki/Spider-Gwen","note":"Indagine nella realtà alternativa","tier":"expert","previous":"expert","answer":"Frank Castle","revision":"R72"}
 {"id":"q2500_12_075","hash":"1ad520ac900e956c2201400d704d2d62b5944657fbe6662030a65efd4b8e68a2","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_075"}
 {"id":"q2500_12_076","hash":"e58f21dcff164e8717f12c1a9a3874278f1ff0b1022a490f7d9b3e0a2730dd61","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_076"}
 {"id":"q2500_12_077","hash":"a71d7da06c41733bdb79f9818bee26f008892a0499a8822228fae3b6d76bdbe1","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_077"}
@@ -45,7 +45,7 @@
 {"id":"q2500_12_113","hash":"575dda4d0a58461925afca1ef83a6c831738e8d170320eb0e10af67c8079e162","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_113"}
 {"id":"q2500_12_114","hash":"99ac52678610ff4ca40e8309cbb5b383c6e12565c3dbdd9bdc2408ff20a79810","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_114"}
 {"id":"q2500_12_115","hash":"349c7d314c7edc553afc5b5f6e3212da125069da09458db579a85dfc7dbc3381","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_115"}
-{"id":"q2500_12_116","hash":"2f5a99ea9febdf2a22a6cc7ed6fc014c697b4fc9fbbb4dd6a1d5b7eb2deadf4c","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_116"}
+{"id":"q2500_12_116","hash":"2f5a99ea9febdf2a22a6cc7ed6fc014c697b4fc9fbbb4dd6a1d5b7eb2deadf4c","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_069"}
 {"id":"q2500_12_117","hash":"91a449d52a882f35f928c935105436a742e71a85ec628fd6b1bf7757d2ab25f2","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_117"}
 {"id":"q2500_12_118","hash":"8b69738b06d0fbb18d8e306e345e1bb8448fce4cbf4f6eb3a58e48673f3cc2d4","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_118"}
 {"id":"q2500_12_119","hash":"8b115eca718078b6c0f984f2a094598976aacb7626e0b960c88e20c27e6f5ba3","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_119"}
@@ -59,9 +59,9 @@
 {"id":"q2500_12_127","hash":"87ab3cbc232636eb412ee60ba5ef287828b9db579b1c74f392ec144419aa1397","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_127"}
 {"id":"q2500_12_128","hash":"5ea29e38e1f45489a68a3da2f0ab86dfed02ce13cdade43dd0c0ec5e86b108e7","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_128"}
 {"id":"q2500_12_129","hash":"4b2a334f3b125e1529f589a2ba0789ee8f54698d93ddb0bdcdc403aa30f941d7","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_129"}
-{"id":"q2500_12_130","hash":"cd08e11fe531390c8b6948b2125d59e6431e15ff06cc4637cc2c4fc4a459ae7a","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_130"}
+{"id":"q2500_12_130","hash":"83e8f860d8812c464318af160aabdb5de8f0fe104eeb8fffd736daea191690db","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_12_130","evidence":"https://en.wikipedia.org/wiki/Ultimate_X-Men","note":"Continuità Ultimate esplicita","tier":"easy","previous":"easy","answer":"Charles Xavier","revision":"R72"}
 {"id":"q2500_12_131","hash":"1c9c30731b63f7f264202b14b77b1006bae902f72a38a162df051f68ef9ee565","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_131"}
-{"id":"q2500_12_132","hash":"a24668307cb27a0b4481b49adb39e74776d2c7ab8aabb763c42ce4e0dc4cdcf9","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_132"}
+{"id":"q2500_12_132","hash":"e5d8e4e552a9486e7b173d49b9c62ec0039af868b353c029de2ecacd588eec2f","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_12_132","evidence":"https://en.wikipedia.org/wiki/Ultimate_X-Men","note":"Tolto il doppione Havok e Alex Summers","tier":"normal","previous":"expert","answer":"Scott Summers","revision":"R72"}
 {"id":"q2500_12_133","hash":"b8a5b4771bf53239f3383da37255f0af5be6e444019eae2ee52804d117b670ae","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_133"}
 {"id":"q2500_12_134","hash":"b96d612bb99357b0bcb5a6d06cae8013363456387a5c029a639427ea151d697a","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_134"}
 {"id":"q2500_12_135","hash":"2f2731cda8fa4600fe94f61bb3fc30356da8d4405b7f63bb906608c3ebc39003","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_135"}
@@ -82,7 +82,7 @@
 {"id":"q2500_12_150","hash":"979923ffc64340e2c1e27d22a9af22d548ed78230ab7600296f62c250d8dc72c","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_150"}
 {"id":"q2500_12_151","hash":"605c27d0c3a8bd0e9374a2965c0f97faa1330cd93c0b0b2d8261965d598a03da","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_151"}
 {"id":"q2500_12_152","hash":"812ce7cf3a70b729e5e7b4586f23a42583abb58f920523a8b70277714a778a69","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_152"}
-{"id":"q2500_12_153","hash":"ed3189e5163732a2d4c54d96d85e63266bb7ad664fa6ab274d6b8bc9b0926c45","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_153"}
+{"id":"q2500_12_153","hash":"ed3189e5163732a2d4c54d96d85e63266bb7ad664fa6ab274d6b8bc9b0926c45","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_072"}
 {"id":"q2500_12_154","hash":"f4be1ba896ef76fdb0266048db3134b7dd6ac69a455dbc57736f969cad846e73","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_154"}
 {"id":"q2500_12_155","hash":"e3bc1150ffdecd0bf45e93eac250792d470749e31758850032c389c114924532","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_155"}
 {"id":"q2500_12_156","hash":"dc2bc9186e38f8ec5c43a5397a6b8e1598139999b7cc4dd19f152defe0bd8d50","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_156"}

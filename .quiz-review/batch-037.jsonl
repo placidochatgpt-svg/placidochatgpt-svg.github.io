@@ -20,7 +20,7 @@
 {"id":"q2500_12_188","hash":"c4987cf586c0dd74f38cd43c047d6f4e81ce8556fcfa01c1130996f65b5f23eb","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_188"}
 {"id":"q2500_12_189","hash":"b9cce948a8920956ba2d23a118ac7b95d698cf1542085f2f95a58887e941e7d1","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_189"}
 {"id":"q2500_12_190","hash":"87db3c336f2a4be3b685e7ebe92ac016d8b84ec16e3ad576eadb568d17bb0fd2","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_190"}
-{"id":"q2500_12_191","hash":"1cf198bbb8d10f7a511b8eb36277754043b448c4855f772423bedc028fb3c915","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_191"}
+{"id":"q2500_12_191","hash":"7d90f9bb653ffcd3422c0348d98f91ef62c67c9ca3f34c2e43fe90e9908f8ab9","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_12_191","evidence":"https://en.wikipedia.org/wiki/Spider-Gwen","note":"Identità dell’alleato durante un assedio","tier":"expert","previous":"expert","answer":"Kraven il Cacciatore","revision":"R72"}
 {"id":"q2500_12_192","hash":"9dafd889f74e888e81da339ddd4ee1b3dff0b0bd10b0e48264a5f78a86c4fb90","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_192"}
 {"id":"q2500_12_193","hash":"5062964330348614c0005a661472776cc3492a2f276e51805a8a23d1a5d860a8","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_193"}
 {"id":"q2500_12_194","hash":"74063c83363f4a72ed35d0f34e5e7acc37fd41f55e1ef26da3cf792e72d5b2fa","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_194"}
@@ -47,7 +47,7 @@
 {"id":"q2500_12_215","hash":"5aa7a0ce3dd947f21f143c1d79f02ebd4472cc9b5effeea018df9f53d5d0a4a0","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_215"}
 {"id":"q2500_12_216","hash":"7f3627fd2686a81361809b8ad78ec1463d115530d5bcb05ce64d284334a27153","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_216"}
 {"id":"q2500_12_217","hash":"9375597d9a557a0d06c5e2f01b2cb9a62c9d5b4cd3aafe2b3f5451d132863921","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_217"}
-{"id":"q2500_12_218","hash":"e56db2a65d99492d3b9e4dc8103dc5fa3d0b010db49365fc451afe8b95adbe78","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_218"}
+{"id":"q2500_12_218","hash":"f3cdebbc8bf6c184f078127a4936762147e492e19736e8327db630343dabada8","schema":1,"structure":"pass","editorial":"source-reviewed","group":"q2500_12_218","evidence":"https://en.wikipedia.org/wiki/Galactus","note":"Retcon del primo araldo","tier":"legendary","previous":"easy","answer":"Il Caduto (Fallen One)","revision":"R72"}
 {"id":"q2500_12_219","hash":"5c39849f2423ef59fef849ec3477ffeee9d3a92daad289114cfed6a40601a53b","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_219"}
 {"id":"q2500_12_220","hash":"51f54fca490127441f19971b9a885447826267edfd408604dd00100b221717ba","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_220"}
 {"id":"q2500_12_221","hash":"df0f25bf362c98db0824237a6dd18b22b6a8dcf8f4eb1767c53a4fc6f20a2415","schema":1,"structure":"pass","editorial":"pending","group":"q2500_12_221"}

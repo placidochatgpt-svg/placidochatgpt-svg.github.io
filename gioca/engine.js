@@ -1,5 +1,6 @@
 // Marvel Italia Fans · Gioca offline engine R24
 // Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
+import {PRODUCTION_R72} from './question-bank/production-r72.js?v=1';
 import {REVIEW_R72} from "./question-bank/review-r72.js?v=1";
 import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expansion.js';
 import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js?v=9';
@@ -1094,7 +1095,7 @@ export const RETIRED_QUESTIONS={
  q2500_03_002:'q_new_a_020',q2500_03_050:'c9',q2500_03_097:'q_new_a_007',
  q_new_c_076:'q2500_12_215'
 };
-export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS, ...PRODUCTION_QUESTIONS].filter(q=>!Object.hasOwn(RETIRED_QUESTIONS,q.id)).map(q => {
+export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS, ...PRODUCTION_QUESTIONS,...PRODUCTION_R72].filter(q=>!Object.hasOwn(RETIRED_QUESTIONS,q.id)).map(q => {
  if (!QUESTION_DIFFICULTIES.has(q.difficulty)) {
   throw new Error("Domanda "+(q.id||"(senza ID)")+": difficoltà mancante o non valida.");
  }
