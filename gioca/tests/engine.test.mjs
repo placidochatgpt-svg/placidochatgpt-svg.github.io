@@ -65,8 +65,8 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 5.091 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,5114);
+test('il catalogo Quiz contiene 5.120 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,5120);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
@@ -74,14 +74,14 @@ test('il catalogo Quiz contiene 5.091 domande con difficoltà esplicita e senza 
   assert.deepEqual(counts,{easy:1030,normal:1016,hard:1043,expert:1010,legendary:1015});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[511,502,505,503,502]);
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[519,514,538,507,513]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[511,507,505,504,502]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[519,513,539,506,514]);
 });
 
 test('espansione editoriale Film aggiunge 23 quesiti verificati e bilancia i livelli',()=>{
- assert.equal(FILM_TIER_BALANCE_QUESTIONS.length,23);
+ assert.equal(FILM_TIER_BALANCE_QUESTIONS.length,29);
  const distribution=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(t=>[t,FILM_TIER_BALANCE_QUESTIONS.filter(q=>q.difficulty===t).length]));
- assert.deepEqual(distribution,{easy:11,normal:2,hard:5,expert:3,legendary:2});
+ assert.deepEqual(distribution,{easy:11,normal:2,hard:5,expert:3,legendary:8});
  assert.ok(FILM_TIER_BALANCE_QUESTIONS.every(q=>q.category==='film'&&q.source?.startsWith('https://')&&q.sourcePool==='editorial-film-tier-balance-20261215'));
  assert.ok(FILM_TIER_BALANCE_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.why));
 });
@@ -721,4 +721,17 @@ test('R68 balances real difficulty across Film and Comics without changing tier 
  comics:{normal:['q_com_oss_2','q_qzd_oss_immortus','q_qzd_oss_living_tribunal','q_tr2_103','q_tr2_105','q_tr2_123','q_tr2_120','q_v3_034','q_v3_168','q_new_c_047','q_new_c_048','q_tr2_124'],expert:['q_mif_comics_lore_p20_005','q_mif_comics_lore_p9_004','q_mif_comics_lore_p4_017','q_mif_comics_lore_p5_028','q_mif_comics_lore_p11_008','q_mif_comics_lore_p4_009','q_mif_comics_lore_p5_020','q_mif_comics_lore_p17_011','q_mif_comics_core_030','q_mif_comics_core_046','q_mif_comics_core_087','q_mif_comics_lore_20261215_019'],legendary:['q_mif_comics_lore_p10_014','q_mif_comics_lore_p19_014','q_mif_comics_lore_p3_023','q_mif_comics_lore_p15_007','q_mif_comics_lore_p12_012','q_mif_comics_lore_p16_019','q_mif_comics_ref_056','q_mif_comics_lore_p8_011','q_mif_comics_lore_p23_011','q_mif_comics_lore_p9_012','q_mif_comics_lore_p13_010','q_mif_comics_lore_p13_012']}
  };
  for(const [category,levels] of Object.entries(tiers))for(const [difficulty,ids] of Object.entries(levels))for(const id of ids){const q=byId.get(id);assert.ok(q,id);assert.equal(q.category,category,id);assert.equal(q.difficulty,difficulty,id);}
+});
+
+test('R70 consolidates confirmed duplicate question facts and preserves minimum coverage',()=>{
+ const rotation=createQuestionRotation(QUESTIONS,[],()=>0.5);
+ const duplicatePairs=[["exf19","q_b1_05"],["q_tr2_090","q_696_221"],["q_mif_film_egg_084","q_mif_mcu_035"],["q_mif_film_egg_064","q_mif_mcu_082"],["q_mif_film_egg_030","q_mif_mcu_031"],["q_mif_film_egg_074","q_mif_mcu_095"],["q_mif_comics_core_016","q_mif_comics_core_037"],["q_mif_film_egg_132","q_mif_film_details_056"],["q_mif_film_egg_069","q_mif_mcu_089"],["q_mif_film_egg_017","q_mif_mcu_018"],["q_mif_film_egg_093","q_mif_mcu_038"],["q_mif_film_egg_117","q_mif_film_details_019"],["q_mif_film_egg_011","q_mif_mcu_012"],["q_mif_film_egg_062","q_mif_mcu_080"],["q_mif_film_egg_066","q_mif_mcu_086"],["q_mif_film_egg_082","q_mif_film_details_024"],["q_mif_film_egg_094","q_mif_mcu_040"],["q_mif_film_egg_021","q_mif_mcu_022"],["q_mif_film_egg_108","q_mif_film_details_009"],["q_mif_film_egg_057","q_mif_mcu_075"],["q_mif_film_egg_115","q_mif_film_details_017"],["q_mif_film_egg_121","q_mif_film_details_025"],["q_mif_film_egg_126","q_mif_film_details_037"],["q_mif_film_egg_090","q_mif_mcu_090"],["q_mif_film_details_100","q_mif_film_details_458"],["q_mif_comics_core_042","q_mif_comics_core_092"],["q_mif_comics_core_072","q_mif_comics_core_093"],["q_mif_comics_lore_p21_004","q_mif_comics_lore_p17_008"],["q_mif_comics_lore_p4_021","q_mif_comics_lore_p16_013"],["q_new_c_047","q2500_12_178"]];
+ for(const [a,b] of duplicatePairs)assert.equal(rotation.groups.get(a),rotation.groups.get(b),a+' / '+b);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+ const expected={q_mif_mcu_035:'normal',q_mif_mcu_012:'normal',q_mif_mcu_022:'normal',q_mif_film_egg_108:'normal',q_mif_mcu_090:'normal',q_mif_mcu_082:'expert',q_mif_film_details_056:'expert',q_mif_mcu_089:'expert',q_mif_mcu_038:'expert',q_mif_mcu_080:'expert',q_mif_mcu_040:'expert',q_mif_comics_core_092:'hard',q_mif_comics_lore_p16_013:'legendary'};
+ for(const [id,tier] of Object.entries(expected))assert.equal(QUESTIONS.find(q=>q.id===id)?.difficulty,tier,id);
+});
+test('R70 adds six source-backed Film deep-cut questions to Legendary',()=>{
+ const ids=['q_mif_film_balance_20261215_024','q_mif_film_balance_20261215_025','q_mif_film_balance_20261215_026','q_mif_film_balance_20261215_027','q_mif_film_balance_20261215_028','q_mif_film_balance_20261215_029'];
+ for(const id of ids){const q=QUESTIONS.find(x=>x.id===id);assert.ok(q,id);assert.equal(q.category,'film');assert.equal(q.difficulty,'legendary');assert.ok(q.source?.startsWith('https://'));assert.ok(q.why);}
 });
