@@ -15,7 +15,7 @@ Le domande contenute in `comics-expansion.js` sono adattamenti in lingua italian
 
 ## Domande Fumetti — dati storici sui personaggi
 
-Il file `comics-character-data.js` contiene 498 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
+Il file `comics-character-data.js` contiene 464 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
 
 - Fonte dati: https://github.com/fivethirtyeight/data/blob/master/comic-characters/marvel-wikia-data.csv
 - Licenza del repository: **Creative Commons Attribution 4.0 International (CC BY 4.0)** — https://creativecommons.org/licenses/by/4.0/
@@ -60,3 +60,8 @@ Sostituite 16 domande statistiche e 8 quesiti importati (sette ripetizioni conce
 ## Quarta revisione editoriale — 15 dicembre 2026
 
 Sostituite 26 domande del censimento storico e 6 domande importate ripetitive o errate. 32 nuove voci con fonti puntuali consultate (Marvel Comics, Marvel Database, MarvelDirectory), livelli conservati, 5 correzioni aggiuntive. Revisione semantica integrale ancora in corso.
+
+
+## Quinta revisione editoriale — 15 dicembre 2026
+
+Sostituite 34 domande del censimento storico e 4 domande importate ripetitive o poco informative. 38 nuove voci su Spider-Man 2099, le Spider-Woman, Alpha Flight, New Warriors e Guardiani originari, con fonti puntuali consultate (Marvel Database, Marvel Comics, GCD, schede di continuity e albi). Conteggi per livello invariati. Le domande su fonti secondarie rimangono soggette alla revisione semantica integrale.
