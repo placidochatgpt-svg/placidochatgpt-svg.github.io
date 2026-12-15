@@ -1,3 +1,14 @@
+# Quiz a tempo — checkpoint incrementale R81 (15 dicembre 2026)
+
+**Pubblicazione sospesa.** Ripresa da R80 `9b6e2df8237925963a75fba1d76bcd48d4b884ab`. Lotto 010, ID q2500_02_066–q2500_02_105: 40 schede confrontate con fonti effettivamente consultate e registrate individualmente, incluse Disney D23, Disney+, intervista Nerdist e trame dei film. 27 schede riformulate/corrette; 0 riclassificazioni; 21 risposte testuali modificate; 0 indici di risposta modificati. Corretti l'ambiguità sulla malattia di Jane Foster, il contributo di Mjolnir, il ruolo di Kraglin, l'identità di Phyla nei crediti, la provenienza di Gamora, i quesiti ambigui su Ayesha e l'entanglement in The Marvels. Sostituiti 070,072,073,076,095 con fatti più specifici; mantenuto Esperto per 086 con domanda sul doppio ruolo di David Dastmalchian. Rimosse due equivalenze esplicite 073/01_167 e 076/01_168, poiché le nuove domande riguardano fatti diversi; aggiornato registro, ricalcolo globale necessario. Nessuna aggiunta o eliminazione. Le fonti secondarie non equivalgono a certificazione primaria completa.
+
+- Copertura documentata: 1158 / 5.277 (21,94% arrotondato); restano 4.119 schede. Lotto 010: 80/100 registrate. Ripresa: q2500_02_106.
+- Confrontati i 40 hash di partenza con il registro R80, incluso override Esperto per 086; ricalcolati dopo le modifiche, verificati stem, quattro opzioni distinte, indice valido e spiegazione. Controllato che i 40 stem non coincidano fra loro o con altri stem normalizzati nel file Film importato; non è una verifica globale dei duplicati.
+- Nessuno spostamento nominale di difficoltà. Restano da ricalcolare gruppi effettivi e soglie, inclusi aggiornamenti equivalenze R79/R81. Nessuna suite Node/Chromium eseguita in questa sessione. Restano suite completa, simulazioni, duplicati semantici, XP/classifiche/account/prestazioni, versione cache e collaudo finale.
+- Nessuna modifica a main, al database di produzione, agli account o allo staging.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R80 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ripresa da R79 `e4fdbeaa8445527f2387329f47519b504885afcc`. Lotto 010, ID q2500_02_026–q2500_02_065: 40 schede confrontate con fonti consultate e registrate individualmente, incluse Disney D23, Framestore, ABC e fonti narrative secondarie. 29 schede riformulate/corrette; 1 riclassificazione; 19 risposte testuali modificate; 0 indici di risposta modificati. Corretti Darkhold già posseduto da Wanda, titolo King Valkyrie, nomi ufficiali delle capre, ruolo di Wong durante il Blip, effetto dell'incantesimo finale di Strange, guida originaria degli Eterni e uso dello Sling Ring da parte di Ned. Sostituiti quesiti ridondanti/tautologici 035,039,053,065 con fatti distinti; equivalenze globali ancora da verificare. Nessuna aggiunta o eliminazione. Le fonti secondarie non equivalgono a certificazione primaria completa.
