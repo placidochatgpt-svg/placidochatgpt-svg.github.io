@@ -125,11 +125,85 @@ const BASE_QUESTIONS = [
 ...EXTRA_QUESTIONS
 ];
 const QUESTION_DIFFICULTIES = new Set(["easy","normal","hard","expert","legendary"]);
+// Editorial corrections applied at the canonical catalog boundary; preserve stable IDs and saved history.
+const QUESTION_EDITORIAL_CORRECTIONS = {
+ "q_v3_011": {
+  "difficulty": "easy",
+  "a": [
+   "Tobey Maguire",
+   "Andrew Garfield",
+   "Tom Holland",
+   "Nicholas Hammond"
+  ]
+ },
+ "q_v3_044": {
+  "difficulty": "easy",
+  "why": "L'Alto Evoluzionario ha sottoposto Rocket a esperimenti genetici per i suoi progetti di evoluzione artificiale."
+ },
+ "q_qzd_str_tesseract": {
+  "difficulty": "easy"
+ },
+ "q_rec_11": {
+  "difficulty": "easy"
+ },
+ "q_mif_film_balance_20261215_001": {
+  "difficulty": "hard"
+ },
+ "q_mif_film_balance_20261215_007": {
+  "difficulty": "expert"
+ },
+ "q_mif_film_balance_20261215_008": {
+  "difficulty": "hard",
+  "q": "Chi interpreta N.A.T.A.L.I.E. nella serie Ironheart?",
+  "why": "Lyric Ross interpreta N.A.T.A.L.I.E., l'assistente artificiale di Riri."
+ },
+ "q_mif_film_balance_20261215_011": {
+  "difficulty": "normal"
+ },
+ "q_tr2_030": {
+  "a": [
+   "Malekith",
+   "Kurse (Algrim)",
+   "Loki",
+   "Bor"
+  ],
+  "correct": 1,
+  "why": "Kurse, in precedenza Algrim, uccide Frigga durante l'assalto degli Elfi Oscuri ad Asgard.",
+  "acceptedKeywords": [
+   "kurse",
+   "algrim"
+  ],
+  "source": "https://marvelcinematicuniverse.fandom.com/wiki/Kurse"
+ },
+ "q_tr2_067": {
+  "q": "Quale variante di Colui che Rimane presenta le proprie invenzioni all'Esposizione universale di Chicago del 1893, nella seconda stagione di Loki?",
+  "why": "Victor Timely compare nel terzo episodio della seconda stagione, ambientato in parte alla fiera di Chicago del 1893.",
+  "source": "https://www.gamesradar.com/loki-season-2-episode-3-recap-easter-eggs-kang-victor-timely/"
+ },
+ "q_oss_12": {
+  "q": "In Spider-Man: Across the Spider-Verse, quale designazione numerica ha la realtà di Pavitr Prabhakar e Mumbattan?",
+  "a": [
+   "Terra-50101",
+   "Terra-199999",
+   "Terra-42",
+   "Terra-1610"
+  ],
+  "why": "Mumbattan, protetta da Pavitr Prabhakar, si trova su Terra-50101.",
+  "source": "https://www.gamesradar.com/spider-man-across-the-spider-verse-alternate-worlds/"
+ },
+ "q_tr2_077": {
+  "q": "Nel finale del quinto episodio della prima stagione di Loki, chi collabora con Loki per incantare Alioth?",
+  "why": "Sylvie e Loki uniscono le loro magie per incantare Alioth e rivelare la Cittadella alla Fine del Tempo."
+ },
+ "q_mif_film_balance_20261215_022": {
+  "q": "Che cosa significa per esteso la sigla N.A.T.A.L.I.E. nella serie Ironheart?"
+ }
+};
 export const QUESTIONS = [...BASE_QUESTIONS, ...IMPORTED_FILM_QUESTIONS, ...IMPORTED_COMICS_QUESTIONS, ...FILM_EXPANSION_QUESTIONS, ...FILM_TRIVIA_QUESTIONS, ...FILM_DETAILS_QUESTIONS, ...COMICS_EXPANSION_QUESTIONS, ...COMICS_CORE_QUESTIONS, ...COMICS_CHARACTER_QUESTIONS, ...FILM_TIER_BALANCE_QUESTIONS].map(q => {
  if (!QUESTION_DIFFICULTIES.has(q.difficulty)) {
   throw new Error("Domanda "+(q.id||"(senza ID)")+": difficoltà mancante o non valida.");
  }
- return {...q};
+ return {...q,...(QUESTION_EDITORIAL_CORRECTIONS[q.id]||{})};
 });
 
 export const PRODUCTIONS = [
