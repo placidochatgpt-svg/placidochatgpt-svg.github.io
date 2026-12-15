@@ -15,7 +15,7 @@ Le domande contenute in `comics-expansion.js` sono adattamenti in lingua italian
 
 ## Domande Fumetti — dati storici sui personaggi
 
-Il file `comics-character-data.js` contiene 566 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
+Il file `comics-character-data.js` contiene 540 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
 
 - Fonte dati: https://github.com/fivethirtyeight/data/blob/master/comic-characters/marvel-wikia-data.csv
 - Licenza del repository: **Creative Commons Attribution 4.0 International (CC BY 4.0)** — https://creativecommons.org/licenses/by/4.0/
@@ -45,3 +45,8 @@ Il file `film-details-expansion.js` contiene 427 domande originali in italiano, 
 ## Revisione editoriale delle difficoltà — 15 dicembre 2026
 
 Prima passata mirata: 85 riclassificazioni e sei correzioni di formulazione o chiave. Identità, poteri e personaggi noti ai livelli iniziali; dettagli di scena, albi, date e dati statistici ai livelli superiori. Il totale per categoria e livello non cambia. Le 566 domande del censimento storico 2014 rimangono attribuite al dataset originale; la loro pertinenza ludica, soprattutto i conteggi esatti, resta da rivedere e sostituire progressivamente con lore autentica. Questa revisione non equivale a una validazione semantica integrale di tutte le 5.091 domande.
+
+
+## Seconda revisione editoriale — 15 dicembre 2026
+
+Sostituite 26 domande del censimento storico (18 Facile, 8 Medio) con quesiti originali su personaggi, poteri, oggetti e gruppi. Le nuove voci nel file comics-character-data.js hanno sourcePool editoriale separato e una fonte puntuale Marvel Database. Corrette inoltre 10 formulazioni, chiavi o spiegazioni dei cataloghi importati Film e Fumetti; invariati conteggi per livello. Le fonti esterne specifiche sono nei singoli record. Il lavoro sulla qualità editoriale rimane progressivo.
