@@ -15,7 +15,7 @@ Le domande contenute in `comics-expansion.js` sono adattamenti in lingua italian
 
 ## Domande Fumetti — dati storici sui personaggi
 
-Il file `comics-character-data.js` contiene 540 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
+Il file `comics-character-data.js` contiene 524 domande derivate dal dataset [FiveThirtyEight — Comic Characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters), file `marvel-wikia-data.csv`. Il dataset dichiara come fonte Marvel Wikia: i personaggi furono raccolti nell'agosto 2014, i conteggi delle apparizioni nel settembre 2014 e le date di prima apparizione nell'ottobre 2014.
 
 - Fonte dati: https://github.com/fivethirtyeight/data/blob/master/comic-characters/marvel-wikia-data.csv
 - Licenza del repository: **Creative Commons Attribution 4.0 International (CC BY 4.0)** — https://creativecommons.org/licenses/by/4.0/
@@ -50,3 +50,8 @@ Prima passata mirata: 85 riclassificazioni e sei correzioni di formulazione o ch
 ## Seconda revisione editoriale — 15 dicembre 2026
 
 Sostituite 26 domande del censimento storico (18 Facile, 8 Medio) con quesiti originali su personaggi, poteri, oggetti e gruppi. Le nuove voci nel file comics-character-data.js hanno sourcePool editoriale separato e una fonte puntuale Marvel Database. Corrette inoltre 10 formulazioni, chiavi o spiegazioni dei cataloghi importati Film e Fumetti; invariati conteggi per livello. Le fonti esterne specifiche sono nei singoli record. Il lavoro sulla qualità editoriale rimane progressivo.
+
+
+## Terza revisione editoriale — 15 dicembre 2026
+
+Sostituite 16 domande statistiche e 8 quesiti importati (sette ripetizioni concettuali o a basso valore e un errore di continuità su Stormbreaker). Le 24 nuove voci citano Marvel Comics, Marvel Database o ComicBook.com. Quattro ulteriori formulazioni o spiegazioni corrette. Conteggi per categoria e difficoltà invariati; fonti e precedenti revisioni preservate.
