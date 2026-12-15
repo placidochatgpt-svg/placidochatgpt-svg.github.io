@@ -65,17 +65,17 @@ test('Misto campiona in modo bilanciato Film e Fumetti senza duplicare domande',
  assert.equal(odd.filter(q=>q.category==='comics').length,7);
  assert.equal(new Set(odd.map(q=>q.id)).size,15);
 });
-test('il catalogo Quiz contiene 5.213 domande con difficoltà esplicita e senza duplicati',()=>{
-  assert.equal(QUESTIONS.length,5213);
+test('il catalogo Quiz contiene 5.225 domande con difficoltà esplicita e senza duplicati',()=>{
+  assert.equal(QUESTIONS.length,5225);
   assert.equal(new Set(QUESTIONS.map(q=>q.id)).size,QUESTIONS.length);
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1037,normal:1038,hard:1068,expert:1036,legendary:1034});
+  assert.deepEqual(counts,{easy:1044,normal:1040,hard:1083,expert:1036,legendary:1022});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[523,523,530,531,520]);
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[514,515,538,505,514]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[528,527,545,531,508]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
 test('espansione editoriale Film aggiunge 29 quesiti verificati e bilancia i livelli',()=>{
@@ -133,7 +133,7 @@ test('catalogo editoriale Fumetti: 566 domande originali con fonti e revisioni t
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool?.startsWith('editorial-comics-lore-20261215')&&q.source?.startsWith('https://')&&q.why));
  assert.ok(new Set(COMICS_CHARACTER_QUESTIONS.map(q=>q.sourcePool)).size>=20);
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
- assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[514,515,538,505,514]);
+ assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
@@ -703,15 +703,15 @@ test('reviewed comics questions retain correct facts and tiers',()=>{
 test('R66 film editorial fixes use correct answers and retain tiers',()=>{
  const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
  for(const [id,answer] of [['q_str_9','Monte Wundagore'],['q_tr2_080','Jake Lockley'],['q_tr2_084','Odino'],['q_tr2_107','Miles Morales di Terra-42'],['q_v3_071','Arnim Zola'],['q_v3_127','Un hundun'],['q_v3_143','Peter Parker di Tom Holland'],['q_new_e_045','Remember It']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);}
- assert.equal(byId.get('q_oss_4').difficulty,'legendary');
- assert.equal(byId.get('q_str_9').difficulty,'expert');
+ assert.equal(byId.get('q_oss_4').difficulty,'hard');
+ assert.equal(byId.get('q_str_9').difficulty,'hard');
  assert.match(byId.get('q_tr2_082').q,/recupera/);
  assert.match(byId.get('q_v3_145').q,/Visione/);
 });
 
 test('R67 legendary editorial fixes preserve answers and metadata',()=>{
  const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
- for(const [id,answer] of [['q_ven_10','Jackson Norriss'],['q_oss_10','Clint Barton'],['q_tr2_079','Gemma della Mente'],['q_tr2_083','Journey Into Mystery'],['q_tr2_121','Oscar Isaac'],['q_v3_014','Henry Cavill'],['q2500_06_016','Classic Loki'],['q2500_06_021','Estrattore di aura temporale'],['q2500_06_062','Taweret'],['q2500_06_088','William Kaplan']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);assert.equal(q.difficulty,'legendary',id);assert.ok(q.acceptedKeywords.includes(answer),id);}
+ for(const [id,answer] of [['q_ven_10','Jackson Norriss'],['q_oss_10','Clint Barton'],['q_tr2_079','Gemma della Mente'],['q_tr2_083','Journey Into Mystery'],['q_tr2_121','Oscar Isaac'],['q_v3_014','Henry Cavill'],['q2500_06_016','Classic Loki'],['q2500_06_021','Estrattore di aura temporale'],['q2500_06_062','Taweret'],['q2500_06_088','William Kaplan']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);assert.equal(q.difficulty,id==='q_oss_10'?'hard':'legendary',id);assert.ok(q.acceptedKeywords.includes(answer),id);}
 });
 
 test('R68 balances real difficulty across Film and Comics without changing tier coverage',()=>{

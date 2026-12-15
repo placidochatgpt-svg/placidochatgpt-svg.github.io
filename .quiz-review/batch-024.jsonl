@@ -60,7 +60,7 @@
 {"id":"q_696_263","hash":"6269cfa4ab7693ce4e9b34b3956d12074296c27df441c9adcc86f81a797c378f","schema":1,"structure":"pass","editorial":"pending","group":"q_696_263"}
 {"id":"q_696_264","hash":"bafe89f7b461d8133fa272b43bc8e5cb23f5f3a4d6ad624179bb35776bfaabe8","schema":1,"structure":"pass","editorial":"pending","group":"q_696_264"}
 {"id":"q_696_265","hash":"9dbd5f81f62ca2a62febf2a6ed4d77d1f98221cef51f01627ef0810d62196a1a","schema":1,"structure":"pass","editorial":"pending","group":"q_696_265"}
-{"id":"q_696_266","hash":"39a88fc553194372fd7acd9bffe3be17d19856510ade0650378810274daf6823","schema":1,"structure":"pass","editorial":"pending","group":"q_696_266"}
+{"id":"q_696_266","hash":"39a88fc553194372fd7acd9bffe3be17d19856510ade0650378810274daf6823","schema":1,"structure":"pass","editorial":"pending","group":"exc15"}
 {"id":"q2500_03_001","hash":"9eefccd4bd5ece7c163769bc5e1cc6ff9e5b8adcbeac53b273673be4e62a14e6","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_001"}
 {"id":"q2500_03_003","hash":"39a19d058c996d613a9ee3eab0495ca9b744af821c18528807f3df2cf0968ce4","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_003"}
 {"id":"q2500_03_004","hash":"2ece41242314bfe006bb5b09f90a4c033428a0459719b778b479f1bb78ff4974","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_004"}
@@ -88,7 +88,7 @@
 {"id":"q2500_03_026","hash":"cad87c413dfbecc1ae6be2a8e3636780fb3fea319e93bdd1800c1993550f0414","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_026"}
 {"id":"q2500_03_027","hash":"e406147d072c570d62fdd0b55fab146cdbf3218d27bf5e7d722a6b51005472de","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_027"}
 {"id":"q_mif_comics_lore_p3_003","hash":"37beabb2808b849590f7f7e385218cd12ec7a22fcf8e4b749d9a20c6be232804","schema":1,"structure":"pass","editorial":"pending","group":"q_mif_comics_lore_p3_003"}
-{"id":"q2500_03_029","hash":"0d58685dff6ea0da1e545bd5bbb67abce51bfe0c9efbd2f11229229d47fe1556","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_029"}
+{"id":"q2500_03_029","hash":"0d58685dff6ea0da1e545bd5bbb67abce51bfe0c9efbd2f11229229d47fe1556","schema":1,"structure":"pass","editorial":"pending","group":"exc21"}
 {"id":"q2500_03_030","hash":"7ef0d9bb90fcd3cbefdc0ef50269d537077a5aa2efe905b3070472d809b2cc56","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_030"}
 {"id":"q2500_03_031","hash":"f2d462163724b577d5393c589834b30f4843be91bd597cdb3d21f6cb3da6a860","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_031"}
 {"id":"q2500_03_032","hash":"3e84969ff75055d717bdffe157edd052867c812b9ced6eb72c9ed0b185bb2ea0","schema":1,"structure":"pass","editorial":"pending","group":"q2500_03_032"}

@@ -51,3 +51,12 @@ export const EQUIVALENCES_R72 = [
  ["q2500_10_168", "q_v3_058"],
  ["q_mif_mcu_014", "q_mif_film_egg_013"],
 ];
+
+// Confronto manuale tra lotti 001 e 002.
+export const CROSS_BATCH_R72 = [
+ ['exc15','q_v3_079'],['exc21','q2500_03_029'],
+ ['q_civ_2','f3'],['q_civ_3','exf8'],['q_civ_4','exf9'],
+ ['q_civ_11','f9'],['q_civ_12','f2'],['q_rec_13','exf30'],
+ ['q_rec_15','f16'],['q_mul_civ_1','exf43'],['q_qzd_civ_chitauri','f18'],
+ ['q_qzd_civ_coulson','exf10']
+];
