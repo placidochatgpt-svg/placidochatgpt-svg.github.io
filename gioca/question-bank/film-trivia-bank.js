@@ -21,7 +21,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_002",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "In quale Stato Alice dice di essersi fatta il tatuaggio in Agatha All Along?",
     "a": [
@@ -140,7 +140,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_009",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale raccolta di racconti di Stephen King si vede in Agatha All Along?",
     "a": [
@@ -208,7 +208,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_013",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "expert",
     "project": null,
     "q": "Quale attore appare nei panni del conducente del taxi su cui atterra Scott in Ant-Man?",
     "a": [
@@ -225,7 +225,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_014",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "legendary",
     "project": null,
     "q": "Quale quotidiano viene letto in Ant-Man con un titolo che cita Sokovia?",
     "a": [
@@ -310,7 +310,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_019",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "legendary",
     "project": null,
     "q": "Quale canzone fischietta Luis mentre si intrufola alla Pym Tech?",
     "a": [
@@ -412,7 +412,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_025",
     "category": "film",
-    "difficulty": "normal",
+    "difficulty": "expert",
     "project": null,
     "q": "Chi è il mago che insegna trucchi online a Scott in Ant-Man and the Wasp?",
     "a": [
@@ -1177,7 +1177,7 @@ export const FILM_TRIVIA_QUESTIONS = [
   {
     "id": "q_mif_mcu_070",
     "category": "film",
-    "difficulty": "easy",
+    "difficulty": "normal",
     "project": null,
     "q": "Chi è il ragazzo presente al funerale di Tony Stark in Endgame?",
     "a": [
