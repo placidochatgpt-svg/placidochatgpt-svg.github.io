@@ -1,0 +1,100 @@
+{"id":"q_qzd_ven_milano","hash":"6361c2b5c18047c35030dd7213a3dc8d0f68ff4c78a3a18ab20d04c94c6200da","schema":1,"structure":"pass","editorial":"pending","group":"f5"}
+{"id":"q_qzd_ven_hydra","hash":"4a9d387a96dc9a5ac56b39f480d51ccfb6f430a73f06e46eda91cbac8dcabad1","schema":1,"structure":"pass","editorial":"pending","group":"q_qzd_ven_hydra"}
+{"id":"q_qzd_str_tesseract","hash":"04d2adf6a0e3286205a627d877d7226729b8d26991c38ca2df5986d2bafdfbc7","schema":1,"structure":"pass","editorial":"pending","group":"q_qzd_str_tesseract","prior":"R64–R70: difficulty"}
+{"id":"q_b1_01","hash":"52848d4f8e8218d9de9b20d3738b266c2692312368c880eeee0f74b1d31226a6","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_01"}
+{"id":"q_b1_02","hash":"7b01ce84e6933ace7bbd5603822b4f5ae81b4c8c565a36ebb57961e20f155530","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_02"}
+{"id":"q_b1_03","hash":"fb54dfe94c2c2107e073a56b10d29c737ade0fce361c290882dcc1a70044dbfa","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_03"}
+{"id":"q_b1_04","hash":"d701c7bf6abd05e0160c49ff1b66d1a0b6b0390dcbfa97721a85fe5c0122d1c0","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_04"}
+{"id":"q_b1_05","hash":"5e6e9167c094e382509ffb775952f1efb54965529b7b575cb4c6a0e65b903421","schema":1,"structure":"pass","editorial":"pending","group":"exf19"}
+{"id":"q_b1_06","hash":"6316bcdcb960aa441da4dd83fe8c0029155f9e17ff2f30c752b7a9e300edc625","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_06"}
+{"id":"q_b1_07","hash":"9ba41c9cfc51d5a2a4f56771f706f329214e757054908d196cd003f61f0fbe78","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_07"}
+{"id":"q_b1_08","hash":"bca3b351be18c19d1fd2dd1f38cd2077e14d4433bdcba7f15d0607637d7e3baa","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_08"}
+{"id":"q_b1_17","hash":"10f533971848d8131e01a3686583d09eee8f4c9c23c4f02b66cc1e69fd455200","schema":1,"structure":"pass","editorial":"pending","group":"q2500_06_102"}
+{"id":"q_b1_18","hash":"3f150ab914261dd9603c9b14a94b42fe58c052b88f4845558dd34e413096edd7","schema":1,"structure":"pass","editorial":"pending","group":"q_696_026"}
+{"id":"q_b1_19","hash":"c09736b4ddff82fc7a8623d0564b98cad2f3b6467a8d2633def547c94367fa08","schema":1,"structure":"pass","editorial":"pending","group":"q_696_083"}
+{"id":"q_b1_20","hash":"3152f254644d502f6571b2ef690576632e74d4889b87b4da091bd0c715354007","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_20"}
+{"id":"q_b1_21","hash":"9645651fb5cb132daa585e59be8b58aba7f3052610832a1d6dd1d4f35f6b41eb","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_21"}
+{"id":"q_b1_22","hash":"527acdc24fb0bc3462a7561d369bcc0c2d190da70e02c98a8a27f55e5fa568f1","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_22"}
+{"id":"q_b1_23","hash":"86a91d62587fc33b9e45ef3f069107dae04cf665e74e5c6f23c10d2f73613b08","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_23"}
+{"id":"q_b1_24","hash":"62b555f1dcd320b2c99e259dfe02b4c1d24c97c65e0b1000edb44427c0387ba0","schema":1,"structure":"pass","editorial":"pending","group":"q_b1_24"}
+{"id":"q_tr2_001","hash":"de28b59a7dc1f19ca5d137db006ff3144c67a0e8bf5894eccf20a0a8e0da425b","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_001"}
+{"id":"q_tr2_002","hash":"5acd3dc8113374d9c57eb9203625c31d68eb43e113dcae45eab5ecdcaf010a65","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_002"}
+{"id":"q_tr2_003","hash":"0271fceed7a530cba5fb37378e93a898e591a60b379ef1b9db54cdca82149978","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_003"}
+{"id":"q_tr2_004","hash":"6f3f524a2c952c53b31a544bd0be8d0c9d1e21ca8c03ba60764d589f34a14314","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_004"}
+{"id":"q_tr2_005","hash":"e8ff17ead8209e7260a6b852e52c7e7bd104f46e03883959d8e21f427ab18836","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_005"}
+{"id":"q_tr2_006","hash":"9adb447be34e25f8a90f5f3d17b25d9f5ecc8942b0b1e321e645fe8debefd304","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_006"}
+{"id":"q_tr2_007","hash":"5f7edc76b10de649a78d9df46d786ee91a5e3e4006323390af3cf96c42dfb357","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_007"}
+{"id":"q_tr2_008","hash":"9515df7452ee7c1299a7ab11c540b424f9d76f13c929e2d73641d44980432701","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_008"}
+{"id":"q_tr2_009","hash":"af4871e1e23ca8e2809c9d5f3e305a9921239e2dff3b00c5337016bfb3246935","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_009"}
+{"id":"q_tr2_010","hash":"0d000405ec321ff0529ce1045c38c7e6334c08c167f3f5d6b6a8e530229ddfc8","schema":1,"structure":"pass","editorial":"pending","group":"q_696_193"}
+{"id":"q_tr2_011","hash":"1c220a7c3f2a9277d045e66828d00f3082a6ebd49be5c53ec8b477519af0c6fd","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_011"}
+{"id":"q_tr2_012","hash":"829735ab782562768979ab904d425e6c1dc583acdd5f81939cc755e5b136ab8e","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_012"}
+{"id":"q_tr2_013","hash":"21478f8a56ceb7cb6be093573e12783f10cae5869bfbec40db3ff5248196ad36","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_013"}
+{"id":"q_tr2_014","hash":"d113b7bf9ddc81ad5c968b156b2abd4aaf475d09984fe6c7b6fa9867cffa7985","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_014"}
+{"id":"q_tr2_015","hash":"72c148c3322f1ac64d3a568a323eddc80ef3144fb2a85af31ff9510fee1fa8cb","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_015"}
+{"id":"q_tr2_016","hash":"6be243e9b0417d7f8391068fe445fb08f153f04dcfc93388d29eec28ccc84b89","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_016"}
+{"id":"q_tr2_017","hash":"7a26cf1783229026812817c1280601e50699f91077ff176d370bb92c363b3a8f","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_017"}
+{"id":"q_tr2_018","hash":"2c1b78e401139a6e0be6451246b05454611a571f66e452aef0cb8cee07c5e266","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_018"}
+{"id":"q_tr2_019","hash":"30e9475dc6469af462d87211afff9fc9e0036c4cbe33293560cbe2e27a995ca0","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_019"}
+{"id":"q_tr2_020","hash":"f7226b5096eea7f60a34da91d2f53953ae5cddb7d665708f85f378b00bd7c748","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_020"}
+{"id":"q_tr2_021","hash":"eaddb38f0867c054f6bcb08439f9aefc0f3efaf383a6238dcc9f9f1382785502","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_021"}
+{"id":"q_tr2_022","hash":"acc9562a1ab04d9c0ea294bd793a0ef4e5839be62cb350fe1a050b7b080d7626","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_022"}
+{"id":"q_tr2_023","hash":"798498875c9692a1db3293de19d65be6712c543d5fcd6afc1bd04476b15d7c8c","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_023"}
+{"id":"q_tr2_024","hash":"c33a71787a75878e7e4d0fb75d41f51be51e0769b1e7a194d35636620720df79","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_024"}
+{"id":"q_tr2_025","hash":"40095747ad9c09af8d2cf7726a111e37406c39a558caa9570875770ef02aab36","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_025"}
+{"id":"q_tr2_026","hash":"37cfe7916061f659db0c12ab30127cac8cc2cda69918921ab4abdd2350f37917","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_026"}
+{"id":"q_tr2_027","hash":"47bca351ba4b5cc16cd76d32e4964d3a3a723209c78f006712eaa47e110f85b9","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_027"}
+{"id":"q_tr2_028","hash":"15ccf19acf1abd2a4ada636d9a5f284610911a6422113ad84efaaab99ae9b1dc","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_028"}
+{"id":"q_tr2_029","hash":"c014822e875c3d349b9016e6ef2f93e04f71f3f3e1d32cd73efea14fc14b2359","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_029"}
+{"id":"q_tr2_030","hash":"b7681adc8146cb48961f8aacdf6751ca046e781cf3e97ead3fd12331058c309e","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_030","prior":"R64–R70: a,correct,why,acceptedKeywords,source"}
+{"id":"q_tr2_031","hash":"df543beed0e80e2b3dc69f51fd4cf782e2dd770f70dd3ae950ed5978014976a5","schema":1,"structure":"pass","editorial":"pending","group":"q2500_01_117"}
+{"id":"q_tr2_032","hash":"5f8bbd3048090239a4af6d86fe9eeb4153c3797f528a175fc5836881d972b929","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_032"}
+{"id":"q_tr2_033","hash":"ddfb845025445089276d39e298555e8f2fc5e6e5cf3438cfdedf1e01621903ed","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_033"}
+{"id":"q_tr2_034","hash":"d352c17a7376cf9e3edcfd6b64b68cb1ede0760cbc665be338bdfe4e8847a5c9","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_034"}
+{"id":"q_tr2_035","hash":"177979efbfb3cffa821bfc2557a86e437263f1d8d9397eed635e710061493735","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_035"}
+{"id":"q_tr2_036","hash":"b510ce3fd1a38241d45c318a54f70c89ec39a2265454beebc6225291e178775c","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_036"}
+{"id":"q_tr2_037","hash":"3e36f5d316d294938157c77bbdad41bcb3f3c07e33eb235796095d97d01fb472","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_037"}
+{"id":"q_tr2_038","hash":"d9e0561e5b169a88efeb77498ca90d6ba915fa4437aff02b9df19c989b70d05b","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_038"}
+{"id":"q_tr2_039","hash":"edf88145bcdd519bf77d9501d9db7f5abc82cce364cacd1fe1d46c278e414a62","schema":1,"structure":"pass","editorial":"pending","group":"q_696_143"}
+{"id":"q_tr2_040","hash":"612300e0316f34f47a0df422317c65159a8a06c61e2647414ab788e4e3f53454","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_040"}
+{"id":"q_tr2_041","hash":"6a593caf7531a78d229ff158e2c71ee5a0252b5cc7b7f36b4b36083c075acda4","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_041"}
+{"id":"q_tr2_042","hash":"e9fc2e7469867f0a7c6a109d150e98bc232c733e6a232de14b5d2eba1d68dae9","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_042"}
+{"id":"q_tr2_043","hash":"0c3e2f4f9b5680aebc58223ee315978392082e0e1d55b1887f6284eea6dbc59b","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_043"}
+{"id":"q_tr2_044","hash":"9fa5e9fba5bb0d34684e2c47fb517ab7465d80fa39935f9ac84e019d8f2c8214","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_044"}
+{"id":"q_tr2_045","hash":"4c2b8a3cdf2e251e125dce65ca9de899de62d6014e2722a2b1ee80fa3cf1b145","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_045"}
+{"id":"q_tr2_046","hash":"bba5920133a60d303b5d8507d9c3b64550b3851599c5d66a38c8ea63baa96073","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_046"}
+{"id":"q_tr2_047","hash":"c7a76afb5467b62008d586567c1c97665b011415aae1676cba0d4afd980f3819","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_047"}
+{"id":"q_tr2_048","hash":"b6a204322d8c49ee3c51a97ec431fed7a43a6e4f5c44f4ca21d583c5b46108c7","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_048"}
+{"id":"q_tr2_049","hash":"9deb3246b3e09cc8222864d831591d87a0d752bb54f9bc16a95a03519e5e8203","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_049"}
+{"id":"q_tr2_050","hash":"0481b46388c35233f31feff373841ef46c7e9117f03915c5ae5132f48e51f26b","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_050"}
+{"id":"q_tr2_051","hash":"b7e89f84c6f9bfb0002a326980cd281edc7cd84971e0ae92b3e6a562f0cd70e9","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_051"}
+{"id":"q_tr2_052","hash":"9e2727975f9deb6ba5045b40ac09b817a9419e2a78a08251e7a1558ec867978b","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_052","prior":"R64–R70: q,why,source"}
+{"id":"q_tr2_053","hash":"a9067886f7d95bc40d6a3dd7216216b3718b142de27c9f9eb9e315885d2f6299","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_053","prior":"R64–R70: q,a,why,acceptedKeywords"}
+{"id":"q_tr2_054","hash":"d3750069767c4dce4939ae786b8724161841245249fafbbbed2f2181363bfd96","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_054"}
+{"id":"q_tr2_055","hash":"33412b07cb01d1a1889b4334649f77f1f156248563654cab3f8143004ef297f7","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_055"}
+{"id":"q_tr2_056","hash":"aa91da897a89d622e0c86dfcbedfbbb36a95a7c8cfb6060187e360927f37bd29","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_056"}
+{"id":"q_tr2_057","hash":"7b898830623acebf5acd1af26456e87fbf4ec0dd8dd630de3bbfc4c304a9c0b7","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_057"}
+{"id":"q_tr2_058","hash":"1b7eb819aa141a5dc537a7c7def6d6c99006711f4041b8fed7cdc5ae4d4e5b0c","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_058","prior":"R64–R70: q,why"}
+{"id":"q_tr2_059","hash":"597f222a39d7007cb05689e2d51747a44d89d560e3dd2b56055b05e110bcab20","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_059"}
+{"id":"q_tr2_060","hash":"56e2f1b24d33389a5b1973d68c1abc4084d06e9762497218b70079ec38b224bf","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_060"}
+{"id":"q_tr2_061","hash":"94a717d21d105c6676c21a38a3adf09f36ad55f2fc6aa8b8c8145448441a2506","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_061"}
+{"id":"q_tr2_062","hash":"89b55e28767abe263cb79cc26e749ceb36ece9179a7ca0b9c365189b01655b36","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_062"}
+{"id":"q_tr2_063","hash":"55b68c547add3aa9ca8836f627f6b4c8a41d0a31d9a7dfd397b0374fa152b373","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_063","prior":"R64–R70: q,a,why,acceptedKeywords"}
+{"id":"q_tr2_064","hash":"1184a0a31ffb29b01ad3da152eea6131df4350fc12342e54dd06f68aba91446d","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_064","prior":"R64–R70: q,why"}
+{"id":"q_tr2_065","hash":"234ce7f810d3b94d63fa07c89c79a726adb3f39e11e64595bc632278f14a6ab6","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_065"}
+{"id":"q_tr2_066","hash":"415511890c244a61e6605b48e260194ea5a3f489163ba5eadd6992d9bb33902f","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_066"}
+{"id":"q_tr2_067","hash":"b28d66f286aada0d1291fca90ee9d7ca01d64c0bfe5e1f7772b25c506fc747df","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_067","prior":"R64–R70: q,why,source"}
+{"id":"q_tr2_068","hash":"6551c989c3086a45e6c559f41ef8c797ea95dc914f67d1377379f5ba34fcb271","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_068"}
+{"id":"q_tr2_069","hash":"bc3ba2b0d29cd7e2be046ec9ba1a4e57f322051c3e9eca59502a2db03a010886","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_069","prior":"R64–R70: q,why"}
+{"id":"q_tr2_070","hash":"9c090dd9c6c0b10f78529be1304a0077dfdb537684129d2414b8800d59c0aafe","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_070","prior":"R64–R70: difficulty"}
+{"id":"q_tr2_071","hash":"9e6bd4b5173a42eeb911e41fd7df5b3455c680c052000aa03b1eab0bac88acb6","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_071","prior":"R64–R70: q,a,correct,why,acceptedKeywords"}
+{"id":"q_tr2_072","hash":"9a7384e70175cbe23eba8037a63de07f096be9bdcdccea99c2d90933a8f3902b","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_072"}
+{"id":"q_tr2_073","hash":"6982394ca108b395b62289c4268c43adbdeb0e9cfdab9be6258879d339d7aec1","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_073","prior":"R64–R70: q,a,correct,why,acceptedKeywords"}
+{"id":"q_tr2_074","hash":"e894d11cba2d743ee7ce55ad5562819b4c6fcd0d87bd42f769b4967f43ba80bc","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_074"}
+{"id":"q_tr2_075","hash":"057166cd15a98bcb6012e3492cbbcbc6bd220b204b124fa996953bef05576ba1","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_075"}
+{"id":"q_tr2_076","hash":"b471c25377032eda85299329bc5ac4a99a6eb3b6af28524acb0a970f14ba5d6c","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_076","prior":"R64–R70: difficulty"}
+{"id":"q_tr2_077","hash":"8fd0d704de8d27ac8569ab6bacd862b5c01547a694e0344c228b6d0182f75fb9","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_077","prior":"R64–R70: q,why"}
+{"id":"q_tr2_078","hash":"3526d34d51e4c42e05f13187f349ed0f960540bd2c9f33015e199a6d1c689eda","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_078","prior":"R64–R70: q,a,correct,why,acceptedKeywords"}
+{"id":"q_tr2_079","hash":"642430b6a322797990b9a08e7a4d530dc71377a4e38209c038c10cfa34f60d4b","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_079","prior":"R64–R70: q,a,correct,why,acceptedKeywords"}
+{"id":"q_tr2_080","hash":"4c989934ea3fa257cc7d5b872d45e535dedc8e00a469ac2f965be15d548a33eb","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_080","prior":"R64–R70: q,a,correct,why,acceptedKeywords"}
+{"id":"q_tr2_081","hash":"2d298e7ab3f19346ed083679f55c900ffa67b0cd45d476b288a7908812ded257","schema":1,"structure":"pass","editorial":"pending","group":"q_tr2_081"}
