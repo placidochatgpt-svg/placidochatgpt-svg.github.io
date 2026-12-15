@@ -90,3 +90,8 @@ Sostituite 22 domande statistiche con quesiti su Quasar, Jack of Hearts, Blue Ma
 ## Decima revisione editoriale — 15 dicembre 2026
 
 Sostituite 23 domande statistiche con quesiti sui New Mutants. Fonti puntuali riscontrate tramite ricerca web: catalogo ufficiale Marvel Comics e schede di personaggi e albi di UncannyXMen.net; per il debutto di Karma anche Kapow. Evitati quesiti quasi duplicati nel nuovo blocco. Controllati ID, unicità testuale normalizzata rispetto alla banca e ai cataloghi importati/core/expansion, quattro alternative distinte, indici di risposta e distribuzione dei livelli. Avanzamento sostituzione del censimento storico: 201/566 (35.51%), 365 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.
+
+
+## Undicesima revisione editoriale — 15 dicembre 2026
+
+Sostituite 22 domande statistiche con quesiti sui West Coast Avengers, Wonder Man, Tigra, Mockingbird, U.S.Agent, Firebird e Living Lightning. Riscontri puntuali tramite risultati della ricerca web su Marvel Comics, Grand Comics Database, Marvel Database e fonti specialistiche; non tutte le pagine sono state lette integralmente. Verificati ID, unicità testuale normalizzata dei nuovi quesiti rispetto alle quattro banche Fumetto, quattro alternative distinte, indici di risposta e distribuzione dei livelli. La verifica di equivalenza semantica non è esaustiva. Avanzamento sostituzione del censimento storico: 223/566 (39.40%), 343 rimanenti. Non equivale a verifica semantica integrale del catalogo, né a collaudo browser.

@@ -937,21 +937,21 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_easy_056",
+    "id": "q_mif_comics_lore_p11_002",
     "category": "comics",
     "difficulty": "easy",
     "project": null,
-    "q": "Tra Donald Blake (Earth-616), Dwayne Taylor (Earth-616), Harold Hogan (Earth-616) e Christopher Powell (Earth-616), quale personaggio registra più apparizioni fumettistiche nel censimento Marvel del 2014?",
+    "q": "In quale forma energetica può trasformarsi Miguel Santos nei fumetti?",
     "a": [
-      "Dwayne Taylor (Earth-616)",
-      "Harold Hogan (Earth-616)",
-      "Christopher Powell (Earth-616)",
-      "Donald Blake (Earth-616)"
+      "Energia sonora",
+      "Energia elettrica",
+      "Energia gravitazionale",
+      "Energia termica"
     ],
-    "correct": 3,
-    "why": "Nel censimento storico del 2014, Donald Blake (Earth-616) risulta con 170 apparizioni, il conteggio più alto tra le quattro opzioni (Donald Blake (Earth-616): 170; Dwayne Taylor (Earth-616): 169; Harold Hogan (Earth-616): 166; Christopher Powell (Earth-616): 165). È una fotografia storica del database, non un conteggio aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Donald_Blake_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Miguel Santos può assumere una forma costituita da energia elettrica.",
+    "source": "https://marvel.fandom.com/wiki/Miguel_Santos_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
     "id": "q_mif_comics_lore_p7_015",
@@ -3453,123 +3453,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_normal_073",
+    "id": "q_mif_comics_lore_p11_001",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Jesse Aaronson (Earth-616)?",
+    "q": "Quale arma caratterizza il vigilante Grim Reaper, fratello di Wonder Man?",
     "a": [
-      "2003",
-      "1996",
-      "1998",
-      "1993"
+      "Una falce",
+      "Un arco",
+      "Una frusta",
+      "Una mazza"
+    ],
+    "correct": 0,
+    "why": "Grim Reaper è riconoscibile per la falce applicata al braccio.",
+    "source": "https://www.gamesradar.com/wonder-man-the-comic-book-history-of-the-next-mcu-leading-man/",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
+  },
+  {
+    "id": "q_mif_comics_lore_p11_003",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale fonte di energia alimenta i poteri di Wonder Man nei fumetti?",
+    "a": [
+      "Energia cosmica",
+      "Energia solare",
+      "Energia ionica",
+      "Energia mistica"
     ],
     "correct": 2,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Jesse Aaronson (Earth-616) con una prima apparizione nel 1998. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Jesse_Aaronson_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Simon Williams acquisisce capacità sovrumane grazie a un trattamento a base di energia ionica.",
+    "source": "https://marvel.fandom.com/wiki/Simon_Williams_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_normal_074",
+    "id": "q_mif_comics_lore_p11_004",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Oswald Silkworth (Earth-616)?",
+    "q": "Quale antagonista trasforma Simon Williams in Wonder Man per infiltrarsi negli Avengers?",
     "a": [
-      "1984",
-      "1986",
-      "1978",
-      "1983"
+      "Il Mandarino",
+      "Il Teschio Rosso",
+      "Dottor Destino",
+      "Il Barone Zemo"
+    ],
+    "correct": 3,
+    "why": "Zemo sottopone Simon a un trattamento sperimentale e lo coinvolge in un piano contro gli Avengers.",
+    "source": "https://marvel.fandom.com/wiki/Avengers_Vol_1_160",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
+  },
+  {
+    "id": "q_mif_comics_lore_p11_005",
+    "category": "comics",
+    "difficulty": "normal",
+    "project": null,
+    "q": "Quale identità assume Eric Williams, fratello di Wonder Man?",
+    "a": [
+      "Grim Reaper",
+      "Living Laser",
+      "Swordsman",
+      "Whirlwind"
     ],
     "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Oswald Silkworth (Earth-616) con una prima apparizione nel 1984. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Oswald_Silkworth_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Eric diventa Grim Reaper, attribuendo agli Avengers la responsabilità della presunta morte del fratello.",
+    "source": "https://marvel.fandom.com/wiki/Simon_Williams_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_normal_075",
+    "id": "q_mif_comics_lore_p11_006",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Gabriel Summers (Earth-616)?",
+    "q": "Quale identità da vigilante aveva Greer Nelson prima di trasformarsi in Tigra?",
     "a": [
-      "2000",
-      "2006",
-      "2001",
-      "2004"
+      "Hellcat",
+      "The Cat",
+      "White Tiger",
+      "Black Cat"
     ],
     "correct": 1,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Gabriel Summers (Earth-616) con una prima apparizione nel 2006. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Gabriel_Summers_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Greer combatteva il crimine come The Cat prima di acquisire la sua forma felina.",
+    "source": "https://marvel.fandom.com/wiki/Greer_Nelson_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_normal_076",
+    "id": "q_mif_comics_lore_p11_007",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Angela del Toro (Earth-616)?",
+    "q": "Quale eroina utilizza il costume abbandonato da Greer Nelson per diventare Hellcat?",
     "a": [
-      "2003",
-      "1997",
-      "2001",
-      "2002"
+      "Jessica Drew",
+      "Misty Knight",
+      "Patsy Walker",
+      "Colleen Wing"
     ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Angela del Toro (Earth-616) con una prima apparizione nel 2003. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Angela_del_Toro_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 2,
+    "why": "Patsy adotta il costume che in precedenza apparteneva a The Cat.",
+    "source": "https://www.toonopedia.com/tigra.htm",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_normal_077",
+    "id": "q_mif_comics_lore_p11_008",
     "category": "comics",
     "difficulty": "normal",
     "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Claire Temple (Earth-616)?",
+    "q": "Quale identità patriottica usa John Walker prima di assumere il ruolo di Captain America?",
     "a": [
-      "1967",
-      "1975",
-      "1966",
-      "1972"
-    ],
-    "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Claire Temple (Earth-616) con una prima apparizione nel 1972. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Claire_Temple_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_078",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Joseph Green (Earth-616)?",
-    "a": [
-      "2007",
-      "2010",
-      "2005",
-      "2009"
-    ],
-    "correct": 0,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Joseph Green (Earth-616) con una prima apparizione nel 2007. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Joseph_Green_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_normal_079",
-    "category": "comics",
-    "difficulty": "normal",
-    "project": null,
-    "q": "In quale anno il catalogo storico colloca la prima apparizione a fumetti di Miek (Earth-616)?",
-    "a": [
-      "2004",
-      "2005",
-      "2011",
-      "2006"
+      "Nomad",
+      "Battlestar",
+      "American Eagle",
+      "Super-Patriot"
     ],
     "correct": 3,
-    "why": "Il catalogo storico FiveThirtyEight, basato su Marvel Wikia, registra Miek (Earth-616) con una prima apparizione nel 2006. La raccolta delle date risale al 2014.",
-    "source": "https://marvel.fandom.com/wiki/Miek_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Walker viene introdotto nei fumetti come Super-Patriot.",
+    "source": "https://share.marvel.com/comics/discover/2066/john-walker-usagent",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
     "id": "q_mif_538_comics_normal_080",
@@ -5085,123 +5085,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_expert_038",
+    "id": "q_mif_comics_lore_p11_009",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Scrier (Earth-616) nel catalogo storico?",
+    "q": "Chi indossa l'armatura di Iron Man nella formazione originale dei West Coast Avengers del 1984?",
     "a": [
-      "Ottobre 1994",
-      "Ottobre 1974",
-      "Aprile 1964",
-      "Novembre 1961"
+      "James Rhodes",
+      "Tony Stark",
+      "Bethany Cabe",
+      "Harold Hogan"
     ],
     "correct": 0,
-    "why": "Il dataset storico indica Ottobre 1994 come data della prima apparizione di Scrier (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Scrier_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Nella formazione del 1984 l'armatura è pilotata da James Rhodes.",
+    "source": "https://www.comics.org/issue/1098950/?display=list&issue_detail=2",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_expert_039",
+    "id": "q_mif_comics_lore_p11_010",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Munin (Earth-616) nel catalogo storico?",
+    "q": "Quale scienziata contribuisce a conferire a Greer Nelson i suoi poteri quando è ancora The Cat?",
     "a": [
-      "Ottobre 1974",
-      "Aprile 1964",
-      "Agosto 1962",
-      "Agosto 1978"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Agosto 1978 come data della prima apparizione di Munin (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Munin_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_040",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Geoffrey Vandergill (Earth-616) nel catalogo storico?",
-    "a": [
-      "Novembre 1950",
-      "Maggio 1962",
-      "Ottobre 1974",
-      "Giugno 1941"
-    ],
-    "correct": 3,
-    "why": "Il dataset storico indica Giugno 1941 come data della prima apparizione di Geoffrey Vandergill (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Geoffrey_Vandergill_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_041",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Washington Jones (Earth-616) nel catalogo storico?",
-    "a": [
-      "Giugno 1941",
-      "Novembre 1961",
-      "Aprile 1964",
-      "Luglio 1963"
-    ],
-    "correct": 0,
-    "why": "Il dataset storico indica Giugno 1941 come data della prima apparizione di Washington Jones (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Washington_Jones_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_expert_042",
-    "category": "comics",
-    "difficulty": "expert",
-    "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Sajani Jaffrey (Earth-616) nel catalogo storico?",
-    "a": [
-      "Marzo 1963",
-      "Gennaio 2011",
-      "Novembre 1950",
-      "Agosto 1962"
+      "Kavita Rao",
+      "Joanne Tumolo",
+      "Cecilia Reyes",
+      "Moira MacTaggert"
     ],
     "correct": 1,
-    "why": "Il dataset storico indica Gennaio 2011 come data della prima apparizione di Sajani Jaffrey (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Sajani_Jaffrey_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "La dottoressa Joanne Tumolo conduce gli esperimenti che potenziano Greer.",
+    "source": "https://marvel.fandom.com/wiki/Greer_Nelson_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_expert_043",
+    "id": "q_mif_comics_lore_p11_011",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Benjamin Deeds (Earth-616) nel catalogo storico?",
+    "q": "Con quale nome in codice combatte Bobbi Morse in Marvel Super Action #1 del 1976?",
     "a": [
-      "Settembre 1964",
-      "Maggio 1975",
-      "Febbraio 2013",
-      "Maggio 1962"
+      "Mockingbird",
+      "Black Widow",
+      "Huntress",
+      "Silver Sable"
     ],
     "correct": 2,
-    "why": "Il dataset storico indica Febbraio 2013 come data della prima apparizione di Benjamin Deeds (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Benjamin_Deeds_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "In questa storia Bobbi assume l'identità di Huntress.",
+    "source": "https://www.comics.org/issue/29475/",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_expert_044",
+    "id": "q_mif_comics_lore_p11_012",
     "category": "comics",
     "difficulty": "expert",
     "project": null,
-    "q": "Quale mese e anno sono indicati per la prima apparizione a fumetti di Quincy McIver (Earth-616) nel catalogo storico?",
+    "q": "Quale organizzazione offre a John Walker e ai suoi compagni il potenziamento fisico nei fumetti?",
     "a": [
-      "Agosto 1962",
-      "Settembre 1964",
-      "Ottobre 1974",
-      "Ottobre 1985"
+      "Weapon Plus",
+      "A.I.M.",
+      "Il progetto Rebirth",
+      "Il programma di Power Broker"
     ],
     "correct": 3,
-    "why": "Il dataset storico indica Ottobre 1985 come data della prima apparizione di Quincy McIver (Earth-616). Le date derivano dal censimento Marvel Wikia raccolto nel 2014.",
-    "source": "https://marvel.fandom.com/wiki/Quincy_McIver_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Un rappresentante di Power Broker propone ai quattro ex militari di ottenere capacità fisiche sovrumane.",
+    "source": "https://comicvine.gamespot.com/usagent/4005-14992/",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
+  },
+  {
+    "id": "q_mif_comics_lore_p11_013",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale alleata dei West Coast Avengers incontra Master Pandemonium dopo aver ottenuto i suoi poteri nel deserto del Nuovo Messico?",
+    "a": [
+      "Firebird",
+      "Tigra",
+      "Mockingbird",
+      "Firestar"
+    ],
+    "correct": 0,
+    "why": "Bonita Juarez, alias Firebird, incontra il gruppo in seguito al conflitto con Master Pandemonium.",
+    "source": "https://marvel.fandom.com/wiki/Bonita_Juarez_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
+  },
+  {
+    "id": "q_mif_comics_lore_p11_014",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale nemico è il mandante di The Blank nel terzo numero della miniserie West Coast Avengers del 1984?",
+    "a": [
+      "Count Nefaria",
+      "Graviton",
+      "Ultron",
+      "Klaw"
+    ],
+    "correct": 1,
+    "why": "Tigra e Wonder Man affrontano The Blank e il suo capo Graviton.",
+    "source": "https://my.comics.org/issue/955985/",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
+  },
+  {
+    "id": "q_mif_comics_lore_p11_015",
+    "category": "comics",
+    "difficulty": "expert",
+    "project": null,
+    "q": "Quale gruppo tecnologico aveva coinvolto il padre di Miguel Santos prima che il figlio diventasse Living Lightning?",
+    "a": [
+      "Enclave",
+      "Secret Empire",
+      "Legion of Living Lightning",
+      "Sons of the Serpent"
+    ],
+    "correct": 2,
+    "why": "Il padre di Miguel era legato alla Legione che aveva sviluppato la tecnologia responsabile della sua trasformazione.",
+    "source": "https://marvel.fandom.com/wiki/Miguel_Santos_%28Earth-616%29",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
     "id": "q_mif_538_comics_expert_045",
@@ -7567,123 +7567,123 @@ export const COMICS_CHARACTER_QUESTIONS = [
     "sourcePool": "editorial-comics-lore-20261215-pass10"
   },
   {
-    "id": "q_mif_538_comics_legendary_028",
+    "id": "q_mif_comics_lore_p11_016",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Caretaker (Blood) (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo Greer Nelson assume per la prima volta l'identità di Tigra?",
     "a": [
-      "33",
-      "35",
-      "28",
-      "31"
+      "Marvel Premiere #28",
+      "The Cat #4",
+      "Avengers #160",
+      "Giant-Size Creatures #1"
     ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Caretaker (Blood) (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Caretaker_(Blood)_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 3,
+    "why": "Giant-Size Creatures #1 del 1974 segna la prima apparizione di Greer come Tigra.",
+    "source": "https://marvel.fandom.com/wiki/Giant-Size_Creatures_Vol_1_1",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_legendary_029",
+    "id": "q_mif_comics_lore_p11_017",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Alex Wilder (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero di Marvel Team-Up Bobbi Morse adotta per la prima volta l'identità di Mockingbird?",
     "a": [
-      "37",
-      "33",
-      "28",
-      "34"
+      "95",
+      "100",
+      "84",
+      "79"
+    ],
+    "correct": 0,
+    "why": "Marvel Team-Up #95 del 1980 introduce il nome e il costume di Mockingbird.",
+    "source": "https://www.comicbooks.com/issue/marvel-team-up-95",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
+  },
+  {
+    "id": "q_mif_comics_lore_p11_018",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "In quale numero della miniserie West Coast Avengers del 1984 debutta il criminale The Blank?",
+    "a": [
+      "1",
+      "2",
+      "3",
+      "4"
     ],
     "correct": 1,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Alex Wilder (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Alex_Wilder_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Il catalogo Grand Comics Database registra The Blank a partire dal secondo numero.",
+    "source": "https://www.comics.org/series/2900/characters/",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_legendary_030",
+    "id": "q_mif_comics_lore_p11_019",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Morris Walters (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale albo del 1990 viene introdotto Living Lightning, con uno scontro contro la Torcia Umana originale?",
     "a": [
-      "30",
-      "38",
-      "33",
-      "36"
+      "Avengers West Coast #52",
+      "Avengers West Coast #44",
+      "Avengers West Coast #63",
+      "Avengers West Coast #88"
     ],
     "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Morris Walters (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Morris_Walters_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "Avengers West Coast #63 presenta l'origine di Miguel Santos e il suo scontro con Jim Hammond.",
+    "source": "https://www.comics.org/issue/48592/",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_legendary_031",
+    "id": "q_mif_comics_lore_p11_020",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Barney Bushkin (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero della serie West Coast Avengers iniziata nel 1985 Firebird assume il nome di La Espirita?",
     "a": [
-      "33",
-      "31",
-      "37",
-      "29"
+      "7",
+      "12",
+      "24",
+      "17"
+    ],
+    "correct": 3,
+    "why": "Il cambio di identità è documentato nel numero 17 della serie regolare.",
+    "source": "https://mightyavengers.net/node/30777",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
+  },
+  {
+    "id": "q_mif_comics_lore_p11_021",
+    "category": "comics",
+    "difficulty": "legendary",
+    "project": null,
+    "q": "Quale autore firma testi e disegni dell'arco Vision Quest nei West Coast Avengers?",
+    "a": [
+      "John Byrne",
+      "Roger Stern",
+      "Steve Englehart",
+      "Roy Thomas"
     ],
     "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Barney Bushkin (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Barney_Bushkin_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "why": "John Byrne realizza l'arco narrativo dedicato alla ricostruzione di Visione.",
+    "source": "https://share.marvel.com/comics/discover/2047/vision-quest",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
-    "id": "q_mif_538_comics_legendary_032",
+    "id": "q_mif_comics_lore_p11_022",
     "category": "comics",
     "difficulty": "legendary",
     "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Alyssa Moy (Earth-616) nel censimento Marvel del 2014?",
+    "q": "In quale numero di Captain America della serie iniziata nel 1968 viene introdotto John Walker come Super-Patriot?",
     "a": [
-      "30",
-      "35",
-      "33",
-      "39"
+      "300",
+      "323",
+      "333",
+      "354"
     ],
-    "correct": 2,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Alyssa Moy (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Alyssa_Moy_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_033",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Xavin (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "37",
-      "39",
-      "31"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Xavin (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Xavin_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
-  },
-  {
-    "id": "q_mif_538_comics_legendary_034",
-    "category": "comics",
-    "difficulty": "legendary",
-    "project": null,
-    "q": "Quante apparizioni fumettistiche risultavano registrate per Kevin Trench (Earth-616) nel censimento Marvel del 2014?",
-    "a": [
-      "33",
-      "32",
-      "31",
-      "36"
-    ],
-    "correct": 0,
-    "why": "Il censimento storico di FiveThirtyEight riporta 33 apparizioni per Kevin Trench (Earth-616). Il dato risale al 2014 e non rappresenta un totale aggiornato.",
-    "source": "https://marvel.fandom.com/wiki/Kevin_Trench_(Earth-616)",
-    "sourcePool": "fivethirtyeight-marvel-wikia-2014"
+    "correct": 1,
+    "why": "Il debutto di Super-Patriot viene presentato in Captain America #323.",
+    "source": "https://share.marvel.com/comics/discover/2066/john-walker-usagent",
+    "sourcePool": "editorial-comics-lore-20261215-pass11"
   },
   {
     "id": "q_mif_538_comics_legendary_035",
