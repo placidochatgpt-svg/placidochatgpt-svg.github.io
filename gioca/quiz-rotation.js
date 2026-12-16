@@ -49,7 +49,6 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   // R79: q2500_02_012 and q2500_02_013 now test casting and archery respectively.
   ["q2500_08_107", "q2500_03_070"],
   ["q_696_264", "q_tr2_097"],
-  ["q2500_05_094", "q2500_02_106"],
   ["f5", "q_696_021"],
   ["q_mif_film_egg_067", "q_mif_film_balance_20261215_026"],
 
