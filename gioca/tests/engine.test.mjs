@@ -999,3 +999,16 @@ test('R100 distingue le due isole, la posizione di Eden e il salvataggio durante
   assert.deepEqual(item.tvaEntryIds,[film]);
  }
 });
+
+test('R101 separa Laurio da Jason e collega le quattro scene di Silver Surfer al sequel',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ const byNumber=n=>QUESTIONS.find(item=>item.id==='q2500_09_'+n);
+ assert.notEqual(groups.get('q_new_e_014'),groups.get(byNumber(141).id));
+ for(const [n,key] of [[141,'Mitchell Laurio'],[160,'Foresta Nera'],[161,'Segnala la posizione della Terra'],[162,'Pianeta Zero'],[167,'Venezia'],[168,'Sue Storm'],[172,'Siberia']]){
+  const item=byNumber(n);
+  assert.equal(item.a[item.correct],key);
+  assert.ok(item.acceptedKeywords.includes(key));
+ }
+ for(const n of [160,161,167,172])assert.deepEqual(byNumber(n).tvaEntryIds,['silver']);
+ for(const n of [156,157,158,159,164,165,166,169,171,174,175])assert.deepEqual(byNumber(n).tvaEntryIds,['f05']);
+});

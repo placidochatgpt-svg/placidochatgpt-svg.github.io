@@ -1,3 +1,15 @@
+# Quiz a tempo — R101 (16 dicembre 2026)
+
+Lotto 017 in corso sul ramo quiz/r101. Pubblicazione sospesa.
+
+Verificati 39 quesiti da q2500_09_137 a q2500_09_175 con fonti secondarie. Livelli invariati. Separata la domanda sulla guardia di Magneto da quella sul figlio di Stryker. Corretti i collegamenti TVA delle schede 160, 161, 167 e 172 al film del 2007.
+
+1.816 domande verificate su 5.277 (34,41%). Restano 3.461. 5.081 gruppi distinti. Ripresa dal lotto 017, q2500_09_176, Blade.
+
+76 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R100 (16 dicembre 2026)
 
 Lotto 016 completato sul ramo quiz/r100. Pubblicazione sospesa.

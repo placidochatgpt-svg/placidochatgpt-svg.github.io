@@ -29,7 +29,6 @@ export const EQUIVALENCES_R72 = [
  ["q_mif_mcu_010", "q_mif_film_egg_009"],
  ["q_mif_mcu_036", "q_mif_film_egg_085"],
  ["q_mif_comics_core_102", "q_mif_comics_core_006"],
- ["q2500_09_141", "q_new_e_014"],
  ["q_mif_film_details_022", "q_mif_film_egg_080"],
  ["q2500_03_165", "q_new_b_056"],
  ["q2500_07_209", "q_new_b_072"],
