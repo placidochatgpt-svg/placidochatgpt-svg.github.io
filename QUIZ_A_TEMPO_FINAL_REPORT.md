@@ -1,3 +1,17 @@
+# Quiz a tempo — R87 (16 dicembre 2026)
+
+Ramo di lavoro `quiz/r87`. Pubblicazione sospesa.
+
+Lotto 012 in corso. Riscritti 25 quesiti Film da q2500_05_037 a q2500_05_061, con fonte secondaria registrata per ciascuno. Modificati 10 livelli di difficoltà. Il registro conta 344 riclassificazioni complessive.
+
+Verificate 1.303 domande su 5.277 (24,69%). Restano 3.974 domande. Ripresa da q2500_05_062.
+
+5.059 gruppi di rotazione. Dal livello Facile a Leggendario, Film conta 502, 576, 508, 500 e 504 gruppi. Fumetti conta 505, 510, 536, 505 e 514.
+
+59 test superati. 10.500 partite simulate nelle 15 combinazioni di modalità e livello, senza gruppi ripetuti tra partite consecutive della stessa combinazione. Misto presenta 5 Film e 5 Fumetti. Restano 3 vite e 17 secondi per domanda.
+
+---
+
 # Quiz a tempo — R86 (16 dicembre 2026)
 
 Ramo di lavoro `quiz/r86`. Pubblicazione sospesa.

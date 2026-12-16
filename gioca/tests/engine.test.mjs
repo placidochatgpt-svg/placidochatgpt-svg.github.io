@@ -71,10 +71,10 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1071,normal:1122,hard:1051,expert:1010,legendary:1023});
+  assert.deepEqual(counts,{easy:1069,normal:1128,hard:1047,expert:1010,legendary:1023});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[555,609,513,505,509]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,615,509,505,509]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -793,6 +793,17 @@ test('R86 separa le scene riscritte e conserva i livelli del lotto 011',()=>{
   assert.notEqual(groups.get(id(n)),groups.get(other));
  for(const [n,answer,tier] of [[11,'1999','hard'],[21,'Si getta sopra la granata','easy'],[25,'Sam Wilson','normal'],[27,'Siberia','normal'],[31,'Lo scettro di Loki','normal'],[35,'Detective della polizia','hard']]){
   const item=QUESTIONS.find(x=>x.id===id(n));
+  assert.equal(item.a[item.correct],answer);
+  assert.equal(item.difficulty,tier);
+ }
+});
+
+test('R87 distingue i ruoli su Xandar, sul pianeta di Ego e i due incantesimi di Strange',()=>{
+ for(const [suffix,answer,tier] of [
+  ['047','I Nova Corps','normal'],['050','Baby Groot','easy'],
+  ['060','Che tutti dimentichino Peter Parker','normal'],['061','I tentacoli','easy']
+ ]){
+  const item=QUESTIONS.find(q=>q.id==='q2500_05_'+suffix);
   assert.equal(item.a[item.correct],answer);
   assert.equal(item.difficulty,tier);
  }
