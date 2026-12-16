@@ -936,3 +936,16 @@ test('R95 distingue sei coppie riscritte e conserva le chiavi di risposta',()=>{
   assert.ok(item.acceptedKeywords.includes(answer));
  }
 });
+
+test('R96 verifica le risposte delle scene e le soglie per difficoltà dei film',()=>{
+ for(const [suffix,film] of [[143,'apoc'],[146,'x2']])assert.deepEqual(QUESTIONS.find(q=>q.id==='q2500_06_'+suffix).tvaEntryIds,[film]);
+ for(const [suffix,answer,tier] of [[139,'Bishop','hard'],[149,'Alberta','legendary'],[164,'Sei settimane','legendary'],[168,'Negasonic','hard'],[171,'Will Munson','legendary'],[176,'Responsabile della sicurezza','hard']]){
+  const item=QUESTIONS.find(q=>q.id==='q2500_06_'+suffix);
+  assert.equal(item.a[item.correct],answer);
+  assert.equal(item.difficulty,tier);
+  assert.ok(item.acceptedKeywords.includes(answer));
+ }
+ for(const tier of ['easy','normal','hard','expert','legendary']){
+  assert.ok(QUESTIONS.filter(q=>q.category==='film'&&q.difficulty===tier).length>=500,tier);
+ }
+});

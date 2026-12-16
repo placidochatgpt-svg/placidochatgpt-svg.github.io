@@ -1,3 +1,15 @@
+# Quiz a tempo — R96 (16 dicembre 2026)
+
+Lotto 015 in corso sul ramo quiz/r96. Pubblicazione sospesa.
+
+Riscritti 39 quesiti da q2500_06_138 a q2500_06_176 con fonti secondarie. Dieci cambi di difficoltà tra Difficile e Leggendario. Corretti i riferimenti TVA delle domande 143 e 146. Minimo di 500 fatti distinti per categoria e livello rispettato.
+
+1.616 domande verificate su 5.277 (30,62%). Restano 3.661. 5.078 gruppi distinti. Ripresa dal lotto 015, q2500_06_177.
+
+71 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R95 (16 dicembre 2026)
 
 Lotto 014 completato sul ramo quiz/r95. Pubblicazione sospesa.
