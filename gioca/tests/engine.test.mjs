@@ -711,7 +711,7 @@ test('R66 film editorial fixes use correct answers and retain tiers',()=>{
 
 test('R67 legendary editorial fixes preserve answers and metadata',()=>{
  const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
- for(const [id,answer] of [['q_ven_10','Jackson Norriss'],['q_oss_10','Clint Barton'],['q_tr2_079','Gemma della Mente'],['q_tr2_083','Journey Into Mystery'],['q_tr2_121','Oscar Isaac'],['q_v3_014','Henry Cavill'],['q2500_06_016','Classic Loki'],['q2500_06_021','Estrattore di aura temporale'],['q2500_06_062','Taweret'],['q2500_06_088','William Kaplan']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);assert.equal(q.difficulty,({q_oss_10:'hard',q_tr2_079:'expert',q_tr2_083:'expert',q_tr2_121:'hard',q_v3_014:'hard'})[id]||'legendary',id);assert.ok(q.acceptedKeywords.includes(answer),id);}
+ for(const [id,answer] of [['q_ven_10','Jackson Norriss'],['q_oss_10','Clint Barton'],['q_tr2_079','Gemma della Mente'],['q_tr2_083','Journey Into Mystery'],['q_tr2_121','Oscar Isaac'],['q_v3_014','Henry Cavill'],['q2500_06_016','DeObia Oparei'],['q2500_06_021','19 mesi'],['q2500_06_062','Taweret'],['q2500_06_088','William Kaplan']]){const q=byId.get(id);assert.equal(q.a[q.correct],answer,id);assert.equal(q.difficulty,({q_oss_10:'hard',q_tr2_079:'expert',q_tr2_083:'expert',q_tr2_121:'hard',q_v3_014:'hard'})[id]||'legendary',id);assert.ok(q.acceptedKeywords.includes(answer),id);}
 });
 
 test('R68 balances real difficulty across Film and Comics without changing tier coverage',()=>{
@@ -895,4 +895,13 @@ test('R91 separa le nuove scene e conserva il gruppo War Machine',()=>{
  }
  const role=QUESTIONS.find(q=>q.id==='q2500_05_182');
  assert.equal(role.a[role.correct],'Consulente');
+});
+
+test('R92 distingue la telefonata a Madripoor e corregge le scene di Westview e Lamentis',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ assert.notEqual(groups.get('q2500_06_033'),groups.get('q_new_d_056'));
+ for(const [suffix,answer] of [['001','Billy'],['006','Una corda per saltare'],['030','2077'],['033','Sarah Wilson'],['034','20']]){
+  const item=QUESTIONS.find(q=>q.id==='q2500_06_'+suffix);
+  assert.equal(item.a[item.correct],answer);
+ }
 });

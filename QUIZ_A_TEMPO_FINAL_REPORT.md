@@ -1,3 +1,15 @@
+# Quiz a tempo — R92 (16 dicembre 2026)
+
+Lotto 013 completato sul ramo quiz/r92. Pubblicazione sospesa.
+
+Riscritti 37 quesiti da q2500_06_001 a q2500_06_037 con fonti secondarie per episodio. Aggiornate le parole chiave e separata la domanda sulla telefonata di Sarah da quella sul ruolo di Karli. Difficoltà invariate.
+
+1.477 domande verificate su 5.277 (27,99%). Restano 3.800. 5.070 gruppi distinti. Ripresa dal lotto 014, q2500_06_038.
+
+67 test superati. 10.500 partite simulate a modalità fissa senza gruppi ripetuti tra partite consecutive della stessa combinazione. Superati anche i test su 1.200 partite alternate e 150 partite Film Difficile.
+
+---
+
 # Quiz a tempo — R91 (16 dicembre 2026)
 
 Ramo di lavoro `quiz/r91`. Pubblicazione sospesa.
