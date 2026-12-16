@@ -1,3 +1,15 @@
+# Quiz a tempo — R103 (16 dicembre 2026)
+
+Lotto 018 in corso sul ramo quiz/r103. Pubblicazione sospesa.
+
+Verificati 46 quesiti da q2500_10_026 a q2500_10_071 con fonti secondarie. Livelli invariati. Riscritta anche la scheda q_new_e_047 per evitare una ripetizione sul dispositivo di Hobie. Separata la domanda sulla voce di Miles G. Morales da quella sul ragno della Terra-42.
+
+1.923 domande verificate su 5.277 (36,44%). Restano 3.354. 5.083 gruppi distinti. Ripresa dal lotto 018, q2500_10_072, Your Friendly Neighborhood Spider-Man.
+
+78 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R102 (16 dicembre 2026)
 
 Lotto 017 completato sul ramo quiz/r102. Pubblicazione sospesa.

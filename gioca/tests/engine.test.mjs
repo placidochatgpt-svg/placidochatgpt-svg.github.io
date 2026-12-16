@@ -1028,3 +1028,18 @@ test('R102 verifica le chiavi del lotto e distingue lo Spider-Man del 1967 da No
  }
  assert.notEqual(groups.get('q2500_10_005'),groups.get('q_tr2_109'));
 });
+
+test('R103 distingue le dimissioni di George dal dispositivo di Hobie e separa la voce di Miles dalla provenienza del ragno',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ const byId=id=>QUESTIONS.find(q=>q.id===id);
+ for(const [a,b] of [['q_new_e_047','q_v3_067'],['q2500_10_039','q_v3_085']]){
+  assert.ok(groups.has(a)&&groups.has(b));
+  assert.notEqual(groups.get(a),groups.get(b));
+  assert.notEqual(byId(a).a[byId(a).correct],byId(b).a[byId(b).correct]);
+ }
+ for(const [id,answer] of [['q_new_e_047','Lasciare la polizia'],['q2500_10_039','Jharrel Jerome'],['q2500_10_050','Abscissa'],['q2500_10_068','Yon-Rogg'],['q2500_10_071','Ike Amadi']]){
+  const item=byId(id);
+  assert.equal(item.a[item.correct],answer);
+  assert.ok(item.acceptedKeywords.includes(answer));
+ }
+});
