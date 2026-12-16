@@ -1,3 +1,15 @@
+# Quiz a tempo — R104 (16 dicembre 2026)
+
+Lotto 018 completato sul ramo quiz/r104. Pubblicazione sospesa.
+
+Verificati 54 quesiti attivi da q2500_10_072 a q2500_10_126 con fonti secondarie. Livelli invariati. Separato il quesito sul montaggio di Ant-Man da quello sulla regia. Sostituita la domanda ripetuta sull’animazione di Miles.
+
+1.977 domande verificate su 5.277 (37,46%). Restano 3.300. 5.084 gruppi distinti. Ripresa dal lotto 019, q2500_10_127, Spider-Man (serie animata del 1994).
+
+79 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R103 (16 dicembre 2026)
 
 Lotto 018 in corso sul ramo quiz/r103. Pubblicazione sospesa.

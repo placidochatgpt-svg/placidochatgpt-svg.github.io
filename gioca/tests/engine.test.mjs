@@ -1043,3 +1043,19 @@ test('R103 distingue le dimissioni di George dal dispositivo di Hobie e separa l
   assert.ok(item.acceptedKeywords.includes(answer));
  }
 });
+
+test('R104 distingue montaggio e regia di Ant-Man e controlla le chiavi del lotto 018',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ const items=QUESTIONS.slice(1746,1800);
+ assert.equal(items.length,54);
+ for(const q of items){
+  assert.deepEqual(q.acceptedKeywords,[q.a[q.correct]]);
+  assert.equal(new Set(q.a).size,4);
+ }
+ for(const [suffix,answer,film] of [['072','Rockford T. Bales High School','friendly'],['077','Erik Selvig','zombies'],['096','Colby Parker Jr.','ant'],['107','Shiyoon Kim','spv'],['120','Yuri Lowenthal','aspv'],['123','Messico','x97']]){
+  const item=items.find(q=>q.id==='q2500_10_'+suffix);
+  assert.equal(item.a[item.correct],answer);
+  assert.deepEqual(item.tvaEntryIds,[film]);
+ }
+ assert.notEqual(groups.get('q2500_10_096'),groups.get('q2500_10_144'));
+});
