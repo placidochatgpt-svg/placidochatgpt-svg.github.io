@@ -1,7 +1,7 @@
 // Marvel Italia Fans · Gioca offline engine R24
 // Dati editoriali autonomi: nessuna chiamata a backend o servizi esterni.
 import {PRODUCTION_R72} from './question-bank/production-r72.js?v=1';
-import {REVIEW_R72} from "./question-bank/review-r72.js?v=1";
+import {REVIEW_R72} from "./question-bank/review-r72.js?v=2";
 import {EXTRA_CHARACTERS,EXTRA_QUESTIONS,EXTRA_PRODUCTIONS} from './content-expansion.js';
 import {IMPORTED_FILM_QUESTIONS} from './question-bank/film.js?v=9';
 import {IMPORTED_COMICS_QUESTIONS} from './question-bank/comics.js?v=9';

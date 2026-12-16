@@ -846,3 +846,53 @@ test('R90 distingue le scene di Wong e Vormir e mantiene le risposte corrette ne
   assert.equal(item.difficulty,tier);
  }
 });
+
+test('R91 rimescola i gruppi dopo il primo ciclo completo di Film Difficile',()=>{
+ let seed=72;
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32);
+ const r=createQuestionRotation(QUESTIONS,[],random),rounds=new Set(),firstCycle=new Set();
+ for(let game=0;game<150;game++){
+  const round=r.select('film','hard',10);
+  const keys=round.map(q=>r.groups.get(q.id));
+  assert.equal(new Set(keys).size,10);
+  if(game<50)for(const key of keys){
+   assert.ok(!firstCycle.has(key));
+   firstCycle.add(key);
+  }
+  const signature=keys.sort().join('|');
+  assert.ok(!rounds.has(signature),'Blocco già visto alla partita '+(game+1));
+  rounds.add(signature);
+  round.forEach(r.mark);
+ }
+});
+
+test('R91 alterna Film, Misto e Fumetti con storico condiviso e ricaricamenti',()=>{
+ let seed=91;
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32);
+ for(const tier of ['easy','normal','hard','expert','legendary']){
+  let r=createQuestionRotation(QUESTIONS,[],random),last=new Set();
+  for(let i=0;i<240;i++){
+   if(i===80||i===160)r=createQuestionRotation(QUESTIONS,JSON.parse(JSON.stringify(r.snapshot())),random);
+   const category=['film','all','comics','all'][i%4];
+   const round=r.select(category,tier,10);
+   assert.equal(round.length,10);
+   assert.equal(round.filter(q=>q.category==='film').length,category==='all'?5:category==='film'?10:0);
+   const keys=new Set(round.map(q=>r.groups.get(q.id)));
+   assert.equal(keys.size,10);
+   assert.ok(round.every(q=>q.difficulty===tier));
+   for(const key of keys)assert.ok(!last.has(key));
+   round.forEach(r.mark);
+   last=keys;
+  }
+ }
+});
+
+test('R91 separa le nuove scene e conserva il gruppo War Machine',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ assert.equal(groups.get('q_new_d_008'),groups.get('q2500_01_009'));
+ for(const [suffix,other] of [[175,'q2500_02_083'],[182,'q2500_01_009'],[190,'q2500_01_105']]){
+  assert.notEqual(groups.get('q2500_05_'+suffix),groups.get(other));
+ }
+ const role=QUESTIONS.find(q=>q.id==='q2500_05_182');
+ assert.equal(role.a[role.correct],'Consulente');
+});

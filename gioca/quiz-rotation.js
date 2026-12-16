@@ -1,4 +1,4 @@
-import {EQUIVALENCES_R72,CROSS_BATCH_R72} from './question-bank/equivalences-r72.js?v=1';
+import {EQUIVALENCES_R72,CROSS_BATCH_R72} from './question-bank/equivalences-r72.js?v=2';
 // Quiz rotation: per-profile seen facts, strict tiers, mixed balance, no duplicate facts within a round.
 export function createQuestionRotation(catalog, initialHistory=[], random=Math.random) {
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -35,7 +35,6 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   ["q2500_06_081", "q_new_d_080"],
   ["q2500_06_090", "q_new_d_087"],
   ["q2500_11_036", "c1"],
-  ["q2500_05_175", "q2500_02_083"],
   ["q2500_08_130", "q2500_08_115"],
   ["q_mif_mcu_077", "q_mif_film_egg_059"],
   ["q2500_02_007", "q_new_d_101"],
@@ -93,6 +92,7 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   }
   return list;
  }
+ const topic=q=>q.project||q.production||q.tvaEntryIds?.[0];
  function select(category,tier,count){
   if(!['all','film','comics'].includes(category)||!['easy','normal','hard','expert','legendary'].includes(tier)||!Number.isInteger(count)||count<=0)return [];
   const age=new Map();
@@ -108,7 +108,7 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
     if(seen.has(key))return;
     seen.add(key);
     chosen.push(q);
-    if(q.project||q.production)topics.add(q.project||q.production);
+    if(topic(q))topics.add(topic(q));
     topics.add(norm(q.a[q.correct]));
     limit--;
    }
@@ -116,13 +116,31 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
    const deferred=[];
    for(const q of mix(fresh)){
     if(!limit)return;
-    if((topics.has(q.project||q.production))||topics.has(norm(q.a[q.correct])))deferred.push(q);
+    if((topics.has(topic(q)))||topics.has(norm(q.a[q.correct])))deferred.push(q);
     else take(q);
    }
    for(const q of deferred){if(!limit)return;take(q);}
    if(!limit)return;
    used.sort((a,b)=>age.get(groups.get(a.id))-age.get(groups.get(b.id)));
-   for(const q of used){if(!limit)return;take(q);}
+   // Keep the oldest fact moving, then remix older facts across round boundaries.
+   // Preserve the most recent round when there is enough history to do so.
+   const byFact=new Map();
+   for(const q of used){
+    const key=groups.get(q.id);
+    if(!seen.has(key)&&!byFact.has(key))byFact.set(key,q);
+   }
+   const ordered=Array.from(byFact.values());
+   const size=Math.min(limit*3,Math.max(limit,ordered.length-count));
+   const candidates=ordered.slice(0,size);
+   if(!candidates.length)return;
+   take(candidates.shift());
+   const later=[];
+   for(const q of mix(candidates)){
+    if(!limit)return;
+    if(topics.has(topic(q))||topics.has(norm(q.a[q.correct])))later.push(q);
+    else take(q);
+   }
+   for(const q of later){if(!limit)return;take(q);}
   }
   if(category==='all'){
    const first=random()<.5?'film':'comics', second=first==='film'?'comics':'film';

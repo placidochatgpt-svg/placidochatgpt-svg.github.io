@@ -1,3 +1,17 @@
+# Quiz a tempo — R91 (16 dicembre 2026)
+
+Ramo di lavoro `quiz/r91`. Pubblicazione sospesa.
+
+Con 500 gruppi Film Difficile e partite da 10, il vecchio algoritmo riproponeva gli stessi blocchi di domande dopo il primo ciclo. Su 150 partite a seme fisso i blocchi già incontrati sono passati da 100 a zero. La selezione esaurisce prima le domande nuove, poi include il gruppo meno recente e rimescola una finestra di gruppi più vecchi. Tiene conto anche del primo identificativo TVA per variare i soggetti. Aggiornate le versioni dei moduli per la cache.
+
+Lotto 013 in corso. Riscritti 26 quesiti Film da q2500_05_175 a q2500_05_200 con fonti secondarie. La 182 era già stata verificata nella R72. Le 25 nuove verifiche portano il totale a 1.440 su 5.277 (27,29%). Restano 3.837 domande. Ripresa da q2500_06_001.
+
+5.069 gruppi di rotazione. Dal livello Facile a Leggendario, Film conta 503, 587, 500, 500 e 504 gruppi. Fumetti conta 505, 510, 536, 505 e 514.
+
+66 test superati. 10.500 partite simulate a modalità fissa e 1.200 a modalità alternata con ricaricamento dello storico, senza gruppi ripetuti tra partite consecutive. Misto presenta 5 Film e 5 Fumetti. Restano 3 vite e 17 secondi per domanda.
+
+---
+
 # Quiz a tempo — R90 (16 dicembre 2026)
 
 Ramo di lavoro `quiz/r90`. Pubblicazione sospesa.
