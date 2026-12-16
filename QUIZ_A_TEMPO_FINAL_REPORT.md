@@ -1,3 +1,18 @@
+# Quiz a tempo — R106 (16 dicembre 2026)
+
+Lotto 019 completato sul ramo quiz/r106. Pubblicazione sospesa.
+
+Verificati con fonti secondarie e schede editoriali 65 quesiti, di cui 50 su film e serie e 15 sui fumetti. Cambiati 10 livelli. Risolte le formulazioni ambigue su Xavier, Eternità e Dormammu e corretto il collegamento ai Fantastici Quattro. Aggiornati i conteggi attesi dei test dopo la riclassificazione.
+
+2.077 domande verificate su 5.277 (39,36%). Restano 3.200. 5.084 gruppi distinti. Ripresa dal lotto 020, q_qzd_str_deadpool_debut.
+
+81 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive. Domande distinte selezionabili per livello, dal facile al leggendario, con lo storico vuoto
+
+- Film e serie 503, 588, 503, 500, 500
+- Fumetti 505, 510, 536, 505, 514
+
+---
+
 # Quiz a tempo — R105 (16 dicembre 2026)
 
 Lotto 019 in corso sul ramo quiz/r105. Pubblicazione sospesa.

@@ -71,10 +71,10 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1069,normal:1137,hard:1038,expert:1010,legendary:1023});
+  assert.deepEqual(counts,{easy:1069,normal:1138,hard:1041,expert:1010,legendary:1019});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,624,500,505,509]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,625,503,505,505]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -1071,5 +1071,28 @@ test('R105 verifica le risposte e le alternative dei primi 35 quesiti del lotto 
  for(const [suffix,answer] of [[127,'Hank Azaria'],[128,'Un punto assoluto'],[130,'Jiayi'],[134,'Khonshu'],[144,'Michael Cerveris'],[149,'Gozie Agbo'],[161,'Horuz']]){
   const item=items[suffix-127];
   assert.equal(item.a[item.correct],answer);
+ }
+});
+
+test('R106 chiude il lotto 019 e conserva le equivalenze tra domande sullo stesso fatto',()=>{
+ const items=QUESTIONS.slice(1835,1900);
+ assert.equal(items.length,65);
+ for(const q of items){
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+  assert.equal(new Set(q.a).size,4);
+ }
+ const {groups}=createQuestionRotation(QUESTIONS);
+ const byId=id=>QUESTIONS.find(q=>q.id===id);
+ for(const [a,b] of [['q2500_10_164','q_696_156'],['q2500_10_168','q_v3_058'],['q_com_civ_2','c10'],['q_com_ven_1','c4']]){
+  assert.equal(groups.get(a),groups.get(b),a);
+ }
+ for(const [id,answer,tier] of [['q2500_10_163','Kingpin','normal'],['q2500_10_169','Magneto','easy'],['q2500_10_170','Henry Gyrich','expert'],['q2500_10_191','Matthew Wood','legendary'],['q_com_oss_2','Eternità','normal'],['q_com_oss_dormammu','Dimensione Oscura','normal']]){
+  const item=byId(id);
+  assert.equal(item.a[item.correct],answer);
+  assert.equal(item.difficulty,tier);
+ }
+ assert.deepEqual(byId('q2500_10_191').tvaEntryIds,['ff']);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary']){
+  assert.ok(QUESTIONS.filter(q=>q.category===category&&q.difficulty===tier).length>=500,category+' '+tier);
  }
 });
