@@ -1,4 +1,6 @@
 export const EQUIVALENCES_R72 = [
+ ["q_new_a_086","exc22"],
+ ["q_tr2_088","q_new_a_089"],
  ["q2500_04_101","c13"],
  ["q_696_175","exc7"],
  ["q_new_d_008", "q2500_01_009"],

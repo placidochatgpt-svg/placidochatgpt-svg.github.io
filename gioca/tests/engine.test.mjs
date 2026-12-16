@@ -1115,3 +1115,26 @@ test('R107 verifica le cento schede del lotto 020 e due equivalenze tra lotti',(
   assert.equal(groups.get(a),groups.get(b));
  }
 });
+
+test('R108 controlla identità, parentele e fatti equivalenti del lotto 021',()=>{
+ const items=QUESTIONS.slice(2000,2100);
+ assert.equal(items.length,100);
+ for(const q of items){
+  assert.equal(q.category,'comics');
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+  assert.equal(new Set(q.a).size,4);
+ }
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [index,answer] of [[0,'X-Factor Investigations'],[5,'Akihiro'],[45,'Mystica'],[52,'XXXI secolo'],[59,'Ramonda'],[68,'Empire State University'],[75,'William Baker'],[82,'Max Eisenhardt'],[88,'Carol Danvers']]){
+  const q=items[index];assert.equal(q.a[q.correct],answer,q.id);
+ }
+ assert.ok(!items[5].a.includes('Daken'));
+ assert.match(items[59].q,/matrigna di T’Challa/);
+ assert.match(items[82].q,/nome di nascita/);
+ const {groups}=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q_new_a_086','exc22'],['q_tr2_088','q_new_a_089']]){
+  assert.ok(groups.has(a)&&groups.has(b));
+  assert.equal(groups.get(a),groups.get(b));
+ }
+ assert.notEqual(groups.get(items[92].id),groups.get(items[93].id));
+});

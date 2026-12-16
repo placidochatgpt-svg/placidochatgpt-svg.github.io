@@ -1,3 +1,18 @@
+# Quiz a tempo — R108 (16 dicembre 2026)
+
+Lotto 021 completato sul ramo quiz/r108. Pubblicazione sospesa.
+
+Verificati 100 quesiti sui fumetti con fonti secondarie. Sono 98 nuove verifiche e due ricontrolli della R72. Cambiati 16 livelli e aggiunte due equivalenze per Kitty Pryde e Havok. Corrette le ambiguità su Daken, Ramonda, Magneto e l’Uomo Sabbia.
+
+2.275 domande verificate su 5.277 (43,11%). Restano 3.002. 5.080 gruppi distinti. Ripresa dal lotto 022, q_new_a_094, Mystica.
+
+83 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive. Domande distinte selezionabili per livello, dal facile al leggendario, con lo storico vuoto
+
+- Film e serie 503, 588, 503, 500, 500
+- Fumetti 504, 510, 535, 505, 514
+
+---
+
 # Quiz a tempo — R107 (16 dicembre 2026)
 
 Lotto 020 completato sul ramo quiz/r107. Pubblicazione sospesa.
