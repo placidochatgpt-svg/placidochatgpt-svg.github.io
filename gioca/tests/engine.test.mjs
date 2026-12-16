@@ -973,3 +973,14 @@ test('R98 mantiene distinti i due film di Webb e separa il ritorno di Peter dall
  const {groups}=createQuestionRotation(QUESTIONS);
  assert.notEqual(groups.get('q_mul_rec_1'),groups.get('q_696_081'));
 });
+
+test('R99 separa la carta di Calypso dal leone e verifica sei film Sony',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ assert.notEqual(groups.get('q_new_e_060'),groups.get('q2500_09_087'));
+ for(const [suffix,answer,film] of [['069','Sei mesi','venom'],['071','1996','venom2'],['077','Nevada','venom3'],['082','Formare una squadra','morb'],['084','Grand Central Terminal','mad'],['087','Una carta dei tarocchi','krav']]){
+  const item=QUESTIONS.find(q=>q.id==='q2500_09_'+suffix);
+  assert.equal(item.a[item.correct],answer);
+  assert.ok(item.acceptedKeywords.includes(answer));
+  assert.deepEqual(item.tvaEntryIds,[film]);
+ }
+});

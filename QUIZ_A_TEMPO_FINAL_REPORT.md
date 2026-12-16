@@ -1,3 +1,15 @@
+# Quiz a tempo — R99 (16 dicembre 2026)
+
+Lotto 016 in corso sul ramo quiz/r99. Pubblicazione sospesa.
+
+Verificati 35 quesiti da q2500_09_066 a q2500_09_100 su sei film Sony con fonti secondarie. Livelli invariati. Separato il quesito sulla carta di Calypso da quello sul leone. La domanda 101 era già stata ritirata.
+
+1.742 domande verificate su 5.277 (33,01%). Restano 3.535. 5.080 gruppi distinti. Ripresa dal lotto 016, q2500_09_102, X-Men.
+
+74 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R98 (16 dicembre 2026)
 
 Lotto 016 in corso sul ramo quiz/r98. Pubblicazione sospesa.
