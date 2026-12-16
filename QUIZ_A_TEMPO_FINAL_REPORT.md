@@ -1,3 +1,15 @@
+# Quiz a tempo — R97 (16 dicembre 2026)
+
+Lotto 015 completato sul ramo quiz/r97. Pubblicazione sospesa.
+
+Riscritti 61 quesiti con fonti secondarie, da q2500_06_177 a q2500_09_035. Livelli invariati. Corretti due riferimenti TVA per The Defenders e separata una coppia di What If…? dopo la riscrittura.
+
+1.677 domande verificate su 5.277 (31,78%). Restano 3.600. 5.079 gruppi distinti. Ripresa dal lotto 016, q2500_09_036.
+
+72 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R96 (16 dicembre 2026)
 
 Lotto 015 in corso sul ramo quiz/r96. Pubblicazione sospesa.

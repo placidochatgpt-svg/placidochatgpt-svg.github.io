@@ -58,7 +58,7 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   ['q_696_037','q2500_01_088'],['q_new_d_016','q2500_01_102'],['q_new_d_031','q2500_01_114'],['q_v3_021','q2500_01_133'],['q_696_097','q2500_01_137'],['q_qzd_rec_shuri','q2500_02_077'],
   ['q2500_02_047','q2500_02_122'],
   ['q_tr2_031','q2500_01_117'],['q_new_e_060','q2500_09_087'],['q_v3_085','q2500_10_039'],
-  ['q2500_06_196','q2500_10_064'],['q2500_10_096','q2500_10_144'],['q_696_180','q2500_10_167']
+  ['q2500_10_096','q2500_10_144'],['q_696_180','q2500_10_167']
  ];
  for(const [a,b] of explicit)if(parent.has(a)&&parent.has(b))unite(a,b);
  const groups=new Map(entries.map(q=>[q.id,root(q.id)]));

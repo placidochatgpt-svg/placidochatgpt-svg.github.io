@@ -949,3 +949,15 @@ test('R96 verifica le risposte delle scene e le soglie per difficoltà dei film'
   assert.ok(QUESTIONS.filter(q=>q.category==='film'&&q.difficulty===tier).length>=500,tier);
  }
 });
+
+test('R97 separa i fatti di What If e verifica Defenders e trilogia di Raimi',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ const byId=id=>QUESTIONS.find(q=>q.id==='q2500_'+id);
+ for(const id of ['08_195','08_196'])assert.deepEqual(byId(id).tvaEntryIds,['defenders']);
+ assert.notEqual(groups.get(byId('06_196').id),groups.get(byId('10_064').id));
+ for(const [id,key] of [['06_177','Sta sistemando i campioni biologici'],['06_196','John Flynn'],['09_004','Una chiatta'],['09_006','Fisica'],['09_019','Penny'],['09_023','Harry Osborn'],['09_010','Raymond'],['09_035','Pianista a teatro']]){
+  const item=byId(id);
+  assert.equal(item.a[item.correct],key);
+  assert.ok(item.acceptedKeywords.includes(key));
+ }
+});
