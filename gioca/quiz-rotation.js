@@ -32,7 +32,6 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   ...EQUIVALENCES_R72,...CROSS_BATCH_R72,
   // R71: confirmed inverse questions and paraphrases.
   ["q2500_01_113", "q_new_d_019"],
-  ["q2500_06_081", "q_new_d_080"],
   ["q2500_06_090", "q_new_d_087"],
   ["q2500_11_036", "c1"],
   ["q2500_08_130", "q2500_08_115"],

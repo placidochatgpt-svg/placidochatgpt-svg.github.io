@@ -1,3 +1,15 @@
+# Quiz a tempo — R94 (16 dicembre 2026)
+
+Lotto 014 in corso sul ramo quiz/r94. Pubblicazione sospesa.
+
+Riscritti 24 quesiti da q2500_06_063 a q2500_06_086 con fonti secondarie per episodio. Otto domande per ciascuna serie fra Ms. Marvel, She-Hulk e Secret Invasion. Difficoltà invariate. Il quesito sulla guarigione di G’iah è ora distinto da quello sul ruolo di Gravik.
+
+1.526 domande verificate su 5.277 (28,92%). Restano 3.751. 5.072 gruppi distinti. Ripresa dal lotto 014, q2500_06_087.
+
+69 test superati. 10.500 partite simulate a modalità fissa senza gruppi ripetuti tra partite consecutive della stessa combinazione. Superati anche i test su 1.200 partite alternate e 150 partite Film Difficile.
+
+---
+
 # Quiz a tempo — R93 (16 dicembre 2026)
 
 Lotto 014 in corso sul ramo quiz/r93. Pubblicazione sospesa.

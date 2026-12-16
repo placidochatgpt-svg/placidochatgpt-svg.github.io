@@ -915,3 +915,13 @@ test('R93 separa il risveglio di Steven dalla domanda su Khonshu e allinea le pa
   assert.ok(item.acceptedKeywords.includes(answer));
  }
 });
+
+test('R94 separa la guarigione di G’iah dal ruolo di Gravik e verifica le risposte delle tre serie',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ assert.notEqual(groups.get('q_new_d_080'),groups.get('q2500_06_081'));
+ for(const [suffix,answer] of [['063','Camp Lehigh'],['071','L’arringa finale'],['081','Extremis'],['086','I Kree']]){
+  const item=QUESTIONS.find(q=>q.id==='q2500_06_'+suffix);
+  assert.equal(item.a[item.correct],answer);
+  assert.ok(item.acceptedKeywords.includes(answer));
+ }
+});
