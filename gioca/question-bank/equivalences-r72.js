@@ -1,4 +1,6 @@
 export const EQUIVALENCES_R72 = [
+ ["q2500_04_101","c13"],
+ ["q_696_175","exc7"],
  ["q_new_d_008", "q2500_01_009"],
  ["q_mif_film_balance_20261215_003", "q_new_d_109"],
  ["q_new_d_033", "f21"],

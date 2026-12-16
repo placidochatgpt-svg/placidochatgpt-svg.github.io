@@ -1096,3 +1096,22 @@ test('R106 chiude il lotto 019 e conserva le equivalenze tra domande sullo stess
   assert.ok(QUESTIONS.filter(q=>q.category===category&&q.difficulty===tier).length>=500,category+' '+tier);
  }
 });
+
+test('R107 verifica le cento schede del lotto 020 e due equivalenze tra lotti',()=>{
+ const items=QUESTIONS.slice(1900,2000);
+ assert.equal(items.length,100);
+ for(const q of items){
+  assert.equal(q.category,'comics');
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+  assert.equal(new Set(q.a).size,4);
+ }
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [index,answer] of [[0,'The New Mutants #98'],[3,'Tre'],[4,'Higher Avalon'],[19,'Frank Miller'],[28,'Scott Summers'],[60,'Tales to Astonish'],[67,'Black Panther'],[91,'Gideon Wilson']]){
+  const q=items[index];assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const {groups}=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q2500_04_101','q_b1_11'],['q_696_175','q_b1_15']]){
+  assert.ok(groups.has(a)&&groups.has(b));
+  assert.equal(groups.get(a),groups.get(b));
+ }
+});
