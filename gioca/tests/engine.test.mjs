@@ -71,10 +71,10 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1069,normal:1128,hard:1047,expert:1010,legendary:1023});
+  assert.deepEqual(counts,{easy:1069,normal:1134,hard:1041,expert:1010,legendary:1023});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,615,509,505,509]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,621,503,505,509]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -806,5 +806,18 @@ test('R87 distingue i ruoli su Xandar, sul pianeta di Ego e i due incantesimi di
   const item=QUESTIONS.find(q=>q.id==='q2500_05_'+suffix);
   assert.equal(item.a[item.correct],answer);
   assert.equal(item.difficulty,tier);
+ }
+});
+
+test('R88 distingue le nuove scene dai quattro vecchi doppioni e separa le risposte di Endgame',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ const id=n=>'q2500_05_0'+n;
+ for(const [n,other] of [[62,'q2500_01_164'],[66,'q_696_015'],[86,'q2500_02_083'],[87,'q2500_02_080']]){
+  assert.ok(groups.has(id(n))&&groups.has(other));
+  assert.notEqual(groups.get(id(n)),groups.get(other));
+ }
+ for(const [n,answer] of [[69,'Nebula'],[70,'Bruce Banner'],[71,'Rocket'],[73,'Mjolnir']]){
+  const item=QUESTIONS.find(q=>q.id===id(n));
+  assert.equal(item.a[item.correct],answer);
  }
 });

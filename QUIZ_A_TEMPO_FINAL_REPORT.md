@@ -1,3 +1,17 @@
+# Quiz a tempo — R88 (16 dicembre 2026)
+
+Ramo di lavoro `quiz/r88`. Pubblicazione sospesa.
+
+Lotto 012 in corso. Riscritti 30 quesiti Film da q2500_05_062 a q2500_05_091 con fonti secondarie registrate per domanda. Sei passaggi da Difficile a Medio. Il registro conta 350 riclassificazioni. Quattro domande prima equivalenti ad altre ora verificano fatti distinti.
+
+Verificate 1.333 domande su 5.277 (25,26%). Restano 3.944 domande. Ripresa da q2500_05_092.
+
+5.063 gruppi di rotazione. Dal livello Facile a Leggendario, Film conta 503, 582, 503, 500 e 504 gruppi. Fumetti conta 505, 510, 536, 505 e 514.
+
+60 test superati. 10.500 partite simulate nelle 15 combinazioni di modalità e livello, senza gruppi ripetuti tra partite consecutive della stessa combinazione. Misto presenta 5 Film e 5 Fumetti. Restano 3 vite e 17 secondi per domanda.
+
+---
+
 # Quiz a tempo — R87 (16 dicembre 2026)
 
 Ramo di lavoro `quiz/r87`. Pubblicazione sospesa.
