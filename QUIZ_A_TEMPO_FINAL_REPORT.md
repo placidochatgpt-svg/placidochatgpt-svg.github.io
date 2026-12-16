@@ -1,3 +1,15 @@
+# Quiz a tempo — R105 (16 dicembre 2026)
+
+Lotto 019 in corso sul ramo quiz/r105. Pubblicazione sospesa.
+
+Verificati 35 quesiti da q2500_10_127 a q2500_10_161 con fonti secondarie. Livelli invariati. Corrette le domande su Venom e sul cameo in Endgame. Diversificati i quesiti sulla regia con dettagli di trama, cast e produzione.
+
+2.012 domande verificate su 5.277 (38,13%). Restano 3.265. 5.084 gruppi distinti. Ripresa dal lotto 019, q2500_10_162, Spider-Man: Un nuovo universo.
+
+80 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R104 (16 dicembre 2026)
 
 Lotto 018 completato sul ramo quiz/r104. Pubblicazione sospesa.

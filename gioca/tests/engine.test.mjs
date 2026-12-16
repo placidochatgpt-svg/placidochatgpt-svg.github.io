@@ -1059,3 +1059,17 @@ test('R104 distingue montaggio e regia di Ant-Man e controlla le chiavi del lott
  }
  assert.notEqual(groups.get('q2500_10_096'),groups.get('q2500_10_144'));
 });
+
+test('R105 verifica le risposte e le alternative dei primi 35 quesiti del lotto 019',()=>{
+ const items=QUESTIONS.slice(1800,1835);
+ assert.equal(items.length,35);
+ for(const [i,q] of items.entries()){
+  assert.equal(q.id,'q2500_10_'+(127+i));
+  assert.deepEqual(q.acceptedKeywords,[q.a[q.correct]]);
+  assert.equal(new Set(q.a).size,4);
+ }
+ for(const [suffix,answer] of [[127,'Hank Azaria'],[128,'Un punto assoluto'],[130,'Jiayi'],[134,'Khonshu'],[144,'Michael Cerveris'],[149,'Gozie Agbo'],[161,'Horuz']]){
+  const item=items[suffix-127];
+  assert.equal(item.a[item.correct],answer);
+ }
+});
