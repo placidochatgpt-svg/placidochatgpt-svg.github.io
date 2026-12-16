@@ -7,7 +7,6 @@ export const EQUIVALENCES_R72 = [
  ["q2500_01_043", "q_new_d_003"],
  ["q2500_02_008", "q_696_118"],
  // R81: q2500_02_073 now tests a distinct fact.
- ["q2500_10_005", "q_tr2_109"],
  ["q2500_12_116", "q2500_03_069"],
  ["q_mif_film_details_003", "q_mif_film_egg_102"],
  ["q_mif_film_details_050", "q_mif_film_egg_130"],

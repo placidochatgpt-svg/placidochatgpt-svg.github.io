@@ -1012,3 +1012,19 @@ test('R101 separa Laurio da Jason e collega le quattro scene di Silver Surfer al
  for(const n of [160,161,167,172])assert.deepEqual(byNumber(n).tvaEntryIds,['silver']);
  for(const n of [156,157,158,159,164,165,166,169,171,174,175])assert.deepEqual(byNumber(n).tvaEntryIds,['f05']);
 });
+
+test('R102 verifica le chiavi del lotto e distingue lo Spider-Man del 1967 da Noir',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ const items=QUESTIONS.slice(1639,1700);
+ assert.equal(items.length,61);
+ for(const q of items){
+  assert.deepEqual(q.acceptedKeywords,[q.a[q.correct]]);
+  assert.equal(new Set(q.a).size,4);
+ }
+ for(const [suffix,answer,film] of [['09_179','Mosca','blade'],['09_195','Otto Krieg','pun'],['09_202','Coolio','dd'],['09_204','Jason Isaacs','elektra'],['10_005','Last Dude','spv'],['10_025','12','spv']]){
+  const item=items.find(q=>q.id==='q2500_'+suffix);
+  assert.equal(item.a[item.correct],answer);
+  assert.deepEqual(item.tvaEntryIds,[film]);
+ }
+ assert.notEqual(groups.get('q2500_10_005'),groups.get('q_tr2_109'));
+});

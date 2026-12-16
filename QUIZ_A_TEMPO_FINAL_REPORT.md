@@ -1,3 +1,15 @@
+# Quiz a tempo — R102 (16 dicembre 2026)
+
+Lotto 017 completato sul ramo quiz/r102. Pubblicazione sospesa.
+
+Verificati 61 quesiti da q2500_09_176 a q2500_10_025 con fonti secondarie. Livelli invariati. Separata la domanda sul credito dello Spider-Man del 1967 da quella sul ruolo di Nicolas Cage.
+
+1.877 domande verificate su 5.277 (35,57%). Restano 3.400. 5.082 gruppi distinti. Ripresa dal lotto 018, q2500_10_026, Spider-Man: Across the Spider-Verse.
+
+77 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R101 (16 dicembre 2026)
 
 Lotto 017 in corso sul ramo quiz/r101. Pubblicazione sospesa.
