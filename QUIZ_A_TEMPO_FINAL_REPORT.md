@@ -1,3 +1,15 @@
+# Quiz a tempo — R98 (16 dicembre 2026)
+
+Lotto 016 in corso sul ramo quiz/r98. Pubblicazione sospesa.
+
+Verificati 30 quesiti da q2500_09_036 a q2500_09_065 sui due film di Marc Webb con fonti secondarie. Livelli invariati. Aggiornate anche due schede già verificate. La domanda q_mul_rec_1 ora riguarda il ritorno di Peter, mentre q_696_081 è associata all’universo corretto.
+
+1.707 domande verificate su 5.277 (32,35%). Restano 3.570. 5.079 gruppi distinti. Ripresa dal lotto 016, q2500_09_066, Venom.
+
+73 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R97 (16 dicembre 2026)
 
 Lotto 015 completato sul ramo quiz/r97. Pubblicazione sospesa.

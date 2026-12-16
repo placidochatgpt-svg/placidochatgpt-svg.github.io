@@ -961,3 +961,15 @@ test('R97 separa i fatti di What If e verifica Defenders e trilogia di Raimi',()
   assert.ok(item.acceptedKeywords.includes(key));
  }
 });
+
+test('R98 mantiene distinti i due film di Webb e separa il ritorno di Peter dalla trasformazione di Max',()=>{
+ const byId=id=>QUESTIONS.find(q=>q.id===id);
+ for(const [id,key,film] of [['q2500_09_040','Williamsburg Bridge','asm'],['q2500_09_051','Oxford','asm2'],['q2500_09_063','T-Bone','asm'],['q2500_09_064','Donald Menken','asm2'],['q_mul_rec_1','Il discorso di Gwen al diploma','asm2'],['q_696_081','Max Dillon','asm2']]){
+  const item=byId(id);
+  assert.equal(item.a[item.correct],key);
+  assert.equal(item.universe,'spider_andrew');
+  assert.deepEqual(item.tvaEntryIds,[film]);
+ }
+ const {groups}=createQuestionRotation(QUESTIONS);
+ assert.notEqual(groups.get('q_mul_rec_1'),groups.get('q_696_081'));
+});
