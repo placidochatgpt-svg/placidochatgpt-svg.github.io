@@ -1,3 +1,15 @@
+# Quiz a tempo — R100 (16 dicembre 2026)
+
+Lotto 016 completato sul ramo quiz/r100. Pubblicazione sospesa.
+
+Verificati 35 quesiti da q2500_09_102 a q2500_09_136 su 13 film con fonti secondarie. Livelli invariati. Corretti il luogo del rifugio in Logan e il quesito ambiguo sul lancio della X-Force. Verificate le chiavi di risposta di tutte le 35 schede.
+
+1.777 domande verificate su 5.277 (33,67%). Restano 3.500. 5.080 gruppi distinti. Ripresa dal lotto 017, q2500_09_137, The New Mutants.
+
+75 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive.
+
+---
+
 # Quiz a tempo — R99 (16 dicembre 2026)
 
 Lotto 016 in corso sul ramo quiz/r99. Pubblicazione sospesa.

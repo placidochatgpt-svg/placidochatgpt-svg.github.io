@@ -984,3 +984,18 @@ test('R99 separa la carta di Calypso dal leone e verifica sei film Sony',()=>{
   assert.deepEqual(item.tvaEntryIds,[film]);
  }
 });
+
+test('R100 distingue le due isole, la posizione di Eden e il salvataggio durante i titoli',()=>{
+ const batch=QUESTIONS.slice(1565,1600);
+ assert.equal(batch.length,35);
+ for(const [i,item] of batch.entries()){
+  assert.equal(item.id,'q2500_09_'+(102+i));
+  assert.deepEqual(item.acceptedKeywords,[item.a[item.correct]]);
+  assert.equal(new Set(item.a).size,4);
+ }
+ for(const [suffix,answer,film] of [[102,'Ellis Island','xmen'],[104,'Nightcrawler','x2'],[121,'Dakota del Nord','logan'],[130,'Peter','dp2'],[136,'Dentro un albero','newm']]){
+  const item=batch[suffix-102];
+  assert.equal(item.a[item.correct],answer);
+  assert.deepEqual(item.tvaEntryIds,[film]);
+ }
+});
