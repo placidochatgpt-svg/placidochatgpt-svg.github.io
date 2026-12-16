@@ -1159,3 +1159,22 @@ test('R109 distingue i due Battleworld, verifica il lotto 022 e collega le varia
  }
  assert.notEqual(groups.get(items[31].id),groups.get(items[39].id));
 });
+
+test('R110 verifica gli esordi, le identità e le risposte del lotto 023',()=>{
+ const items=QUESTIONS.slice(2200,2300);
+ assert.equal(items.length,100);
+ for(const q of items){
+  assert.equal(q.category,'comics');
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+  assert.equal(new Set(q.a).size,4);
+ }
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [index,answer] of [[0,'Hank Pym'],[7,'Miek'],[18,'Havok'],[22,'Carol Danvers'],[50,'Marvel Premiere #1'],[67,'Fantastic Four #48'],[68,'Fantastic Four Annual #5'],[74,'Incredible Hulk #181'],[96,'Principe Gofern'],[99,'50 anni']]){
+  const q=items[index];assert.equal(q.a[q.correct],answer,q.id);
+ }
+ assert.match(items[7].q,/senza impedire/);
+ assert.ok(!items[22].a.includes('Kl’rt'));
+ assert.match(items[74].q,/completa/);
+ const {groups}=createQuestionRotation(QUESTIONS);
+ assert.equal(groups.get(items[93].id),groups.get('q2500_12_178'));
+});
