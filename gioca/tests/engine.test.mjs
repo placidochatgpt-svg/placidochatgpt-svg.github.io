@@ -925,3 +925,14 @@ test('R94 separa la guarigione di G’iah dal ruolo di Gravik e verifica le risp
   assert.ok(item.acceptedKeywords.includes(answer));
  }
 });
+
+test('R95 distingue sei coppie riscritte e conserva le chiavi di risposta',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ for(const [suffix,other,answer] of [['090','q_new_d_087','Jennifer Kale'],['102','q_b1_17','Dora Skirth'],['104','q_696_080','Ravencroft'],['121','q2500_09_082','Emil Nicholas'],['127','q_new_e_060','Ghana'],['128','q_v3_054','Il compleanno di Dmitri']]){
+  const item=QUESTIONS.find(q=>q.id==='q2500_06_'+suffix);
+  assert.ok(groups.has(other) && groups.has(item.id));
+  assert.notEqual(groups.get(other),groups.get(item.id));
+  assert.equal(item.a[item.correct],answer);
+  assert.ok(item.acceptedKeywords.includes(answer));
+ }
+});

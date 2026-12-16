@@ -7,7 +7,6 @@ export const EQUIVALENCES_R72 = [
  ["q2500_01_043", "q_new_d_003"],
  ["q2500_02_008", "q_696_118"],
  // R81: q2500_02_073 now tests a distinct fact.
- ["q2500_06_128", "q_v3_054"],
  ["q2500_10_005", "q_tr2_109"],
  ["q2500_12_116", "q2500_03_069"],
  ["q_mif_film_details_003", "q_mif_film_egg_102"],
@@ -23,7 +22,6 @@ export const EQUIVALENCES_R72 = [
  ["q_mif_film_details_457", "q_mif_film_details_077"],
  ["q_696_046", "exf33"],
  // R81: q2500_02_076 now tests a distinct fact.
- ["q2500_06_104", "q_696_080"],
  ["q_696_266", "q_v3_079"],
  ["q2500_03_007", "q_new_a_071"],
  ["q2500_03_042", "q_new_a_056"],
@@ -39,7 +37,6 @@ export const EQUIVALENCES_R72 = [
  ["q2500_02_113", "q2500_02_003"],
  ["q_696_125", "q_new_a_089"],
  ["q2500_12_153", "q2500_12_072"],
- ["q2500_09_082", "q2500_06_121"],
  ["q2500_10_168", "q_v3_058"],
  ["q_mif_mcu_014", "q_mif_film_egg_013"],
 ];

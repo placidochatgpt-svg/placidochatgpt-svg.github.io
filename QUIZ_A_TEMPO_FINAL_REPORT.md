@@ -1,3 +1,15 @@
+# Quiz a tempo — R95 (16 dicembre 2026)
+
+Lotto 014 completato sul ramo quiz/r95. Pubblicazione sospesa.
+
+Riscritti 51 quesiti da q2500_06_087 a q2500_06_137 con fonti secondarie. Difficoltà invariate. Separate sei coppie che ora riguardano fatti diversi.
+
+1.577 domande verificate su 5.277 (29,88%). Restano 3.700. 5.078 gruppi distinti. Ripresa dal lotto 015, q2500_06_138.
+
+70 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive. Dopo la simulazione sono stati chiariti tre testi e ripetuti i 70 test.
+
+---
+
 # Quiz a tempo — R94 (16 dicembre 2026)
 
 Lotto 014 in corso sul ramo quiz/r94. Pubblicazione sospesa.

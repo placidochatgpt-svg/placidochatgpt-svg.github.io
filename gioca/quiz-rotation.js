@@ -32,7 +32,6 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   ...EQUIVALENCES_R72,...CROSS_BATCH_R72,
   // R71: confirmed inverse questions and paraphrases.
   ["q2500_01_113", "q_new_d_019"],
-  ["q2500_06_090", "q_new_d_087"],
   ["q2500_11_036", "c1"],
   ["q2500_08_130", "q2500_08_115"],
   ["q_mif_mcu_077", "q_mif_film_egg_059"],
@@ -54,11 +53,11 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   ["c2","q_b1_10"],["c13","q_b1_11"],["c6","q_b1_16"],["exc7","q_b1_15"],["c10","q_com_civ_2"],["c4","q_com_ven_1"],["c9","q_v3_030"],["c19","q_v3_013"],["q_new_b_015","q_v3_097"],
   ['q_mif_mcu_001','q_mif_film_egg_001'],['q_mif_mcu_002','q_mif_film_egg_002'],['q_mif_mcu_003','q_mif_film_egg_003'],['q_mif_mcu_004','q_mif_film_egg_004'],['q_mif_mcu_007','q_mif_film_egg_006'],['q_mif_mcu_008','q_mif_film_egg_007'],
   ['q_mif_comics_core_010','q_mif_comics_core_082'],['q_mif_comics_core_011','q_mif_comics_core_084'],['q_mif_comics_core_012','q_mif_comics_core_085'],['q_mif_comics_core_013','q_mif_comics_core_083'],
-  ['q_civ_8','q_b1_02'],['q_civ_6','q_b1_03'],['q_civ_15','q_b1_17'],['q_ref_ironman_name','q_696_001'],['q_b1_18','q_696_026'],['q_b1_17','q_696_058'],['q_b1_17','q2500_06_102'],
+  ['q_civ_8','q_b1_02'],['q_civ_6','q_b1_03'],['q_civ_15','q_b1_17'],['q_ref_ironman_name','q_696_001'],['q_b1_18','q_696_026'],['q_b1_17','q_696_058'],
   ['q_tr2_117','q_696_080'],['q_b1_19','q_696_083'],['q_tr2_039','q_696_143'],['q_tr2_111','q_696_157'],['q_v3_068','q_696_158'],['q_civ_11','q_696_163'],['q_tr2_010','q_696_193'],['q_tr2_113','q_696_228'],
   ['q_696_037','q2500_01_088'],['q_new_d_016','q2500_01_102'],['q_new_d_031','q2500_01_114'],['q_v3_021','q2500_01_133'],['q_696_097','q2500_01_137'],['q_qzd_rec_shuri','q2500_02_077'],
   ['q2500_02_047','q2500_02_122'],
-  ['q_tr2_031','q2500_01_117'],['q_new_e_060','q2500_06_127'],['q_new_e_060','q2500_09_087'],['q_v3_085','q2500_10_039'],
+  ['q_tr2_031','q2500_01_117'],['q_new_e_060','q2500_09_087'],['q_v3_085','q2500_10_039'],
   ['q2500_06_196','q2500_10_064'],['q2500_10_096','q2500_10_144'],['q_696_180','q2500_10_167']
  ];
  for(const [a,b] of explicit)if(parent.has(a)&&parent.has(b))unite(a,b);
