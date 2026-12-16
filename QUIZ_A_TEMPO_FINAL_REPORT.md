@@ -1,3 +1,15 @@
+# Quiz a tempo — R93 (16 dicembre 2026)
+
+Lotto 014 in corso sul ramo quiz/r93. Pubblicazione sospesa.
+
+Riscritti 25 quesiti da q2500_06_038 a q2500_06_062 con fonti secondarie per episodio. Cinque domande su The Falcon and the Winter Soldier, dieci su Hawkeye e dieci su Moon Knight. Difficoltà invariate. La nuova domanda sul risveglio di Steven è distinta da quella su Khonshu.
+
+1.502 domande verificate su 5.277 (28,46%). Restano 3.775. 5.071 gruppi distinti. Ripresa dal lotto 014, q2500_06_063.
+
+68 test superati. 10.500 partite simulate a modalità fissa senza gruppi ripetuti tra partite consecutive della stessa combinazione. Superati anche i test su 1.200 partite alternate e 150 partite Film Difficile.
+
+---
+
 # Quiz a tempo — R92 (16 dicembre 2026)
 
 Lotto 013 completato sul ramo quiz/r92. Pubblicazione sospesa.
