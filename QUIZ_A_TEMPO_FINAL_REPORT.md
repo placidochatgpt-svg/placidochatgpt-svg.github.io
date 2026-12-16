@@ -1,3 +1,15 @@
+# Quiz a tempo — R111 (17 dicembre 2026)
+
+Lotto 024 completato sul ramo quiz/r111. Pubblicazione sospesa.
+
+Verificati 100 quesiti sui fumetti con fonti secondarie. Cambiati 10 livelli. Chiariti il nome di Steve Rogers in Marvel 1602, il viaggio nel tempo di Age of Ultron e gli esordi di Alpha Flight, Knull e Carnage. Collegate quattro nuove coppie equivalenti e conservati i collegamenti di Magus e Sue Storm dopo la riscrittura.
+
+2.575 domande verificate su 5.277 (48,80%). Restano 2.702. 5.074 gruppi distinti. Ripresa dal lotto 025, q2500_03_039, Fantastici Quattro.
+
+86 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive. Film e fumetti mantengono almeno 500 domande distinte per difficoltà.
+
+---
+
 # Quiz a tempo — R110 (17 dicembre 2026)
 
 Lotto 023 completato sul ramo quiz/r110. Pubblicazione sospesa.

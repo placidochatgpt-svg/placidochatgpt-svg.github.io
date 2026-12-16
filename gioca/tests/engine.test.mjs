@@ -1178,3 +1178,21 @@ test('R110 verifica gli esordi, le identità e le risposte del lotto 023',()=>{
  const {groups}=createQuestionRotation(QUESTIONS);
  assert.equal(groups.get(items[93].id),groups.get('q2500_12_178'));
 });
+
+test('R111 verifica identità, prime apparizioni e varianti del lotto 024',()=>{
+ const items=QUESTIONS.slice(2300,2400);
+ assert.equal(items.length,100);
+ for(const q of items){
+  assert.equal(q.category,'comics');
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+  assert.equal(new Set(q.a).size,4);
+ }
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [index,answer] of [[0,'Eson'],[4,'Rojhaz'],[5,'Donna Invisibile'],[8,'Uncanny X-Men #120'],[12,'Venom vol. 4 #3'],[13,'Amazing Spider-Man #361'],[77,'Sabbia']]){
+  const q=items[index];assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const {groups}=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q_696_006','c10'],['q_696_047','c4'],['q_mif_comics_lore_p3_001','q_new_a_015'],['q_696_005','q_b1_09'],['q_new_c_074','q2500_12_171'],['q_696_177','c14']]){
+  assert.ok(groups.has(a)&&groups.has(b));assert.equal(groups.get(a),groups.get(b));
+ }
+});
