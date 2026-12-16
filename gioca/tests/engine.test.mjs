@@ -71,10 +71,10 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1069,normal:1136,hard:1039,expert:1010,legendary:1023});
+  assert.deepEqual(counts,{easy:1069,normal:1137,hard:1038,expert:1010,legendary:1023});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,623,501,505,509]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,624,500,505,509]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -832,5 +832,17 @@ test('R89 conserva il gruppo adamantio e distingue le nuove scene di Brave New W
  for(const [suffix,answer] of [['093','Isaiah Bradley'],['094','Oaxaca'],['100','Raggi gamma'],['118','Benjamin Bratt'],['128','Per far cessare le torture a Nebula']]){
   const item=QUESTIONS.find(q=>q.id==='q2500_05_'+suffix);
   assert.equal(item.a[item.correct],answer);
+ }
+});
+
+test('R90 distingue le scene di Wong e Vormir e mantiene le risposte corrette nel lotto 013',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ assert.ok(groups.has('q_ven_14')&&groups.has('q2500_05_167'));
+ assert.notEqual(groups.get('q_ven_14'),groups.get('q2500_05_167'));
+ assert.ok(!groups.has('q2500_05_143'));
+ for(const [suffix,answer,tier] of [[138,'Yan','expert'],[139,'Gambit','normal'],[146,'Loki','hard'],[148,'Skurge','hard'],[155,'Elihas Starr','hard'],[167,'Per proteggere il Sanctum','hard'],[174,'Thena','hard']]){
+  const item=QUESTIONS.find(q=>q.id==='q2500_05_'+suffix);
+  assert.equal(item.a[item.correct],answer);
+  assert.equal(item.difficulty,tier);
  }
 });

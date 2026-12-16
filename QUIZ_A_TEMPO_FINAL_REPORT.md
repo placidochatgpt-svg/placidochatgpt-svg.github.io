@@ -1,3 +1,17 @@
+# Quiz a tempo — R90 (16 dicembre 2026)
+
+Ramo di lavoro `quiz/r90`. Pubblicazione sospesa.
+
+Lotto 013 in corso. Riscritti 37 quesiti Film attivi da q2500_05_137 a q2500_05_174. La domanda 143 era già esclusa. Le fonti secondarie sono registrate per domanda. La 139 passa da Difficile a Medio. Il registro conta 357 riclassificazioni. La 167 riguarda ora la scelta di Wong a New York ed è distinta dalla domanda sul sacrificio a Vormir.
+
+Verificate 1.415 domande su 5.277 (26,81%). Restano 3.862 domande. Ripresa dal lotto 013, q2500_05_175.
+
+5.066 gruppi di rotazione. Dal livello Facile a Leggendario, Film conta 503, 586, 500, 500 e 504 gruppi. Fumetti conta 505, 510, 536, 505 e 514.
+
+62 test superati. 10.500 partite simulate nelle 15 combinazioni di modalità e livello, senza gruppi ripetuti tra partite consecutive della stessa combinazione. Misto presenta 5 Film e 5 Fumetti. Restano 3 vite e 17 secondi per domanda.
+
+---
+
 # Quiz a tempo — R89 (16 dicembre 2026)
 
 Ramo di lavoro `quiz/r89`. Pubblicazione sospesa.

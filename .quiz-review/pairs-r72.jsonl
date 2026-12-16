@@ -156,7 +156,7 @@
 ["q2500_12_153", "q2500_12_072", "merge", "Stesso fatto e risposta equivalente"]
 ["q_mif_film_balance_20261215_003", "q2500_05_093", "distinct", "R89: ospite del vertice e metallo dell’isola"]
 ["q2500_05_062", "q2500_01_164", "distinct", "R88: ordine sulle piante e identità dello sfidante"]
-["q2500_05_167", "q_ven_14", "merge", "Stesso fatto e risposta equivalente"]
+["q2500_05_167", "q_ven_14", "distinct", "R90: decisione di Wong a New York e sacrificio su Vormir"]
 ["q2500_05_190", "q2500_01_105", "merge", "Stesso fatto e risposta equivalente"]
 ["q2500_09_082", "q2500_06_121", "merge", "Stesso fatto e risposta equivalente"]
 ["q2500_10_168", "q_v3_058", "merge", "Stesso fatto e risposta equivalente"]
