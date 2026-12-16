@@ -1138,3 +1138,24 @@ test('R108 controlla identità, parentele e fatti equivalenti del lotto 021',()=
  }
  assert.notEqual(groups.get(items[92].id),groups.get(items[93].id));
 });
+
+test('R109 distingue i due Battleworld, verifica il lotto 022 e collega le varianti tra lotti',()=>{
+ const items=QUESTIONS.slice(2100,2200);
+ assert.equal(items.length,100);
+ for(const q of items){
+  assert.equal(q.category,'comics');
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+  assert.equal(new Set(q.a).size,4);
+ }
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [index,answer] of [[0,'Raven Darkhölme'],[28,'24 ore'],[36,'La Cosa'],[38,'Dottor Destino'],[44,'Maximus'],[48,'Otto anni'],[51,'Speedball'],[73,'Kaine'],[82,'La Worldmind'],[95,'Luke Cage']]){
+  const q=items[index];assert.equal(q.a[q.correct],answer,q.id);
+ }
+ for(let i=29;i<=48;i++)assert.ok(items[i].q.startsWith('Secret Wars ('+(i<39?'1984':'2015')+')'));
+ const {groups}=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q_new_a_106','q2500_04_089'],['q_new_b_023','q2500_07_086']]){
+  assert.ok(groups.has(a)&&groups.has(b));
+  assert.equal(groups.get(a),groups.get(b));
+ }
+ assert.notEqual(groups.get(items[31].id),groups.get(items[39].id));
+});

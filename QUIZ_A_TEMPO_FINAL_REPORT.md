@@ -1,3 +1,18 @@
+# Quiz a tempo — R109 (16 dicembre 2026)
+
+Lotto 022 completato sul ramo quiz/r109. Pubblicazione sospesa.
+
+Verificati 100 quesiti sui fumetti con fonti secondarie. Cambiati 8 livelli e aggiunte due equivalenze sul simbolo del Punitore e sul Dio Imperatore di Battleworld. Distinte le due miniserie Secret Wars. Corrette le premesse su Ben Grimm e Ultron, oltre alle domande con più risposte possibili.
+
+2.375 domande verificate su 5.277 (45,01%). Restano 2.902. 5.078 gruppi distinti. Ripresa dal lotto 023, q_new_b_084, House of M.
+
+84 test superati. Su 10.500 partite simulate in 15 combinazioni, zero ripetizioni fra partite consecutive. Domande distinte selezionabili per livello, dal facile al leggendario, con lo storico vuoto
+
+- Film e serie 503, 588, 503, 500, 500
+- Fumetti 504, 510, 535, 505, 514
+
+---
+
 # Quiz a tempo — R108 (16 dicembre 2026)
 
 Lotto 021 completato sul ramo quiz/r108. Pubblicazione sospesa.
