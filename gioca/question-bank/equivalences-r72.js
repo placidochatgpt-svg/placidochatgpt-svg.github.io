@@ -16,13 +16,11 @@ export const EQUIVALENCES_R72 = [
  ["q2500_12_208", "q_v3_046"],
  ["q_mif_comics_lore_p16_004", "q_mif_comics_lore_p4_001"],
  ["q_696_248", "q_tr2_041"],
- ["q2500_05_016", "q_tr2_045"],
  ["q_mif_mcu_005", "q_mif_film_egg_005"],
  ["q2500_10_164", "q_696_156"],
  ["q_mif_film_details_457", "q_mif_film_details_077"],
  ["q_696_046", "exf33"],
  // R81: q2500_02_076 now tests a distinct fact.
- ["q2500_05_019", "q_v3_043"],
  ["q2500_06_104", "q_696_080"],
  ["q_696_266", "q_v3_079"],
  ["q2500_03_007", "q_new_a_071"],

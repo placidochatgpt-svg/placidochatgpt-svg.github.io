@@ -48,11 +48,11 @@ for(let start=0;start<QUESTIONS.length;start+=100){
    next??={batch:1+start/100,id:q.id};
   }else{
    assert(row.editorial==='source-reviewed'&&row.evidence?.trim(),q.id);
-   if(row.revision==='R72'){
+   if(row.revision){
     assert(row.note?.trim()&&new URL(row.evidence).protocol==='https:',q.id);
     assert.equal(row.tier,q.difficulty,q.id);
     assert.equal(row.answer,q.a[q.correct],q.id);
-    if(row.previous!==null&&row.previous!==row.tier)reclassified++;
+    if(row.previous!=null&&row.previous!==row.tier)reclassified++;
    }
   }
   const group=groups.get(q.id);

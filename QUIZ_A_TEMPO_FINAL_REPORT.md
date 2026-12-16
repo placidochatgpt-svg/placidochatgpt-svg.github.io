@@ -1,3 +1,17 @@
+# Quiz a tempo — R86 (16 dicembre 2026)
+
+Ramo di lavoro `quiz/r86`. Pubblicazione sospesa.
+
+Completato il lotto 011 con 35 quesiti Film riscritti, da q2500_05_002 a q2500_05_036. Le fonti secondarie sono registrate per domanda. 14 cambi di livello. La verifica ora considera tutte le revisioni numerate e rileva 334 riclassificazioni complessive. Riallineati anche i gruppi di due righe pregresse nei lotti 005 e 014.
+
+Verificate 1.278 domande su 5.277 (24,22%). Restano 3.999 domande. Ripresa dal lotto 012, q2500_05_037.
+
+5.059 gruppi di rotazione. Dal livello Facile a Leggendario, Film conta 504, 570, 512, 500 e 504 gruppi. Fumetti conta 505, 510, 536, 505 e 514.
+
+58 test superati. 700 partite per ciascuna delle 15 combinazioni di modalità e livello, senza gruppi ripetuti tra partite consecutive della stessa combinazione. Misto presenta 5 Film e 5 Fumetti. Restano 3 vite e 17 secondi per domanda.
+
+---
+
 # Quiz a tempo — checkpoint incrementale R85 (15 dicembre 2026)
 
 **Pubblicazione sospesa.** Ramo di lavoro `quiz/r85`, derivato dal commit R84 `ed455161b5d580590994068853e66e038a64d75d`. Ripresa del lotto 011: verificata e registrata `q2500_05_001`. La trama di Iron Man (2008) conferma Raza come capo dei Dieci Anelli che cattura Tony Stark e gli chiede di costruire il missile Jericho. Stem, risposta corretta e livello Difficile sono coerenti; nessuna modifica al testo della domanda o alla chiave. Evidenza registrata da fonte secondaria, da integrare con fonte primaria prima della certificazione editoriale definitiva.

@@ -71,10 +71,10 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1071,normal:1109,hard:1064,expert:1010,legendary:1023});
+  assert.deepEqual(counts,{easy:1071,normal:1122,hard:1051,expert:1010,legendary:1023});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[555,596,526,505,509]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[555,609,513,505,509]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[516,513,538,505,514]);
 });
 
@@ -465,7 +465,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q2500_04_143": "easy",
   "q2500_05_015": "easy",
   "q2500_05_018": "normal",
-  "q2500_05_020": "easy",
+  "q2500_05_020": "normal",
   "q2500_05_034": "easy",
   "q2500_05_037": "easy",
   "q2500_05_038": "easy",
@@ -784,4 +784,16 @@ test('R84 distingue le tre sostituzioni e conserva il livello Esperto con dettag
  }
  const nikki=byId.get('q2500_02_178');assert.equal(nikki.a[nikki.correct],'Ginger Gonzaga');assert.ok(nikki.why.includes('paralegale'));
  assert.doesNotMatch(byId.get('q2500_02_164').a[0],/British Museum/i);
+});
+
+test('R86 separa le scene riscritte e conserva i livelli del lotto 011',()=>{
+ const {groups}=createQuestionRotation(QUESTIONS);
+ const id=n=>'q2500_05_'+String(n).padStart(3,'0');
+ for(const [n,other] of [[11,'q2500_01_027'],[16,'q_tr2_045'],[19,'q_v3_043'],[24,id(25)],[25,'q2500_01_091'],[35,'q_tr2_031']])
+  assert.notEqual(groups.get(id(n)),groups.get(other));
+ for(const [n,answer,tier] of [[11,'1999','hard'],[21,'Si getta sopra la granata','easy'],[25,'Sam Wilson','normal'],[27,'Siberia','normal'],[31,'Lo scettro di Loki','normal'],[35,'Detective della polizia','hard']]){
+  const item=QUESTIONS.find(x=>x.id===id(n));
+  assert.equal(item.a[item.correct],answer);
+  assert.equal(item.difficulty,tier);
+ }
 });
