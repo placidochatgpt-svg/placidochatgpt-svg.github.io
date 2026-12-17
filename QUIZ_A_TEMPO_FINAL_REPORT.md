@@ -1,3 +1,15 @@
+# Quiz a tempo — R121 (17 dicembre 2026)
+
+Lotto 031 completato: 54 quesiti rimanenti (100 totali del lotto, inclusi i 46 di R120). Pubblicazione sospesa.
+
+54 nuove verifiche con evidenze registrate, 5 riclassificazioni. Riscritte domande ridondanti, banali o basate su premesse errate in Age of Apocalypse, Guerra Kree-Skrull e Maximum Carnage. Distinti i Cavalieri di Apocalisse della Terra-295 da quelli della continuità originale, la parentela di Anelle e Dorrek VII e la seconda incarnazione di Carrion (Malcolm McBride). Il nuovo quesito su Maximum Carnage non duplica quello sulla quantità di albi; il nuovo quesito sui robot Mandroid non duplica quello sugli Inumani. Risposte corrette bilanciate: 25 per ciascuna posizione nell'intero lotto.
+
+3.271 domande verificate su 5.277 (61,99%). Restano 2.006. 5.056 gruppi distinti riconosciuti. Ripresa dal lotto 032, q2500_08_103.
+
+96 test superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 501, 513, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di ogni duplicato semantico. Il bacino Fumetti Difficile supera il minimo di un solo gruppo: proseguire con classificazione basata sulla difficoltà effettiva dei fatti. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R120 (17 dicembre 2026)
 
 Lotto 031 parzialmente completato: prime 46 domande (q2500_08_003–048). Pubblicazione sospesa.

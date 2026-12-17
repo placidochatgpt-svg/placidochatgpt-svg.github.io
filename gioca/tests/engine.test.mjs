@@ -71,11 +71,11 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1074,normal:1159,hard:1006,expert:1019,legendary:1019});
+  assert.deepEqual(counts,{easy:1074,normal:1159,hard:1007,expert:1018,legendary:1019});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,625,503,505,505]);
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,503,514,514]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,504,513,514]);
 });
 
 test('espansione editoriale Film aggiunge 29 quesiti verificati e bilancia i livelli',()=>{
@@ -133,7 +133,7 @@ test('catalogo editoriale Fumetti: 566 domande originali con fonti e revisioni t
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool?.startsWith('editorial-comics-lore-20261215')&&q.source?.startsWith('https://')&&q.why));
  assert.ok(new Set(COMICS_CHARACTER_QUESTIONS.map(q=>q.sourcePool)).size>=20);
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
- assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,503,514,514]);
+ assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,504,513,514]);
 });
 test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
@@ -484,12 +484,12 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q2500_07_177": "hard",
   "q2500_08_014": "expert",
   "q2500_08_038": "expert",
-  "q2500_08_062": "expert",
-  "q2500_08_063": "expert",
+  "q2500_08_062": "hard",
+  "q2500_08_063": "hard",
   "q2500_08_067": "expert",
   "q2500_08_091": "expert",
   "q2500_08_095": "expert",
-  "q2500_08_101": "expert",
+  "q2500_08_101": "hard",
   "q2500_08_108": "expert",
   "q2500_08_111": "expert",
   "q2500_08_112": "normal",
@@ -1342,5 +1342,19 @@ test('R120 verifica House of M e Planet Hulk, ripristinando un gruppo distinto',
  const rotation=createQuestionRotation(QUESTIONS);
  assert.notEqual(rotation.groups.get('q2500_08_044'),rotation.groups.get('q_new_b_094'));
  assert.equal(rotation.groups.get('q2500_04_129'),rotation.groups.get('q_new_b_094'));
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R121 completa il lotto 031: Age of Apocalypse, Guerra Kree-Skrull e Maximum Carnage',()=>{
+ const items=QUESTIONS.slice(3000,3100),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,100);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [suffix,answer] of [['049','X-Force'],['052','Terra-295'],['058','Dazzler ed Exodus'],['060','Gateway'],['062','Chicago'],['064','Abyss'],['066','Una Sentinella'],['070','I Madri'],['072','Heaven'],['075','Andromeda'],['076','Regredire la Terra alle condizioni della preistoria'],['080','Sentry 459'],['083','H. Warren Craddock'],['084','Roy Thomas'],['086','Proiettore Omni-Wave'],['089','Nick Fury'],['092','Nitro'],['095','Frances Louise Barrison'],['097','Jason Macendale'],['099','Magus'],['100','Malcolm McBride']]){
+  const q=byId.get('q2500_08_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ for(const suffix of ['052','067','091','095','100'])assert.equal(byId.get('q2500_08_'+suffix).difficulty,'expert');
+ for(const suffix of ['062','063','101'])assert.equal(byId.get('q2500_08_'+suffix).difficulty,'hard');
+ const rotation=createQuestionRotation(QUESTIONS);
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
