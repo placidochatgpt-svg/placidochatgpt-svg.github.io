@@ -1,3 +1,15 @@
+# Quiz a tempo — R115 (17 dicembre 2026)
+
+Lotto 027 completato sul ramo quiz/r115. Pubblicazione sospesa.
+
+Verificati 100 quesiti (99 nuove verifiche, un ricontrollo). Modificati 20 livelli. Corrette le premesse relative a Hela, Blonsky, il matrimonio di Clint Barton, Visione, Nadia, Star-Lord, Nebula, il Flerken Chewie, l'origine di Iron Man e la storia di Bucky Barnes. Tre equivalenze obsolete eliminate perché i quesiti 051, 089 e 101 ora verificano fatti differenti; quattro equivalenze aggiunte. La decisione R72 relativa alla coppia 051/q_v3_137 è stata aggiornata. Fonti registrate nel ledger, e riallineate anche nei quesiti che contengono già un campo source. Risposte corrette bilanciate: 25 per ciascuna posizione.
+
+2.871 domande verificate su 5.277 (54,41%). Restano 2.406. 5.055 gruppi distinti riconosciuti. Ripresa dal lotto 028, q2500_04_127.
+
+90 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 500, 501, 535, 505, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di tutti i duplicati semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R114 (17 dicembre 2026)
 
 Lotto 026 completato sul ramo quiz/r114. Pubblicazione sospesa.

@@ -598,7 +598,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
  const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
  const retired=["q_mif_538_comics_easy_020","q_mif_538_comics_easy_021","q_mif_538_comics_easy_022","q_mif_538_comics_easy_023","q_mif_538_comics_normal_010","q_mif_538_comics_normal_011","q_mif_538_comics_normal_012","q_mif_538_comics_normal_013","q_mif_538_comics_normal_014","q_mif_538_comics_normal_016","q_mif_538_comics_normal_017","q_mif_538_comics_normal_018","q_mif_538_comics_expert_001","q_mif_538_comics_expert_002","q_mif_538_comics_expert_003","q_mif_538_comics_expert_004","q2500_03_024","q2500_03_025","q2500_03_028","q2500_03_033","q2500_03_034","q2500_03_051","q2500_04_029","q2500_04_041"];
  assert.ok(retired.every(id=>!byId.has(id)));
- const ids=[["q_mif_comics_lore_p3_001","easy"],["q_mif_comics_lore_p3_002","easy"],["q_mif_comics_lore_p3_003","easy"],["q_mif_comics_lore_p3_004","easy"],["q_mif_comics_lore_p3_005","easy"],["q_mif_comics_lore_p3_006","easy"],["q_mif_comics_lore_p3_007","easy"],["q_mif_comics_lore_p3_008","easy"],["q_mif_comics_lore_p3_009","easy"],["q_mif_comics_lore_p3_010","easy"],["q_mif_comics_lore_p3_011","easy"],["q_mif_comics_lore_p3_012","easy"],["q_mif_comics_lore_p3_013","normal"],["q_mif_comics_lore_p3_014","normal"],["q_mif_comics_lore_p3_015","normal"],["q_mif_comics_lore_p3_016","normal"],["q_mif_comics_lore_p3_017","normal"],["q_mif_comics_lore_p3_018","normal"],["q_mif_comics_lore_p3_019","normal"],["q_mif_comics_lore_p3_020","normal"],["q_mif_comics_lore_p3_021","expert"],["q_mif_comics_lore_p3_022","expert"],["q_mif_comics_lore_p3_023","legendary"],["q_mif_comics_lore_p3_024","expert"]];
+ const ids=[["q_mif_comics_lore_p3_001","easy"],["q_mif_comics_lore_p3_002","easy"],["q_mif_comics_lore_p3_003","easy"],["q_mif_comics_lore_p3_004","easy"],["q_mif_comics_lore_p3_005","easy"],["q_mif_comics_lore_p3_006","easy"],["q_mif_comics_lore_p3_007","easy"],["q_mif_comics_lore_p3_008","normal"],["q_mif_comics_lore_p3_009","easy"],["q_mif_comics_lore_p3_010","easy"],["q_mif_comics_lore_p3_011","easy"],["q_mif_comics_lore_p3_012","easy"],["q_mif_comics_lore_p3_013","normal"],["q_mif_comics_lore_p3_014","normal"],["q_mif_comics_lore_p3_015","normal"],["q_mif_comics_lore_p3_016","normal"],["q_mif_comics_lore_p3_017","normal"],["q_mif_comics_lore_p3_018","normal"],["q_mif_comics_lore_p3_019","normal"],["q_mif_comics_lore_p3_020","normal"],["q_mif_comics_lore_p3_021","expert"],["q_mif_comics_lore_p3_022","expert"],["q_mif_comics_lore_p3_023","legendary"],["q_mif_comics_lore_p3_024","expert"]];
  for(const [id,tier] of ids){assert.equal(byId.get(id)?.difficulty,tier,id);assert.ok(byId.get(id)?.source?.startsWith('https://'));}
  assert.equal(byId.get('q2500_04_092').a[byId.get('q2500_04_092').correct],"L'Orbe di Agamotto");
  });
@@ -1110,7 +1110,8 @@ test('R107 verifica le cento schede del lotto 020 e due equivalenze tra lotti',(
   const q=items[index];assert.equal(q.a[q.correct],answer,q.id);
  }
  const {groups}=createQuestionRotation(QUESTIONS);
- for(const [a,b] of [['q2500_04_101','q_b1_11'],['q_696_175','q_b1_15']]){
+ assert.notEqual(groups.get('q2500_04_101'),groups.get('q_b1_11')); // R115: quesito riscritto sul duo con Cable
+ for(const [a,b] of [['q_696_175','q_b1_15']]){
   assert.ok(groups.has(a)&&groups.has(b));
   assert.equal(groups.get(a),groups.get(b));
  }
@@ -1153,7 +1154,8 @@ test('R109 distingue i due Battleworld, verifica il lotto 022 e collega le varia
  }
  for(let i=29;i<=48;i++)assert.ok(items[i].q.startsWith('Secret Wars ('+(i<39?'1984':'2015')+')'));
  const {groups}=createQuestionRotation(QUESTIONS);
- for(const [a,b] of [['q_new_a_106','q2500_04_089'],['q_new_b_023','q2500_07_086']]){
+ assert.notEqual(groups.get('q_new_a_106'),groups.get('q2500_04_089')); // R115: quesito riscritto sulla motivazione del Punitore
+ for(const [a,b] of [['q_new_b_023','q2500_07_086']]){
   assert.ok(groups.has(a)&&groups.has(b));
   assert.equal(groups.get(a),groups.get(b));
  }
@@ -1247,5 +1249,25 @@ test('R114 conserva le soglie e corregge le contaminazioni film/fumetti del lott
  assert.match(byId.get('q2500_03_177').why,/figlia biologica/);
  const rotation=createQuestionRotation(QUESTIONS);
  for(const [a,b] of [['q2500_03_145','q2500_03_105'],['q2500_03_179','q2500_03_074'],['q2500_03_183','q_new_a_095'],['q2500_03_205','c14'],['q2500_04_008','q_new_a_102'],['q2500_04_021','q_new_a_016']])assert.equal(rotation.groups.get(a),rotation.groups.get(b),a);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R115 corregge il lotto 027 e sostituisce le equivalenze obsolete',()=>{
+ const items=QUESTIONS.slice(2600,2700),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,100);
+ for(const q of items){
+  assert.equal(q.category,'comics');
+  assert.equal(new Set(q.a).size,4);
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+ }
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [n,answer] of [['033','Hela'],['039','Abominio'],['052','Bobbi Morse (Mimo)'],['058','Emettere raggi di energia'],['072','Spartax'],['073','Meredith Quill'],['084','Jack Murdock'],['098','Chewie'],['101','Cable'],['112','Schegge vicine al cuore'],['120','L’Unione Sovietica'],['126','Eitri']]){
+  const q=byId.get('q2500_04_'+n);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ assert.match(byId.get('q2500_04_058').why,/non è la Gemma della Mente/);
+ assert.equal(byId.get('q_mif_comics_lore_p3_008').a[byId.get('q_mif_comics_lore_p3_008').correct],'M.O.D.O.K.');
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q2500_04_051','q_v3_137'],['q2500_04_089','q_new_a_106'],['q2500_04_101','c13']])assert.notEqual(rotation.groups.get(a),rotation.groups.get(b));
+ for(const [a,b] of [['q2500_04_043','q2500_04_130'],['q2500_04_050','q2500_04_140'],['q2500_04_065','q_v3_163'],['q_mif_comics_lore_p3_007','q2500_12_097']])assert.equal(rotation.groups.get(a),rotation.groups.get(b));
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });

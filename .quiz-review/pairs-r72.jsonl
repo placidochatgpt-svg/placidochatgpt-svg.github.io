@@ -30,7 +30,7 @@
 ["q2500_02_008", "q_b1_01", "merge", "Stesso fatto e risposta equivalente"]
 ["q2500_05_094", "q_new_d_108", "distinct", "R89: missione a Oaxaca e presidenza"]
 ["q2500_03_029", "q_new_a_045", "merge", "Stesso fatto e risposta equivalente"]
-["q2500_04_051", "q_v3_137", "merge", "Stesso fatto e risposta equivalente"]
+["q2500_04_051", "q_v3_137", "distinct", "R115: la nuova scheda verifica le corna della maschera, non il soprannome Uomo Senza Paura."]
 ["q2500_04_071", "q_new_a_046", "distinct", "Precisare due formazioni diverse"]
 ["q2500_11_084", "q2500_11_077", "distinct", "Coautori comuni, soggetti diversi"]
 ["q2500_11_085", "q2500_11_077", "distinct", "Coautori comuni, soggetti diversi"]
