@@ -1,4 +1,6 @@
 export const EQUIVALENCES_R72 = [
+ // R117: equivalenza confermata dopo revisione del lotto 029.
+ ["q2500_07_002","q_new_b_004"],
  // Lotto 028: equivalenze fra fatti identici, indipendentemente dal livello.
  ["q2500_04_129","q_new_b_094"],
  ["q2500_08_044","q_new_b_094"],
@@ -34,7 +36,6 @@ export const EQUIVALENCES_R72 = [
  ["q_696_047","c4"],
  ["q_mif_comics_lore_p3_001","q_new_a_015"],
  ["q_696_005","q_b1_09"],
- ["q_new_b_023","q2500_07_086"],
  ["q_new_a_086","exc22"],
  ["q_tr2_088","q_new_a_089"],
  ["q_696_175","exc7"],

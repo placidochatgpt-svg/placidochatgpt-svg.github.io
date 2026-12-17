@@ -1,3 +1,15 @@
+# Quiz a tempo — R117 (17 dicembre 2026)
+
+Lotto 029 completato sul ramo quiz/r117. Pubblicazione sospesa.
+
+Verificati 100 quesiti (100 nuove verifiche), con fonti puntuali registrate nel ledger. Riclassificati 14 quesiti. Corrette le premesse relative a Thanos Quest, Infinity Gauntlet, Infinity War, Secret Wars (1984 e 2015) e Civil War, distinguendo eventi, numeri degli albi, identità e continuità. Un'equivalenza obsoleta eliminata e una nuova aggiunta. Risposte corrette bilanciate: 25 per ciascuna posizione.
+
+3.071 domande verificate su 5.277 (58,20%). Restano 2.206. 5.054 gruppi distinti riconosciuti. Ripresa dal lotto 030, q2500_07_115.
+
+92 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 500, 513, 523, 504, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di ogni duplicato semantico. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R116 (17 dicembre 2026)
 
 Lotto 028 completato sul ramo quiz/r116. Pubblicazione sospesa.
