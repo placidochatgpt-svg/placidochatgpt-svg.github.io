@@ -1,3 +1,15 @@
+# Quiz a tempo — R120 (17 dicembre 2026)
+
+Lotto 031 parzialmente completato: prime 46 domande (q2500_08_003–048). Pubblicazione sospesa.
+
+46 nuove verifiche con evidenze registrate, due riclassificazioni a Esperto. Riformulati i quesiti su House of M, le conseguenze della Decimazione, Planet Hulk e World War Hulk, distinguendo gli episodi e le continuità. Rimossa un’equivalenza obsoleta dopo aver sostituito il quesito sulla specie di Korg con uno relativo al suo passato. Risposte corrette bilanciate: 12, 12, 11, 11 per le quattro posizioni.
+
+3.217 domande verificate su 5.277 (60,96%). Restano 2.060. 5.056 gruppi distinti riconosciuti. Ripresa dal lotto 031, q2500_08_049 (54 quesiti residui del lotto).
+
+95 test superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 500, 514, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di ogni duplicato semantico. Il bacino Fumetti Difficile raggiunge esattamente il minimo; mantenere almeno 500 gruppi realmente distinti e difficili nelle revisioni successive, senza forzare la classificazione. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R119 (17 dicembre 2026)
 
 Lotto 030 completato: 80 quesiti rimanenti (100 totali del lotto, inclusi i 20 di R118). Pubblicazione sospesa.

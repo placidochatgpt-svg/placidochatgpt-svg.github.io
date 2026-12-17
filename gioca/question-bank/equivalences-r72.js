@@ -3,7 +3,6 @@ export const EQUIVALENCES_R72 = [
  ["q2500_07_002","q_new_b_004"],
  // Lotto 028: equivalenze fra fatti identici, indipendentemente dal livello.
  ["q2500_04_129","q_new_b_094"],
- ["q2500_08_044","q_new_b_094"],
  ["q2500_04_171","q_new_a_048"],
  // R115: rimosse tre equivalenze obsolete (051, 089, 101); nuove equivalenze confermate.
  ["q2500_04_065","q_v3_163"],
