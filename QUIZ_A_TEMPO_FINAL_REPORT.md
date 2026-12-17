@@ -1,3 +1,15 @@
+# Quiz a tempo — R118 (17 dicembre 2026)
+
+Lotto 030 parzialmente completato: prime 20 domande (q2500_07_115–134) sul ramo quiz/r118. Pubblicazione sospesa.
+
+20 nuove verifiche con evidenze registrate, 6 riclassificazioni. Corrette le premesse relative a Civil War, Secret Invasion, l'origine di Fenice e la Saga della Fenice Nera; distinte anche le rivelazioni successive su Madelyne Pryor. Risposte corrette bilanciate: 5 per ciascuna posizione.
+
+3.091 domande verificate su 5.277 (58,57%). Restano 2.186. Gruppi distinti riconosciuti: 5.054. Ripresa dal lotto 030, q2500_07_135 (80 quesiti da completare nel lotto).
+
+93 test superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 500, 518, 517, 505, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di ogni duplicato semantico. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R117 (17 dicembre 2026)
 
 Lotto 029 completato sul ramo quiz/r117. Pubblicazione sospesa.
