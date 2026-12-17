@@ -71,11 +71,11 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1068,normal:1139,hard:1041,expert:1010,legendary:1019});
+  assert.deepEqual(counts,{easy:1070,normal:1137,hard:1041,expert:1010,legendary:1019});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,625,503,505,505]);
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[515,514,538,505,514]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[517,512,538,505,514]);
 });
 
 test('espansione editoriale Film aggiunge 29 quesiti verificati e bilancia i livelli',()=>{
@@ -133,7 +133,7 @@ test('catalogo editoriale Fumetti: 566 domande originali con fonti e revisioni t
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool?.startsWith('editorial-comics-lore-20261215')&&q.source?.startsWith('https://')&&q.why));
  assert.ok(new Set(COMICS_CHARACTER_QUESTIONS.map(q=>q.sourcePool)).size>=20);
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
- assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[515,514,538,505,514]);
+ assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[517,512,538,505,514]);
 });
 test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
@@ -614,7 +614,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
  test('quinta revisione editoriale: sostituzioni senza perdita di copertura',()=>{
  const byId=new Map(QUESTIONS.map(q=>[q.id,q]));
  assert.ok(["q_mif_538_comics_easy_033","q_mif_538_comics_easy_034","q_mif_538_comics_easy_035","q_mif_538_comics_easy_036","q_mif_538_comics_easy_037","q_mif_538_comics_easy_038","q_mif_538_comics_easy_039","q_mif_538_comics_easy_040","q_mif_538_comics_easy_041","q_mif_538_comics_normal_030","q_mif_538_comics_normal_031","q_mif_538_comics_normal_032","q_mif_538_comics_normal_033","q_mif_538_comics_normal_034","q_mif_538_comics_normal_035","q_mif_538_comics_normal_036","q_mif_538_comics_normal_037","q_mif_538_comics_normal_038","q_mif_538_comics_normal_039","q_mif_538_comics_normal_040","q_mif_538_comics_normal_041","q_mif_538_comics_normal_042","q_mif_538_comics_normal_044","q_mif_538_comics_normal_045","q_mif_538_comics_expert_009","q_mif_538_comics_expert_010","q_mif_538_comics_expert_011","q_mif_538_comics_expert_012","q_mif_538_comics_expert_013","q_mif_538_comics_expert_014","q_mif_538_comics_legendary_005","q_mif_538_comics_legendary_006","q_mif_538_comics_legendary_007","q_mif_538_comics_legendary_008","q2500_03_057","q2500_04_077","q2500_04_080","q2500_04_105"].every(id=>!byId.has(id)));
- for(const [id,tier] of [["q_mif_comics_lore_p5_001","easy"],["q_mif_comics_lore_p5_002","easy"],["q_mif_comics_lore_p5_003","easy"],["q_mif_comics_lore_p5_004","easy"],["q_mif_comics_lore_p5_005","easy"],["q_mif_comics_lore_p5_006","easy"],["q_mif_comics_lore_p5_007","easy"],["q_mif_comics_lore_p5_008","easy"],["q_mif_comics_lore_p5_009","easy"],["q_mif_comics_lore_p5_010","easy"],["q_mif_comics_lore_p5_011","easy"],["q_mif_comics_lore_p5_012","easy"],["q_mif_comics_lore_p5_013","easy"],["q_mif_comics_lore_p5_014","normal"],["q_mif_comics_lore_p5_015","normal"],["q_mif_comics_lore_p5_016","normal"],["q_mif_comics_lore_p5_017","normal"],["q_mif_comics_lore_p5_018","normal"],["q_mif_comics_lore_p5_019","normal"],["q_mif_comics_lore_p5_020","expert"],["q_mif_comics_lore_p5_021","normal"],["q_mif_comics_lore_p5_022","normal"],["q_mif_comics_lore_p5_023","normal"],["q_mif_comics_lore_p5_024","normal"],["q_mif_comics_lore_p5_025","normal"],["q_mif_comics_lore_p5_026","normal"],["q_mif_comics_lore_p5_027","normal"],["q_mif_comics_lore_p5_028","expert"],["q_mif_comics_lore_p5_029","expert"],["q_mif_comics_lore_p5_030","expert"],["q_mif_comics_lore_p5_031","expert"],["q_mif_comics_lore_p5_032","expert"],["q_mif_comics_lore_p5_033","expert"],["q_mif_comics_lore_p5_034","expert"],["q_mif_comics_lore_p5_035","legendary"],["q_mif_comics_lore_p5_036","legendary"],["q_mif_comics_lore_p5_037","legendary"],["q_mif_comics_lore_p5_038","legendary"]]){assert.equal(byId.get(id)?.difficulty,tier,id);assert.ok(byId.get(id)?.source?.startsWith('https://'));assert.ok(byId.get(id)?.why);}
+ for(const [id,tier] of [["q_mif_comics_lore_p5_001","easy"],["q_mif_comics_lore_p5_002","easy"],["q_mif_comics_lore_p5_003","normal"],["q_mif_comics_lore_p5_004","easy"],["q_mif_comics_lore_p5_005","easy"],["q_mif_comics_lore_p5_006","easy"],["q_mif_comics_lore_p5_007","easy"],["q_mif_comics_lore_p5_008","easy"],["q_mif_comics_lore_p5_009","easy"],["q_mif_comics_lore_p5_010","easy"],["q_mif_comics_lore_p5_011","easy"],["q_mif_comics_lore_p5_012","easy"],["q_mif_comics_lore_p5_013","easy"],["q_mif_comics_lore_p5_014","normal"],["q_mif_comics_lore_p5_015","normal"],["q_mif_comics_lore_p5_016","normal"],["q_mif_comics_lore_p5_017","normal"],["q_mif_comics_lore_p5_018","normal"],["q_mif_comics_lore_p5_019","normal"],["q_mif_comics_lore_p5_020","expert"],["q_mif_comics_lore_p5_021","normal"],["q_mif_comics_lore_p5_022","normal"],["q_mif_comics_lore_p5_023","normal"],["q_mif_comics_lore_p5_024","normal"],["q_mif_comics_lore_p5_025","normal"],["q_mif_comics_lore_p5_026","normal"],["q_mif_comics_lore_p5_027","normal"],["q_mif_comics_lore_p5_028","expert"],["q_mif_comics_lore_p5_029","expert"],["q_mif_comics_lore_p5_030","expert"],["q_mif_comics_lore_p5_031","expert"],["q_mif_comics_lore_p5_032","expert"],["q_mif_comics_lore_p5_033","expert"],["q_mif_comics_lore_p5_034","expert"],["q_mif_comics_lore_p5_035","legendary"],["q_mif_comics_lore_p5_036","legendary"],["q_mif_comics_lore_p5_037","legendary"],["q_mif_comics_lore_p5_038","legendary"]]){assert.equal(byId.get(id)?.difficulty,tier,id);assert.ok(byId.get(id)?.source?.startsWith('https://'));assert.ok(byId.get(id)?.why);}
  assert.equal(QUESTIONS.filter(q=>q.sourcePool==='editorial-comics-lore-20261215-pass5').length,38);
  });
 
@@ -1205,5 +1205,28 @@ test('R112 corregge la continuità e conserva le soglie del lotto 025',()=>{
  assert.doesNotMatch(byId.get('q2500_03_045').why,/mutante/i);
  assert.equal(byId.get('q2500_03_053').difficulty,'normal');
  const rotation=createQuestionRotation(QUESTIONS);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R113 completa il lotto 025, corregge continuità, opzioni e rotazione',()=>{
+ const items=QUESTIONS.slice(2400,2500);
+ assert.equal(items.length,100);
+ for(const q of items){
+  assert.equal(q.category,'comics');
+  assert.equal(new Set(q.a).size,4);
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+ }
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ const byId=new Map(items.map(q=>[q.id,q]));
+ for(const [suffix,answer] of [['059','Giornalista del Daily Bugle'],['062','Cinema e effetti speciali'],['082','Cable'],['083','Bolivar Trask'],['095','Kl’rt (Super-Skrull)'],['120','Cletus Kasady'],['132','Nightcrawler'],['137','Forge']]){
+  const q=byId.get('q2500_03_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ assert.match(byId.get('q2500_03_082').q,/Madelyne Pryor/);
+ assert.match(byId.get('q2500_03_132').q,/Mystica e Destiny/);
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q2500_03_099','c14'],['q2500_03_118','c12'],['q2500_03_120','exc23'],['q2500_03_113','q_new_a_067']]){
+  assert.ok(rotation.groups.has(a)&&rotation.groups.has(b));
+  assert.equal(rotation.groups.get(a),rotation.groups.get(b));
+ }
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });

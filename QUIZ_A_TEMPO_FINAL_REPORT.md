@@ -1,3 +1,15 @@
+# Quiz a tempo — R113 (17 dicembre 2026)
+
+Lotto 025 completato sul ramo quiz/r113. Pubblicazione sospesa.
+
+Verificati 84 quesiti del lotto (83 nuove verifiche, un ricontrollo R72), con fonti editoriali, specialistiche e secondarie registrate. Cambiati 20 livelli; corrette le premesse su Ned Leeds, Mysterio, Cable, Super-Skrull, Kingpin, Scorpion, Forge, Nightcrawler e altre schede. Aggiunte nove equivalenze di rotazione fra lotti; le risposte corrette occupano ciascuna posizione 25 volte nel lotto. Uniformate anche le parole chiave delle 16 schede R112.
+
+2.674 domande verificate su 5.277 (50,67%). Restano 2.603. 5.065 gruppi distinti. Ripresa dal lotto 026, q2500_03_141, capitana di polizia amica di Spider-Man.
+
+88 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 500, 506, 535, 505, 514. Il conteggio rappresenta le equivalenze riconosciute, non una certificazione di assenza di ogni duplicato semantico. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R112 (17 dicembre 2026)
 
 Lotto 025 in corso. Pubblicazione sospesa.
