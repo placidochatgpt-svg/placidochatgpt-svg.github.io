@@ -1,3 +1,15 @@
+# Quiz a tempo — R119 (17 dicembre 2026)
+
+Lotto 030 completato: 80 quesiti rimanenti (100 totali del lotto, inclusi i 20 di R118). Pubblicazione sospesa.
+
+80 nuove verifiche con evidenze registrate, 18 riclassificazioni. Corrette le premesse relative alla Saga della Fenice Nera, alla Saga del Clone e ad Annihilation; distinti gli eventi degli albi originali dalle serie successive. Rimossa un’equivalenza obsoleta dopo la riscrittura del quesito su Praxagora; decisione R72 aggiornata. Risposte corrette bilanciate: 25 per ciascuna posizione nell’intero lotto.
+
+3.171 domande verificate su 5.277 (60,09%). Restano 2.106. 5.055 gruppi distinti riconosciuti. Ripresa dal lotto 031, q2500_08_003.
+
+94 test superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 501, 512, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di ogni duplicato semantico. Attenzione: il bacino Fumetti Difficile ha 501 gruppi; nelle revisioni successive occorrerà aumentare le domande realmente difficili se scende sotto la soglia, senza forzare la classificazione. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R118 (17 dicembre 2026)
 
 Lotto 030 parzialmente completato: prime 20 domande (q2500_07_115–134) sul ramo quiz/r118. Pubblicazione sospesa.

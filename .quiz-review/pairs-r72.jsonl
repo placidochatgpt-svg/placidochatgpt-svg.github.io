@@ -102,7 +102,7 @@
 ["q_mif_film_details_022", "q_mif_film_egg_080", "merge", "Stesso fatto e risposta equivalente"]
 ["q2500_10_208", "q2500_10_133", "distinct", "R106: impresa di Harry e motivo dello stage"]
 ["q2500_03_165", "q_new_b_056", "merge", "Stesso fatto e risposta equivalente"]
-["q2500_07_209", "q_new_b_072", "merge", "Stesso fatto e risposta equivalente"]
+["q2500_07_209", "q_new_b_072", "distinct", "R119: la nuova scheda verifica Praxagora e non l’identità di Super-Skrull."]
 ["q2500_11_023", "q2500_11_022", "distinct", "Stesso albo, esordi diversi"]
 ["q_mif_mcu_044", "q_mif_film_egg_086", "merge", "Stesso fatto e risposta equivalente"]
 ["q2500_02_113", "q2500_02_003", "merge", "Stesso interprete e ruolo"]
