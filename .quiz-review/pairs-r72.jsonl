@@ -109,7 +109,7 @@
 ["q2500_02_186", "q2500_02_124", "distinct", "R84: nuova domanda sulla vicina non-strega nella congrega, non sul casting di Agatha."]
 ["q2500_05_086", "q2500_02_083", "distinct", "R88: sabotaggio del nucleo e identità del sovrano"]
 ["q_696_125", "q_new_a_089", "merge", "Stesso fatto e risposta equivalente"]
-["q2500_03_145", "q2500_03_105", "distinct", "Progetto dell’astronave e appartenenza al gruppo, eliminare il superlativo soggettivo"]
+["q2500_03_145", "q2500_03_105", "merge", "R114: dopo la riformulazione R113, entrambi chiedono chi ideò il volo che conferisce i poteri; stesso fatto."]
 ["q2500_11_024", "q_new_c_041", "distinct", "Stesso albo, esordi diversi"]
 ["q2500_11_079", "q2500_11_077", "distinct", "Coautori comuni, soggetti diversi"]
 ["q2500_11_084", "q2500_11_079", "distinct", "Coautori comuni, soggetti diversi"]

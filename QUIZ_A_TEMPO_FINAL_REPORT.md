@@ -1,3 +1,15 @@
+# Quiz a tempo — R114 (17 dicembre 2026)
+
+Lotto 026 completato sul ramo quiz/r114. Pubblicazione sospesa.
+
+Verificati 100 quesiti (98 nuove verifiche, due ricontrolli). Modificati 25 livelli e riformulate le domande con fonti registrate nel ledger, incluse le premesse su Mastermind, Genosha, Kang, Kaine, Laura Kinney, Destiny, Destino, Rhodey, Adam Warlock, Invaders e Frigga. Aggiunte nove equivalenze di rotazione fra lotti; aggiornata la decisione R72 relativa alla coppia 145/105 perché le formulazioni dopo R113 verificano lo stesso fatto. Le risposte corrette occupano ciascuna posizione 25 volte nel lotto.
+
+2.772 domande verificate su 5.277 (52,53%). Restano 2.505. 5.056 gruppi distinti riconosciuti. Ripresa dal lotto 027, q2500_04_027, regno di Odino.
+
+89 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 500, 501, 535, 505, 514. Il conteggio rappresenta le equivalenze riconosciute, non una certificazione di assenza di ogni duplicato semantico. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R113 (17 dicembre 2026)
 
 Lotto 025 completato sul ramo quiz/r113. Pubblicazione sospesa.

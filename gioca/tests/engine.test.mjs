@@ -71,11 +71,11 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1070,normal:1137,hard:1041,expert:1010,legendary:1019});
+  assert.deepEqual(counts,{easy:1073,normal:1134,hard:1041,expert:1010,legendary:1019});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,625,503,505,505]);
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[517,512,538,505,514]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[520,509,538,505,514]);
 });
 
 test('espansione editoriale Film aggiunge 29 quesiti verificati e bilancia i livelli',()=>{
@@ -133,7 +133,7 @@ test('catalogo editoriale Fumetti: 566 domande originali con fonti e revisioni t
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool?.startsWith('editorial-comics-lore-20261215')&&q.source?.startsWith('https://')&&q.why));
  assert.ok(new Set(COMICS_CHARACTER_QUESTIONS.map(q=>q.sourcePool)).size>=20);
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
- assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[517,512,538,505,514]);
+ assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[520,509,538,505,514]);
 });
 test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
@@ -1228,5 +1228,24 @@ test('R113 completa il lotto 025, corregge continuità, opzioni e rotazione',()=
   assert.ok(rotation.groups.has(a)&&rotation.groups.has(b));
   assert.equal(rotation.groups.get(a),rotation.groups.get(b));
  }
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R114 conserva le soglie e corregge le contaminazioni film/fumetti del lotto 026',()=>{
+ const items=QUESTIONS.slice(2500,2600), byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,100);
+ for(const q of items){
+  assert.equal(q.category,'comics');
+  assert.equal(new Set(q.a).size,4);
+  assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);
+ }
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [suffix,answer] of [['03_142','Mastermind'],['03_167','Un tocco ustionante'],['03_186','Charles Xavier'],['03_198','Ben Grimm'],['03_214','Marvel-1'],['04_004','Ho Yinsen'],['04_008','Corpo dei Marines'],['04_020','Adam Warlock'],['04_024','Gli Invaders'],['04_026','Frigga']]){
+  const q=byId.get('q2500_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ assert.match(byId.get('q2500_03_172').q,/possibile sorella/);
+ assert.match(byId.get('q2500_03_177').why,/figlia biologica/);
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q2500_03_145','q2500_03_105'],['q2500_03_179','q2500_03_074'],['q2500_03_183','q_new_a_095'],['q2500_03_205','c14'],['q2500_04_008','q_new_a_102'],['q2500_04_021','q_new_a_016']])assert.equal(rotation.groups.get(a),rotation.groups.get(b),a);
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
