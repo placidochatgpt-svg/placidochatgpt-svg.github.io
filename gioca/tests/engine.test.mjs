@@ -71,11 +71,11 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1074,normal:1159,hard:1007,expert:1018,legendary:1019});
+  assert.deepEqual(counts,{easy:1074,normal:1159,hard:1005,expert:1020,legendary:1019});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,625,503,505,505]);
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,504,513,514]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,502,515,514]);
 });
 
 test('espansione editoriale Film aggiunge 29 quesiti verificati e bilancia i livelli',()=>{
@@ -133,7 +133,7 @@ test('catalogo editoriale Fumetti: 566 domande originali con fonti e revisioni t
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.category==='comics'&&q.sourcePool?.startsWith('editorial-comics-lore-20261215')&&q.source?.startsWith('https://')&&q.why));
  assert.ok(new Set(COMICS_CHARACTER_QUESTIONS.map(q=>q.sourcePool)).size>=20);
  assert.ok(COMICS_CHARACTER_QUESTIONS.every(q=>q.a.length===4&&new Set(q.a).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
- assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,504,513,514]);
+ assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,502,515,514]);
 });
 test('catalogo MCU trivia aggiunge 100 domande Film con fonti puntuali',()=>{
  assert.equal(FILM_TRIVIA_QUESTIONS.length,100);
@@ -493,8 +493,8 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q2500_08_108": "hard",
   "q2500_08_111": "hard",
   "q2500_08_112": "normal",
-  "q2500_08_161": "expert",
-  "q2500_08_176": "expert",
+  "q2500_08_161": "hard",
+  "q2500_08_176": "hard",
   "q2500_09_013": "easy",
   "q2500_09_016": "hard",
   "q2500_09_017": "hard",
@@ -1370,5 +1370,20 @@ test('R122 verifica Maximum Carnage, Age of Ultron e Fear Itself distinguendo le
  for(const suffix of ['115','130'])assert.equal(byId.get('q2500_08_'+suffix).difficulty,'expert');
  assert.match(byId.get('q2500_08_145').why,/sopravvissuto/);
  const rotation=createQuestionRotation(QUESTIONS);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R123 completa il lotto 032: AvX e gruppi classici, senza contaminazioni tra continuità',()=>{
+ const items=QUESTIONS.slice(3100,3200),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,100);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [suffix,answer] of [['153','Avengers: X-Sanction'],['154','Nova (Sam Alexander)'],['156','Iron Man'],['158','No more Phoenix'],['161','Rachel Summers'],['163','In un vulcano in Siberia'],['165','Magneto, Magik e Danger'],['169','Shou-Lao'],['170','Havok'],['173','Leong e Nga'],['175',"Il generatore di energia Shi'ar"],['176',"L'Ani-Mator"],['177','Brightwind'],['179','Asgardian'],['182','New Jersey'],['185','I Gibborim'],['187','Deinonychus'],['189','La Brea Tar Pits'],['191','Dottor Strange, Hulk e Namor'],['192','Yandroth'],['194','Barbara Denton-Norriss'],['200','Ghost Rider #28 e #31'],['203','Helmut Zemo'],['204','Mach-1']]){
+  const q=byId.get('q2500_08_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ for(const suffix of ['173','182','187','200'])assert.equal(byId.get('q2500_08_'+suffix).difficulty,'expert');
+ for(const suffix of ['161','176'])assert.equal(byId.get('q2500_08_'+suffix).difficulty,'hard');
+ const rotation=createQuestionRotation(QUESTIONS);
+ assert.notEqual(rotation.groups.get('q2500_08_169'),rotation.groups.get('q2500_08_166'));
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });

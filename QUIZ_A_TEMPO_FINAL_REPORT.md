@@ -1,3 +1,15 @@
+# Quiz a tempo — R123 (17 dicembre 2026)
+
+Lotto 032 completato: 50 quesiti rimanenti (100 totali del lotto, inclusi i 50 di R122). Pubblicazione sospesa.
+
+50 nuove verifiche con evidenze registrate, 6 riclassificazioni. Corrette le premesse relative ad Avengers vs. X-Men, New Mutants, Young Avengers, Runaways, Defenders, Midnight Sons e Thunderbolts. Distinte le fasi dello scontro con la Fenice, la nascita dei singoli gruppi e le formazioni successive, i tre fondatori dei Defenders dal primo reclutamento di Silver Surfer, la seconda serie Runaways dalla prima. Aggiornata la motivazione R72 della coppia ancora distinta q2500_08_169/q2500_08_166 dopo la riscrittura. Risposte corrette bilanciate: 25 per ciascuna posizione nell'intero lotto.
+
+3.371 domande verificate su 5.277 (63,88%). Restano 1.906. 5.056 gruppi distinti riconosciuti. Ripresa dal lotto 033, q2500_08_205.
+
+98 test superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 500, 514, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di ogni duplicato semantico. Il bacino Fumetti Difficile raggiunge esattamente il minimo: occorre mantenere almeno 500 gruppi realmente distinti e difficili nelle revisioni successive. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R122 (17 dicembre 2026)
 
 Lotto 032 parzialmente completato: prime 50 domande (q2500_08_103–152). Pubblicazione sospesa.
