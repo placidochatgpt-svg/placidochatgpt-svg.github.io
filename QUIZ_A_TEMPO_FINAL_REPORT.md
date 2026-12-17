@@ -1,3 +1,15 @@
+# Quiz a tempo — R124 (17 dicembre 2026)
+
+Lotto 033: prime 50 domande (q2500_08_205–212, q2500_11_001–042). Pubblicazione sospesa.
+
+50 nuove verifiche con evidenze registrate, 12 riclassificazioni. Distinti il debutto di Hank Pym come scienziato da quello come Ant-Man, la prima storia non distribuita di Namor dalla pubblicazione Timely, le prime apparizioni civili di Dane Whitman e Alex Summers dalle successive identità eroiche, il cameo di Kamala Khan dal debutto come Ms. Marvel. Precisati i crediti di sceneggiatura, matite e inchiostrazione, e sostituiti quesiti ridondanti su Moonstone, Guardian e Steve Ditko. Rimossa l'equivalenza ormai obsoleta q2500_11_036/c1 dopo la sostituzione con l'ultimo numero mensile di Ditko. Risposte corrette bilanciate: 13, 13, 12, 12 per posizione.
+
+3.421 domande verificate su 5.277 (64,83%). Restano 1.856. 5.057 gruppi distinti riconosciuti. Ripresa dal lotto 033, q2500_11_043.
+
+99 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 502, 522, 504. I bacini rispettano il requisito minimo per i gruppi riconosciuti; le fonti editoriali secondarie e la simulazione non certificano la completa assenza di duplicati semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R123 (17 dicembre 2026)
 
 Lotto 032 completato: 50 quesiti rimanenti (100 totali del lotto, inclusi i 50 di R122). Pubblicazione sospesa.

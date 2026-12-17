@@ -32,7 +32,7 @@ export function createQuestionRotation(catalog, initialHistory=[], random=Math.r
   ...EQUIVALENCES_R72,...CROSS_BATCH_R72,
   // R71: confirmed inverse questions and paraphrases.
   ["q2500_01_113", "q_new_d_019"],
-  ["q2500_11_036", "c1"],
+  // R124: q2500_11_036 now tests Ditko’s last monthly issue, not his co-creator credit.
   ["q2500_08_130", "q2500_08_115"],
   ["q_mif_mcu_077", "q_mif_film_egg_059"],
   ["q2500_02_007", "q_new_d_101"],
