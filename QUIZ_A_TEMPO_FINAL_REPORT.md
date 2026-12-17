@@ -1,3 +1,15 @@
+# Quiz a tempo — R125 (17 dicembre 2026)
+
+Lotto 033 completato: 50 quesiti rimanenti (q2500_11_043–092), 100 totali con i 50 di R124. Pubblicazione sospesa.
+
+50 nuove verifiche con evidenze registrate, 3 riclassificazioni. Sostituiti 16 quesiti che chiedevano soltanto l'anno di un esordio con dettagli specifici relativi a trame, crediti e storia editoriale: Gargoyle, Fixer delle origini di Daredevil, Kingpin, Hela, Howling Commandos, Alias e altri. Distinti il Loki del 1949 da quello moderno, il debutto civile di Carol Danvers dal passaggio a Ms. Marvel, e il ruolo degli editor nello sviluppo di Kamala Khan. Precisati i crediti di Bob Layton, Gerry Conway e degli inchiostratori. Risposte corrette bilanciate: 25 per ciascuna posizione nell'intero lotto.
+
+3.471 domande verificate su 5.277 (65,78%). Restano 1.806. 5.057 gruppi distinti riconosciuti. Ripresa dal lotto 034, q2500_11_093.
+
+100 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 502, 525, 501. Fumetti Leggendario ha margine di un solo gruppo riconosciuto sopra la soglia minima: occorre mantenere almeno 500 domande realmente distinte e coerenti con il livello nelle revisioni successive. La simulazione non costituisce certificazione dell'assenza di tutti i duplicati semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R124 (17 dicembre 2026)
 
 Lotto 033: prime 50 domande (q2500_08_205–212, q2500_11_001–042). Pubblicazione sospesa.
