@@ -1,3 +1,15 @@
+# Quiz a tempo — R116 (17 dicembre 2026)
+
+Lotto 028 completato sul ramo quiz/r116. Pubblicazione sospesa.
+
+Verificati 100 quesiti (100 nuove verifiche), con fonti puntuali registrate nel ledger. Riclassificati 9 quesiti. Corrette le premesse imprecise relative a Ragnarok, la Stanza Rossa, Visione, il Microverso, le origini dei Guardiani della Galassia, Daredevil, Black Panther, Captain Marvel e Deadpool. Distinta la miniserie Infinity Gauntlet del 1991 dalla successiva Guardia dell'Infinito e da Thanos Quest. Due equivalenze obsolete eliminate, tre nuove equivalenze aggiunte. Risposte corrette bilanciate: 25 per ciascuna posizione.
+
+2.971 domande verificate su 5.277 (56,30%). Restano 2.306. 5.054 gruppi distinti riconosciuti. Ripresa dal lotto 029, q2500_07_015.
+
+91 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 500, 500, 535, 505, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di ogni duplicato semantico. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R115 (17 dicembre 2026)
 
 Lotto 027 completato sul ramo quiz/r115. Pubblicazione sospesa.
