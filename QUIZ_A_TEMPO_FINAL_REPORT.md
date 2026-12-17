@@ -1,3 +1,13 @@
+# Quiz a tempo — R112 (17 dicembre 2026)
+
+Lotto 025 in corso. Pubblicazione sospesa.
+
+Verificati 16 quesiti (da q2500_03_039 a q2500_03_055, inclusa la scheda sostitutiva su Lucky), con fonti primarie e secondarie registrate. Corrette 10 schede; la professione di Alicia Masters passa a Medio. Chiariti la prima fidanzata di Peter (Betty Brant), l’origine dei poteri, il nome originale della Fantasticar e la descrizione di Franklin; conserva le equivalenze preesistenti. Fumetti Facile raggiunge esattamente il minimo di 500 gruppi selezionabili.
+
+2.591 domande verificate su 5.277 (49,10%). Restano 2.686. 5.074 gruppi distinti. Ripresa dal lotto 025, q2500_03_056. 87 test mirati superati e 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Nessuna pubblicazione sul sito.
+
+---
+
 # Quiz a tempo — R111 (17 dicembre 2026)
 
 Lotto 024 completato sul ramo quiz/r111. Pubblicazione sospesa.
