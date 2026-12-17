@@ -490,8 +490,8 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q2500_08_091": "expert",
   "q2500_08_095": "expert",
   "q2500_08_101": "hard",
-  "q2500_08_108": "expert",
-  "q2500_08_111": "expert",
+  "q2500_08_108": "hard",
+  "q2500_08_111": "hard",
   "q2500_08_112": "normal",
   "q2500_08_161": "expert",
   "q2500_08_176": "expert",
@@ -1355,6 +1355,20 @@ test('R121 completa il lotto 031: Age of Apocalypse, Guerra Kree-Skrull e Maximu
  }
  for(const suffix of ['052','067','091','095','100'])assert.equal(byId.get('q2500_08_'+suffix).difficulty,'expert');
  for(const suffix of ['062','063','101'])assert.equal(byId.get('q2500_08_'+suffix).difficulty,'hard');
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R122 verifica Maximum Carnage, Age of Ultron e Fear Itself distinguendo le realtà',()=>{
+ const items=QUESTIONS.slice(3100,3150),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[13,13,12,12]);
+ for(const [suffix,answer] of [['103','Firestar'],['104','Nightwatch'],['106','Non riesce a neutralizzarlo'],['107','Nel sangue'],['108','Iron Fist'],['114','Il Gufo e Testa di Martello'],['115','Terra-61112'],['116','Morgan le Fay'],['123','Visione'],['125','Captain Marvel'],['126','Scott Summers'],['130','Terra-26111'],['132','Angela'],['136','Sette'],['138','Il Raft'],['145','Bucky Barnes'],['146','Odinsword, Ragnarok'],['151','La Formula dell’Infinito'],['152','Red She-Hulk']]){
+  const q=byId.get('q2500_08_'+suffix);assert.equal(q.a[q.correct],answer.replace('’',"'"),q.id);
+ }
+ for(const suffix of ['115','130'])assert.equal(byId.get('q2500_08_'+suffix).difficulty,'expert');
+ assert.match(byId.get('q2500_08_145').why,/sopravvissuto/);
  const rotation=createQuestionRotation(QUESTIONS);
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });

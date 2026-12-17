@@ -1,3 +1,15 @@
+# Quiz a tempo — R122 (17 dicembre 2026)
+
+Lotto 032 parzialmente completato: prime 50 domande (q2500_08_103–152). Pubblicazione sospesa.
+
+50 nuove verifiche con evidenze registrate, 4 riclassificazioni. Corrette le premesse relative a Maximum Carnage (resistenza al dispositivo sonico, nascita del simbionte), Age of Ultron (distinte le realtà 61112 e 26111, la spedizione nel futuro e la modifica della storia di Pym), Fear Itself (distinto il martello di Skadi dai sette martelli dei Degni, precisata la sopravvivenza di Bucky). Sostituiti quesiti ridondanti che riproponevano la stessa identità o relazione. Risposte corrette bilanciate: 13, 13, 12, 12 per posizione.
+
+3.321 domande verificate su 5.277 (62,93%). Restano 1.956. 5.056 gruppi distinti riconosciuti. Ripresa dal lotto 032, q2500_08_153 (50 quesiti residui).
+
+97 test superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 502, 512, 514. Il conteggio rappresenta le equivalenze riconosciute, non la certificazione di assenza di ogni duplicato semantico. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R121 (17 dicembre 2026)
 
 Lotto 031 completato: 54 quesiti rimanenti (100 totali del lotto, inclusi i 46 di R120). Pubblicazione sospesa.
