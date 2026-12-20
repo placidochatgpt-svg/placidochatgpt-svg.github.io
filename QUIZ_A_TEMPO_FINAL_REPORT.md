@@ -1,3 +1,15 @@
+# Quiz a tempo — R126 (20 dicembre 2026)
+
+Lotto 034: prime 50 domande (q2500_11_093–142). Pubblicazione sospesa.
+
+50 nuove verifiche con evidenze registrate. Riscritti i quesiti ripetitivi sugli anni di esordio e sui creatori, distinguendo apparizioni in costume, camei, anteprime, identità successive e dettagli di singoli albi. Precisati i casi Venom, Scorpione, MODOK, Taskmaster, Crossbones, Bucky Barnes, Wendell Vaughn, Nathan Garrett e Spider-Man 2099. Sostituiti quesiti ambigui sul Teschio Rosso con dettagli delle singole storie. Risposte corrette bilanciate: 13, 13, 12, 12 per posizione.
+
+3.521 domande verificate su 5.277 (66,72%). Restano 1.756. 5.057 gruppi distinti riconosciuti. Ripresa dal lotto 034, q2500_11_143.
+
+101 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 502, 525, 501. Ogni bacino rispetta la soglia per i gruppi riconosciuti; la verifica editoriale si basa anche su indici e sinossi secondarie, e la simulazione non certifica l'assenza di tutti i duplicati semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R125 (17 dicembre 2026)
 
 Lotto 033 completato: 50 quesiti rimanenti (q2500_11_043–092), 100 totali con i 50 di R124. Pubblicazione sospesa.

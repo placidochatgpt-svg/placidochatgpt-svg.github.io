@@ -1414,3 +1414,15 @@ test('R125 completa lotto 033 con crediti precisi e dettagli narrativi al posto 
  const rotation=createQuestionRotation(QUESTIONS);
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
+
+test('R126 distingue esordi, cameo, identità e crediti editoriali',()=>{
+ const items=QUESTIONS.slice(3300,3350),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[13,13,12,12]);
+ for(const [suffix,answer] of [['096','#118'],['097','#300'],['098','#252'],['103','#20'],['114','Marcia funebre'],['116','#196'],['117','#359'],['119','Zorr'],['120','Marvel Boy'],['125','Al Williamson'],['127','George Maxon'],['130','#234'],['134','Mark Texeira'],['138','#362'],['139','#8'],['141','Web of Spider-Man #119']]){
+  const q=byId.get('q2500_11_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
