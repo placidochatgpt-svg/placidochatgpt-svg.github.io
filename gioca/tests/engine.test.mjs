@@ -1438,3 +1438,15 @@ test('R127 completa lotto 034: Young Avengers, Runaways, Inumani ed esordi cosmi
  const rotation=createQuestionRotation(QUESTIONS);
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
+
+test('R128 revisione lotto 035: Daredevil, New Warriors e Terra-1610',()=>{
+ const items=QUESTIONS.slice(3400,3450),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[13,13,12,12]);
+ for(const [id,answer] of [['11_193','Tai'],['11_199','Marv Wolfman'],['11_206','#69'],['11_214','Kagenobu Yoshioka'],['11_218','Paxton Page'],['11_224','Foggy Nelson'],['12_001','Children of Tomorrow'],['12_004','Nick Fury'],['12_006','Sicilia'],['12_009','Kitty Pryde'],['12_013','Thorlief Golmen'],['12_015','Kraven'],['12_017','Tarantula'],['12_018','Andy Lanning']]){
+  const q=byId.get('q2500_'+id);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});

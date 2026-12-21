@@ -1,3 +1,15 @@
+# Quiz a tempo — R128 (21 dicembre 2026)
+
+Lotto 035: prime 50 domande (q2500_11_193–224 e q2500_12_001–018). Pubblicazione sospesa.
+
+50 nuove verifiche con evidenze registrate. Sostituiti quesiti ridondanti sugli esordi dei New Warriors, Inumani, Difensori, Thunderbolts e sui crediti ripetuti di Daredevil con dettagli dei singoli albi. Distinto il debutto civile di Angela del Toro dall'apparizione come Tigre Bianca. Corrette le premesse relative a Terra-1610: origine dei mutanti e di Nick Fury, storia dei genitori di Peter, Thor, Triskelion e Saga del Clone. Sostituiti quesiti che contenevano la risposta nello stesso testo. Conservate le difficoltà assegnate, con nuove formulazioni più specifiche. Risposte corrette bilanciate: 13, 13, 12, 12 per posizione.
+
+3.621 domande verificate su 5.277 (68,62%). Restano 1.656. 5.057 gruppi distinti riconosciuti. Ripresa dal lotto 035, q2500_12_019.
+
+103 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 502, 525, 501. La soglia minima è rispettata per i gruppi riconosciuti; diversi bacini sono al minimo o poco sopra. La verifica si basa anche su indici e sinossi secondarie; nessuna certificazione di assenza di tutti i duplicati semantici, e la difficoltà rimane una valutazione editoriale. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R127 (21 dicembre 2026)
 
 Lotto 034 completato: 50 quesiti rimanenti (q2500_11_143–192), 100 totali con i 50 di R126. Pubblicazione sospesa.
