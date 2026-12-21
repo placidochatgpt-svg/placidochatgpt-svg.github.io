@@ -1,3 +1,15 @@
+# Quiz a tempo — R127 (21 dicembre 2026)
+
+Lotto 034 completato: 50 quesiti rimanenti (q2500_11_143–192), 100 totali con i 50 di R126. Pubblicazione sospesa.
+
+50 nuove verifiche con evidenze registrate. Sostituiti quesiti ridondanti su esordi condivisi e crediti ripetuti con dettagli di Young Avengers, Runaways, Squirrel Girl, Spider-Man Noir, Howard, Skrull, Psycho-Man, Blastaar, Uomo Impossibile, Inumani, Eterni, Defenders, Thunderbolts e Guardiani originari. Distinto il cameo di Freccia Nera dalla prima apparizione completa, la Circe del 1963 dall'esordio moderno di Sersi e il cameo di Night Thrasher dall'intervento dei New Warriors. Precisati i crediti delle tavole rispetto a quelli delle copertine. Le risposte corrette occupano ciascuna posizione 25 volte nell'intero lotto.
+
+3.571 domande verificate su 5.277 (67,67%). Restano 1.706. 5.057 gruppi distinti riconosciuti. Ripresa dal lotto 035, q2500_11_193.
+
+102 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 502, 525, 501. Ogni bacino mantiene la soglia per i gruppi riconosciuti; la verifica si basa anche su indici e sinossi secondarie e non certifica l'assenza di tutti i duplicati semantici. La valutazione della difficoltà rimane editoriale. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R126 (20 dicembre 2026)
 
 Lotto 034: prime 50 domande (q2500_11_093–142). Pubblicazione sospesa.

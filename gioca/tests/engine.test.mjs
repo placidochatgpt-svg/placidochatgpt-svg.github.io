@@ -1426,3 +1426,15 @@ test('R126 distingue esordi, cameo, identità e crediti editoriali',()=>{
  const rotation=createQuestionRotation(QUESTIONS);
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
+
+test('R127 completa lotto 034: Young Avengers, Runaways, Inumani ed esordi cosmici',()=>{
+ const items=QUESTIONS.slice(3300,3400),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,100);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [suffix,answer] of [['143','Susan Bishop'],['145','Master Pandemonium'],['150','The Pulse'],['153','Un anello'],['155','#7'],['156','Monkey Joe'],['157','Carmine Di Giandomenico'],['161','Strange Tales e Journey into Mystery'],['162','Tre'],['163','Shellshock, Ivan e Live Wire'],['169','#46'],['172','Randac'],['175','Atmo-Gun'],['177','Rynda'],['181','Strange Tales #109'],['185','Bill Everett'],['189','Mike Esposito'],['191','#19'],['192','#412']]){
+  const q=byId.get('q2500_11_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
