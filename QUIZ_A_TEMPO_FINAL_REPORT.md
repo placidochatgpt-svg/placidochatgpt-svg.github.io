@@ -1,3 +1,15 @@
+# Quiz a tempo — R129 (24 dicembre 2026)
+
+Lotto 035 completato: 50 quesiti rimanenti (q2500_12_019–068), 100 totali con i 50 di R128. Pubblicazione sospesa.
+
+50 nuove verifiche con evidenze registrate. Riscritti quesiti troppo generici o errati dell'universo Ultimate, Marvel 1602 (Terra-311), What If? (distinti i numeri delle serie del 1977 e del 1989), Age of Ultron, Amalgam e Terra-65. Sostituiti i doppioni espliciti Dark Claw e Spider-Gwen con fatti distinti; rimosse due equivalenze obsolete e aggiornati i registri dei gruppi. Mantenuto il livello Esperto attraverso domande su dettagli narrativi, albi, personaggi e crediti. Risposte corrette bilanciate: 25 per ciascuna posizione nell'intero lotto.
+
+3.671 domande verificate su 5.277 (69,57%). Restano 1.606. 5.059 gruppi distinti riconosciuti. Ripresa dal lotto 036, q2500_12_069.
+
+104 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 502, 525, 501. Tutti i bacini continuano a rispettare il minimo per i gruppi riconosciuti. La verifica si basa anche su indici e sinossi secondarie; non garantisce l'assenza di tutti i doppioni semantici, e la difficoltà rimane una valutazione editoriale. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R128 (21 dicembre 2026)
 
 Lotto 035: prime 50 domande (q2500_11_193–224 e q2500_12_001–018). Pubblicazione sospesa.

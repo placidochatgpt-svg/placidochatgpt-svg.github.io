@@ -1450,3 +1450,18 @@ test('R128 revisione lotto 035: Daredevil, New Warriors e Terra-1610',()=>{
  const rotation=createQuestionRotation(QUESTIONS);
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
+
+test('R129 completa lotto 035: Marvel 1602, What If, Age of Ultron, Amalgam e Terra-65',()=>{
+ const items=QUESTIONS.slice(3450,3500),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(q.difficulty,'expert');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ const lot=QUESTIONS.slice(3400,3500);
+ assert.deepEqual([0,1,2,3].map(i=>lot.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [suffix,answer] of [['019','Quicksilver'],['024','Un bastone da viaggio'],['026','Judge'],['029','Sir Nicholas Fury'],['033','Susan Storm'],['035','Thordis'],['043','Mandroid'],['046','Hulk e Thor'],['049','Chicago'],['052','Inserire una vulnerabilità segreta in Ultron'],['057','Huntress'],['064','24'],['066','Charles Xavier'],['067','Matt Murdock']]){
+  const q=byId.get('q2500_12_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ assert.notEqual(rotation.groups.get('q2500_12_057'),rotation.groups.get('q_new_c_082'));
+ assert.notEqual(rotation.groups.get('q2500_12_067'),rotation.groups.get('c12'));
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});

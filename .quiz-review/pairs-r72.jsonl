@@ -91,7 +91,7 @@
 ["q2500_11_174", "q2500_11_169", "distinct", "Stesso albo, esordi diversi"]
 ["q2500_11_176", "q2500_11_169", "distinct", "Stesso albo, esordi diversi"]
 ["q2500_11_191", "q2500_11_190", "distinct", "Stesso albo, esordi diversi"]
-["q2500_12_057", "q_new_c_082", "merge", "Stesso fatto e risposta equivalente"]
+["q2500_12_057", "q_new_c_082", "distinct", "R129: il primo ora chiede chi scopre la doppia identità, non la fusione di Wolverine e Batman"]
 ["q2500_12_218", "exc3", "distinct", "Primo araldo e provenienza sono fatti diversi, correggere il primo"]
 ["q2500_12_218", "q_new_a_059", "distinct", "Primo araldo e aspetto sono fatti diversi, correggere il primo"]
 ["q_mif_mcu_010", "q_mif_film_egg_009", "merge", "Stesso fatto e risposta equivalente"]
