@@ -1265,7 +1265,7 @@ test('R115 corregge il lotto 027 e sostituisce le equivalenze obsolete',()=>{
  assert.equal(byId.get('q_mif_comics_lore_p3_008').a[byId.get('q_mif_comics_lore_p3_008').correct],'M.O.D.O.K.');
  const rotation=createQuestionRotation(QUESTIONS);
  for(const [a,b] of [['q2500_04_051','q_v3_137'],['q2500_04_089','q_new_a_106'],['q2500_04_101','c13']])assert.notEqual(rotation.groups.get(a),rotation.groups.get(b));
- for(const [a,b] of [['q2500_04_065','q_v3_163'],['q_mif_comics_lore_p3_007','q2500_12_097']])assert.equal(rotation.groups.get(a),rotation.groups.get(b));
+ assert.equal(rotation.groups.get('q2500_04_065'),rotation.groups.get('q_v3_163')); // R130: il quesito 12_097 ora chiede un fatto distinto.
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
 
@@ -1463,5 +1463,18 @@ test('R129 completa lotto 035: Marvel 1602, What If, Age of Ultron, Amalgam e Te
  const rotation=createQuestionRotation(QUESTIONS);
  assert.notEqual(rotation.groups.get('q2500_12_057'),rotation.groups.get('q_new_c_082'));
  assert.notEqual(rotation.groups.get('q2500_12_067'),rotation.groups.get('c12'));
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R130 lotto 036: Terra-65, Marvel Zombies, cosmici e Ultimate Spider-Man',()=>{
+ const items=QUESTIONS.slice(3500,3550),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[13,13,12,12]);
+ for(const [suffix,answer] of [['069','Ben Grimm'],['072','Le Chat Noir'],['074','Jean DeWolff'],['079','Ultimate Fantastic Four'],['081','Asteroide M'],['086',"K'Shamba"],['089',"Quarant'anni"],['094','Informatica'],['097',"Un'orda di demoni"],['103','Walter Lawson'],['106','Christian Ward'],['113','Torcia Umana e Uomo Ghiaccio'],['116','Città del Messico'],['117','Spider-Woman'],['118','Omega Red']]){
+  const q=byId.get('q2500_12_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['q_mif_comics_lore_p3_007','q2500_12_097'],['q2500_12_116','q2500_03_069'],['q2500_12_153','q2500_12_072']])assert.notEqual(rotation.groups.get(a),rotation.groups.get(b));
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });

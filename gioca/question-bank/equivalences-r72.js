@@ -6,7 +6,6 @@ export const EQUIVALENCES_R72 = [
  ["q2500_04_171","q_new_a_048"],
  // R115: rimosse tre equivalenze obsolete (051, 089, 101); nuove equivalenze confermate.
  ["q2500_04_065","q_v3_163"],
- ["q_mif_comics_lore_p3_007","q2500_12_097"],
  // R114: equivalenze confermate del lotto 026
  ["q2500_03_145", "q2500_03_105"],
  ["q2500_03_166", "q2500_07_156"],
@@ -45,7 +44,6 @@ export const EQUIVALENCES_R72 = [
  ["q2500_01_043", "q_new_d_003"],
  ["q2500_02_008", "q_696_118"],
  // R81: q2500_02_073 now tests a distinct fact.
- ["q2500_12_116", "q2500_03_069"],
  ["q_mif_film_details_003", "q_mif_film_egg_102"],
  ["q_mif_film_details_050", "q_mif_film_egg_130"],
  ["q2500_02_008", "q_b1_01"],
@@ -69,7 +67,6 @@ export const EQUIVALENCES_R72 = [
  ["q_mif_mcu_044", "q_mif_film_egg_086"],
  ["q2500_02_113", "q2500_02_003"],
  ["q_696_125", "q_new_a_089"],
- ["q2500_12_153", "q2500_12_072"],
  ["q2500_10_168", "q_v3_058"],
  ["q_mif_mcu_014", "q_mif_film_egg_013"],
 ];
