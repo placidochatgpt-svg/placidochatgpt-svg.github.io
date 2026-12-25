@@ -71,10 +71,10 @@ test('il catalogo Quiz contiene 5.277 domande con difficoltà esplicita e senza 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
   assert.equal(new Set(QUESTIONS.map(q=>normalize(q.q))).size,QUESTIONS.length);
   const counts=Object.fromEntries(['easy','normal','hard','expert','legendary'].map(tier=>[tier,QUESTIONS.filter(q=>q.difficulty===tier).length]));
-  assert.deepEqual(counts,{easy:1074,normal:1159,hard:1007,expert:1031,legendary:1006});
+  assert.deepEqual(counts,{easy:1074,normal:1157,hard:1007,expert:1033,legendary:1006});
   assert.ok(QUESTIONS.every(q=>['easy','normal','hard','expert','legendary'].includes(q.difficulty)));
   assert.ok(QUESTIONS.every(q=>Array.isArray(q.a)&&q.a.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4));
-  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,625,503,505,505]);
+  assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('film',t).length),[553,623,503,507,505]);
   assert.deepEqual(['easy','normal','hard','expert','legendary'].map(t=>getQuestionPool('comics',t).length),[521,534,504,526,501]);
 });
 
@@ -298,7 +298,7 @@ test('la revisione editoriale rispetta la difficoltà assegnata e corregge le ri
   "q_mif_mcu_009": "expert",
   "q_mif_mcu_010": "expert",
   "q_mif_mcu_011": "expert",
-  "q_mif_mcu_012": "normal",
+  "q_mif_mcu_012": "expert",
   "q_mif_mcu_013": "expert",
   "q_mif_mcu_014": "legendary",
   "q_mif_mcu_015": "expert",
@@ -728,7 +728,7 @@ test('R70 consolidates confirmed duplicate question facts and preserves minimum 
  const duplicatePairs=[["exf19","q_b1_05"],["q_tr2_090","q_696_221"],["q_mif_film_egg_084","q_mif_mcu_035"],["q_mif_film_egg_064","q_mif_mcu_082"],["q_mif_film_egg_030","q_mif_mcu_031"],["q_mif_film_egg_074","q_mif_mcu_095"],["q_mif_comics_core_016","q_mif_comics_core_037"],["q_mif_film_egg_132","q_mif_film_details_056"],["q_mif_film_egg_069","q_mif_mcu_089"],["q_mif_film_egg_017","q_mif_mcu_018"],["q_mif_film_egg_093","q_mif_mcu_038"],["q_mif_film_egg_117","q_mif_film_details_019"],["q_mif_film_egg_011","q_mif_mcu_012"],["q_mif_film_egg_062","q_mif_mcu_080"],["q_mif_film_egg_066","q_mif_mcu_086"],["q_mif_film_egg_082","q_mif_film_details_024"],["q_mif_film_egg_094","q_mif_mcu_040"],["q_mif_film_egg_021","q_mif_mcu_022"],["q_mif_film_egg_108","q_mif_film_details_009"],["q_mif_film_egg_057","q_mif_mcu_075"],["q_mif_film_egg_115","q_mif_film_details_017"],["q_mif_film_egg_121","q_mif_film_details_025"],["q_mif_film_egg_126","q_mif_film_details_037"],["q_mif_film_egg_090","q_mif_mcu_090"],["q_mif_film_details_100","q_mif_film_details_458"],["q_mif_comics_core_042","q_mif_comics_core_092"],["q_mif_comics_core_072","q_mif_comics_core_093"],["q_mif_comics_lore_p21_004","q_mif_comics_lore_p17_008"],["q_mif_comics_lore_p4_021","q_mif_comics_lore_p16_013"]];
  for(const [a,b] of duplicatePairs)assert.equal(rotation.groups.get(a),rotation.groups.get(b),a+' / '+b);
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
- const expected={q_mif_mcu_035:'normal',q_mif_mcu_012:'normal',q_mif_mcu_022:'normal',q_mif_film_egg_108:'normal',q_mif_mcu_090:'normal',q_mif_mcu_082:'expert',q_mif_film_details_056:'expert',q_mif_mcu_089:'expert',q_mif_mcu_038:'expert',q_mif_mcu_080:'expert',q_mif_mcu_040:'expert',q_mif_comics_core_092:'hard',q_mif_comics_lore_p16_013:'legendary'};
+ const expected={q_mif_mcu_035:'normal',q_mif_mcu_012:'expert',q_mif_mcu_022:'normal',q_mif_film_egg_108:'expert',q_mif_mcu_090:'normal',q_mif_mcu_082:'expert',q_mif_film_details_056:'expert',q_mif_mcu_089:'expert',q_mif_mcu_038:'expert',q_mif_mcu_080:'expert',q_mif_mcu_040:'expert',q_mif_comics_core_092:'hard',q_mif_comics_lore_p16_013:'legendary'};
  for(const [id,tier] of Object.entries(expected))assert.equal(QUESTIONS.find(q=>q.id===id)?.difficulty,tier,id);
 });
 test('R70 adds six source-backed Film deep-cut questions to Legendary',()=>{
@@ -1543,5 +1543,25 @@ test('R134 lotto 038: dettagli MCU verificati, fonti di produzione ed equivalenz
  for(const b of ['q_mif_film_egg_120','q_mif_film_details_023'])assert.equal(rotation.groups.get('q_mif_film_egg_081'),rotation.groups.get(b));
  for(const [a,b] of [['046','063'],['047','064'],['048','065'],['050','067'],['051','068'],['052','069'],['053','070'],['054','071'],['055','072'],['056','073'],['058','076'],['060','078'],['061','079'],['063','081'],['065','084'],['068','088'],['072','092'],['075','096'],['076','097'],['077','098'],['083','034'],['088','066'],['095','041']])assert.notEqual(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_mcu_'+b));
  assert.notEqual(rotation.groups.get('q_mif_film_egg_092'),rotation.groups.get('q_mif_film_details_029'));
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R135 completa lotto 038: dettagli verificati, difficoltà e rotazione conservate',()=>{
+ const items=QUESTIONS.slice(3750,3800),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ for(const q of items){assert.equal(q.category,'film');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);assert.ok(q.source.startsWith('https://'),q.id);}
+ const lot=QUESTIONS.slice(3700,3800);
+ assert.deepEqual([0,1,2,3].map(i=>lot.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [suffix,answer] of [['096','Die Vögel'],['097','Exchange Palace'],['099','Fanny'],['103','Serie C'],['105','Luce'],['106','Ann Russo'],['107','Less Than Zero'],['108','Jim Rash'],['109','Sputnik'],['111','Lipsia/Halle'],['113','Double Negative (DNEG)'],['115','Laura Haddock'],['116','World Exposition of Tomorrow'],['117','Yggdrasil'],['118','Charlie Noble'],['119','Freezer Burn'],['122','Dan DeLeeuw'],['123','L’uomo che sussurrava ai cavalli'],['124','Oltre 500'],['125','Gonzo'],['127','Lola VFX'],['129','FBFX'],['131','Framestore'],['132','The Power of Love']]){
+  const q=byId.get('q_mif_film_egg_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ for(const [suffix,answer] of [['001','Huge Tiny Lies'],['003','Il marito rischia di soffocare'],['006','Stan Lee'],['007','3:33'],['008','Darkhold'],['011','Pingo Doce'],['012','Milgrom Hotel'],['013','Garrett Morris']]){
+  const q=byId.get('q_mif_mcu_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['102','003'],['108','009'],['115','017'],['117','019'],['120','023'],['121','025'],['126','037'],['130','050'],['132','056']])assert.equal(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_film_details_'+b));
+ for(const [a,b] of [['001','001'],['002','002'],['003','003'],['004','004'],['005','005'],['006','007'],['007','008'],['008','009'],['009','010'],['011','012']])assert.equal(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_mcu_'+b));
+ for(const [a,b] of [['103','004'],['104','002'],['105','005'],['106','007'],['107','008'],['109','010'],['111','012'],['112','013'],['113','015'],['116','018'],['118','020'],['119','028'],['122','026'],['124','032'],['125','033'],['127','038'],['128','039'],['129','049'],['131','051']])assert.notEqual(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_film_details_'+b));
+ for(const id of ['q_mif_film_egg_108','q_mif_mcu_012'])assert.equal(byId.get(id).difficulty,'expert');
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });

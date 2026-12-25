@@ -1,3 +1,15 @@
+# Quiz a tempo — R135 (25 dicembre 2026)
+
+Lotto 038 completato: ultime 50 schede (q_mif_film_egg_096–132 e q_mif_mcu_001–013), 100 totali con R134. Pubblicazione sospesa.
+
+50 ulteriori verifiche con fonte registrata: Black Widow, Captain America, Captain Marvel, Deadpool & Wolverine, Agatha All Along e Ant-Man. Riscritti i quesiti ambigui e quelli ripetuti in altre schede, con fatti distinti; fonti di produzione Panavision, ILM, DNEG, Foundry, FBFX, interviste VFX e note Marvel Studios oltre ai repertori dei dettagli. Corretti la localizzazione del ritrovamento del Tesseract, il contesto dell’autografo di Laura Haddock, il riferimento alle iniziali (non anagramma) del Darkhold e il carattere soltanto visivo della somiglianza del sigillo di Teen. Il cameo di Jim Rash e il nome del Milgrom Hotel passano da Medio a Esperto; aggiornate le asserzioni storiche sul catalogo e sui livelli per riflettere la riclassificazione. Le altre difficoltà, tempo e vite restano invariati. Aggiornate anche le fonti effettive delle schede nel banco. Rotazione invariata per tutti i gruppi già riconosciuti; posizioni corrette bilanciate nell’intero lotto: 25 per posizione.
+
+3.966 domande verificate su 5.277 (75,16%). Restano 1.311. 5.064 gruppi distinti riconosciuti, 573 riclassificazioni documentate. Ripresa dal lotto 039, q_mif_mcu_014.
+
+110 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive per i gruppi riconosciuti; modalità mista con cinque domande Film e cinque Fumetti per partita. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 586, 503, 500, 500; Fumetti 501, 527, 502, 525, 501. Tutti i bacini mantengono il minimo. Le verifiche si basano anche su fonti secondarie e repertori di trivia oltre alle interviste; non equivalgono a una revisione diretta di ogni scena, la difficoltà rimane editoriale e non è garantita l’assenza assoluta di doppioni semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R134 (25 dicembre 2026)
 
 Lotto 038: prime 50 domande (q_mif_film_egg_046–095). Pubblicazione sospesa.
