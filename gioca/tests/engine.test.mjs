@@ -1529,3 +1529,19 @@ test('R133 completa lotto 037: sei schede fumetti e 44 dettagli film e serie',()
  for(const [a,b] of [['010','011'],['012','013'],['014','015'],['015','016'],['016','017'],['018','019'],['019','020'],['022','023'],['023','024'],['024','025'],['025','026'],['026','027'],['027','028'],['028','029'],['029','030'],['031','032'],['032','033'],['033','045'],['034','047'],['035','048'],['036','049'],['037','050'],['038','051'],['039','053'],['040','055'],['041','056'],['042','057'],['043','059']])assert.notEqual(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_mcu_'+b));
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
+
+test('R134 lotto 038: dettagli MCU verificati, fonti di produzione ed equivalenze Sitwell',()=>{
+ const items=QUESTIONS.slice(3700,3750),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ for(const q of items){assert.equal(q.category,'film');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ assert.deepEqual([0,1,2,3].map(i=>items.filter(q=>q.correct===i).length),[13,13,12,12]);
+ for(const [suffix,answer] of [['046','Un accappatoio'],['047','Autodesk Lustre'],['050','Legacy Effects'],['052','Medusa'],['055','Uno scudo frontale'],['058','Figurine da baseball'],['060','Un guanto da portiere di hockey'],['061','Atacama'],['062','Defender'],['065','Manuka'],['068','Digital Domain'],['073','Hunter'],['075','Isicholo'],['076','Lincoln'],['078','Clydesdale'],['079','Julia Koerner'],['080','Lemurian Star'],['081','Bruce Banner e Stephen Strange'],['083','Tadashi'],['086','Nathaniel Pietro Barton'],['088','North Institute'],['089','Occhio di Falco e Pantera Nera'],['091','Ursa Major'],['092','Un solo giorno'],['095','Due punti rossi']]){
+  const q=byId.get('q_mif_film_egg_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['057','075'],['059','077'],['062','080'],['064','082'],['066','086'],['067','087'],['069','089'],['074','095'],['084','035'],['085','036'],['086','044'],['090','090'],['093','038'],['094','040']])assert.equal(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_mcu_'+b));
+ for(const b of ['q_mif_film_egg_120','q_mif_film_details_023'])assert.equal(rotation.groups.get('q_mif_film_egg_081'),rotation.groups.get(b));
+ for(const [a,b] of [['046','063'],['047','064'],['048','065'],['050','067'],['051','068'],['052','069'],['053','070'],['054','071'],['055','072'],['056','073'],['058','076'],['060','078'],['061','079'],['063','081'],['065','084'],['068','088'],['072','092'],['075','096'],['076','097'],['077','098'],['083','034'],['088','066'],['095','041']])assert.notEqual(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_mcu_'+b));
+ assert.notEqual(rotation.groups.get('q_mif_film_egg_092'),rotation.groups.get('q_mif_film_details_029'));
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});

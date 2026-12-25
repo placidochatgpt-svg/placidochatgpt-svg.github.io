@@ -1,3 +1,15 @@
+# Quiz a tempo — R134 (25 dicembre 2026)
+
+Lotto 038: prime 50 domande (q_mif_film_egg_046–095). Pubblicazione sospesa.
+
+50 nuove verifiche con fonte registrata, dedicate a Endgame, Infinity War, Black Panther, The Winter Soldier, Black Widow e Age of Ultron, inclusi dettagli visivi, costumi, effetti digitali e riferimenti. Sostituiti 24 quesiti sostanzialmente ripetuti in altre schede, con fatti distinti; riformulate le domande troppo generiche o basate su interpretazioni non confermate. Verificate le fonti di produzione anche tramite interviste a Company 3, Weta, ILM e agli scenografi e costumisti. Resa esplicita l'equivalenza precedentemente automatica tra q_mif_film_egg_081 e 120; accorpata anche q_mif_film_details_023, che pone la medesima domanda sui due bersagli nominati da Sitwell. Aggiornati registro delle 167 coppie ed equivalenze. Nessuna variazione delle difficoltà assegnate, delle vite o del tempo. Posizioni della risposta corretta: 13, 13, 12, 12.
+
+3.916 domande verificate su 5.277 (74,21%). Restano 1.361. 5.064 gruppi distinti riconosciuti, 571 riclassificazioni documentate. Ripresa dal lotto 038, q_mif_film_egg_096.
+
+109 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive per i gruppi riconosciuti; modalità mista con cinque domande Film e cinque Fumetti per partita. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 527, 502, 525, 501. Tutti i bacini mantengono il minimo. Le verifiche si basano anche su fonti secondarie e repertori di trivia oltre alle interviste; non equivalgono a una revisione diretta di ogni scena, la difficoltà rimane editoriale e non è garantita l'assenza assoluta di doppioni semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R133 (25 dicembre 2026)
 
 Lotto 037 completato: ultimi 50 quesiti (q2500_12_219–224 e q_mif_film_egg_001–043, 045), 100 totali con R132. Pubblicazione sospesa.

@@ -1,4 +1,7 @@
 export const EQUIVALENCES_R72 = [
+ // R134: tre formulazioni del medesimo riferimento di Sitwell.
+ ["q_mif_film_egg_081","q_mif_film_egg_120"],
+ ["q_mif_film_egg_081","q_mif_film_details_023"],
  // R117: equivalenza confermata dopo revisione del lotto 029.
  ["q2500_07_002","q_new_b_004"],
  // Lotto 028: equivalenze fra fatti identici, indipendentemente dal livello.

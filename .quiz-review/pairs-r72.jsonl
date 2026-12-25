@@ -163,3 +163,5 @@
 ["q_mif_mcu_014", "q_mif_film_egg_013", "merge", "Stesso fatto e risposta equivalente"]
 ["q_new_c_047", "q2500_12_178", "distinct", "R132: il primo chiede Duckworld; il secondo un antagonista delle prime avventure di Howard."]
 ["q_new_c_074", "q2500_12_171", "distinct", "R132: il primo chiede l’origine di Magus; il secondo l’istituzione che lo venera."]
+["q_mif_film_egg_081", "q_mif_film_egg_120", "merge", "R134: entrambe chiedono gli stessi due bersagli nominati da Sitwell in Project Insight."]
+["q_mif_film_egg_081", "q_mif_film_details_023", "merge", "R134: entrambe chiedono gli stessi due bersagli nominati da Sitwell in Project Insight."]
