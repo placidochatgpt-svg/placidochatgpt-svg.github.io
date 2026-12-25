@@ -765,8 +765,11 @@ test('R72 conserva le decisioni sulle coppie R71 e distingue esordi nello stesso
  const {readFileSync}=await import('node:fs');
  const read=file=>readFileSync(new URL('../../.quiz-review/'+file,import.meta.url),'utf8');
  const pairs=read('pairs-r72.jsonl').trim().split('\n').map(line=>JSON.parse(line));
- assert.equal(pairs.length,163);
- assert.deepEqual(pairs.map(p=>p.slice(0,2)),JSON.parse(read('candidates.json')).map(p=>p.slice(0,2)));
+ const candidates=JSON.parse(read('candidates.json'));
+ assert.equal(candidates.length,163);
+ assert.ok(pairs.length>=candidates.length);
+ assert.deepEqual(pairs.slice(0,candidates.length).map(p=>p.slice(0,2)),candidates.map(p=>p.slice(0,2)));
+ assert.equal(new Set(pairs.map(p=>p.slice(0,2).sort().join('|'))).size,pairs.length);
  const {groups}=createQuestionRotation(QUESTIONS);
  for(const [a,b,decision,reason] of pairs){
   assert.ok(groups.has(a)&&groups.has(b)&&reason);
@@ -1504,5 +1507,25 @@ test('R132 lotto 037: cosmici, Amalgam, Spider-Gwen, Zombies e origini classiche
  }
  const rotation=createQuestionRotation(QUESTIONS);
  for(const [a,b] of [['q2500_12_169','q2500_08_122'],['q2500_12_177','q_new_c_046'],['q2500_12_178','q_new_c_047'],['q2500_12_208','q_v3_046'],['q2500_12_212','q_new_c_073'],['q2500_12_171','q_new_c_074']])assert.notEqual(rotation.groups.get(a),rotation.groups.get(b));
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});
+
+test('R133 completa lotto 037: sei schede fumetti e 44 dettagli film e serie',()=>{
+ const items=QUESTIONS.slice(3650,3700),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ assert.equal(items.filter(q=>q.category==='comics').length,6);
+ assert.equal(items.filter(q=>q.category==='film').length,44);
+ for(const q of items){assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ const lot=QUESTIONS.slice(3600,3700);
+ assert.deepEqual([0,1,2,3].map(i=>lot.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [suffix,answer] of [['220','Vedova Nera'],['221','Erik il Rosso'],['222','Karnilla'],['224','Roscoe']]){
+  const q=byId.get('q2500_12_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ for(const [suffix,answer] of [['001','Huge Tiny Lies'],['006','3:33'],['010','BigFoot'],['012','Saturday Night Live'],['014','Un film su Ronald Reagan'],['020','Gooobler'],['024','Langston Fishburne'],['028','Egghead'],['032','#292'],['033','Furono aggiunte digitalmente'],['034','Irn-Bru'],['036','Roscoe'],['040','Nuff Said'],['043','Ant-Man']]){
+  const q=byId.get('q_mif_film_egg_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ for(const [a,b] of [['001','001'],['002','002'],['003','003'],['004','004'],['005','005'],['006','007'],['007','008'],['008','009'],['009','010'],['011','012'],['013','014'],['017','018'],['021','022'],['030','031']])assert.equal(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_mcu_'+b));
+ for(const [a,b] of [['010','011'],['012','013'],['014','015'],['015','016'],['016','017'],['018','019'],['019','020'],['022','023'],['023','024'],['024','025'],['025','026'],['026','027'],['027','028'],['028','029'],['029','030'],['031','032'],['032','033'],['033','045'],['034','047'],['035','048'],['036','049'],['037','050'],['038','051'],['039','053'],['040','055'],['041','056'],['042','057'],['043','059']])assert.notEqual(rotation.groups.get('q_mif_film_egg_'+a),rotation.groups.get('q_mif_mcu_'+b));
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });

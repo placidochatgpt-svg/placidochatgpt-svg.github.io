@@ -1,3 +1,15 @@
+# Quiz a tempo — R133 (25 dicembre 2026)
+
+Lotto 037 completato: ultimi 50 quesiti (q2500_12_219–224 e q_mif_film_egg_001–043, 045), 100 totali con R132. Pubblicazione sospesa.
+
+50 nuove verifiche con fonte registrata: sei quesiti Fumetti e 44 Film (inclusi serie, dettagli visivi, titoli e produzione). Rimossi presupposti errati sui nemici di Daredevil, Iron Man e Capitan America e sulla parentela biologica di Magneto. Sostituiti 27 quesiti Film sostanzialmente equivalenti a schede MCU non accorpate, con fatti distinti; conservati i 14 collegamenti già riconosciuti nella rotazione. Precisati il carattere soltanto visivo della forma del sigillo di Teen e le formulazioni sui crediti. Nessuna modifica alle difficoltà assegnate, alle vite o al tempo. Risposte corrette bilanciate nell'intero lotto: 25 per posizione.
+
+3.866 domande verificate su 5.277 (73,26%). Restano 1.411. 5.065 gruppi distinti riconosciuti, 571 riclassificazioni documentate. Ripresa dal lotto 038, q_mif_film_egg_046.
+
+108 test mirati superati. Aggiornato il test storico R72 per verificare tutte le 165 coppie del registro, conservando il confronto con le 163 candidate originarie e verificando l'unicità delle coppie: il precedente limite rigido non includeva le due decisioni R132. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive dei gruppi riconosciuti, modalità mista con cinque domande Film e cinque Fumetti per partita. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 527, 502, 525, 501. Tutti i bacini mantengono il minimo. Le verifiche editoriali comprendono fonti secondarie e repertori di dettagli audiovisivi, non una revisione diretta di ogni fotogramma; la difficoltà resta una valutazione editoriale e non è certificata l'assenza di tutti i doppioni semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R132 (25 dicembre 2026)
 
 Lotto 037: prime 50 domande (q2500_12_169–218). Pubblicazione sospesa.
