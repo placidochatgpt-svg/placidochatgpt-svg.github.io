@@ -1478,3 +1478,18 @@ test('R130 lotto 036: Terra-65, Marvel Zombies, cosmici e Ultimate Spider-Man',(
  for(const [a,b] of [['q_mif_comics_lore_p3_007','q2500_12_097'],['q2500_12_116','q2500_03_069'],['q2500_12_153','q2500_12_072']])assert.notEqual(rotation.groups.get(a),rotation.groups.get(b));
  for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
 });
+
+test('R131 completa lotto 036: Ultimate, Marvel 1602, cosmici e Ultron',()=>{
+ const items=QUESTIONS.slice(3550,3600),byId=new Map(items.map(q=>[q.id,q]));
+ assert.equal(items.length,50);
+ for(const q of items){assert.equal(q.category,'comics');assert.equal(new Set(q.a).size,4);assert.ok(q.acceptedKeywords.includes(q.a[q.correct]),q.id);}
+ const lot=QUESTIONS.slice(3500,3600);
+ assert.deepEqual([0,1,2,3].map(i=>lot.filter(q=>q.correct===i).length),[25,25,25,25]);
+ for(const [suffix,answer] of [['119','Dottor Octopus'],['120','Carol Danvers'],['125','È una mutante'],['130','Charles Xavier'],['132','Scott Summers'],['133','Hal McCoy'],['136','Scotius Summerisle'],['138','Igor'],['147','Otto il Bello'],['152','Spider-Ham'],['153','La Mano'],['158','Teschio Rosso'],['159','Nova Force'],['160','54'],['162','Mockingbird'],['167','Ultron-5'],['168','Wakanda']]){
+  const q=byId.get('q2500_12_'+suffix);assert.equal(q.a[q.correct],answer,q.id);
+ }
+ const rotation=createQuestionRotation(QUESTIONS);
+ assert.notEqual(rotation.groups.get('q2500_12_159'),rotation.groups.get('q_new_b_066'));
+ assert.notEqual(rotation.groups.get('q2500_12_153'),rotation.groups.get('q2500_12_072'));
+ for(const category of ['film','comics'])for(const tier of ['easy','normal','hard','expert','legendary'])assert.ok(rotation.select(category,tier,501).length>=500,category+' '+tier);
+});

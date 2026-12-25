@@ -1,3 +1,15 @@
+# Quiz a tempo — R131 (25 dicembre 2026)
+
+Lotto 036 completato: ultimi 50 quesiti (q2500_12_119–168), 100 totali con R130. Pubblicazione sospesa.
+
+50 quesiti revisionati con fonti registrate: 48 verifiche nuove e due riletture di schede R72 (q2500_12_130 e q2500_12_132, mantenuta la riclassificazione precedente). Sostituite le richieste tautologiche sulle versioni Ultimate con eventi distinti dei primi cicli narrativi; corretti i riferimenti inesatti della miniserie Marvel 1602, inclusi i nomi degli allievi di Javier. Riformulate le domande quasi equivalenti su Dormammu, Tribunale Vivente, Visione e Nova. Distinto il debutto di Ultron in Avengers #54 dalla sua identificazione come Ultron-5 nel #55; specificate le origini di Alkhema e di Victor Mancha. Nessuna variazione dei livelli assegnati. Risposte corrette bilanciate: 25 per posizione nell'intero lotto.
+
+3.768 domande verificate su 5.277 (71,40%). Restano 1.509. 5.062 gruppi distinti riconosciuti, 571 riclassificazioni documentate. Ripresa dal lotto 037, q2500_12_169.
+
+106 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive per i gruppi riconosciuti. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 526, 502, 525, 501. Tutti i bacini mantengono il minimo. Le fonti comprendono anche repertori e sinossi secondarie; la difficoltà resta una valutazione editoriale, e non è certificata l'assenza di tutti i doppioni semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R130 (25 dicembre 2026)
 
 Lotto 036: prime 50 domande (q2500_12_069–118). Pubblicazione sospesa.
