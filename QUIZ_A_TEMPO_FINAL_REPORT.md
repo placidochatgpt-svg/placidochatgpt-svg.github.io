@@ -1,3 +1,15 @@
+# Quiz a tempo — R132 (25 dicembre 2026)
+
+Lotto 037: prime 50 domande (q2500_12_169–218). Pubblicazione sospesa.
+
+50 quesiti revisionati con fonti registrate: 48 verifiche nuove e due schede già verificate in R72 (q2500_12_191, q2500_12_218). Riscritti i quesiti ambigui e ripetitivi sui cosmici, Amalgam, Spider-Gwen, Marvel Zombies e le origini di personaggi classici. Corretto il caso del clone maschile Sam-13 (Falcon) confrontando fonti discordanti, le responsabilità nella storia di Marvel Zombies e la forgiatura di Stormbreaker. Sostituiti i doppioni su Magus, Howard il Papero e Squirrel Girl con fatti distinti; rimosse tre equivalenze obsolete sia nella rotazione sia nel registro. Conservato il fatto canonico della creazione di Eterni e Devianti, necessario per mantenere coerente la relazione con la domanda ritirata. Nessuna variazione dei livelli assegnati. Risposte corrette bilanciate: 13, 13, 12, 12 per posizione.
+
+3.816 domande verificate su 5.277 (72,31%). Restano 1.461. 5.065 gruppi distinti riconosciuti, 571 riclassificazioni documentate. Ripresa dal lotto 037, q2500_12_219.
+
+107 test mirati superati. 10.500 partite simulate in 15 combinazioni con zero ripetizioni consecutive per i gruppi riconosciuti. Gruppi selezionabili per livello (Facile, Medio, Difficile, Esperto, Leggendario): Film 503, 588, 503, 500, 500; Fumetti 501, 527, 502, 525, 501. Tutti i bacini mantengono il minimo. Le fonti comprendono anche repertori e sinossi secondarie; la difficoltà resta una valutazione editoriale e non è certificata l'assenza di tutti i doppioni semantici. Nessuna modifica a main, staging o produzione.
+
+---
+
 # Quiz a tempo — R131 (25 dicembre 2026)
 
 Lotto 036 completato: ultimi 50 quesiti (q2500_12_119–168), 100 totali con R130. Pubblicazione sospesa.

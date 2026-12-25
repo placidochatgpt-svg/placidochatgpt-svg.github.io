@@ -27,7 +27,6 @@ export const EQUIVALENCES_R72 = [
  ["q2500_03_114", "q_mif_comics_lore_p13_003"],
  ["q2500_03_138", "q_v3_135"],
 
- ["q_new_c_074","q2500_12_171"],
  ["q_696_177","c14"],
  ["q_696_006","c10"],
  ["q_696_047","c4"],
@@ -48,7 +47,6 @@ export const EQUIVALENCES_R72 = [
  ["q_mif_film_details_050", "q_mif_film_egg_130"],
  ["q2500_02_008", "q_b1_01"],
  ["q2500_03_029", "q_new_a_045"],
- ["q2500_12_208", "q_v3_046"],
  ["q_mif_comics_lore_p16_004", "q_mif_comics_lore_p4_001"],
  ["q_696_248", "q_tr2_041"],
  ["q_mif_mcu_005", "q_mif_film_egg_005"],
